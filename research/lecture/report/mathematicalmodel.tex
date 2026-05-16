@@ -52,7 +52,7 @@ As our goal is to compare our results to a more realistic model and experimental
 
 \subsection{Dimensionless model}
 
-In order to allow the mathematical analysis of the system \eqref{Ec1a}-\eqref{Ec3a}, we change the variables to dimensionless ones:
+In order to allow the mathematical analysis of the system~\eqref{Ec1a}-\eqref{Ec3a}, we change the variables to dimensionless ones:
 \begin{equation}\label{eq5}
 	\bar{t} = \frac{t}{t^{\ast}},
 	\;\;
@@ -68,7 +68,7 @@ In order to allow the mathematical analysis of the system \eqref{Ec1a}-\eqref{Ec
 \end{equation}
 where bars indicate the dimensionless variables and $t^{\ast}$, $x^{\ast}$ are reference values for time and space.
 
-Using \eqref{eq5} and omitting the bars, the system given by \eqref{Ec1a}--\eqref{Ec3a} is written in dimensionless form as:
+Using~\eqref{eq5} and omitting the bars, the system given by~\eqref{Ec1a}--\eqref{Ec3a} is written in dimensionless form as:
 \begin{equation}
 	\label{eq:14}
 	\displaystyle\frac{\partial \theta}{\partial t} + a_1 \displaystyle\frac{\partial }{\partial x}(S_{\text{o}} \theta) = b_1 S_{\text{o}} S_{\text{y}} \Phi - \textcolor{red}{\beta \theta},
@@ -93,23 +93,11 @@ where we introduced the variable $S_{\text{y}}=S_\text{g} Y$, $\Phi = t^{*} W_{\
 	\textcolor{red}{\beta = \displaystyle\frac{\alpha t^{*}}{C_m}}
 \end{equation}
 
-In this paper we study the combustion front and
-thus we assume that the reaction does not occur at the
-boundaries, i.e., the reaction rate in \eqref{eq:14}-\eqref{eq:16} vanishes when: there
-is no oxygen ($S_{\text{y}} = 0$), which we call ``Oxygen Controlled'' case (OC);
-there is no fuel ($S_{\text{o}} = 0$), which we call ``Fuel Controlled'' case (FC).
-
-In order to approximate applications, we consider that the left in-
-jection end of the domain is FC, and the production right end
-of the domain is OC. Because of the non-dimensionalization pre-
-sented above we have that $S_{\text{o}} = 1$ in OC state and $S_{\text{y}} = 1$ in FC state.
-
-Thus, the investigated domain corresponds to non-negative satura-
-tions $S_{\text{o}} \geq 0$ and $S_{\text{y}} \geq 0$ and is restricted to $0<x<\infty$, $t\geq 0$, with
-the (constant) boundary conditions:
-
 \subsection{Initial and boundary conditions}
-To complete system \eqref{eq:14}-\eqref{eq:16}, we need initial and boundary conditions. Physically, there is no chemical reaction in the reservoir before the combustion and no reaction happening in the injection well. Mathematically, this means that the source terms in \eqref{eq:14}-\eqref{eq:16} are equal to zero ($S_{\text{y}} S_{\text{o}} \Phi = 0$), as the temperature is always positive, this equation yields $S_{\text{y}} = 0$ or $S_{\text{o}} = 0$. Thus, we can expect the following options for the limit states (initial and injection conditions).
+\subsubsection{Without heat losses}
+
+To complete system~\eqref{eq:14}-\eqref{eq:16}, we need initial and boundary conditions.
+Physically, there is no chemical reaction in the reservoir before the combustion and no reaction happening in the injection well. Mathematically, this means that the source terms in~\eqref{eq:14}-\eqref{eq:16} are equal to zero ($S_{\text{y}} S_{\text{o}} \Phi = 0$), as the temperature is always positive, this equation yields $S_{\text{y}} = 0$ or $S_{\text{o}} = 0$. Thus, we can expect the following options for the limit states (initial and injection conditions).
 \begin{enumerate}
 	\item If $S_{\text{y}}= S_\text{g} Y = 0$ then  $Y = 0$ or $S_\text{g} = 0$, therefore:
 	      \begin{enumerate}
@@ -127,11 +115,32 @@ To complete system \eqref{eq:14}-\eqref{eq:16}, we need initial and boundary con
 		      (\theta,S_{\text{y}},S_{\text{o}}) = (\theta,S_{\text{y}},0).
 	      \end{equation}
 \end{enumerate}
-In summary, we have two cases for boundary conditions: \eqref{eq8c} and \eqref{eq9c} with no oxygen, and \eqref{eq10c} without oil.
+In summary, we have two cases for boundary conditions:~\eqref{eq8c} and~\eqref{eq9c} with no oxygen, and~\eqref{eq10c} without oil.
 Based on the physical problem we are interested in, we consider no oil in the injected fluid (left condition) and no oxygen in the initial (right) conditions.
 
+\subsubsection{With heat losses}
+
+In the case of heat losses ($\beta > 0$), for the states to be at equilibrium, the source terms in~\eqref{eq:14}-\eqref{eq:16} must be zero. Mathematically, this requires $S_{\text{y}} S_{\text{o}} \Phi = 0$ and $-\beta \theta = 0$. This second condition directly implies that the temperature must return to the reservoir temperature, i.e., $\theta = 0$. Following the same logic as in the case without heat losses, we obtain the following options for the limit states:
+\begin{enumerate}
+	\item If $S_{\text{y}}= S_\text{g} Y = 0$ then $Y = 0$ or $S_\text{g} = 0$, therefore:
+	      \begin{enumerate}
+		      \item If $Y = 0$ then $S_{\text{y}} = 0$ and the limit state is:
+		            \begin{equation}\label{eq8cl}
+			            (\theta,S_{\text{y}},S_{\text{o}}) = (0,0,S_{\text{o}}).
+		            \end{equation}
+		      \item If $S_\text{g} = 0$ then $S_{\text{o}} = 1$, $S_{\text{y}} = 0$, and the limit state is:
+		            \begin{equation}\label{eq9cl}
+			            (\theta,S_{\text{y}},S_{\text{o}}) = (0,0,1).
+		            \end{equation}
+	      \end{enumerate}
+	\item If $S_{\text{o}} = 0$ then $S_\text{g}=1$, and the limit state is:
+	      \begin{equation}\label{eq10cl}
+		      (\theta,S_{\text{y}},S_{\text{o}}) = (0,S_{\text{y}},0).
+	      \end{equation}
+\end{enumerate}
+
 In the present paper, we study the Riemann problem composed of
-equations \eqref{eq:14}-\eqref{eq:16} with initial conditions defined
+equations~\eqref{eq:14}-\eqref{eq:16} with initial conditions defined
 as a step function with no oil as the left condition ($x<0$) and no
 oxygen as the right condition ($x>0$):
 \begin{equation}
@@ -143,5 +152,5 @@ oxygen as the right condition ($x>0$):
 	\left(0,0,S_{\text{o}}^{\text{R}}\right),
 \end{equation}
 where it was assumed that the injected air was not heated.
-Thus, both initial and injection temperatures coincide with the reservoir temperature and are equal to zero following \eqref{eq5}.
+Thus, both initial and injection temperatures coincide with the reservoir temperature and are equal to zero following~\eqref{eq5}.
 \cite{zavala2020classification}

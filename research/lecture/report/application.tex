@@ -1,32 +1,32 @@
 \subsection{Phase portrait analysis}
 
-Being
-\begin{equation*}
-	q=
-	\frac{a_{1}b_{3}}{b_{1}\left(c-a_{3}\right)}.
-\end{equation*}
-Considering
-\begin{equation*}
-	q>0\iff
-	c-a_{3}>0\iff
-	c>a_{3}.
-\end{equation*}
+% Being
+% \begin{equation*}
+% 	q=
+% 	\frac{a_{1}b_{3}}{b_{1}\left(c-a_{3}\right)}.
+% \end{equation*}
+% Considering
+% \begin{equation*}
+% 	q>0\iff
+% 	c-a_{3}>0\iff
+% 	c>a_{3}.
+% \end{equation*}
 Given the system~\eqref{eq:system}.
 Setting $\diff{\theta}{\xi}=0$ and if $c-a_{1}S_{\text{o}}\neq 0$,
 $c-a_{3}\neq 0$ and~\eqref{Sy}, then
-\begin{equation*}
+\begin{equation}\label{eq:dfase}
 	S_{\text{o}}\left(S^{\text{R}}_{\text{o}}-S_{\text{o}}\right)=
 	\left[
 		\frac{\beta\theta\left(c-a_{3}\right)}{b_{1}\left(c-a_{3}\right)-a_{1}b_{3}\theta}
 		\right]
 	\frac{S^{\text{R}}_{\text{o}}}{S^{\text{L}}_{\text{y}}}
 	\frac{1}{\Phi\left(\theta\right)}.
-\end{equation*}
+\end{equation}
 
 \subsubsection{The curve $\Gamma$}
 
-Letting
-\begin{equation*}
+From~\eqref{eq:dfase}, we define the function
+\begin{equation}
 	f\left(\theta\right)\coloneqq
 	\left[
 		\frac{\beta\theta\left(c-a_{3}\right)}{b_{1}\left(c-a_{3}\right)-a_{1}b_{3}\theta}
@@ -34,20 +34,7 @@ Letting
 	\frac{S^{R}_{\text{o}}}{S^{L}_{y}}
 	\frac{1}{\Phi\left(\theta\right)}.
 	% \exp\left(\frac{E_{r}}{R\left(T^{\ast}\theta+T_{\text{res}}\right)}\right)
-\end{equation*}
-We define the curve $\Gamma$ as follows
-\begin{equation*}
-	\Gamma=
-	\left\{
-	\left(S_{\text{o}},\theta\right)\mid
-	S_{\text{o}}
-	\big(
-	S^{\text{R}}_{\text{o}}-
-	S_{\text{o}}
-	\big)=
-	f\left(\theta\right),\theta\geq0
-	\right\}.
-\end{equation*}
+\end{equation}
 Letting
 \begin{equation*}
 	m\coloneqq
@@ -64,6 +51,19 @@ We obtain
 	f\left(\theta\right)=
 	\frac{m\theta}{1-q\theta}
 	\exp\left(\frac{\varepsilon}{\theta+\theta_{0}}\right),\quad\theta\neq\frac{1}{q}.
+\end{equation*}
+Therefore, we define the curve $\Gamma$ as follows:
+\begin{equation*}
+	\Gamma=
+	\left\{
+	\left(S_{\text{o}},\theta\right)\mid
+	S_{\text{o}}
+	\big(
+	S^{\text{R}}_{\text{o}}-
+	S_{\text{o}}
+	\big)=
+	f\left(\theta\right),\theta\geq0
+	\right\}.
 \end{equation*}
 From the function given above, we have two cases to analyze.
 \begin{itemize}
@@ -89,8 +89,13 @@ Since we want to analyze the behavior of $f\left(\theta\right)$, we analyze the 
 	p\left(\theta\right)\coloneqq
 	\left(1+q\varepsilon\right)\theta^{2}+\left(2\theta_{0}-\varepsilon\right)\theta+\theta_{0}^{2}.
 \end{equation*}
-Since $1+q\varepsilon>1>0$, and if we consider the x-coordinate of the parabola's vertex as follows
-$h=-\frac{2\theta_{0}-\varepsilon}{2\left(1+q\varepsilon\right)}=\frac{\varepsilon-2\theta_{0}}{2\left(1+q\varepsilon\right)}$
+Since $1+q\varepsilon>1>0$, and if we consider the $x$-coordinate of
+the parabola's vertex as follows
+\begin{equation*}
+	h=
+	-\frac{2\theta_{0}-\varepsilon}{2\left(1+q\varepsilon\right)}=
+	\frac{\varepsilon-2\theta_{0}}{2\left(1+q\varepsilon\right)}
+\end{equation*}
 and taking into account the discriminant
 \begin{math}
 	\Delta=
@@ -104,10 +109,18 @@ and taking into account the discriminant
 		\right]
 \end{math}
 of $p\left(\theta\right)=0$.
-In the graphs of $\theta$ versus $f\left(\theta\right)$, the ordered pair $\left(\theta_{\text{M}},S^{\ast}_{\text{o}}\right)$ is considered,
-where $S^{\ast}_{\text{o}}=f\left(\theta_{\text{M}}\right)=\frac{{\left(S^{\text{R}}_{\text{o}}\right)}^{2}}{4}$.
-To create the graphs, we have the following results for both $f\left(\theta\right)$ and its respective phase diagram.
+In the graphs of $\theta$ versus $f\left(\theta\right)$, the ordered
+pair $\left(\theta_{\text{M}},S^{\ast}_{\text{o}}\right)$ is
+considered, where
+$S^{\ast}_{\text{o}}=f\left(\theta_{\text{M}}\right)=\frac{{\left(S^{\text{R}}_{\text{o}}\right)}^{2}}{4}$.
+The graphs of the function $f\left(\theta\right)$ that generate their
+corresponding phase diagram in their different case are presented
+below.
 \begin{figure}[ht!]
+	\noindent
+	\textbf{Case 1:}
+	Given the graphs of $f$ we obtain a phase diagram.\\[.2\baselineskip]
+
 	\centering
 	\begin{subfigure}[ht!]{0.35\textwidth}
 		\centering
@@ -132,152 +145,172 @@ To create the graphs, we have the following results for both $f\left(\theta\righ
 		\includegraphics[width=\linewidth]{q_p_delt_zero_h_posit}
 		\caption{$q>0$, $\Delta=0$, $\varepsilon>2\theta_{0}$.}
 	\end{subfigure}
-	\vspace{0.8em}
+	\vspace{0.5em}
 	% fila 3 (imagen centrada ocupando ancho)
 	\begin{subfigure}[ht!]{0.35\textwidth}
 		\centering
 		\includegraphics[width=\linewidth]{q_p_delt_posit_h_posit_1}
 		\caption{$q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $S^{\ast}_{\text{o}}<f\left(\theta_{2}\right)<f\left(\theta_{1}\right)$.}
 	\end{subfigure}
-	\caption{$f\left(\theta\right)$ with the same $\theta$ vs $S_{\text{o}}$ representation.}
-	\label{fig:5en221}
+	\hfill
+	\begin{subfigure}[ht!]{0.35\textwidth}
+		\centering
+		\begin{tikzpicture}[scale=0.5]
+			% Ejes
+			\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_o$};
+			\draw[->] (0,-2) -- (0,6) node[anchor=east] {$\theta$};
+			% Parábola hacia abajo: y = a*x*(S_o^R - x)
+			\draw[thick, blue, domain=-0.9:4.9, samples=100]
+			plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+			%hiperbolas
+			\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+			plot ({\x},{ -0.5/( \x +1)+3 });
+			\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+			plot ({\x},{ 0.5/( \x -5)+3 });
+			%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+			%   \node at (3,1.8) {$\Gamma$};
+			% Etiquetas de los puntos
+			\node[below left] at (0,0) {$0$};
+			\node[below] at (4,0) {$S^{\text{R}}_{\text{o}}$};
+			%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
+			\node[below] at (-0.25,2) {$\theta_{\text{M}}$};
+			%\node[below left] at (0,0) {$(0,0)$};
+			%\node[below] at (4,0) {$(S_o^R,0)$};
+			% Línea vertical punteada en x = -1 y 5
+			\draw[dashed] (5,-3.) -- (5,5);
+			\draw[dashed] (-1,-3) -- (-1,5);
+			% Línea horizontal punteada en y=3
+			\draw[blue, dashed] (-3,3) -- (6.25,3);
+			\node[below] at (-.25,3.5) {$\frac{1}{q}$};
+			\draw[red, thick] (4,-2.5) -- (4,4);
+			\draw[red, thick] (0,-2.5) -- (0,4);
+			%\draw[dashed] (2,0) -- (2,2);
+			%\draw[dashed] (0,2) -- (2,2);
+		\end{tikzpicture}
+		\caption{Portrait for $S^{\ast}_{\text{o}}<f\left(\theta_{2}\right)<f\left(\theta_{1}\right)$.}
+	\end{subfigure}
+	\caption{$f\left(\theta\right)$ with the same $\theta$ vs $S_{\text{o}}$ representation. $q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $S^{\ast}_{\text{o}}<f\left(\theta_{2}\right)<f\left(\theta_{1}\right)$.}
+	% \label{fig:5en221}
 \end{figure}
 
 \begin{figure}[ht!]
+	\noindent
+	\textbf{Case 2:}
+	Given the graph of $f$ we originate a phase diagrams.\\[.2\baselineskip]
+
 	\centering
-	\begin{tikzpicture}[scale=0.75]
-		% Ejes
-		\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_o$};
-		\draw[->] (0,-2) -- (0,6) node[anchor=east] {$\theta$};
-		% Parábola hacia abajo: y = a*x*(S_o^R - x)
-		\draw[thick, blue, domain=-0.9:4.9, samples=100]
-		plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
-		%hiperbolas
-		\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
-		plot ({\x},{ -0.5/( \x +1)+3 });
-		\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
-		plot ({\x},{ 0.5/( \x -5)+3 });
-		%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
-		%   \node at (3,1.8) {$\Gamma$};
-		% Etiquetas de los puntos
-		\node[below left] at (0,0) {$0$};
-		\node[below] at (4,0) {$S^{\text{R}}_{\text{o}}$};
-		%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
-		\node[below] at (-0.25,2) {$\theta_{\text{M}}$};
-		%\node[below left] at (0,0) {$(0,0)$};
-		%\node[below] at (4,0) {$(S_o^R,0)$};
-		% Línea vertical punteada en x = -1 y 5
-		\draw[dashed] (5,-3.) -- (5,5);
-		\draw[dashed] (-1,-3) -- (-1,5);
-		% Línea horizontal punteada en y=3
-		\draw[blue, dashed] (-3,3) -- (6.25,3);
-		\node[below] at (-.25,3.5) {$\frac{1}{q}$};
-		\draw[red, thick] (4,-2.5) -- (4,4);
-		\draw[red, thick] (0,-2.5) -- (0,4);
-		%\draw[dashed] (2,0) -- (2,2);
-		%\draw[dashed] (0,2) -- (2,2);
-	\end{tikzpicture}
+	\begin{subfigure}[ht!]{0.35\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{q_p_delt_posit_h_posit_2}
+		\caption{$f\left(\theta\right)$ for $f\left(\theta_{2}\right)<S^{\ast}_{\text{o}}<f\left(\theta_{1}\right)$.}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[ht!]{0.35\textwidth}
+		\centering
+		% TODO: Coloca las ordenadas \theta^{\text{M}}_{1}, \theta^{\text{M}}_{2} y \theta^{\text{M}}_{3} sobre el eje Y para el valor
+		% máximo de la parábola, el valor mínimo del elipse y el valor máximo de la misma elipse usando una línea discontinua
+		\begin{tikzpicture}[scale=0.5]
+			\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
+			\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
+			% Parábola hacia abajo: y = a*x*(S_o^R - x)
+			\draw[thick, blue, domain=-0.9:4.9, samples=100]
+			plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+			%elipse
+			\draw[thick,blue] (2,3) ellipse [x radius=1.5, y radius=0.6];
+			%hiperbolas
+			\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+			plot ({\x},{ -0.5/( \x +1)+4 });
+			\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+			plot ({\x},{ 0.5/( \x -5)+4 });
+			%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+			%   \node at (3,1.8) {$\Gamma$};
+			% Etiquetas de los puntos
+			\node[below left] at (0,0) {$0$};
+			\node[below] at (4,0) {$S^{\text{R}}_{\text{o}}$};
+			%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
+			\node[below] at (-0.25,2) {$\theta_{M}$};
+			%\node[below left] at (0,0) {$(0,0)$};
+			%\node[below] at (4,0) {$(S_o^R,0)$};
+			% Línea vertical punteada en x = -1 y 5
+			\draw[dashed] (5,-3.) -- (5,6);
+			\draw[dashed] (-1,-3) -- (-1,6);
+			% Línea horizontal punteada en y=4
+			\draw[blue, dashed] (-3,4) -- (6.25,4);
+			\node[below] at (-.25,4.5) {$\frac{1}{q}$};
+			\draw[red, thick] (4,-2.5) -- (4,5);
+			\draw[red, thick] (0,-2.5) -- (0,5);
+			%\draw[dashed] (2,0) -- (2,2);
+			%\draw[dashed] (0,2) -- (2,2);
+		\end{tikzpicture}
+		\caption{Portrait for $f\left(\theta_{2}\right)<S^{\ast}_{\text{o}}<f\left(\theta_{1}\right)$.}
+	\end{subfigure}
 \end{figure}
-When $f\left(\theta\right)$ is
+
 \begin{figure}[ht!]
+	\noindent
+	\textbf{Case 3:}
+	Given the graph of $f$ we originate a phase diagrams.\\[.2\baselineskip]
+
 	\centering
-	\includegraphics[width=0.4\textwidth]{q_p_delt_posit_h_posit_2}
-	\caption{$q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $f\left(\theta_{2}\right)<S^{\ast}_{\text{o}}<f\left(\theta_{1}\right)$.}
-	%	\label{q_p_delt_posit_h_posit_2}
+	\begin{subfigure}[ht!]{0.35\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{q_p_delt_posit_h_posit_3}
+		\caption{$f\left(\theta\right)$ for $f\left(\theta_{2}\right)<f\left(\theta_{1}\right)<S^{\ast}_{\text{o}}$.}
+		\label{num_case}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[ht!]{0.35\textwidth}
+		\centering
+		\begin{tikzpicture}[scale=0.5]
+			% Ejes
+			\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
+			\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
+			% Parábola hacia abajo: y = a*x*(S_o^R - x)
+			\draw[thick, blue, domain=-1:1, samples=100]
+			plot(\x,{0.5*\x*(4 - \x)}) ;
+			\draw[thick, blue, domain=3:5, samples=100]
+			plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+			% Parte izquierda inferior
+			\draw[thick, blue, samples=50, domain=180:130.87]
+			plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
+			% Parte superior completa
+			\draw[thick, blue, samples=100, domain=0:180]
+			plot ({2. + 1.5*cos(\x)}, {2.2 + 1*sin(\x)});
+			% Parte derecha inferior
+			\draw[thick, blue, samples=50, domain=45.13:0]
+			plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
+			%hiperbolas
+			\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+			plot ({\x},{ -0.5/( \x +1)+4 });
+			\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+			plot ({\x},{ 0.5/( \x -5)+4 });
+			%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+			%   \node at (3,1.8) {$\Gamma$};
+			% Etiquetas de los puntos
+			\node[below left] at (0,0) {$0$};
+			\node[below] at (4,0) {$S_o^R$};
+			%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
+			\node[below] at (-0.25,1.7) {$\theta_{1}$};
+			\node[below] at (-0.25,2.55) {$\theta_{2}$};
+			\node[below] at (-0.25,3.4) {$\theta_{\text{M}}$};
+			%\node[below left] at (0,0) {$(0,0)$};
+			%\node[below] at (4,0) {$(S_o^R,0)$};
+			% Línea vertical punteada en x = -1 y 5
+			\draw[dashed] (5,-3.) -- (5,6);
+			\draw[dashed] (-1,-3) -- (-1,6);
+			% Línea horizontal punteada en y=4
+			\draw[blue, dashed] (-3,4) -- (6.25,4);
+			\node[below] at (-.25,4.5) {$\frac{1}{q}$};
+			\draw[red, thick] (4,-2.5) -- (4,5);
+			\draw[red, thick] (0,-2.5) -- (0,5);
+			%\draw[dashed] (2,0) -- (2,2);
+			%\draw[dashed] (0,2) -- (2,2);
+		\end{tikzpicture}
+		\caption{Portrait for $f\left(\theta_{2}\right)<f\left(\theta_{1}\right)<S^{\ast}_{\text{o}}$.}
+	\end{subfigure}
 \end{figure}
-The representation $\theta$ vs $S_{\text{o}}$  is
-\begin{figure}[ht!]
-	\centering
-	\begin{tikzpicture}[scale=0.75]
-		\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
-		\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
-		% Parábola hacia abajo: y = a*x*(S_o^R - x)
-		\draw[thick, blue, domain=-0.9:4.9, samples=100]
-		plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
-		%elipse
-		\draw[thick,blue] (2,3) ellipse [x radius=1.5, y radius=0.6];
-		%hiperbolas
-		\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
-		plot ({\x},{ -0.5/( \x +1)+4 });
-		\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
-		plot ({\x},{ 0.5/( \x -5)+4 });
-		%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
-		%   \node at (3,1.8) {$\Gamma$};
-		% Etiquetas de los puntos
-		\node[below left] at (0,0) {$0$};
-		\node[below] at (4,0) {$S^{\text{R}}_{\text{o}}$};
-		%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
-		\node[below] at (-0.25,2) {$\theta_{M}$};
-		%\node[below left] at (0,0) {$(0,0)$};
-		%\node[below] at (4,0) {$(S_o^R,0)$};
-		% Línea vertical punteada en x = -1 y 5
-		\draw[dashed] (5,-3.) -- (5,6);
-		\draw[dashed] (-1,-3) -- (-1,6);
-		% Línea horizontal punteada en y=4
-		\draw[blue, dashed] (-3,4) -- (6.25,4);
-		\node[below] at (-.25,4.5) {$\frac{1}{q}$};
-		\draw[red, thick] (4,-2.5) -- (4,5);
-		\draw[red, thick] (0,-2.5) -- (0,5);
-		%\draw[dashed] (2,0) -- (2,2);
-		%\draw[dashed] (0,2) -- (2,2);
-	\end{tikzpicture}
-\end{figure}
-and the $f\left(\theta\right)$ graph
-\begin{figure}[ht!]
-	\centering
-	\includegraphics[width=0.45\textwidth]{q_p_delt_posit_h_posit_3}
-	\caption{$q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $f\left(\theta_{2}\right)<f\left(\theta_{1}\right)<S^{\ast}_{\text{o}}$.}
-	\label{q_pos_delt_posit_varep_2theta_f}
-\end{figure}
-has the $\theta$ vs $S_{\text{o}}$ representation
-\begin{figure}[ht!]
-	\centering
-	\begin{tikzpicture}[scale=0.75]
-		% Ejes
-		\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
-		\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
-		% Parábola hacia abajo: y = a*x*(S_o^R - x)
-		\draw[thick, blue, domain=-1:1, samples=100]
-		plot(\x,{0.5*\x*(4 - \x)}) ;
-		\draw[thick, blue, domain=3:5, samples=100]
-		plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
-		% Parte izquierda inferior
-		\draw[thick, blue, samples=50, domain=180:130.87]
-		plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
-		% Parte superior completa
-		\draw[thick, blue, samples=100, domain=0:180]
-		plot ({2. + 1.5*cos(\x)}, {2.2 + 1*sin(\x)});
-		% Parte derecha inferior
-		\draw[thick, blue, samples=50, domain=45.13:0]
-		plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
-		%hiperbolas
-		\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
-		plot ({\x},{ -0.5/( \x +1)+4 });
-		\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
-		plot ({\x},{ 0.5/( \x -5)+4 });
-		%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
-		%   \node at (3,1.8) {$\Gamma$};
-		% Etiquetas de los puntos
-		\node[below left] at (0,0) {$0$};
-		\node[below] at (4,0) {$S_o^R$};
-		%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
-		\node[below] at (-0.25,1.7) {$\theta_{1}$};
-		\node[below] at (-0.25,2.55) {$\theta_{2}$};
-		\node[below] at (-0.25,3.4) {$\theta_{\text{M}}$};
-		%\node[below left] at (0,0) {$(0,0)$};
-		%\node[below] at (4,0) {$(S_o^R,0)$};
-		% Línea vertical punteada en x = -1 y 5
-		\draw[dashed] (5,-3.) -- (5,6);
-		\draw[dashed] (-1,-3) -- (-1,6);
-		% Línea horizontal punteada en y=4
-		\draw[blue, dashed] (-3,4) -- (6.25,4);
-		\node[below] at (-.25,4.5) {$\frac{1}{q}$};
-		\draw[red, thick] (4,-2.5) -- (4,5);
-		\draw[red, thick] (0,-2.5) -- (0,5);
-		%\draw[dashed] (2,0) -- (2,2);
-		%\draw[dashed] (0,2) -- (2,2);
-	\end{tikzpicture}
-\end{figure}
+
+\cleardoublepage
 We determined the phase diagram of the system
 \begin{equation*}
 	\left\{
@@ -316,9 +349,28 @@ Where
 	}.
 \end{align*}
 
+We found two cases
+\begin{itemize}
+	\item  If $\frac{c}{a_{1}}<S^{\text{R}}_{\text{o}}$, then
+	      \begin{itemize}
+		      \item OC: $\left(0,0\right)$ is a repulsor.
+		      \item FC: $\left(S^{\text{R}}_{\text{o}},0\right) $ is an atractor.
+	      \end{itemize}
+	      Which coincides with the eigenvalue analysis.
+
+	\item If $S^{\text{R}}_{\text{o}}<\frac{c}{a_1}$
+	      \begin{itemize}
+		      \item OC: $\left(0,0\right)$ is a repulsor.
+		      \item FC: $\left(S^{\text{R}}_{\text{o}},0\right)$ is a saddle.
+	      \end{itemize}
+	      Which coincides with the eigenvalue analysis.
+\end{itemize}
+
 \newpage
-To verify the specific case we are analyzing, we perform the following calculations.
-In our case
+To verify the specific case we are analyzing, we perform the
+following calculations.
+In our case, taking into account the values of the
+table~\ref{Tabla1}.
 \begin{itemize}
 	\item $q=6.54979\times 10^{-5}$.
 	\item $\Delta=298.866$
@@ -334,7 +386,7 @@ So
 $q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$,
 $f(\theta_2)<f(\theta_{1})<S_{\text{o}}^{\ast}$
 
-this corresponds to the case \ref{num_case}
+this corresponds to the case~\ref{num_case}
 
 Besides
 \[  \dfrac{c}{a_1} = 15235.9  \]
@@ -460,24 +512,6 @@ According to the phase diagram we have
 	\item FC:$\left(S^{\text{R}}_{\text{o}},0\right)$ is a saddle point.
 \end{itemize}
 
-We found two cases
-\begin{itemize}
-	\item  If  $\dfrac{c}{a_1} < S_o^R$
-	      \begin{itemize}
-		      \item $OC : (0,0)  $ is a repulsor.
-		      \item   $FC : (S_o^R,0)  $ is an  atractor.
-	      \end{itemize}
-	      which coincides with the eigenvalue analysis.
-
-
-	\item If  $   S_o^R   < \dfrac{c}{a_1}$
-	      \begin{itemize}
-		      \item $OC : (0,0)  $ is a repulsor.
-		      \item   $FC : (S_o^R,0)  $ is a   saddle.
-	      \end{itemize}
-	      which coincides with the eigenvalue analysis.
-\end{itemize}
-
 % On the other hand, for physical criteria $q>0$.
 % Next, we plot $\theta\mapsto f\left(\theta\right)$ and the phase portrait.
 % TODO: Comment on Figure 1, Figure 5, Figure 7, and Figure 9.
@@ -520,41 +554,20 @@ We found two cases
 %So the next cases, the most important fact is than
 %\[   S_o^* < -\dfrac{m}{q} \]
 
-% Let us analyze when system \eqref{ec35c}-\eqref{ec39c} possesses a solution satisfying limits \eqref{eq:limits} and \eqref{eq:Riemann_boundary}.
+% Let us analyze when system~\eqref{ec35c}-\eqref{ec39c} possesses a solution satisfying limits~\eqref{eq:limits} and~\eqref{eq:Riemann_boundary}.
 % \begin{theorem}
 % 	\label{teo4}
-% 	Assuming $c > a_1$ and $c > a_3$ then there exists a solution of system \eqref{ec35c}-\eqref{ec39c} satisfying the limits \eqref{eq:limits}, \eqref{eq:Riemann_boundary}.
+% 	Assuming $c > a_1$ and $c > a_3$ then there exists a solution of system~\eqref{ec35c}-\eqref{ec39c} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary}.
 % \end{theorem}
 
 % \begin{theorem}
 % 	\label{t:domain}
-% 	Consider $c > a_1$, $c < a_2$, and $c > a_3$. The solution of system \eqref{ec35c}-\eqref{ec39c} satisfying the limits \eqref{eq:limits}, \eqref{eq:Riemann_boundary} with initial condition in the physical domain $S_o\in [0,1]$, $S_y\in [0,1]$, $\theta\in [0,\infty)$ stays inside this physical domain.
+% 	Consider $c > a_1$, $c < a_2$, and $c > a_3$. The solution of system~\eqref{ec35c}-\eqref{ec39c} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary} with initial condition in the physical domain $S_o\in [0,1]$, $S_y\in [0,1]$, $\theta\in [0,\infty)$ stays inside this physical domain.
 % \end{theorem}
 
 \subsection{Existence and uniqueness of solution}
 
-Taking into account the results of Section 3.2, where $JF_{\text{OC}}$,
-$JF_{\text{FC}}$ and their respective eigenvalues $\lambda^{OC}_{1}$, $\lambda^{OC}_{2}$, $\lambda^{FC}_{1}$, $\lambda^{FC}_{2}$ were determined.
-The linearization of system \eqref{eq:system} at the point $\left(S_{\text{o}},\theta\right)$ yields the derivative matrix  $JF\left(S_{\text{o}},\theta\right)$.
-
-For the non-resonant case both equilibrium are strictly hyperbolic
-allowing to prove the following proposition.
-
-\begin{proposition}
-	In the case $c\neq a_{3}$ and $c\neq a_{1}S_{\text{o}}^{\text{R}}$,
-	there exists a unique traveling combustion wave solution for system
-	\eqref{eq:14}-\eqref{eq:16}.
-\end{proposition}
-
-\begin{proposition}
-	For the resonance case $c=a_{3}\vee c=a_{1}S_{\text{o}}^{\text{R}}$,
-	system \eqref{eq:14}-\eqref{eq:16} possesses a unique traveling combustion wave
-	solution if and only if there is $\theta_{M}>0$ such that
-	$4f\left(\theta_{M}\right)=\left(S_{\text{o}}^{\text{R}}\right)^2$
-	with $f$ strictly increasing on $0\leq\theta\leq\theta_{M}$.
-\end{proposition}
-
-\subsection{Without heat losses}
+\subsubsection{Without heat losses}
 
 By setting $\beta=0$ in systems (15) to (18) and considering
 conditions (13) and (14), we obtain the following results:
@@ -640,13 +653,36 @@ and
 % The corresponding eigenvalues are $\lambda^{1}_{\text{OC}}= \frac{b_{3}e}{c-a_{3}}$, $\lambda^{2}_{\text{OC}}= 0$ and $\lambda^{1}_{\text{FC}}= -\frac{b_{3}e}{c-a_{3}}$, $\lambda^{2}_{\text{FC}}= 0$.
 % The fact that one of the eigenvalues is zero implies that the equilibrium points are non-hyperbolic, which distinguishes this case from the one with heat losses ($\beta > 0$).
 
-Let us analyze when system \eqref{eq:theta_nl}-\eqref{eq:So_nl} possesses a solution satisfying limits \eqref{eq:limits} and \eqref{eq:Riemann_boundary}.
+Let us analyze when system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} possesses a solution satisfying limits~\eqref{eq:limits} and~\eqref{eq:Riemann_boundary}.
 \begin{theorem}
 	\label{teo4_nl}
-	Assuming $c > a_1$ and $c > a_3$, then there exists a solution of system \eqref{eq:theta_nl}-\eqref{eq:So_nl} satisfying the limits \eqref{eq:limits}, \eqref{eq:Riemann_boundary}.
+	Assuming $c > a_1$ and $c > a_3$, then there exists a solution of system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary}.
 \end{theorem}
 
 \begin{theorem}
 	\label{t:domain_nl}
-	Consider $c > a_1$, $c < a_2$, and $c > a_3$. The solution of system \eqref{eq:theta_nl}-\eqref{eq:So_nl} satisfying the limits \eqref{eq:limits}, \eqref{eq:Riemann_boundary} with initial condition in the physical domain $S_o\in [0,1]$, $S_y\in [0,1]$, $\theta\in [0,\infty)$ stays inside this physical domain.
+	Consider $c > a_1$, $c < a_2$, and $c > a_3$. The solution of system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary} with initial condition in the physical domain $S_o\in [0,1]$, $S_y\in [0,1]$, $\theta\in [0,\infty)$ stays inside this physical domain.
 \end{theorem}
+
+\subsubsection{With heat losses}
+
+Taking into account the results of Section 3.2, where $JF_{\text{OC}}$,
+$JF_{\text{FC}}$ and their respective eigenvalues $\lambda^{OC}_{1}$, $\lambda^{OC}_{2}$, $\lambda^{FC}_{1}$, $\lambda^{FC}_{2}$ were determined.
+The linearization of system~\eqref{eq:system} at the point $\left(S_{\text{o}},\theta\right)$ yields the derivative matrix  $JF\left(S_{\text{o}},\theta\right)$.
+
+For the non-resonant case both equilibrium are strictly hyperbolic
+allowing to prove the following proposition.
+
+\begin{proposition}
+	In the case $c\neq a_{3}$ and $c\neq a_{1}S_{\text{o}}^{\text{R}}$,
+	there exists a unique traveling combustion wave solution for system
+	\eqref{eq:14}-\eqref{eq:16}.
+\end{proposition}
+
+\begin{proposition}
+	For the resonance case $c=a_{3}\vee c=a_{1}S_{\text{o}}^{\text{R}}$,
+	system~\eqref{eq:14}-\eqref{eq:16} possesses a unique traveling combustion wave
+	solution if and only if there is $\theta_{M}>0$ such that
+	$4f\left(\theta_{M}\right)=\left(S_{\text{o}}^{\text{R}}\right)^2$
+	with $f$ strictly increasing on $0\leq\theta\leq\theta_{M}$.
+\end{proposition}

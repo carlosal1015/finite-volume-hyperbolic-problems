@@ -10,17 +10,17 @@ They are solutions of the underlying partial differential equation that preserve
 \begin{definition}
 	\label{def:traveling}
 	The solution $\left(\hat\theta,\hat S_{\text{y}},\hat S_{\text{o}}\right)\left(\xi\right)=\left(\theta,S_{\text{y}},S_{\text{o}}\right)\left(x,t\right)$,
-	depending on the traveling variable $\xi=x-ct$ with constant $c$, of \eqref{eq:14}-\eqref{eq:16} is called a traveling wave solution if it satisfies
+	depending on the traveling variable $\xi=x-ct$ with constant $c$, of~\eqref{eq:14}-\eqref{eq:16} is called a traveling wave solution if it satisfies
 	\begin{equation}
 		\label{eq:limits}
 		\lim_{\xi\to-\infty} (\hat\theta,\hat S_{\text{y}},\hat S_{\text{o}}) = (\theta^L,S_{\text{y}}^{\text{L}},S_{\text{o}}^L)
 		\quad \text{and} \quad
 		\lim_{\xi\to\infty} (\hat\theta,\hat S_{\text{y}},\hat S_{\text{o}}) = (\theta^R,S_{\text{y}}^R,S_{\text{o}}^{\text{R}}),
 	\end{equation}
-	where the limits coincide with the Riemann problem conditions defined in \eqref{eq:Riemann_boundary}.
+	where the limits coincide with the Riemann problem conditions defined in~\eqref{eq:Riemann_boundary}.
 \end{definition}
 
-Mathematically, to prove the existence of the traveling wave solution in the sense of Def. \ref{def:traveling} is equivalent to investigating the existence of the corresponding ODE solution with $\alpha$- and $\omega$-limits defined as in \eqref{eq:limits}; see \cite{guckenheimer2013nonlinear,sotomayor1979liccoes} for details.
+Mathematically, to prove the existence of the traveling wave solution in the sense of Def. \ref{def:traveling} is equivalent to investigating the existence of the corresponding ODE solution with $\alpha$- and $\omega$-limits defined as in~\eqref{eq:limits}; see \cite{guckenheimer2013nonlinear,sotomayor1979liccoes} for details.
 In what follows, we drop the hats in the notation for simplicity.
 When convenient, we refer to traveling waves as in Def. \ref{def:traveling} as combustion fronts as it is commonly done in combustion theory
 \cite{ghazaryan2022introduction}.
@@ -28,7 +28,7 @@ When convenient, we refer to traveling waves as in Def. \ref{def:traveling} as c
 \subsection{Traveling wave description}
 
 Changing the problem variables $\left(x,t\right)$ to the traveling
-ones $\left(\xi=x-ct,t\right)$ in \eqref{eq:14}-\eqref{eq:16},
+ones $\left(\xi=x-ct,t\right)$ in~\eqref{eq:14}-\eqref{eq:16},
 the original system is rewritten as follows:
 \begin{equation}\label{ec4b}
 	-c\diff{\theta}{\xi}+
@@ -131,13 +131,13 @@ We can rewrite the ODE system as
 % TODO: Agregar lemas  If c > a3 and c > a1SR o , then λ1 FC < 0 and λ2 FC > 0. (saddle point)
 
 \textcolor{blue}{
-	% Substituting \eqref{ec5b} into \eqref{ec6b} and integrating in $\xi$ results in
+	% Substituting~\eqref{ec5b} into~\eqref{ec6b} and integrating in $\xi$ results in
 	% \begin{equation}\label{ec9b}
 	% (a_{2} - c) b_{3} S_{\text{y}} - (a_{3} - c)b_{2} S_{\text{o}} = K_1,
 	% \end{equation}
 	% where $K_1 \in \mathbb{R}$ is constant.
-	% Applying the limits $\xi \to \pm \infty$ in \eqref{ec9c} and \eqref{ec9b}, yields
-	% Applying the limits $\xi \to \pm \infty$ in \eqref{ec9b}, yields
+	% Applying the limits $\xi \to \pm \infty$ in~\eqref{ec9c} and~\eqref{ec9b}, yields
+	% Applying the limits $\xi \to \pm \infty$ in~\eqref{ec9b}, yields
 	% \begin{equation}\label{ec10c}
 	% b_{2} \theta^L ( c - a_{1} S_{\text{o}}^L) + b_{1} S_{\text{y}}^{\text{L}}(c - a_{2}) = b_{2} \theta^R(c - a_{1} S_{\text{o}}^{\text{R}}) + b_{1} S_{\text{y}}^R(c - a_{2})
 	% \end{equation}
@@ -145,22 +145,22 @@ We can rewrite the ODE system as
 	% \begin{equation}\label{ec23c}
 	% (a_{2} - c) b_{3} S_{\text{y}}^{\text{L}} - ( a_{3} - c )b_{2} S_{\text{o}}^L = (a_{2} - c) b_{3} S_{\text{y}}^R - (a_{3} - c)b_{2} S_{\text{o}}^{\text{R}}.
 	% \end{equation}
-	% Substituting boundary condition \eqref{eq:Riemann_boundary} into \eqref{ec10c} and \eqref{ec23c}, we obtain:
-	% Substituting boundary condition \eqref{eq:Riemann_boundary} into \eqref{ec23c}, we obtain:
+	% Substituting boundary condition~\eqref{eq:Riemann_boundary} into~\eqref{ec10c} and~\eqref{ec23c}, we obtain:
+	% Substituting boundary condition~\eqref{eq:Riemann_boundary} into~\eqref{ec23c}, we obtain:
 	% \begin{equation}
 	% \label{ec35c}
 	%        \theta^L  =  \theta^R \left(\displaystyle\frac{c - a_{1} S_{\text{o}}^{\text{R}}}{c}\right) - \displaystyle\frac{(a_{3} - a_{2})b_{1} S_{\text{o}}^{\text{R}} S_{\text{y}}^{\text{L}}}{ a_{2} b_{3} S_{\text{y}}^{\text{L}} +  a_{3} b_{2} S_{\text{o}}^{\text{R}}},
 	% \end{equation}
 	% and
-	% From \eqref{ec9b} and $\xi \to -\infty$ results:
-	% From \eqref{ec6b}, we obtain:
+	% From~\eqref{ec9b} and $\xi \to -\infty$ results:
+	% From~\eqref{ec6b}, we obtain:
 	% \begin{equation}
 	% 	%\label{ec14}
 	% 	\label{Sop}
 	% 	S_{\text{o}}^{\prime}  =  -\displaystyle\frac{b_{3} S_{\text{y}} S_{\text{o}}}{a_{3} - c}\Phi.
 	% \end{equation}
 }
-% Analogously, substituting \eqref{ec5b} into \eqref{ec4b} and integrating yields
+% Analogously, substituting~\eqref{ec5b} into~\eqref{ec4b} and integrating yields
 % \beq\label{ec8c}
 % \fa{\partial}{\partial \xi}\left[b_{2} c \theta - b_{2} a_{1} S_{\text{o}} \theta + b_{1} c S_{\text{y}} - b_{1} a_{2} S_{\text{y}} \right] = 0.
 % \eeq
@@ -175,7 +175,7 @@ We can rewrite the ODE system as
 % 	\end{equation}
 % }
 
-% Substituting \eqref{ec6b} into \eqref{ec4b} and integrating yields
+% Substituting~\eqref{ec6b} into~\eqref{ec4b} and integrating yields
 % \textcolor{red}{
 % \begin{equation}\label{ec9c_moda}
 % \displaystyle\frac{\partial}{\partial \xi}\left[-b_{3} c \theta + b_{3} a_{1} S_{\text{o}} \theta - b_{1} c S_{\text{o}} + b_{1} a_{3} S_{\text{o}} \right] = \textcolor{red}{-\beta \theta b_{3}.}
@@ -188,7 +188,7 @@ We can rewrite the ODE system as
 % \end{equation}
 % }
 % \textcolor{red}{
-% From \eqref{ec8c_modb} and \eqref{ec9c_modb} results:
+% From~\eqref{ec8c_modb} and~\eqref{ec9c_modb} results:
 % \begin{equation}
 %     \label{ec10}
 %     \displaystyle\frac{\partial}{\partial \xi}\left[(a_{1} S_{\text{o}} - c) \theta - \displaystyle\frac{b_{1}}{b_{2}}(c - a_{2}) S_{\text{y}} \right] =  \displaystyle\frac{\partial}{\partial \xi}\left[(a_{1} S_{\text{o}} - c) \theta - \displaystyle\frac{b_{1}}{b_{3}}(c - a_{3}) S_{\text{o}} \right]
@@ -198,14 +198,14 @@ We can rewrite the ODE system as
 %     \label{ec11}
 %      \displaystyle\frac{\partial}{\partial \xi}\left[- \displaystyle\frac{b_{1}}{b_{2}}(c - a_{2}) S_{\text{y}} + \displaystyle\frac{b_{1}}{b_{3}}(c - a_{3}) S_{\text{o}} \right] = 0
 % \end{equation}
-% Applying the limits $\xi \to \pm \infty$ in \eqref{ec11}, yields:
+% Applying the limits $\xi \to \pm \infty$ in~\eqref{ec11}, yields:
 % \begin{equation}
 %     \label{ec12}
 %     - \displaystyle\frac{b_{1}}{b_{2}}(c - a_{2}) S^L_y + \displaystyle\frac{b_{1}}{b_{3}}(c - a_{3}) S_{\text{o}}^L = - \displaystyle\frac{b_{1}}{b_{2}}(c - a_{2}) S_{\text{y}}^R + \displaystyle\frac{b_{1}}{b_{3}}(c - a_{3}) S_{\text{o}}^{\text{R}}
 % \end{equation}
 % }
 
-% \textcolor{red}{From \eqref{ec11} results
+% \textcolor{red}{From~\eqref{ec11} results
 % \begin{equation}
 %     \label{ec13}
 %     - \displaystyle\frac{b_{1}}{b_{2}}(c - a_{2}) S_{\text{y}} + \displaystyle\frac{b_{1}}{b_{3}}(c - a_{3}) S_{\text{o}} = - \displaystyle\frac{b_{1}}{b_{2}}(c - a_{2}) S_{\text{y}}^R + \displaystyle\frac{b_{1}}{b_{3}}(c - a_{3}) S_{\text{o}}^{\text{R}}
@@ -217,7 +217,7 @@ We can rewrite the ODE system as
 % where $K \in \mathbb{R}$ is constant. \\
 
 \textcolor{blue}{
-	% From \eqref{ec8c_modb} results:
+	% From~\eqref{ec8c_modb} results:
 	% $$
 	% 	\begin{array}{rcl}
 	% 		b_{2} a_{1} (S_{\text{o}}^{\prime} \theta + S_{\text{o}} \theta^{\prime}) - b_{2} c \theta^{\prime} - b_{1}(c - a_{2})S_{\text{y}}^{\prime} & = & - \beta \theta b_{2}                                                   \\
@@ -228,7 +228,7 @@ We can rewrite the ODE system as
 	% 	\label{thetap}
 	% 	\theta^{\prime} =\displaystyle\frac{ (b_{1} c - b_{1}a_{2})S_{\text{y}}^{\prime} - b_{2} a_{1} S_{\text{o}}^{\prime}\theta - \beta b_{2} \theta }{-b_{2} c + b_{2} a_{1} S_{\text{o}}}
 	% \end{equation}
-	% From \eqref{Sy} we can obtain $S_{\text{y}}^{\prime}$ and substituting into \eqref{thetap}, results:
+	% From~\eqref{Sy} we can obtain $S_{\text{y}}^{\prime}$ and substituting into~\eqref{thetap}, results:
 	% \begin{equation}
 	% 	\label{thetap1}
 	% 	\theta^{\prime} =\displaystyle\frac{ b_{1}(c - a_{2}) \textcolor{red}{\displaystyle\frac{b_{2}}{b_{3}}\displaystyle\frac{(c - a_{3})}{(c - a_{2})} S_{\text{o}}^{\prime} } - b_{2} a_{1} S_{\text{o}}^{\prime}\theta - \beta b_{2} \theta }{-b_{2} c + b_{2} a_{1} S_{\text{o}}}
@@ -251,7 +251,7 @@ We can rewrite the ODE system as
 	% 	\label{thetap5}
 	% 	\theta^{\prime} =\displaystyle\frac{b_{3} \beta \theta + \left(a_{1} b_{3}\theta -  b_{1} (c - a_{3})\right) S_{\text{o}}^{\prime}  }{b_{3}(c - a_{1} S_{\text{o}})}
 	% \end{equation}
-	% Substituting \eqref{Sop} into \eqref{thetap5}, results:
+	% Substituting~\eqref{Sop} into~\eqref{thetap5}, results:
 	% \begin{equation}
 	% 	\label{thetap6}
 	% 	\theta^{\prime} =\displaystyle\frac{b_{3} \beta \theta + \left(a_{1} b_{3}\theta -  b_{1} (c - a_{3})\right) \textcolor{red}{\displaystyle\frac{b_{3} S_{\text{y}} S_{\text{o}}}{c - a_{3}} \Phi}  }{b_{3}(c - a_{1} S_{\text{o}})}
@@ -275,7 +275,7 @@ and one algebraic equation~\eqref{Sy}.
 Notice that an equilibrium solution of the ODE corresponds to a solution with a derivative equal to
 zero~\cite{guckenheimer2013nonlinear,sotomayor1979liccoes}.
 In~\eqref{eq:system} equals to zero.
-The equation \eqref{ec39c} implies
+The equation~\eqref{ec39c} implies
 \begin{equation*}
 	F_{1}\left(S_{\text{o}},\theta\right)=0\implies
 	S_{\text{y}}=0\quad\vee\quad
@@ -286,7 +286,7 @@ Consider the values $S_{\text{y}}$ and $S_{\text{o}}$, we obtain
 	F_{2}\left(S_{\text{o}},\theta\right)=0\implies
 	\theta=0.
 \end{equation*}
-% In any case, from \eqref{ec38c} we obtain
+% In any case, from~\eqref{ec38c} we obtain
 % \begin{equation*}
 % 	\diff{\theta}{\xi}=
 % 	\frac{\beta\theta}{c-a_{1}S_{\text{o}}}=0,
@@ -316,13 +316,13 @@ The OC and FC equilibria are given by~\eqref{eq:Riemann_boundary}, then:
 	\big(S^{R}_{\text{o}},0\big).
 \end{align*}
 
-From~\eqref{eq:39}, we obtain:
-\setcounter{equation}{47}
-\begin{equation}
-	g\left(0\right)=
-	-b_{1}\left(c-a_{3}\right)\Phi\left(0\right).
-\end{equation}
-From~\eqref{eq:34}, we obtain:
+% From~\eqref{eq:39}, we obtain:
+% \setcounter{equation}{47}
+% \begin{equation}
+% 	g\left(0\right)=
+% 	-b_{1}\left(c-a_{3}\right)\Phi\left(0\right).
+% \end{equation}
+From~\eqref{PHI}, we obtain:
 \begin{equation}
 	\Phi\left(0\right)=
 	t^{\ast}
@@ -344,14 +344,14 @@ At OC and FC equilibria, the matrix $JF$ has the forms:
 		\frac{b_{1}S^{L}_{y}}{c-a_{1}S^{R}_{\text{o}}}\Phi\left(0\right) & \frac{\beta}{c-a_{1}S^{R}_{\text{o}}}
 	\end{bmatrix}.
 \end{equation}
-because from~\eqref{eq:35} we obtain:
-\begin{equation*}
-	S_{\text{y}}
-	\big(S^{R}_{\text{o}}\big)=0
-	\quad\text{ and }\quad
-	\diff{S_{\text{y}}}{S_{\text{o}}}=
-	-\frac{S^{L}_{y}}{S^{R}_{\text{o}}}.
-\end{equation*}
+% because from~\eqref{eq:35} we obtain:
+% \begin{equation*}
+% 	S_{\text{y}}
+% 	\big(S^{R}_{\text{o}}\big)=0
+% 	\quad\text{ and }\quad
+% 	\diff{S_{\text{y}}}{S_{\text{o}}}=
+% 	-\frac{S^{L}_{y}}{S^{R}_{\text{o}}}.
+% \end{equation*}
 
 Defining $e=S^{L}_{y}\Phi\left(0\right)$, then the corresponding
 eigenvalues and eigenvectors of~\eqref{eq:50} are:
