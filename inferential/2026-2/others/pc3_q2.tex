@@ -1,0 +1,87 @@
+\question[5]
+
+Sea $\overline X$ la media de una muestra aleatoria de tamaño $n$
+proveniente de una población $\mathcal{N}(\mu,\sigma^2)$, con $\sigma$
+conocida. Considere
+\[
+	H_0\colon\mu=\mu_0
+	\qquad\text{frente a}\qquad
+	H_1\colon\mu>\mu_0,
+\]
+con la regla: rechazar $H_0$ si $\overline X>c$, donde $c$ es una
+constante.
+
+\begin{parts}
+	\part[2]
+	Exprese el nivel
+	$\alpha=\mathbb P_{H_0}(\text{rechazar }H_0)$ mediante
+	$\Phi$, y despeje $c$ en función de $\mu_0$, $\sigma$, $n$ y
+	$z_{1-\alpha}$.
+
+	\part[3]
+	Defina la función de potencia
+	\[
+		\pi(\mu)
+		=\mathbb P_{\mu}(\text{rechazar }H_0),
+		\qquad \mu\geq\mu_0,
+	\]
+	y demuestre que es estrictamente creciente: si
+	$\mu_2>\mu_1$, entonces $\pi(\mu_2)>\pi(\mu_1)$.
+\end{parts}
+
+\textit{Sugerencia}: bajo $\mu$, se tiene
+$\overline X\sim\mathcal{N}\left(\mu,\frac{\sigma^2}{n}\right)$.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=.82\textwidth]{pc3_assets/pc3_q2_z.pdf}
+	\end{center}
+
+	Bajo $H_0$,
+	\[
+		\overline X\sim\mathcal{N}
+		\left(\mu_0,\frac{\sigma^2}{n}\right).
+	\]
+	Por tanto,
+	\[
+		\alpha
+		=\mathbb P_{\mu_0}(\overline X>c)
+		=1-\Phi\left(
+		\frac{c-\mu_0}{\sigma/\sqrt n}
+		\right).
+	\]
+	Como $1-\alpha=\Phi(z_{1-\alpha})$, se obtiene
+	\[
+		\frac{c-\mu_0}{\sigma/\sqrt n}
+		=z_{1-\alpha},
+		\qquad
+		c=\mu_0+z_{1-\alpha}\frac{\sigma}{\sqrt n}.
+	\]
+
+	Para cualquier $\mu\geq\mu_0$, la potencia es
+	\[
+		\pi(\mu)
+		=\mathbb P_{\mu}(\overline X>c)
+		=1-\Phi\left(
+		z_{1-\alpha}
+		+\frac{\mu_0-\mu}{\sigma/\sqrt n}
+		\right).
+	\]
+	Si $\mu_2>\mu_1$, entonces
+	\[
+		\frac{\mu_0-\mu_2}{\sigma/\sqrt n}
+		<
+		\frac{\mu_0-\mu_1}{\sigma/\sqrt n}.
+	\]
+	Puesto que $\Phi$ es estrictamente creciente,
+	\[
+		\Phi\left(z_{1-\alpha}
+		+\frac{\mu_0-\mu_2}{\sigma/\sqrt n}\right)
+		<
+		\Phi\left(z_{1-\alpha}
+		+\frac{\mu_0-\mu_1}{\sigma/\sqrt n}\right).
+	\]
+	Al restar ambos miembros de $1$, resulta
+	$\pi(\mu_2)>\pi(\mu_1)$. Por tanto, la potencia crece
+	estrictamente cuando aumenta $\mu$.
+\end{solution}

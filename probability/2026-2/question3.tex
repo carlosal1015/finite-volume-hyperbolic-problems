@@ -1,0 +1,95 @@
+\question[5]
+
+Sea $f\colon\left[a,b\right]\to\mathbb{R}$ una función continua.
+Se define
+\begin{align*}
+	F\colon\left[a,b\right] & \longrightarrow
+	\mathbb{R}                                \\
+	x                       & \longmapsto
+	\int_{a}^{x}
+	f\left(t\right)\dl t.
+\end{align*}
+Demuestre que $F$ es diferenciable en $\left(a,b\right)$ y que
+$\forall x\in\left(a,b\right)$:
+$F^{\prime}\left(x\right)=f\left(x\right)$.
+
+\begin{solutionordottedlines}
+	Sean $x_{0}\in\left(a,b\right)$ y $h\neq0$ con
+	$x_{0}+h\in\left[a,b\right]$.
+	Entonces,
+	\vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+	\begin{equation*}
+		\frac{F\left(x_{0}+h\right)-F\left(x_{0}\right)}{h}-
+		f\left(x_{0}\right)=
+		\frac{1}{h}
+		\int_{x_{0}}^{x_{0}+h}
+		\left[
+			f\left(t\right)-
+			f\left(x_{0}\right)
+			\right]
+		\dl t.
+	\end{equation*}
+	Por continuidad de $f$ en $x_{0}$,
+	\vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+	\begin{equation*}
+		\forall\varepsilon>0:
+		\exists\delta>0
+		\text{ tal que }
+		\forall t\in\left[a,b\right]:
+		\left|t-x_{0}\right|<
+		\delta\implies
+		\left|f\left(t\right)-f\left(x_{0}\right)\right|<
+		\varepsilon.
+	\end{equation*}
+	Si $0<\left| h\right|<\delta$,
+	\vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+	\begin{equation*}
+		\left|
+		\frac{F(x_{0}+h)-F(x_{0})}{h}-f(x_{0})
+		\right|
+		\leq
+		\frac{1}{\left| h\right|}
+		\int_{x_{0}}^{x_{0}+h}
+		\left|
+		f\left(t\right)-
+		f\left(x_{0}\right)
+		\right|
+		\dl t
+		<\varepsilon.
+	\end{equation*}
+	\begin{math}
+		\therefore
+		\lim\limits_{h\to 0}
+		\dfrac{F\left(x_{0}+h\right)-F\left(x_{0}\right)}{h}=
+		f\left(x_{0}\right)
+	\end{math}.
+
+	\begin{center}
+		\begin{tikzpicture}[scale=1, every node/.style={font=\footnotesize}]
+			\draw[->] (-0.3,0) -- (6.5,0) node[right] {$t$};
+			\draw[->] (0,-0.3) -- (0,3.4) node[above] {$y$};
+			% limites
+			\def\ax{0.5}
+			\def\xx{3.0}
+			\def\xh{4.15}
+			% areas con clip para que no excedan la curva (opcion 2)
+			\begin{scope}
+				\clip (\ax,0) rectangle (\xx,3.4);
+				\fill[SteelBlue, fill opacity=0.18] (\ax,0) -- plot[smooth, tension=0.65] coordinates {(0.5,0.9) (1.5,1.7) (2.6,1.3) (3.6,2.2) (4.8,1.8) (5.8,2.7)} -- (5.8,0) -- cycle;
+			\end{scope}
+			\begin{scope}
+				\clip (\xx,0) rectangle (\xh,3.4);
+				\fill[DarkOrange, fill opacity=0.35] (\ax,0) -- plot[smooth, tension=0.65] coordinates {(0.5,0.9) (1.5,1.7) (2.6,1.3) (3.6,2.2) (4.8,1.8) (5.8,2.7)} -- (5.8,0) -- cycle;
+			\end{scope}
+			% curva f encima
+			\draw[thick, SteelBlue] plot[smooth, tension=0.65] coordinates {(0.5,0.9) (1.5,1.7) (2.6,1.3) (3.6,2.2) (4.8,1.8) (5.8,2.7)};
+			\node[SteelBlue] at (5.9,2.95) {$y=f(t)$};
+			% lineas verticales - altura tomada de la curva en a, x0, x0+h
+			\draw[dashed] (\ax,0.9) -- (\ax,0) node[below] {$a$};
+			\draw[dashed] (\xx,0) node[below] {$x_{0}$} -- ++(0,1.66);
+			\draw[dashed] (\xh,0) node[below] {$x_{0}+h$} -- ++(0,2.02);
+			\node at (1.8,0.7) {$F\left(x_{0}\right)$};
+			\node at (3.58,0.7) {$\displaystyle\int_{x_{0}}^{x_{0}+h}f$};
+		\end{tikzpicture}
+	\end{center}
+\end{solutionordottedlines}

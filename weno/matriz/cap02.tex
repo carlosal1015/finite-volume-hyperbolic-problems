@@ -1,0 +1,393 @@
+\chapter{Marco Teórico}\label{cap.introduccion2}
+%\section{Leyes de conservación}
+%definición ejemplos
+
+%\section{Ecuaciones hiperbólicas}
+%definición características (propagación de ondas)
+
+%\section{Problemas numéricos}
+%shocks oscilaciones (Gibbs)
+
+%\section{Métodos ENO y WENO}
+
+\section{Leyes de conservación}
+
+\subsection{Definición}
+\noindent Una ley de conservación es una ecuación diferencial parcial (EDP) o un sistema de ecuaciones que expresa la preservación de una magnitud física fundamental como la masa, el momento lineal o la energía dentro de un dominio determinado a lo largo del tiempo. Su formulación matemática unidimensional general en forma diferencial se define como:
+
+\begin{equation}\label{eq:ley_conservacion_dif}
+\displaystyle\frac{\partial u}{\partial t} + \frac{\partial f(u)}{\partial x} = 0
+\end{equation}
+
+\noindent donde $u = u(x,t)$ representa la densidad de la variable conservada (el estado del sistema) y $f(u)$ denota la función de flujo físico, la cual determina la tasa de transferencia de dicha variable por unidad de tiempo a través de las fronteras del dominio.\\
+
+\noindent En presencia de soluciones discontinuas, la formulación diferencial~\eqref{eq:ley_conservacion_dif} pierde validez formal debido a la inexistencia de las derivadas clásicas. Por lo tanto, se recurre a su \textbf{forma integral}:
+
+\begin{equation}\label{eq:ley_conservacion_int}
+\frac{d}{dt} \int_{x_{1}}^{x_{2}} u(x,t) \, dx = f(u(x_{1},t)) - f(u(x_{2},t))
+\end{equation}
+
+\noindent  Esta expresión establece que el cambio temporal de la cantidad total acumulada dentro de cualquier intervalo espacial $[x_{1}, x_{2}]$ es estrictamente equivalente a la diferencia neta de los flujos que entran y salen por sus extremos.\\
+
+\subsection{Ejemplos clásicos}
+\begin{enumerate}
+    \item \textbf{Ecuación de advección lineal:} Corresponde al modelo más simple de transporte, donde el flujo es linealmente proporcional a la variable de estado ($f(u) = cu$, con $c$ como velocidad de propagación constante):
+    \begin{equation}
+    \frac{\partial u}{\partial t} + c\frac{\partial u}{\partial x} = 0
+    \end{equation}
+    
+    \item \textbf{Ecuación de Burgers (no lineal escalar):} Define un flujo advectivo cuadrático $f(u) = \frac{1}{2}u^2$. Es el modelo arquetípico para el estudio de la formación de frentes de choque:
+    \begin{equation}
+    \frac{\partial u}{\partial t} + u\frac{\partial u}{\partial x} = 0
+    \end{equation}
+    
+\end{enumerate}
+
+
+%2.2 Ecuaciones hiperbolicas
+\section{Ecuaciones hiperbólicas}
+
+\subsection{Definición}
+\noindent  Un sistema de leyes de conservación de la forma $\displaystyle\frac{\partial \mathbf{u}}{\partial t} + \frac{\partial \mathbf{f}(\mathbf{u})}{\partial x} = 0$ se clasifica formalmente como \textbf{hiperbólico} si la matriz Jacobiana del flujo, definida por:
+\begin{equation}
+\mathbf{A}(\mathbf{u}) = \frac{\partial \mathbf{f}(\mathbf{u})}{\partial \mathbf{u}}
+\end{equation}
+es real-diagonalizable para cualquier estado físicamente admisible de $\mathbf{u}$. Esto implica que la matriz $\mathbf{A}(\mathbf{u})$ posee valores propios estrictamente reales ($\lambda_1 \le \lambda_2 \le \dots \le \lambda_m$) y un conjunto completo de vectores propios linealmente independientes.\\
+
+\subsection{Características y propagación de ondas}
+\noindent La naturaleza hiperbólica impone propiedades físicas y matemáticas sumamente restrictivas que diferencian a estos sistemas de las ecuaciones parabólicas o elípticas:
+\begin{itemize}
+    \item \textbf{Velocidad de propagación finita:} La información espacial no se transmite de manera instantánea a todo el       
+\noindent dominio. Los autovalores $\lambda_k(\mathbf{u})$ representan las velocidades físicas finitas a las cuales las ondas, perturbaciones o discontinuidades viajan a través del espacio-tiempo.
+    \item \textbf{Método de las características:} Permite transformar la ecuación diferencial parcial original en un conjunto de ecuaciones diferenciales ordinarias (EDO) a lo largo de curvas en el plano $(x,t)$, denominadas \textit{líneas características}, definidas por $\frac{dx}{dt} = \lambda_k(\mathbf{u})$. Sobre estas líneas, las variables de estado correspondientes permanecen constantes.
+    \item \textbf{Cono de dependencia local:} El estado de la solución en un punto coordenado $(x_0, t_0)$ está unívocamente determinado por una región acotada del espacio en tiempos anteriores, conocida como el \textit{dominio de dependencia}.
+\end{itemize}
+
+
+
+
+
+\section{Soluciones débiles, discontinuidades y ondas de choque}
+
+En esta sección se establecen los fundamentos matemáticos rigurosos que subyacen a la formación de discontinuidades en las leyes de conservación hiperbólicas.
+
+\subsection{Soluciones débiles}
+
+Como se mencionó en la sección anterior, la formulación diferencial de una ley de conservación
+
+\[
+\frac{\partial u}{\partial t} + \frac{\partial f(u)}{\partial x} = 0, \qquad (x,t) \in \mathbb{R} \times (0,\infty), \tag{2.4}
+\]
+
+pierde sentido cuando la solución presenta discontinuidades, ya que las derivadas clásicas no existen en dichos puntos. Para superar esta dificultad, se introduce el concepto de \textbf{solución débil}.
+
+Una función \(u \in L^\infty_{\text{loc}}(\mathbb{R} \times [0,\infty))\) se denomina \textbf{solución débil} de la ley de conservación (2.4) si para toda función de prueba \(\varphi \in C_c^\infty(\mathbb{R} \times [0,\infty))\) se cumple:
+
+\[
+\int_0^\infty \int_{-\infty}^{\infty} \left( u \frac{\partial \varphi}{\partial t} + f(u) \frac{\partial \varphi}{\partial x} \right) dx \, dt + \int_{-\infty}^{\infty} u_0(x) \varphi(x,0) \, dx = 0. \tag{2.5}
+\]
+
+Esta definición permite que la solución tenga discontinuidades, ya que no se requiere que las derivadas clásicas existan en el sentido puntual.
+
+\subsection{Onda de choque: definición formal}
+
+Una solución débil \(u(x,t)\) de la ley de conservación (2.4) presenta una \textbf{onda de choque} (o simplemente un \textbf{choque}) a lo largo de una curva \(\Gamma = \{ (x(t), t) : t \geq 0 \}\) si se cumplen las siguientes condiciones:
+
+\begin{enumerate}
+    \item La función \(u(x,t)\) es suave (\(C^1\)) a cada lado de \(\Gamma\), pero presenta una discontinuidad de salto a través de \(\Gamma\).
+    \item La curva \(\Gamma\) es diferenciable y su pendiente \(s = \frac{dx}{dt}\) es finita.
+    \item Los límites laterales
+    \[
+    u_L(t) = \lim_{x \to x(t)^-} u(x,t), \qquad u_R(t) = \lim_{x \to x(t)^+} u(x,t)
+    \]
+    existen y son finitos, con \(u_L(t) \neq u_R(t)\).
+\end{enumerate}
+
+La velocidad de propagación de la discontinuidad se denota por \(s = \dot{x}(t)\).
+
+\subsection{Condición de Rankine-Hugoniot}
+
+La condición de Rankine-Hugoniot establece la relación que debe satisfacer la velocidad de una discontinuidad para que la solución débil sea consistente con la forma integral de la ley de conservación.
+
+Sea \(u(x,t)\) una solución débil de (2.4) que presenta una discontinuidad a lo largo de la curva \(\Gamma\) con velocidad \(s\). Entonces, la velocidad de la discontinuidad satisface la \textbf{condición de Rankine-Hugoniot}:
+
+\[
+s \big( u_L - u_R \big) = f(u_L) - f(u_R). \tag{2.6}
+\]
+
+Equivalentemente,
+
+\[
+s = \frac{f(u_L) - f(u_R)}{u_L - u_R}. \tag{2.7}
+\]
+
+\textbf{Demostración.} Consideremos el intervalo \([x_1, x_2]\) que contiene a la discontinuidad en el instante \(t\). La forma integral de la ley de conservación (2.2) establece:
+
+\[
+\frac{d}{dt} \int_{x_1}^{x_2} u(x,t) \, dx = f(u(x_1,t)) - f(u(x_2,t)).
+\]
+
+Descomponiendo la integral en dos partes, una a cada lado de la discontinuidad:
+
+\[
+\int_{x_1}^{x_2} u(x,t) \, dx = \int_{x_1}^{x(t)} u_L \, dx + \int_{x(t)}^{x_2} u_R \, dx.
+\]
+
+Aplicando la regla de Leibniz para derivar bajo el signo integral y tomando el límite cuando \(x_1 \to x(t)^-\) y \(x_2 \to x(t)^+\), se obtiene:
+
+\[
+s u_L - s u_R = f(u_L) - f(u_R),
+\]
+
+de donde se sigue (2.6). $\square$
+
+\subsection{Condición de entropía de Lax}
+
+Es bien sabido que las soluciones débiles de una ley de conservación no son únicas; pueden existir múltiples soluciones débiles para una misma condición inicial. Para seleccionar la solución físicamente relevante (la que se observa en la naturaleza), se impone una condición adicional: la \textbf{condición de entropía}.
+
+Una onda de choque que conecta un estado izquierdo \(u_L\) con un estado derecho \(u_R\) y se propaga con velocidad \(s\) satisface la \textbf{condición de entropía de Lax} si:
+
+\[
+f'(u_L) > s > f'(u_R). \tag{2.8}
+\]
+
+Esta condición asegura que el choque es \textbf{compresivo} y, por tanto, físicamente admisible. Si no se cumple (2.8), la discontinuidad corresponde a una onda de rarefacción, que no es físicamente estable.
+
+\subsection{Ejemplo: Choque en la ecuación de Burgers}
+
+Considérese la ecuación de Burgers:
+
+\[
+u_t + \left( \frac{u^2}{2} \right)_x = 0.
+\]
+
+En este caso, \(f(u) = u^2/2\), por lo que \(f'(u) = u\). La condición de Rankine-Hugoniot (2.7) da:
+
+\[
+s = \frac{\frac{u_L^2}{2} - \frac{u_R^2}{2}}{u_L - u_R} = \frac{u_L + u_R}{2}.
+\]
+
+La condición de entropía de Lax (2.8) exige:
+
+\[
+u_L > s > u_R \quad \Longrightarrow \quad u_L > \frac{u_L + u_R}{2} > u_R \quad \Longrightarrow \quad u_L > u_R.
+\]
+
+Por lo tanto, en la ecuación de Burgers, un choque es físicamente admisible si y solo si \(u_L > u_R\) (choque compresivo). Si \(u_L < u_R\), la discontinuidad corresponde a una onda de rarefacción y no es admisible.
+
+\subsection{Relación con los métodos ENO y WENO}
+
+La teoría de choques presentada en esta sección es fundamental para comprender el diseño de los métodos ENO y WENO. Como se verá en el Capítulo 3:
+
+\begin{enumerate}
+    \item Los métodos ENO y WENO están diseñados para capturar discontinuidades (choques) sin introducir las oscilaciones espurias características del fenómeno de Gibbs.
+    \item El flujo numérico de Lax-Friedrichs, utilizado en la implementación de estos esquemas, aproxima la condición de Rankine-Hugoniot de manera estable.
+    \item La selección adaptativa de stencils en ENO y la ponderación no lineal en WENO permiten evitar la interpolación a través de discontinuidades, garantizando que la solución numérica satisfaga la condición de entropía de manera efectiva.
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+\section{Problemas numéricos y desafíos}
+
+\subsection{Formación de Shocks y Discontinuidades}
+\noindent Incluso partiendo de condiciones iniciales perfectamente continuas y suaves, las líneas características de una ecuación hiperbólica no lineal pueden intersectarse en un tiempo finito $t > 0$. En dicho instante de intersección, la solución matemática se vuelve multivaluada, lo que físicamente desencadena el colapso de la suavidad de la función y da origen a singularidades espaciales denominadas \textbf{ondas de choque (shocks)} o discontinuidades de contacto. Capturar estas fronteras agudas sin introducir difusión artificial excesiva es uno de los mayores retos computacionales.\\
+
+\subsection{Oscilaciones Espurias y el Fenómeno de Gibbs}
+\noindent Cuando se intentan resolver numéricamente discontinuidades o gradientes extremadamente pronunciados empleando esquemas lineales clásicos de alto orden (de orden superior o igual a dos), surge una severa patología conocida como el \textbf{Fenómeno de Gibbs}. \\
+
+\noindent Este problema se manifiesta como oscilaciones espurias (sobreimpulsos y subimpulsos artificiales) inmediatamente adyacentes al frente de la discontinuidad. Estas fluctuaciones numéricas degradan la precisión en las regiones suaves del flujo y destruyen la estabilidad global del código, pudiendo generar magnitudes no físicas como presiones o densidades negativas. \\
+
+%El fundamento matemático de esta limitación está dictado por el célebre \textbf{Teorema de Godunov}: \textit{Ningún esquema %numérico lineal para la advección puede ser de un orden de exactitud superior al primero y, al mismo tiempo, preservar la %monotonía de la solución (ser libre de oscilaciones)}.
+
+% --- Bloque opcional para Gráfico del Fenómeno de Gibbs ---
+% \begin{figure}[htbp]
+%     \centering
+%     % Aquí puedes incluir tu gráfico de TikZ o archivo de imagen
+%     \caption{Manifestación del fenómeno de Gibbs (oscilaciones numéricas artificiales) en la vecindad de una discontinuidad.}
+%     \label{fig:gibbs}
+% \end{figure}
+
+
+\section{Definiciones previas}
+\vspace{10pt}
+
+\subsection{Malla:}
+\vspace{5pt}
+\noindent Una malla es una partición del dominio espacial en un conjunto ordenado de puntos: 
+\begin{equation}
+ ... < x_{0} < x_{1} < x_{2} < ... < x_{i-1} < x_{i} < x_{i+1} < ... 
+\end{equation}
+\noindent El tamaño de la malla es 
+\begin{equation}
+\Delta x = x_{i+1} - x_{i}
+\end{equation}
+\vspace{5pt}
+
+\subsection{Malla uniforme:}
+\vspace{5pt}
+\noindent Se dice que una malla es uniforme cuando el tamaño de la malla es constante, es decir:
+\begin{equation}
+\Delta x = x_{i+1}-x_i =  \text{constante} \quad ,  \quad \forall \: \text{índice} \: i.
+\end{equation}
+\vspace{5pt}
+
+\subsection{Puntos de media malla:}
+\vspace{5pt}
+\noindent Los puntos de media malla son puntos del dominio que son de la forma 
+\begin{equation}
+x_{i+1/2}= \dfrac{1}{2}(x_{i+1} + x_{i})
+\end{equation}
+\vspace{5pt}
+
+\subsection{Celda:}
+\vspace{5pt}
+\noindent La celda o intervalo $I_i$ corresponde al intervalo espacial delimitado por dos puntos de media malla consecutivos.
+\begin{equation}
+I_i=(x_{i-1/2},x_{i+1/2})
+\end{equation}
+\noindent donde $x_{i-1/2}$ y $x_{i+1/2}$ representan el borde izquierdo y derecho de la celda respectivamente.
+\vspace{5pt}
+
+\subsection{Centro de celda:}
+\vspace{5pt}
+\noindent El centro de la celda $I_i$ se define como el punto medio entre sus bordes:
+\begin{equation}
+x_i=\frac{x_{i-1/2}+x_{i+1/2}}{2}
+\end{equation}
+\noindent En una malla uniforme, este punto coincide con el nodo central de la celda.
+\vspace{5pt}
+
+\subsection{Borde de celda:}
+\vspace{10pt}
+\noindent Los bordes de celda son los puntos que delimitan cada celda y se denotan como:
+\begin{equation}
+x_{i-1/2} \qquad \text{y} \qquad x_{i+1/2}
+\end{equation}
+\noindent Estos puntos representan las interfaces entre celdas consecutivas y son de particular interés en métodos de volúmenes finitos, pues sobre ellos se reconstruyen flujos numéricos.
+\vspace{5pt}
+
+\subsection{Stencil:}
+\vspace{5pt}
+\noindent Un stencil es un conjunto local de celdas utilizados para construir aproximaciones numéricas, como interpolaciones o reconstrucciones.
+\noindent Por ejemplo, un stencil de tres celdas puede escribirse como:
+\begin{equation}
+S=\{I_{i-1},I_i,I_{i+1}\}
+\end{equation}
+\noindent En métodos ENO y WENO, distintos stencils candidatos son comparados para seleccionar o ponderar reconstrucciones locales.
+\vspace{5pt}
+
+\subsection{Promedio de celda:}
+\vspace{5pt}
+\noindent El valor promedio de la función $u(x)$ sobre la celda $I_i$ se define como:
+\begin{equation}
+\overline{u}_i=\frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}}u(x)\,dx
+\end{equation}
+\noindent Este valor representa el promedio espacial de la solución dentro de la celda y constituye el dato fundamental en métodos de volúmenes finitos.
+\noindent A partir de estos valores promedio se reconstruyen aproximaciones puntuales de la solución en los bordes de celda.
+\vspace{5pt}
+
+\subsection{Polinomio de interpolación de Lagrange}
+\vspace{5pt}
+\noindent Sea un conjunto de $n+1$ nodos distintos (puntos de media malla): $ x_0,x_1,\dots,x_n $ con valores asociados: $
+U_0,U_1,\dots,U_n$, el polinomio de interpolación de Lagrange es el único polinomio $P(x)$ de grado a lo sumo $n$ que interpola exactamente dichos datos (es decir el polinomio pasa exactamente por esos puntos), es decir:
+\begin{equation}
+P(x_k)=U_k,\qquad k=0,1,\dots,n
+\end{equation}
+\noindent y está dado por:
+\begin{equation}
+P(x)=\sum_{k=0}^{n}U_kL_k(x)
+\end{equation}
+\noindent donde $L_k(x)$ son los polinomios base de Lagrange:
+\begin{equation}
+L_k(x)=\prod_{\substack{m=0\\m\neq k}}^{n}\frac{x-x_m}{x_k-x_m}
+\end{equation}
+\noindent los cuales satisfacen:
+\[L_k(x_j)=\begin{cases}1, & k=j \\0, & k\neq j\end{cases}\]
+\noindent En el contexto de esta investigación, el polinomio $P(x)$ se emplea para aproximar una función primitiva $U(x)$, es decir,
+\[P(x)\approx U(x)\]
+\noindent y posteriormente se utiliza su derivada:
+\[p(x)=P'(x)\]
+\noindent con el fin de aproximar la derivada de $U(x)$, dado que:
+\[u(x)=U'(x)\]
+\noindent por lo tanto,
+\begin{equation}
+u(x) = U'(x) \approx P'(x) = p(x)
+\end{equation}
+\vspace{5pt}
+
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=1.1\textwidth]{imagenes/imagen_2.png}}
+    \vspace{-20pt}
+    \caption{\textit{Se observan los intervalos} $I_{j}$ \textit{y los puntos de media malla} $x_{j \pm 1/2}$.  }
+    \label{fig:imagen1}
+\end{figure}
+\vspace{5pt}
+
+
+\subsection{Esquemas ENO (Essentially Non-Oscillatory)}
+\noindent Introducidos originalmente por Harten, Engquist, Osher y Chakravarthy en 1987, los esquemas ENO introdujeron el concepto de abandonar el uso de una plantilla espacial fija (\textit{fixed stencil}) para el cálculo de los flujos numéricos. \\
+
+\noindent En su lugar, el algoritmo evalúa localmente un conjunto de múltiples subplantillas de interpolación candidatas y selecciona dinámicamente, en cada paso de tiempo, aquella que posee la solución matemáticamente más suave. Dicha suavidad se cuantifica comparando los valores absolutos de las \textbf{diferencias divididas}. Al elegir de manera sistemática la plantilla que evita contener la discontinuidad en su interior, se logra una reconstrucción polinomial de alto orden esencialmente libre de oscilaciones en las cercanías del choque.\\
+
+\subsection{Esquemas WENO (Weighted Essentially Non-Oscillatory)}
+\noindent Propuestos por Liu, Osher y Chan (1994) y perfeccionados con un marco general de alto orden por Jiang y Shu (1996), los esquemas WENO refinan de forma óptima la filosofía ENO. En lugar de seleccionar una única subplantilla y descartar las demás, el método WENO realiza una \textbf{combinación convexa ponderada} de todas las plantillas candidatas disponibles para conformar una gran plantilla global.\\
+
+% --- Bloque opcional para Diagrama de Plantillas WENO ---
+% \begin{figure}[htbp]
+%     \centering
+%     % Tu diagrama de stencils/plantillas combinadas
+%     \caption{Estructura de combinación de subplantillas para una reconstrucción espacial WENO de alto orden.}
+%     \label{fig:weno_stencil}
+% \end{figure}
+
+\noindent La asignación de pesos en el esquema opera bajo los siguientes principios fundamentales:
+\begin{itemize}
+    \item \textbf{Pesos lineales ($\gamma_j$):} En regiones donde la solución es completamente suave, los coeficientes se calibran matemáticamente para combinarse entre sí de manera que se alcance el máximo orden de precisión formal posible sobre la plantilla global (por ejemplo, tres subplantillas de tercer orden ENO se acoplan para construir un esquema WENO de quinto orden de precisión).
+    \item \textbf{Indicadores de suavidad ($\beta_j$):} Si una de las subplantillas es atravesada por un choque o discontinuidad, se calcula un indicador de suavidad cuadrático basado en las normas $L^2$ de las derivadas del polinomio de reconstrucción. 
+    \item \textbf{Pesos no lineales ($w_j$):} Los pesos se adaptan de forma instantánea no lineal, reduciendo prácticamente a cero ($w_j \approx 0$) el aporte de cualquier subplantilla que contenga la discontinuidad, emulando el comportamiento ENO pero con una transición matemática continua.
+\end{itemize}
+
+\noindent Como resultado, los esquemas WENO proporcionan una precisión sustancialmente mayor empleando el mismo soporte físico, ofrecen una suavidad superior en los flujos computados y garantizan una robustez excepcional al resolver numéricamente fenómenos complejos que involucran interacciones de ondas de choque fuertes con estructuras suaves intrincadas.\\
+
+\subsubsection{Diferencias divididas}
+
+\noindent La diferencia dividida de primer orden entre dos nodos se define como:
+
+\[U[x_i,x_j]=\frac{U(x_j)-U(x_i)}{x_j-x_i}\]
+
+\noindent En particular, para los nodos utilizados en el método ENO:
+
+\[U[x_{i-3/2},x_{i-1/2}]=\frac{U(x_{i-1/2})-U(x_{i-3/2})}{x_{i-1/2}-x_{i-3/2}}\]
+
+\[U[x_{i-1/2},x_{i+1/2}]=\frac{U(x_{i+1/2})-U(x_{i-1/2})}{x_{i+1/2}-x_{i-1/2}}\]
+
+\[U[x_{i+1/2},x_{i+3/2}]=\frac{U(x_{i+3/2})-U(x_{i+1/2})}{x_{i+3/2}-x_{i+1/2}}\]
+
+\vspace{15pt}
+
+\noindent La diferencia dividida de segundo orden se define recursivamente como:
+
+\[U[x_i,x_j,x_k]=\frac{U[x_j,x_k]-U[x_i,x_j]}{x_k-x_i}\]
+
+\noindent Por tanto:
+
+\[U[x_{i-3/2},x_{i-1/2},x_{i+1/2}]=\frac{U[x_{i-1/2},x_{i+1/2}]-U[x_{i-3/2},x_{i-1/2}]}{x_{i+1/2}-x_{i-3/2}}\]
+
+\[U[x_{i-1/2},x_{i+1/2},x_{i+3/2}]=\frac{U[x_{i+1/2},x_{i+3/2}]-U[x_{i-1/2},x_{i+1/2}]}{x_{i+3/2}-x_{i-1/2}}\]
+
+
+
+
+
+
+

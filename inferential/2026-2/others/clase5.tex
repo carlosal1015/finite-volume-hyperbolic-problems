@@ -1,0 +1,499 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'pdf', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+\input{preambleclases}
+
+\title{Estadística Inferencial~CM 2H2 A}
+\subtitle{Prueba de Hipótesis: Normalidad, Varianza y Pruebas Asintóticas\\[.5\baselineskip]\small\url{https://fidel-jara.github.io/CM2H2.github.io}}
+\author{Prof.~Fidel Jara Huanca}
+\institute{Facultad de Ciencias, Universidad Nacional de Ingeniería}
+\date{Lunes, 2 de noviembre de 2026}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}[label=toc]\transblindsvertical
+	\frametitle{\contentsname}
+	\begin{columns}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={1-3}]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={4-6}]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Tests para la media con varianza conocida}
+
+\begin{frame}
+	\frametitle{Modelo normal con varianza conocida, estadístico de prueba y regiones de rechazo}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Marco Muestral}
+				Sea $X_{1}, X_{2}, \dots, X_{n}$ una muestra aleatoria de una
+				distribución normal con media $\mu$ y varianza conocida
+				$\sigma^{2} = \sigma_{0}^{2}$:
+				\begin{equation*}
+					X_{i} \sim \mathcal{N}\left(\mu, \sigma_{0}^{2}\right), \quad i=1,\dots,n.
+				\end{equation*}
+				Por las propiedades del muestreo en poblaciones normales:
+				\begin{equation*}
+					\mathbb{E}\left[\overline{X}\right] = \mu, \quad \operatorname{Var}\left(\overline{X}\right) = \frac{\sigma_{0}^{2}}{n},
+				\end{equation*}
+				y en consecuencia $\overline{X} \sim \mathcal{N}\left(\mu, \frac{\sigma_{0}^{2}}{n}\right)$.
+			\end{block}
+
+			\begin{block}{Hipótesis a Contrastar}
+				Consideramos los tres contrastes fundamentales de nivel $\alpha$:
+				\begin{description}
+					\item[Unilateral derecho]
+					      $H_{0}: \mu \leq \mu_{0}$ vs $H_{1}: \mu > \mu_{0}$.
+
+					\item[Unilateral izquierdo]
+					      $H_{0}: \mu \geq \mu_{0}$ vs $H_{1}: \mu < \mu_{0}$.
+
+					\item[Bilateral]
+					      $H_{0}: \mu = \mu_{0}$ vs $H_{1}: \mu \neq \mu_{0}$.
+				\end{description}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Estadístico del Test}
+				Estandarizando bajo la hipótesis nula $H_{0}: \mu = \mu_{0}$:
+				\begin{equation*}
+					T = \frac{\overline{X} - \mu_{0}}{\sigma_{0} / \sqrt{n}} \sim \mathcal{N}\left(0, 1\right).
+				\end{equation*}
+				La regla de decisión compara $T$ con los cuantiles de la normal estándar $z_{\alpha}$, definidos por $\mathbb{P}(Z > z_{\alpha}) = \alpha$.
+			\end{block}
+
+			\begin{block}{Región de Rechazo (Nivel $\alpha$)}
+				La forma depende directamente de la hipótesis alternativa $H_{1}$:
+				\begin{description}
+					\item[Cola derecha ($H_{1}: \mu > \mu_{0}$)]
+
+					      \begin{equation*}
+						      \mathcal{R} = \{ T > z_{\alpha} \}.
+					      \end{equation*}
+
+					\item[Cola izquierda ($H_{1}: \mu < \mu_{0}$)]
+
+					      \begin{equation*}
+						      \mathcal{R} = \{ T < -z_{\alpha} \}.
+					      \end{equation*}
+
+					\item[Bilateral ($H_{1}: \mu \neq \mu_{0}$)]
+
+					      \begin{equation*}
+						      \mathcal{R} = \{ |T| \ge z_{\alpha/2} \}.
+					      \end{equation*}
+				\end{description}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Deducción del Tamaño del Rechazo (Caso Bilateral)}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Condición sobre el Error Tipo I}
+				Para el contraste bilateral $H_{1}: \mu \neq \mu_{0}$, la región de rechazo adopta la forma $|T| \ge K$.
+
+				Como la probabilidad de rechazar $H_{0}$ cuando es cierta debe ser exactamente el nivel $\alpha$:
+				\begin{equation*}
+					\mathbb{P}_{\mu_{0}}\left(|T| \ge K\right) = \alpha.
+				\end{equation*}
+			\end{block}
+
+			\begin{block}{Determinación del Valor Crítico $K$}
+				Por simetría de la distribución normal estándar $\Phi(-K) = 1 - \Phi(K)$:
+				\begin{align*}
+					\mathbb{P}(T \ge K) + \mathbb{P}(T \le -K) & = \alpha               \\
+					1 - \Phi(K) + \Phi(-K)                     & = \alpha               \\
+					2\left(1 - \Phi(K)\right)                  & = \alpha               \\
+					\Phi(K)                                    & = 1 - \frac{\alpha}{2} \\
+					\implies K                                 & = z_{\alpha/2}.
+				\end{align*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}
+				La \textbf{función de potencia} de un test, denotada por $\pi(\mu)$, es la probabilidad de rechazar la hipótesis nula cuando el verdadero valor del parámetro es $\mu$:
+				\begin{equation*}
+					\pi(\mu) = \mathbb{P}_{\mu}\left(\text{Rechazar } H_{0}\right).
+				\end{equation*}
+			\end{definition}
+			\begin{block}{Relación con los Errores Tipo I y II}
+				\begin{equation*}
+					\pi(\mu) =
+					\begin{cases}
+						\alpha(\mu),    & \text{si } \mu \in H_{0} \quad (\text{Error Tipo I}),      \\
+						1 - \beta(\mu), & \text{si } \mu \in H_{1} \quad (\text{Potencia del Test}).
+					\end{cases}
+				\end{equation*}
+			\end{block}
+
+			\begin{block}{Cálculo Analítico (Caso Unilateral Derecho)}
+				Para $H_{0}: \mu \le \mu_{0}$ vs $H_{1}: \mu > \mu_{0}$ con rechazo $T > z_{\alpha}$:
+				\begin{align*}
+					\pi(\mu) & = \mathbb{P}_{\mu}\left(\frac{\overline{X} - \mu_{0}}{\sigma_{0}/\sqrt{n}} > z_{\alpha}\right)                                         \\
+					         & = \mathbb{P}_{\mu}\left(\frac{\overline{X} - \mu}{\sigma_{0}/\sqrt{n}} > z_{\alpha} + \frac{\mu_{0} - \mu}{\sigma_{0}/\sqrt{n}}\right) \\
+					         & = 1 - \Phi\left(z_{\alpha} + \frac{\mu_{0} - \mu}{\sigma_{0}/\sqrt{n}}\right).
+				\end{align*}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Propiedades geométricas de la función de potencia y determinación del tamaño muestral $n$}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Comportamiento Monotónico}
+				\begin{itemize}
+					\item \textbf{Cola derecha ($H_{1}: \mu > \mu_{0}$):} $\pi(\mu)$ es estrictamente creciente en $\mu$.
+					      Como $\pi(\mu_{0}) = \alpha$, si $\mu < \mu_{0}$ entonces $\pi(\mu) < \alpha$. Por tanto, el test es de nivel $\alpha$ para $H_{0}: \mu \le \mu_{0}$.
+					\item \textbf{Cola izquierda ($H_{1}: \mu < \mu_{0}$):}
+					      \begin{equation*}
+						      \pi(\mu) = \Phi\left(-z_{\alpha} + \frac{\mu_{0} - \mu}{\sigma_{0}/\sqrt{n}}\right),
+					      \end{equation*}
+					      la cual es decreciente y cumple $\pi(\mu) \le \alpha$ para todo $\mu \ge \mu_{0}$.
+				\end{itemize}
+			\end{block}
+
+			\begin{block}{Caso Bilateral ($H_{1}: \mu \neq \mu_{0}$)}
+				La función de potencia es:
+				\begin{equation*}
+					\pi(\mu)=
+					1 - \Phi\left(z_{\alpha/2} + \frac{\mu_{0} - \mu}{\sigma_{0}/\sqrt{n}}\right)+
+					\Phi\left(-z_{\alpha/2} + \frac{\mu_{0} - \mu}{\sigma_{0}/\sqrt{n}}\right).
+				\end{equation*}
+				\begin{itemize}
+					\item Decrece para $\mu < \mu_{0}$ hasta alcanzar su valor mínimo $\pi(\mu_{0}) = \alpha$.
+					\item Crece a partir de $\mu_{0}$ cuando $\mu > \mu_{0}$.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			Se desea determinar el tamaño muestral $n$ mínimo para que, a un nivel de significación $\alpha$ dado, la probabilidad de cometer un error Tipo II sea a lo sumo $\beta$ cuando el parámetro toma un valor específico $\mu_{1} \in H_{1}$:
+			\begin{equation*}
+				\beta(\mu_{1}) \le \beta \iff \pi(\mu_{1}) \ge 1 - \beta.
+			\end{equation*}
+			En el caso bilateral, una aproximación de $n$ se consigue despreciando la probabilidad de la cola lejana:
+			\begin{equation*}
+				n \approx \frac{\left(z_{\alpha/2} + z_{\beta}\right)^{2} \sigma_{0}^{2}}{\left(\mu_{1} - \mu_{0}\right)^{2}}.
+			\end{equation*}
+			Para $H_{1}$: $\mu_{1} > \mu_{0}$:
+			\begin{align*}
+				1 - \Phi\left(z_{\alpha} + \frac{\mu_{0} - \mu_{1}}{\sigma_{0}/\sqrt{n}}\right) & \ge 1 - \beta                                                                                          \\
+				\Phi\left(z_{\alpha} + \frac{\mu_{0} - \mu_{1}}{\sigma_{0}/\sqrt{n}}\right)     & \le \beta = \Phi(-z_{\beta})                                                                           \\
+				z_{\alpha} + \frac{\mu_{0} - \mu_{1}}{\sigma_{0}/\sqrt{n}}                      & \le -z_{\beta}                                                                                         \\
+				\frac{\mu_{1} - \mu_{0}}{\sigma_{0}/\sqrt{n}}                                   & \ge z_{\alpha} + z_{\beta}                                                                             \\
+				\implies n                                                                      & \ge \frac{\left(z_{\alpha} + z_{\beta}\right)^{2} \sigma_{0}^{2}}{\left(\mu_{1} - \mu_{0}\right)^{2}}.
+			\end{align*}
+		\end{column}
+	\end{columns}
+\end{frame}
+% ==============================================================================
+% SECCIÓN 3: Pruebas con Varianza Desconocida (Test t)
+% ==============================================================================
+\section{Pruebas con Varianza Desconocida (Test $t$)}
+
+\begin{frame}
+	\frametitle{Test para la media con $\sigma^{2}$ desconocida}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			Sea $X_{1}, \dots, X_{n} \sim \mathcal{N}\left(\mu, \sigma^{2}\right)$ con $\sigma^{2}$ desconocida.
+			Estimamos $\sigma^{2}$ mediante la varianza muestral insesgada $S^{2}$:
+			\begin{equation*}
+				S^{2} = \frac{1}{n-1}\sum_{i=1}^{n}\left(X_{i} - \overline{X}\right)^{2}.
+			\end{equation*}
+			Bajo la hipótesis nula $H_{0}: \mu = \mu_{0}$:
+			\begin{equation*}
+				T = \frac{\overline{X} - \mu_{0}}{S / \sqrt{n}} \sim t_{n-1}.
+			\end{equation*}
+			Sigue una distribución $t$ de Student con $n-1$ grados de libertad.
+
+			\begin{alertblock}{Potencia y $p$-valor en el Test $t$}
+				\begin{itemize}
+					\item \textbf{Distribución $t$ no central:} Bajo $H_{1}: \mu = \mu_{1}$, el estadístico $T$ no sigue una distribución $t$ centrada, sino una $t$ no central. Por esta razón analítica, no se calcula manualmente el tamaño muestral en tablas habituales.
+					\item \textbf{$p$-valor con tablas:} Debido a que las tablas impresas solo proporcionan cuantiles discretos (ej. $0.05, 0.01$), típicamente solo se acota el $p$-valor.
+				\end{itemize}
+			\end{alertblock}
+
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+
+			\begin{block}{Regiones de Rechazo de Nivel $\alpha$}
+				Siendo $t_{n-1, \alpha}$ el valor tal que $\mathbb{P}(T_{n-1} > t_{n-1, \alpha}) = \alpha$:
+				\begin{description}
+					\item[Cola derecha ($H_{1}: \mu > \mu_{0}$)]
+					      \begin{equation*}
+						      \mathcal{R} = \{ T \ge t_{n-1, \alpha} \}.
+					      \end{equation*}
+					\item[Cola izquierda ($H_{1}: \mu < \mu_{0}$)]
+					      \begin{equation*}
+						      \mathcal{R} = \{ T \le -t_{n-1, \alpha} \}.
+					      \end{equation*}
+					\item[Bilateral ($H_{1}: \mu \neq \mu_{0}$)]
+					      \begin{equation*}
+						      \mathcal{R} = \{ |T| \ge t_{n-1, \alpha/2} \}.
+					      \end{equation*}
+				\end{description}
+			\end{block}
+
+			Considerando el primer caso con región de nivel $T \ge K$:
+			\begin{equation*}
+				\mathbb{P}_{\mu_{0}}\left(T \ge K\right) = \alpha \iff 1 - F_{t}(K) = \alpha,
+			\end{equation*}
+			donde $F_{t}$ es la función de distribución acumulada de $t_{n-1}$.
+
+			Por tanto:
+			\begin{equation*}
+				F_{t}(K) = 1 - \alpha \implies K = t_{n-1, \alpha}.
+			\end{equation*}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Tests para la varianza Normal (Test $\chi^2$)}
+
+\begin{frame}
+	\frametitle{Test para la varianza con media desconocida}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Hipótesis sobre $\sigma^{2}$}
+				En una población normal $X_{i} \sim \mathcal{N}\left(\mu, \sigma^{2}\right)$ con $\mu$ desconocida:
+				\begin{enumerate}
+					\item $H_{0}: \sigma^{2} = \sigma_{0}^{2}$ (ó $\le \sigma_{0}^{2}$) vs $H_{1}: \sigma^{2} > \sigma_{0}^{2}$.
+					\item $H_{0}: \sigma^{2} = \sigma_{0}^{2}$ (ó $\ge \sigma_{0}^{2}$) vs $H_{1}: \sigma^{2} < \sigma_{0}^{2}$.
+					\item $H_{0}: \sigma^{2} = \sigma_{0}^{2}$ vs $H_{1}: \sigma^{2} \neq \sigma_{0}^{2}$.
+				\end{enumerate}
+			\end{block}
+			\begin{block}{Estadístico del Test}
+				Bajo la hipótesis nula $H_{0}: \sigma^{2} = \sigma_{0}^{2}$:
+				\begin{equation*}
+					U = \frac{(n-1)S^{2}}{\sigma_{0}^{2}} \sim \chi^{2}_{n-1}.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Regiones de Rechazo (Nivel $\alpha$)}
+				Sea $\chi^{2}_{n-1, \alpha}$ tal que $\mathbb{P}(\chi^{2}_{n-1} \ge \chi^{2}_{n-1, \alpha}) = \alpha$:
+				\begin{description}
+					\item[Cola superior ($H_{1}: \sigma^{2} > \sigma_{0}^{2}$)]
+
+					      \begin{equation*}
+						      \mathcal{R} = \{ U \ge \chi^{2}_{n-1, \alpha} \}.
+					      \end{equation*}
+					\item[Cola inferior ($H_{1}: \sigma^{2} < \sigma_{0}^{2}$)]
+
+					      \begin{equation*}
+						      \mathcal{R} = \{ U \le \chi^{2}_{n-1, 1-\alpha} \}.
+					      \end{equation*}
+					\item[Bilateral ($H_{1}: \sigma^{2} \neq \sigma_{0}^{2}$)]
+
+					      \begin{equation*}
+						      \mathcal{R} = \{ U \ge \chi^{2}_{n-1, \alpha/2} \} \cup \{ U \le \chi^{2}_{n-1, 1-\alpha/2} \}.
+					      \end{equation*}
+				\end{description}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\begin{example}
+		Se toman $n=25$ determinaciones de temperatura en un sector de un reactor químico, obteniéndose una media muestral $\overline{X} = 243\,^{\circ}\text{C}$ y desviación estándar muestral $S = 2.8\,^{\circ}\text{C}$.
+
+		Interesa contrastar a un nivel de significación $\alpha = 0.05$:
+		\begin{enumerate}
+			\item Si existe evidencia para decidir que la temperatura media es menor que $250\,^{\circ}\text{C}$.
+			\item Si existe evidencia para decidir que la varianza de la temperatura es mayor que $(2\,^{\circ}\text{C})^{2} = 4$.
+		\end{enumerate}
+	\end{example}
+
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{solution}
+				\begin{itemize}
+					\item $H_{0}: \mu \geq 250$ vs $H_{1}: \mu < 250$.
+					\item Varianza desconocida $\implies$ Test $t$ con $n-1 = 24$ grados de libertad.
+					\item Región de rechazo:
+					      \begin{equation*}
+						      T = \frac{\overline{X} - 250}{S/\sqrt{n}} \le -t_{24, 0.05}.
+					      \end{equation*}
+					\item Valor crítico: $-t_{24, 0.05} = -1.71$.
+				\end{itemize}
+
+				Calculamos el valor observado:
+				\begin{equation*}
+					T_{\text{obs}} = \frac{243 - 250}{2.8/\sqrt{25}} = \frac{-7}{0.56} = -12.5.
+				\end{equation*}
+				Como $T_{\text{obs}} = -12.5 \le -1.71$, se rechaza $H_{0}$ rotundamente.
+
+				$\therefore$ Existe fuerte evidencia muestral de que la temperatura media del reactor es menor a $250\,^{\circ}\text{C}$.
+			\end{solution}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{solution}
+				\begin{itemize}
+					\item $H_{0}: \sigma^{2}\leq 4$ vs $H_{1}: \sigma^{2} > 4$.
+					\item Estadístico:
+					      \begin{equation*}
+						      U = \frac{(n-1)S^{2}}{\sigma_{0}^{2}} \sim \chi^{2}_{24}.
+					      \end{equation*}
+					\item Región de rechazo:
+					      \begin{equation*}
+						      U \ge \chi^{2}_{24, 0.05} = 36.42.
+					      \end{equation*}
+				\end{itemize}
+
+				Calculamos el valor observado:
+				\begin{equation*}
+					U_{\text{obs}} = \frac{(25-1)(2.8)^{2}}{4} = \frac{24 \times 7.84}{4} = 47.04.
+				\end{equation*}
+				Como $U_{\text{obs}} = 47.04 \ge 36.42$, se rechaza la hipótesis nula $H_{0}$.
+
+				$\therefore$ Existe evidencia suficiente a nivel $0.05$ de que la varianza de la temperatura supera $(2\,^{\circ}\text{C})^{2}$.
+			\end{solution}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Decisiones en el Reactor}
+	\begin{center}
+		\includegraphics[width=0.92\textwidth]{fig_reactor.pdf}
+	\end{center}
+	\begin{block}{Interpretación de las regiones de rechazo}
+		\begin{itemize}
+			\item \textbf{Izquierda ($t_{24}$):} $T_{\text{obs}} = -12.5$ cae extremadamente lejos en la cola izquierda ($\ll -1.71$), con $p\text{-valor} \approx 2.67 \times 10^{-12}$.
+			\item \textbf{Derecha ($\chi^2_{24}$):} $U_{\text{obs}} = 47.04$ supera holgadamente el umbral crítico $36.42$ en la cola superior ($p\text{-valor} \approx 3.31 \times 10^{-3}$).
+		\end{itemize}
+	\end{block}
+\end{frame}
+
+% ==============================================================================
+% SECCIÓN 5: Tests Asintóticos y Caso Poisson
+% ==============================================================================
+\section{Tests asintóticos y el caso Poisson}
+
+\begin{frame}
+	\frametitle{Tests asintóticos para la media y para la distribución de Poisson}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Fundamento Asintótico (TLC + Slutsky)}
+				Sea $X_{1}, \dots, X_{n}$ una muestra aleatoria de una distribución cualquiera con media $\mu$ y varianza finita $\sigma^{2} < \infty$.
+
+				Por el Teorema Central del Límite y el Lema de Slutsky ($S \xrightarrow{P} \sigma$):
+				\begin{equation*}
+					\frac{\overline{X} - \mu}{S / \sqrt{n}} \xrightarrow{d} \mathcal{N}\left(0, 1\right).
+				\end{equation*}
+				Si $n$ es suficientemente grande, no se requiere el supuesto de normalidad en las observaciones.
+			\end{block}
+
+			\begin{block}{Reglas de Decisión Asintóticas}
+				Utilizando $T = \frac{\overline{X} - \mu_{0}}{S/\sqrt{n}}$:
+				\begin{itemize}
+					\item $H_{1}: \mu > \mu_{0} \implies \mathcal{R} = \{ T \ge z_{\alpha} \}$.
+					\item $H_{1}: \mu < \mu_{0} \implies \mathcal{R} = \{ T \le -z_{\alpha} \}$.
+					\item $H_{1}: \mu \neq \mu_{0} \implies \mathcal{R} = \{ |T| \ge z_{\alpha/2} \}$.
+				\end{itemize}
+				La función de potencia aproximada en el caso bilateral es:
+				\begin{equation*}
+					\pi(\mu) \approx 1 - \Phi\left(z_{\alpha/2} + \frac{\mu_{0} - \mu}{S/\sqrt{n}}\right)+
+					\Phi\left(-z_{\alpha/2} + \frac{\mu_{0} - \mu}{S/\sqrt{n}}\right).
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			Sea $X_{1}, \dots, X_{n} \sim \mathcal{P}(\lambda)$.
+			En este modelo $\mathbb{E}[X_{i}] = \lambda$ y $\operatorname{Var}(X_{i}) = \lambda$.
+
+			Bajo $H_{0}: \lambda = \lambda_{0}$ contra $H_{1}: \lambda > \lambda_{0}$, la varianza queda fijada por la propia hipótesis nula.
+			Por tanto, para $n$ grande:
+			\begin{equation*}
+				Z = \frac{\overline{X} - \lambda_{0}}{\sqrt{\lambda_{0}/n}} \xrightarrow{d} \mathcal{N}\left(0, 1\right).
+			\end{equation*}
+			La región de rechazo de nivel aproximado $\alpha$ es:
+			\begin{equation*}
+				\mathcal{R} = \left\{ \frac{\overline{X} - \lambda_{0}}{\sqrt{\lambda_{0}/n}} \ge z_{\alpha} \right\}.
+			\end{equation*}
+
+			\begin{block}{Función de potencia aproximada}
+				Para un valor verdadero $\lambda > \lambda_{0}$:
+				\begin{align*}
+					\pi(\lambda) & =
+					\mathbb{P}_{\lambda}\left(\frac{\overline{X} - \lambda_{0}}{\sqrt{\lambda_{0}/n}} \ge z_{\alpha}\right)
+					= \mathbb{P}_{\lambda}\left(\overline{X} \ge \lambda_{0} + z_{\alpha}\sqrt{\frac{\lambda_{0}}{n}}\right).                                                                                      \\
+					             & = \mathbb{P}_{\lambda}\left(\frac{\overline{X} - \lambda}{\sqrt{\lambda/n}} \ge \frac{\lambda_{0} - \lambda + z_{\alpha}\sqrt{\frac{\lambda_{0}}{n}}}{\sqrt{\lambda/n}}\right). \\
+					             & \approx 1 - \Phi\left(z_{\alpha}\sqrt{\frac{\lambda_{0}}{\lambda}} + \frac{\lambda_{0} - \lambda}{\sqrt{\lambda/n}}\right).
+				\end{align*}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Potencia en Modelo Poisson}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{example}
+				Se desea contrastar $H_{0}: \lambda = 10$ frente a $H_{1}: \lambda > 10$ con $\alpha = 0.05$ ($z_{0.05} = 1.645$).
+
+				Si la tasa real es $\lambda = 11.5$, la potencia aproximada según $n$ es:
+				\begin{itemize}
+					\item $n = 20 \implies \pi(11.5) \approx 0.672$
+					\item $n = 50 \implies \pi(11.5) \approx 0.945$
+					\item $n = 100 \implies \pi(11.5) \approx 0.998$
+				\end{itemize}
+				Bajo $H_{0}$ ($\lambda=10$), $\pi(10) = \alpha = 0.05$ para todo $n$.
+			\end{example}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{center}
+				\includegraphics[width=\columnwidth]{fig_potencia_poisson.pdf}
+			\end{center}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Referencias}
+	\begin{itemize}
+		\item Bianco, A.~M. y Martínez, E.~J. \emph{Probabilidades y Estadística (Computación)}. Facultad de Ciencias Exactas y Naturales, Universidad de Buenos Aires, 2004. Cap.~Tests de hipótesis.
+		\item Casella, G. y Berger, R.~L. \emph{Statistical Inference}. Duxbury Press, 2da edición, 2002.
+		\item Walpole, R.~E., Myers, R.~H., Myers, S.~L. y Ye, K. \emph{Probabilidad y Estadística para Ingeniería y Ciencias}. Pearson, 9na edición.
+	\end{itemize}
+\end{frame}
+
+\end{document}
+agy --conversation=ee5400f5-832f-4f0e-8b50-7307a94b399f

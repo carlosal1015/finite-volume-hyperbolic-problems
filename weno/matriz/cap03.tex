@@ -1,0 +1,2074 @@
+\chapter{Tema Principal}
+\vspace{5pt}
+
+\noindent Este documento presenta una introducción rigurosa a los esquemas ENO (Essentially Non-Oscillatory) y WENO (Weighted Essentially Non-Oscillatory) para la resolución numérica de ecuaciones diferenciales parciales hiperbólicas. Se describe el problema de reconstrucción a partir de promedios celulares, se justifica la necesidad de utilizar múltiples stencils y se explican los criterios de selección basados en la suavidad local de la solución.
+
+\section{Contexto y motivación}
+\vspace{10pt}
+
+\noindent Las ecuaciones diferenciales parciales (EDP) de tipo hiperbólico o dominadas por convección modelan fenómenos en los que la solución puede desarrollar discontinuidades (choques) o gradientes muy pronunciados. Los esquemas numéricos de alto orden (orden \(\ge 3\)) son especialmente eficientes para resolver estructuras finas en regiones suaves, pero su aplicación directa cerca de una discontinuidad genera oscilaciones espurias, conocidas como fenómeno de Gibbs.
+
+\vspace{10pt}
+\noindent Los esquemas ENO y WENO surgen como una alternativa para superar esta limitación: \textbf{logran alto orden de precisión en zonas suaves y mantienen transiciones abruptas sin oscilaciones}, adaptando la reconstrucción a la regularidad local de la solución.\\
+
+
+\vspace{10pt}
+\section{El problema de reconstrucción en volúmenes finitos}
+\vspace{10pt}
+
+\noindent En el método de volúmenes finitos, la incógnita fundamental no es el valor puntual de la solución \(u(x)\), sino su \textbf{promedio en cada celda}. Consideremos una malla uniforme con centros 
+\[
+\dots < x_{i-1} < x_i < x_{i+1} < \dots
+\]
+y puntos de media malla 
+\[
+x_{i+1/2} = \frac{x_i + x_{i+1}}{2}.
+\]
+La celda \(I_i\) se define como
+\[
+I_i = \left[x_{i-1/2},\, x_{i+1/2}\right],
+\]
+y el dato conocido (la variable que evoluciona en el tiempo) es el promedio celular
+\begin{equation}
+\bar{u}_i = \frac{1}{\Delta x} \int_{I_i} u(x) \, dx,
+\label{eq:promedio}
+\end{equation}
+donde \(\Delta x = x_{i+1/2} - x_{i-1/2}\) es el tamaño de la celda.\\
+
+\noindent Necesitamos aproximar el valor puntual de \(u\) en el punto de media malla \(x_{i+1/2}\), este es el objetivo de la \textbf{reconstrucción}.
+
+
+\vspace{10pt}
+\section{Relación entre el grado del polinomio y el número de celdas}
+\vspace{10pt}
+
+
+
+\noindent  Para reconstruir \(u(x_{i+1/2})\) a partir de los promedios \(\bar{u}_j\), construimos un polinomio \(p(x)\) de grado \(k\) que reproduzca exactamente los promedios en las celdas del stencil:
+\begin{equation}
+(\overline{p})_j=\frac{1}{\Delta x} \int_{I_j} p(x) \, dx = \displaystyle \frac{1}{\Delta x} \int_{x_{j-1/2}}^{x_{j+1/2}} p(x) \, dx = 
+\overline{u}_j, \quad \text{para cada celda } I_j \text{ en el stencil}.
+\label{eq:condicion}
+\end{equation}
+
+\noindent Un polinomio de grado \(k\) tiene \(k+1\) coeficientes. \\
+\[
+p(x) = a_0 + a_1x + a_2x^2 + \cdots + a_k x^k.
+\]
+
+\noindent Por tanto, para que el sistema lineal determinado por \eqref{eq:condicion} tenga solución única, necesitamos \textbf{exactamente \(k+1\) celdas consecutivas}. 
+
+
+
+
+
+\noindent Para determinar esos $k + 1$ coeficientes necesitamos exactamente $k + 1$ ecuaciones independientes.
+
+\vspace{1cm}
+
+
+\subsection{Grado 1 (Polinomio lineal)}
+
+\[
+p(x) = a_0 + a_1 x
+\]
+\noindent Se tiene 2 coeficientes\\
+Se necesita 2 celdas consecutivas\\
+Stencils posibles:
+\begin{align*}
+S_1 &= \{ I_{i-1},\, I_{i} \} \\
+S_2 &= \{ I_{i},\, I_{i+1} \} 
+\end{align*}
+
+
+
+\vspace{0.5cm}
+
+\subsection{Grado 2 (Polinomio cuadrático)}
+
+
+\[
+p(x) = a_0 + a_1 x + a_2 x^2
+\]
+
+\noindent Se tiene 3 coeficientes\\
+Se necesita 3 celdas consecutivas\\
+Stencils posibles:
+\begin{align*}
+S_1 &= \{ I_{i-2},\, I_{i-1},\, I_i \} \\
+S_2 &= \{ I_{i-1},\, I_i,\, I_{i+1} \} \\
+S_3 &= \{ I_i,\, I_{i+1},\, I_{i+2} \} 
+\end{align*}
+
+
+
+
+\vspace{0.5cm}
+
+\subsection{Grado 3 (Polinomio cúbico)}
+
+\[
+p(x) = a_0 + a_1 x + a_2 x^2 + a_3 x^3
+\]
+
+\noindent Se tiene 4 coeficientes\\
+Se necesita 4 celdas consecutivas\\
+Stencils posibles:
+
+\begin{align*}
+S_1 &= \{ I_{i-3}, I_{i-2}, I_{i-1}, I_i\} \\
+S_2 &= \{ I_{i-2}, I_{i-1}, I_i, I_{i+1}\} \\
+S_3 &= \{ I_{i-1}, I_i, I_{i+1}, I_{i+2}\} \\
+S_4 &= \{ I_i, I_{i+1}, I_{i+2}, I_{i+3}\} 
+\end{align*}
+
+
+
+
+
+\vspace{0.5cm}
+
+\subsection{Caso general: Grado \(k\)}
+
+\[
+p(x) = \sum_{m=0}^{k} a_m x^m = a_0 + a_1 x + a_2 x^2 + \cdots + a_k x^k
+\]
+
+\noindent Se tiene $k+1$ coeficientes\\
+Se necesita $k+1$ celdas consecutivas\\
+Stencils posibles:
+
+\begin{align*}
+S_1 &= \{ I_{i-k},\, I_{i-k+1},\, \dots,\, I_i \},\\
+S_2 &= \{ I_{i-k+1},\, I_{i-k+2},\, \dots,\, I_{i+1} \},\\
+&\vdots\\
+S_{k+1} &= \{ I_i,\, I_{i+1},\, \dots,\, I_{i+k} \}.
+\end{align*}
+
+
+
+
+\vspace{0.5cm}
+
+
+\subsection{El stencil debe contener siempre la celda objetivo $I_{i}$}
+
+
+\noindent Queremos evaluar en el punto de media malla \(x_{i+1/2}\), que es el borde derecho de la celda \(I_i\). Para que la reconstrucción sea estable y respete la dirección de propagación de la información  el stencil \textbf{debe incluir la celda \(I_i\)}. Si no la incluyera, estaríamos extrapolando, lo que es inestable en problemas hiperbólicos.
+
+\noindent Si se tuviera un stencil con celdas que no contienen a \(I_i\), por ejemplo:
+\begin{align*}
+S_1 &= \{ I_{i-3},\, I_{i-2},\, I_{i-1} \} \\
+S_2 &= \{ I_{i+1},\, I_{i+2},\, I_{i+3} \} \\
+S_3 &= \{ I_{i+2},\, I_{i+3},\, I_{i+4} \}
+\end{align*}
+entonces estaríamos aproximando \(u(x_{i+1/2})\) utilizando únicamente información de celdas que se encuentran \emph{totalmente a la izquierda} o \emph{totalmente a la derecha} de la celda objetivo. En ambos casos, el punto de evaluación \(x_{i+1/2}\) \textbf{no pertenece al intervalo formado por las celdas del stencil}, sino que está fuera de él. 
+
+Matemáticamente, esto significa que la reconstrucción no es una interpolación, sino una \textbf{extrapolación}. La extrapolación es especialmente peligrosa en problemas hiperbólicos porque:
+
+\begin{enumerate}
+    \item \textbf{Es incompatible con el dominio de dependencia}: La solución en \(x_{i+1/2}\) solo debe depender de la información que, según la velocidad de propagación de las ondas, puede alcanzar ese punto. Usar celdas que no incluyen a \(I_i\) ignora esta condición física.
+    \item \textbf{Amplifica los errores}: Los errores de truncamiento crecen exponencialmente al alejarse del intervalo de interpolación, haciendo que el esquema sea inestable (incluso linealmente inestable para flujos con velocidad positiva).
+    \item \textbf{Pierde la propiedad de upwinding}: En esquemas de captura de choques, es fundamental que la información viaje en la dirección correcta (de aguas arriba a aguas abajo). Si el stencil no contiene a la celda donde está el punto de evaluación, no se puede garantizar esta propiedad.
+\end{enumerate}
+
+Por estas razones, en la construcción de esquemas ENO y WENO para problemas hiperbólicos, \textbf{los stencils candidatos siempre se eligen de manera que contengan a la celda \(I_i\)} (la celda que contiene al punto de evaluación en su borde). 
+
+En el caso concreto de tercer orden (grado 2), esto nos deja con exactamente \emph{tres} stencils posibles:
+\begin{align*}
+S_1 &= \{ I_{i-2}, I_{i-1}, I_i \} \quad \text{(sesgado a la izquierda)},\\
+S_2 &= \{ I_{i-1}, I_i, I_{i+1} \} \quad \text{(centrado)},\\
+S_3 &= \{ I_i, I_{i+1}, I_{i+2} \} \quad \text{(sesgado a la derecha)}.
+\end{align*}
+Cualquier otro stencil que no incluya a \(I_i\) es descartado por razones de estabilidad y precisión.
+
+
+
+
+\begin{comment}
+\noindent Antes de desarrollar los métodos ENO y WENO, es conveniente hacer unas precisiones acerca del ordenamiento de datos ingresados (datos medidos experimentalmente) y que tendrán una nomenclatura especial.
+
+\noindent Supongamos que existe una función física desconocida $u(x)$ que describe alguna magnitud de interés, por ejemplo densidad, velocidad, presión, etc; pero no conocemos la expresión analítica de esta función $u(x)$; en cambio tenemos información que proviene de mediciones
+experimentales realizadas sobre pequeñas regiones del dominio.\\
+\noindent Digamos que en las mediciones experimentales se usaron los puntos: \[ \widetilde{x}_{0} \: ,\: \widetilde{x}_{1}\: ,\: \widetilde{x}_{2}\: ,\: \ldots\: ,\:  \widetilde{x}_{n} \] para distribuir el dominio, de tal manera que estos puntos generaron intervalos $I_{i}$ donde obtuvieron mediciones experimentales: \[ \widetilde{u}_{0} \: ,\: \widetilde{u}_{1}\: ,\: \widetilde{u}_{2}\: ,\: \ldots\: ,\:  \widetilde{u}_{n-1} \]
+\noindent Finalmente haremos un reordenamiento de puntos, para que nuestros nuevos puntos sean de la forma $x_{i+1/2}$ y los valores promedio de celda sean $\overline{u}_{i}$ y además a modo de ejemplo le damos un valor real a cada medición.
+\vspace{-0.5cm}
+\begin{flushleft}
+    \begin{minipage}{0.6\textwidth} % Controla el ancho del bloque de ecuaciones
+    \begin{alignat*}{2}
+       \widetilde{x}_{0} &= x_{i-2.5} =0\hspace{2cm} \overline{u}_{i-2} &= \widetilde{u}_{1}=25 \\
+       \widetilde{x}_{1} &= x_{i-1.5}=1\hspace{2cm} \overline{u}_{i-1} &= \widetilde{u}_{2}=32 \\
+       \widetilde{x}_{2} &= x_{i-0.5}=2\hspace{2cm} \overline{u}_{i} \hspace{0.35cm} &= \widetilde{u}_{3} =12\\
+       \widetilde{x}_{3}&= x_{i+0.5}=3  & &
+    \end{alignat*}
+    \end{minipage}
+\end{flushleft}
+%ACA VA LA IMAGEN
+\end{comment}
+
+
+
+
+
+
+\section{La Reconstrucción}
+\vspace{10pt}
+
+\noindent Dados los valores promedios de una celda  $\overline{u}_i$  podemos considerarlos como promedios espaciales en el intervalo $I_{i}=[ \: x_{i-1/2}\: , \: x_{i+1/2} \:  ]$ \: , así tenemos: 
+\begin{equation}
+\overline{u}_i =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+1/2}}_{x_{i-1/2}}u(x)dx
+\end{equation}
+\noindent Como no conocemos explícitamente a $u(x)$ , vamos a construir su primitiva. \\
+
+
+
+\noindent Sea \(U\) una primitiva de \(u\), es decir, \(U'(x) = u(x)\). A efectos prácticos, supondremos que \(u\) es suave por tramos, de modo que la integral
+\[
+U(x) = \int_{b}^{x} u(\varepsilon) \, d\varepsilon
+\]
+está bien definida en el sentido de Riemann. Esta hipótesis es estándar en el análisis de esquemas de captura de choques.\\
+
+
+
+\begin{comment}
+
+
+
+
+\noindent Sea $U$ la primitiva de $u$ (con $u \in L_{loc}^{1}(\Omega)$: $u$ es localmente integrable en el sentido de lebesgue $\displaystyle \int_{K} |u(x)| dx < \infty \quad , \forall $ conjunto compacto $K \subset \Omega \subseteq R $ ), entonces:
+\begin{equation}
+U(x) =  \displaystyle \int^{x}_{b}u(\varepsilon)d\varepsilon \quad,\quad  b \in \Omega 
+\end{equation}
+\noindent Subrayando que no conocemos puntualmente a $u$ sino solo los promedios de celda $\overline{u}_i$ sobre los intervalos $I_{i}$, vamos a relacionarlos con la primitiva de $u$.
+\vspace{10pt}
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=1.1\textwidth]{imagenes/imagen_3.png}}
+    \vspace{-20pt}
+    \caption{\textit{Se observa los valores promedios} $\overline{u}_i$ \textit{sobre cada intervalo} $I_{i}$ \textit{respectivamente}}
+    \label{fig:imagen1}
+\end{figure}
+
+\noindent Si queremos construir una primitiva $U$ compatible con los datos disponibles, tiene sentido definir los límites inferior y superior de la integral como puntos de media malla. Así tenemos:
+ \begin{equation}
+U(x) = \int^{x}_{b} u(\varepsilon) d\varepsilon \quad , \quad b \in \{ x_{i+1/2} \mid i \in \mathbb{Z} \} \quad \text{(puntos de media malla)}
+\end{equation}
+\noindent Por ejemplo si se eligiera un $b$ arbitrario que no sea un punto de media malla, se perdería la información conocida.\\
+\noindent Luego, aplicando el Teorema Fundamental del Cálculo a (2.16), se recupera la función buscada \(u\), obteniendo
+\begin{equation}
+U'(x) = u(x) \quad \text{c.t.p. en } \Omega.
+\end{equation}
+%\vspace{10pt}
+\noindent Y volviendo al hecho que solo disponemos de los promedios de celda $\overline{u}_i$ definidos convenientemente en cada intervalo computacional $I_i$ resulta necesario particionar el dominio total en subintervalos disjuntos, cuyos extremos coincidan con puntos de media malla. Esta elección de los límites de integración no es arbitraria, asegura que la función primitiva $U(x)$ se descomponga como la suma de las integrales sobre cada celda; es decir usando así directamente los promedios sin pérdida de datos. De este modo, la reconstrucción emplea la totalidad de la información disponible. \\
+\end{comment}
+
+
+
+\noindent Fijamos el límite inferior de la primitiva en un punto de media malla (por ejemplo, $x \: = \: x_{-1/2}$ ), entonces la función
+\begin{equation}
+U(x) =  \displaystyle \int^{x}_{x-1/2}u(\varepsilon)d\varepsilon
+\end{equation}
+\noindent queda definida para cualquier x del dominio.
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=1.1\textwidth]{imagenes/imagen_14.png}}
+    \vspace{-20pt}
+    \caption{\textit{Los datos ingresados (por mediciones experimentales) se conviertenen en datos ordenados} $ \widetilde{x}_{0} = x_{-1/2} \: , \: \widetilde{x}_{1} = x_{+1/2} \: , \: \widetilde{x}_{2} = x_{+3/2} \: , \: \widetilde{x}_{3} = x_{+5/2} \: ; \: \widetilde{u}_{1} = \overline{u}_{0} \: , \: \widetilde{u}_{2} = \overline{u}_{1} \: , \:\widetilde{u}_{3} = \overline{u}_{2}$}
+    \label{fig:imagen1}
+\end{figure}
+
+\newpage 
+\noindent Nuestro objetivo es relacionar esta primitiva con los promedios celulares $\: \overline{u}_{i} $  que conocemos. Para ello, observamos que si evaluamos $U$ precisamente en los extremos de las celdas (que también son puntos de media malla), la integral se descompone como suma de integrales sobre cada intervalo 
+$I_{i}$ -que es justamente lo que estamos buscando-. 
+
+\noindent En particular, al tomar  $x \: = \: x_{i+1/2}$ \:, (el extremo derecho de la celda $I_{i}$) \: obtenemos:
+\begin{equation}
+U(x_{i+1/2}) =  \displaystyle \int^{x_{i+1/2}}_{x-1/2}u(\varepsilon)d\varepsilon
+\end{equation}
+
+%\vspace{10pt}
+\noindent Asi el dominio queda dividido en ``$i+1$'' celdas: 
+
+\vspace{-20pt}
+\begin{alignat*}{2}
+    I_{0} &= \left[ \: x_{-1/2} \: ,\:  x_{+1/2} \: \right] \\  
+    I_{1} &= \left[ \: x_{+1/2}\: ,\: x_{+3/2} \: \right] \\
+    I_{2} &= \left[ \: x_{+3/2}\: ,\: x_{+5/2} \: \right] \\
+                &\quad \quad \quad \vdots  \\
+    I_{i} &= \left[ \: x_{i-1/2}\: ,\: x_{i+1/2} \: \right] \\   
+\end{alignat*}
+\noindent Luego
+\begin{align}
+U(x_{i+1/2}) = \int_{x_{-1/2}}^{x_{i+1/2}} \mu(\varepsilon) d\varepsilon &= \int_{x_{-1/2}}^{x_{+1/2}} \mu(\varepsilon) d\varepsilon + \dots + \int_{x_{i-1/2}}^{x_{i+1/2}} \mu(\varepsilon) d\varepsilon \nonumber \\
+&= \Delta x \bar{u}_0 + \Delta x \bar{u}_1 + \dots + \Delta x \bar{u}_i \nonumber \\
+U(x_{i+1/2}) &= \sum_{\ell=0}^{i} \Delta x \bar{u}_\ell
+\end{align}
+
+
+%\vspace{-10pt}
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=0.7\textwidth]{imagenes/imagen_4.png}}
+    \vspace{-2pt}
+    \caption{Discretización del dominio}
+    \label{fig:imagen1}
+\end{figure}
+
+\newpage
+
+\noindent Como únicamente se conocen los promedios celulares $\overline{u}_i$, la función primitiva
+$U(x)$ no es conocida de manera explícita. Por ello, se construyen diversas
+aproximaciones polinomiales de la misma función $U(x)$ empleando diferentes
+conjuntos de datos (stencils).
+
+\noindent Por ejemplo sobre el stencil
+\[
+S_1=\{I_{i-2},I_{i-1},I_i\},
+\]
+
+\noindent se construye el polinomio interpolante
+\[
+P_1(x)\approx U(x).
+\]
+
+\noindent Análogamente, sobre el stencil
+\[
+S_2=\{I_{i-1},I_i,I_{i+1}\},
+\]
+
+\noindent se obtiene otro polinomio interpolante
+\[
+P_2(x)\approx U(x),
+\]
+
+\noindent y sobre el stencil
+\[
+S_3=\{I_i,I_{i+1},I_{i+2}\},
+\]
+
+\noindent se construye un tercer polinomio interpolante
+\[
+P_3(x)\approx U(x).
+\]
+
+\noindent  En consecuencia, los tres polinomios buscan aproximar la misma función primitiva,
+pero utilizando información proveniente de diferentes stencils, es decir,
+
+\[
+P_1(x)\approx U(x),\qquad
+P_2(x)\approx U(x),\qquad
+P_3(x)\approx U(x).
+\]
+
+\vspace{20pt}
+
+\noindent Denotamos a $u_{i+\frac{1}{2}}^{(k)}$ como la aproximación de $u\left(x_{i+0.5}\right)$
+mediante el polinomio de interpolación de Lagrange $p_k\left(x_{i+0.5}\right)=P_k'\left(x_{i+0.5}\right)$ , entonces podemos decir:
+
+
+
+\begin{equation}
+u_{i+\frac{1}{2}}^{(k)}
+\approx
+p_k\left(x_{i+0.5}\right)
+=
+P_k'\left(x_{i+0.5}\right),
+\quad
+\text{donde } k \text{ es el índice del stencil utilizado en la reconstrucción.}
+\end{equation}
+
+
+
+
+
+
+
+
+
+\noindent  Sea un conjunto de nodos de interpolación (puntos de media malla):
+
+%\begin{equation}
+%\{x_k\}_{k=0}^{r} 
+%\end{equation}
+
+
+\begin{equation}
+\Bigl\{ \widetilde{{x}_k} \Bigr\}_{k=0}^{r} = \left\lbrace \: \widetilde{{x}_0} \: , \: \widetilde{{x}_1}\: , \: \widetilde{{x}_2} \: , \: ...  \: , \: \widetilde{{x}_r} \: \right\rbrace 
+\end{equation}
+
+
+\noindent correspondientes a puntos de media malla. Se define el polinomio interpolador de Lagrange para la primitiva $U$:
+
+
+\begin{equation}
+P( \mathbf{x}) = \sum_{\substack{k=0}}^{r}U(\widetilde{{x}_k}) L_{k}(\mathbf{x})
+\end{equation}
+
+
+
+\noindent donde 
+
+\begin{equation}
+L_k(\mathbf{x}) = \prod_{\substack{m=0 \\ m \neq k}}^{r} \frac{\mathbf{x}- x_m}{x_k - x_m}
+\end{equation}
+
+\noindent Luego derivamos respecto de x la ecuación (2.5)
+
+\begin{equation}
+P'(\mathbf{x}) = \sum_{\substack{k=0}}^{r} U(\widetilde{{x}_k}) L'_{k}(\mathbf{x})
+\end{equation}
+
+\vspace{10 pt}
+
+
+
+
+
+
+
+
+
+\newpage
+
+\subsection{Ejemplo 1: \\Reconstrucción de $u$ en el stencil  $S_1 = \{I_{i-2}, I_{i-1}, I_i\}$}
+\vspace{20pt}
+
+
+
+\noindent Consideremos los promedios celulares \(\overline{u}_{i-2}\), \(\overline{u}_{i-1}\) y \(\overline{u}_{i}\), correspondientes a las celdas \(I_{i-2}\), \(I_{i-1}\) e \(I_i\), respectivamente. Nuestro objetivo es reconstruir el valor puntual de \(u\) en \(x_{i+1/2}\).
+
+\noindent Los bordes de las celdas que conforman este stencil son:
+\[
+x_{i-2.5}, \quad x_{i-1.5}, \quad x_{i-0.5}, \quad x_{i+0.5}.
+\]
+
+\vspace{10pt}
+
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{imagenes/imagen_12.png}}
+    \vspace{-5pt}
+    \caption{\textit{ \textit{Esquema de reconstrucción del valor puntual $u(x_{i+0.5})$ en la interfaz a partir de los promedios celulares.} }}
+    \label{fig:imagen1}
+\end{figure}
+
+\vspace{10pt}
+
+
+\noindent La primitiva que buscamos de la ecuación (2.3) tiene que tener como límite de integración inferior al punto de media malla $x=x_{i-2.5}$ que es un punto extremo del dominio de $u$, $ Dom(u)  \: = \: \left[ \: x_{i-2.5} \: , \: x_{i+0.5} \: \right] $, entonces:
+
+\begin{align}
+U(x) = \int_{x_{i-2.5}}^{x} u(\varepsilon) d\varepsilon  \quad \: , \: \quad  \forall x\in Dom(u)
+\end{align}
+
+\vspace{10pt}
+\noindent En la sección Apendice hemos hallado el polinomio de reconstrucción paso a paso y hemos obtenido:
+
+\begin{align}
+u^{(1)}_{i+\frac12} \: \approx \: p(x_{i+0.5})\: = \: P'(x_{i+0.5}) \nonumber  
+\end{align}
+
+
+\begin{equation}
+u^{(1)}_{i+\frac12}=
+\frac13\,\overline{u}_{i-2}
+-\frac76\,\overline{u}_{i-1}
++\frac{11}{6}\,\overline{u}_{i}
+\end{equation}
+
+
+
+
+\newpage
+
+\subsection{Ejemplo 2: \\Reconstrucción de $u$ en el stencil  $S_2 =\{ I_{i-1},I_{i},I_{i+1} \}$}
+\vspace{20pt}
+
+\noindent Consideremos los promedios celulares \(\overline{u}_{i-1}\), \(\overline{u}_{i}\) y \(\overline{u}_{i+1}\), correspondientes a las celdas \(I_{i-1}\), \(I_{i}\) e \(I_{i+1}\), respectivamente. Nuestro objetivo es reconstruir el valor puntual de \(u\) en \(x_{i+1/2}\).
+
+\noindent Los bordes de las celdas que conforman este stencil son:
+\[
+x_{i-1.5}, \quad x_{i-0.5}, \quad x_{i+0.5}, \quad x_{i+1.5}.
+\]
+
+\vspace{10pt}
+
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{imagenes/imagen_12.png}}
+    \vspace{-5pt}
+    \caption{\textit{ \textit{Esquema de reconstrucción del valor puntual $u(x_{i+0.5})$ en la interfaz a partir de los promedios celulares.} }}
+    \label{fig:imagen1}
+\end{figure}
+
+\vspace{10pt}
+
+
+\noindent La primitiva que buscamos de la ecuación (2.3) tiene que tener como límite de integración inferior al punto de media malla $x=x_{i-1.5}$ que es un punto extremo del dominio de $u$, $ Dom(u)  \: = \: \left[ \: x_{i-1.5} \: , \: x_{i+1.5} \: \right] $, entonces:
+
+\begin{align}
+U(x) = \int_{x_{i-1.5}}^{x} u(\varepsilon) d\varepsilon  \quad \: , \: \quad  \forall x\in Dom(u)
+\end{align}
+
+\vspace{10pt}
+\noindent En la sección Apendice hemos hallado el polinomio de reconstrucción paso a paso y hemos obtenido:
+
+\begin{align}
+u^{(2)}_{i+\frac12} \: \approx \: p(x_{i+0.5})\: = \: P'(x_{i+0.5}) \nonumber  
+\end{align}
+
+
+\begin{equation}
+u^{(2)}_{i+\frac12}=
+-\frac16\,\overline{u}_{i-1}
++\frac56\,\overline{u}_{i}
++\frac{1}{3}\,\overline{u}_{i+1}
+\end{equation}
+
+
+\newpage
+
+\subsection{Ejemplo 3: \\Reconstrucción de $u$ en el stencil  $S_3 = \{I_{i}, I_{i+1}, I_{i+2}\}$}
+\vspace{20pt}
+
+\noindent Consideremos los promedios celulares \(\overline{u}_{i}\), \(\overline{u}_{i+1}\) y \(\overline{u}_{i+2}\), correspondientes a las celdas \(I_{i}\), \(I_{i+1}\) e \(I_{i+2}\), respectivamente. Nuestro objetivo es reconstruir el valor puntual de \(u\) en \(x_{i+1/2}\).
+
+\noindent Los bordes de las celdas que conforman este stencil son:
+\[
+x_{i-0.5}, \quad x_{i+0.5}, \quad x_{i+1.5}, \quad x_{i+2.5}.
+\]
+
+\vspace{10pt}
+
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{imagenes/imagen_12.png}}
+    \vspace{-5pt}
+    \caption{\textit{ \textit{Esquema de reconstrucción del valor puntual $u(x_{i+0.5})$ en la interfaz a partir de los promedios celulares.} }}
+    \label{fig:imagen1}
+\end{figure}
+
+\vspace{10pt}
+
+
+\noindent La primitiva que buscamos de la ecuación (2.3) tiene que tener como límite de integración inferior al punto de media malla $x=x_{i-0.5}$ que es un punto extremo del dominio de $u$, $ Dom(u)  \: = \: \left[ \: x_{i-0.5} \: , \: x_{i+2.5} \: \right] $, entonces:
+
+\begin{align}
+U(x) = \int_{x_{i-0.5}}^{x} u(\varepsilon) d\varepsilon  \quad \: , \: \quad  \forall x\in Dom(u)
+\end{align}
+
+\vspace{10pt}
+\noindent En la sección Apendice hemos hallado el polinomio de reconstrucción paso a paso y hemos obtenido:
+
+\begin{align}
+u^{(1)}_{i+\frac12} \: \approx \: p(x_{i+0.5})\: = \: P'(x_{i+0.5}) \nonumber  
+\end{align}
+
+
+\begin{equation}
+u^{(3)}_{i+\frac12}=
+\frac13\,\overline{u}_{i}
+-\frac56\,\overline{u}_{i+1}
+-\frac{1}{6}\,\overline{u}_{i+2}
+\end{equation}
+
+
+
+\section{Definición de las Normas de Error}
+
+\subsection{Error puntual local}
+
+\noindent El error de la reconstrucción WENO en la interfaz $x_{i+1/2}$ se define como:
+
+\[
+E_{i+1/2} = u_{i+1/2}^{\text{WENO}} - u(x_{i+1/2}),
+\]
+
+\noindent donde $u(x_{i+1/2})$ es el valor exacto de la solución en la interfaz.
+
+\subsection{Norma L1 (Error Absoluto Promedio)}
+
+\noindent La norma L1 del error se define como:
+
+\[
+\|E\|_1 = h \sum_{i=1}^{N} \left| u_{i+1/2}^{\text{WENO}} - u(x_{i+1/2}) \right|.
+\]
+
+
+
+\subsection{Norma L2 (Error Cuadrático Medio)}
+
+\noindent La norma L2 del error se define como:
+
+\[
+\|E\|_2 = \left( h \sum_{i=1}^{N} \left| u_{i+1/2}^{\text{WENO}} - u(x_{i+1/2}) \right|^2 \right)^{1/2}.
+\]
+
+
+
+
+\subsection{Norma $L\infty$ (Error Máximo)}
+
+\noindent La norma $L\infty$ del error se define como:
+
+\[
+\|E\|_\infty = \max_{1 \leq i \leq N} \left| u_{i+1/2}^{\text{WENO}} - u(x_{i+1/2}) \right|.
+\]
+
+
+
+\subsection{Orden de Convergencia}
+
+%\subsection{Error de reconstrucción}
+\vspace{10 pt}
+
+\noindent El \textbf{orden de convergencia} $r$ de un método numérico describe cómo disminuye el error cuando el tamaño de la malla $h$ tiende a cero. Formalmente, se dice que el error satisface:
+
+\[
+\|E(h)\| = C \cdot h^r + \mathcal{O}(h^{r+1}),
+\]
+
+\noindent donde:
+\begin{itemize}
+    \item $E(h)$ es el error para un tamaño de malla $h$,
+    \item $C > 0$ es una constante independiente de $h$,
+    \item $r > 0$ es el \textbf{orden de convergencia}.
+\end{itemize}
+
+\noindent Equivalentemente, se utiliza la notación de Landau:
+
+\[
+\|E(h)\| = \mathcal{O}(h^p),
+\]
+
+\noindent que significa que existe una constante $C > 0$ tal que, para $h$ suficientemente pequeño:
+
+\[
+\|E(h)\| \leq C \cdot h^p.
+\]
+
+\subsection{Interpretación del orden de convergencia}
+
+\begin{table}[h]
+\centering
+\caption{Relación entre el orden de convergencia y la reducción del error}
+\label{tab:ordenes}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Orden $p$} & \textbf{Reducción al duplicar $N$} & \textbf{Significado} \\
+\midrule
+$p = 1$ & 2 veces & 1er orden \\
+$p = 2$ & 4 veces & 2do orden \\
+$p = 3$ & 8 veces & 3er orden \\
+$p = 4$ & 16 veces & 4to orden \\
+$p = 5$ & 32 veces & 5to orden (WENO5) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+\noindent Por ejemplo, si un método es de quinto orden, entonces el error satisface
+
+\begin{equation}
+E(h)=C\,h^{5},
+\end{equation}
+
+\noindent donde \(C\) es una constante independiente del tamaño de malla \(h\).
+
+\noindent Al refinar la malla al doble, es decir, al pasar de \(N\) a \(2N\), el tamaño de malla se reduce a la mitad,
+
+\[
+h_{\text{nuevo}}=\frac{h}{2}.
+\]
+
+\noindent Por tanto,
+
+\begin{equation}
+E\!\left(\frac{h}{2}\right)
+=
+C\left(\frac{h}{2}\right)^5
+=
+\frac{1}{32}\,C h^5
+=
+\frac{1}{32}\,E(h).
+\end{equation}
+
+\noindent En consecuencia, al duplicar el número de celdas \(N\), el error debería disminuir aproximadamente \(32\) veces.
+
+
+
+\subsection{Cálculo empírico del orden de convergencia}
+
+\noindent Cuando se refina la malla duplicando el número de celdas ($N \to 2N$), el tamaño de malla se reduce a la mitad ($h \to h/2$). El orden de convergencia empírico se calcula como:
+
+\[
+p = \frac{\log\left( \|E(h_1)\| / \|E(h_2)\| \right)}{\log\left( h_1 / h_2 \right)},
+\]
+
+
+
+
+\subsection{El caso WENO5: Orden de convergencia esperado}
+
+Para el esquema WENO5 (Weighted Essentially Non-Oscillatory de quinto orden), el orden de convergencia teórico es:
+
+\[
+\|E(h)\| = \mathcal{O}(h^5).
+\]
+
+\noindent Es decir:
+
+\[
+\lim_{h \to 0} \frac{\|E(h)\|}{h^5} = C, \qquad 0 < C < \infty.
+\]
+
+
+
+\subsection{Equivalencia de notación}
+
+\begin{table}[h]
+\centering
+\caption{Equivalencia entre la notación matemática y las variables del código}
+\label{tab:equivalencia}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\textbf{Notación matemática} & \textbf{Variable en MATLAB} & \textbf{Etiqueta en gráfica} \\
+\midrule
+$\|E\|_1$ & \texttt{Error\_L1} & Error L1 \\
+$\|E\|_2$ & \texttt{Error\_L2} & Error L2 \\
+$\|E\|_\infty$ & \texttt{Error\_Linf} & Error $L\infty $\\
+$p$ & \texttt{orden} & Orden de convergencia \\
+$E_{\text{ref}} = C \cdot h^5$ & \texttt{orden5} & Orden 5 (referencia) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\section{Error de reconstrucción}
+\vspace{10 pt}
+\noindent Sea \(u^{(k)}_{i+\frac12}\) el valor reconstruido en el punto \(x_{i+\frac12}\) mediante el polinomio $p_{k}(x_{i+0.5})$ asociado al stencil \(S_k\). Entonces, el error de reconstrucción satisface
+
+\begin{equation}
+u^{(k)}_{i+\frac12}
+-
+u\!\left(x_{i+\frac12}\right)
+=
+O(\Delta x^r),
+\end{equation}
+\noindent donde \(r\) es el orden de precisión de la reconstrucción.
+\noindent La notación \(O(\Delta x^r)\) indica que existe una constante \(C\), independiente de \(\Delta x\), tal que
+\[
+\left|
+u^{(k)}_{i+\frac12}
+-
+u\!\left(x_{i+\frac12}\right)
+\right|
+\le
+C\,\Delta x^r,
+\]
+\noindent para \(\Delta x\) suficientemente pequeño.
+\noindent Por esta razón se dice que la reconstrucción posee \textbf{precisión de orden \(r\)}.
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section{Método ENO (Essentially Non-Oscillatory)}
+\vspace{20pt}
+
+
+
+
+
+\subsection*{Idea principal}
+
+\noindent El método ENO (\emph{Essentially Non-Oscillatory}, o
+\emph{Esencialmente No Oscilatorio}), surgió para resolver el  problema de usar un stencil fijo, ya que si el stencil contiene una discontinuidad o una región con gradiente pronunciado, pueden aparecer oscilaciones no físicas en la aproximación numérica.
+
+\noindent Para este tipo de soluciones, una aproximación con stencil fijo no es adecuada cerca de discontinuidades. En particular, si el stencil incluye una discontinuidad, pueden generarse oscilaciones asociadas al fenómeno de Gibbs.
+
+\noindent Por ello, el método ENO no utiliza siempre el mismo stencil, sino que selecciona adaptativamente el stencil más suave.
+
+\vspace{15pt}
+
+\subsection{Paso 1: Reconstrucciones candidatas}
+
+\noindent Para aproximar el valor buscado en $x_{i+1/2}$, se construyen tres polinomios candidatos utilizando tres stencils posibles:
+
+\[S_1 = \{ I_{i-2}, I_{i-1}, I_i \}\]
+
+\[S_2 = \{ I_{i-1}, I_i, I_{i+1} \}\]
+
+\[S_3 = \{ I_i, I_{i+1}, I_{i+2} \}\]
+
+\noindent Cada stencil genera un polinomio cuadrático distinto:
+
+\[p_1(x), \qquad p_2(x), \qquad p_3(x)\]
+
+\noindent y por tanto tres aproximaciones posibles en el punto objetivo:
+
+\[u^{(1)}_{i+1/2} = p_1(x_{i+1/2})\]
+
+\[u^{(2)}_{i+1/2} = p_2(x_{i+1/2})\]
+
+\[u^{(3)}_{i+1/2} = p_3(x_{i+1/2})\]
+
+\noindent Estas aproximaciones tienen las formas explícitas:
+
+\[u^{(1)}_{i+1/2} =\frac{1}{3}\overline{u}_{i-2}-\frac{7}{6}\overline{u}_{i-1}+\frac{11}{6}\overline{u}_{i}\]
+
+\[u^{(2)}_{i+1/2} =-\frac{1}{6}\overline{u}_{i-1}+\frac{5}{6}\overline{u}_{i}+\frac{1}{3}\overline{u}_{i+1}\]
+
+\[u^{(3)}_{i+1/2} =\frac{1}{3}\overline{u}_{i}+\frac{5}{6}\overline{u}_{i+1}-\frac{1}{6}\overline{u}_{i+2}\]
+
+\vspace{15pt}
+
+\subsection{Paso 2: Selección adaptativa del stencil}
+
+\noindent La idea central del método ENO consiste en escoger el stencil localmente más suave.
+
+\noindent Para ello, se comparan diferencias divididas de la función primitiva $U(x)$:
+
+\[\left| U[x_{i-3/2},x_{i-1/2},x_{i+1/2}] \right|\qquad \text{y} \qquad\left| U[x_{i-1/2},x_{i+1/2},x_{i+3/2}] \right|\]
+
+\noindent Se selecciona el menor valor absoluto, pues este indica mayor suavidad local.
+%Por tanto:
+%\[ |DD_{\text{izq}}| < |DD_{\text{der}}|\Longrightarrow\text{elegir stencil izquierdo}\]
+%En caso contrario, se elige el stencil derecho.
+
+\noindent Este procedimiento puede repetirse sucesivamente para construir aproximaciones de orden superior.
+
+\vspace{15pt}
+
+\subsection{Paso 3: Aproximación final ENO}
+
+\noindent Luego de comparar la suavidad de los stencils candidatos, se selecciona únicamente uno de ellos.
+\noindent La aproximación final queda definida como:
+
+\[
+u^{ENO}_{i+1/2} = u^{(k)}_{i+1/2}
+\]
+
+donde:
+
+\[
+k \in \{1,2,3\}
+\]
+
+\noindent depende del stencil seleccionado mediante el criterio de suavidad.
+\noindent Así, el método ENO utiliza exclusivamente la reconstrucción asociada al stencil más suave.
+
+\vspace{15pt}
+
+\noindent La principal ventaja del método ENO es que evita utilizar stencils que atraviesen discontinuidades, reduciendo significativamente la aparición de oscilaciones no físicas.
+
+\noindent Sin embargo, como ENO selecciona únicamente un stencil, la reconstrucción final puede cambiar bruscamente al pasar de una celda a otra.
+\noindent Esta limitación motiva la construcción del método WENO, el cual combina varios stencils mediante pesos adaptativos.
+
+
+\vspace{15pt}
+
+\subsection{Criterio de selección del stencil}
+
+\noindent Para determinar qué stencil es localmente más suave, el método ENO compara las magnitudes de las diferencias divididas de segundo orden.
+\noindent En particular, se evalúa:
+\[\left|U[x_{i-3/2},x_{i-1/2},x_{i+1/2}]\right|\qquad \text{y} \qquad\left|U[x_{i-1/2},x_{i+1/2},x_{i+3/2}]\right|\]
+
+\noindent Usando la definición recursiva de diferencia dividida de segundo orden:
+\[U[x_i,x_j,x_k]=\frac{U[x_j,x_k]-U[x_i,x_j]}{x_k-x_i}\]
+\noindent se obtiene:
+
+\[\left|U[x_{i-3/2},x_{i-1/2},x_{i+1/2}]\right|=\left|\frac{U[x_{i-1/2},x_{i+1/2}]-U[x_{i-3/2},x_{i-1/2}]}{x_{i+1/2}-x_{i-3/2}}\right|\]
+\noindent y:
+\[\left|U[x_{i-1/2},x_{i+1/2},x_{i+3/2}]\right|=\left|\frac{U[x_{i+1/2},x_{i+3/2}]-U[x_{i-1/2},x_{i+1/2}]}{x_{i+3/2}-x_{i-1/2}}\right|\]
+\noindent Además, usando la definición de diferencia dividida de primer orden:
+
+\[U[x_i,x_j]=\frac{U(x_j)-U(x_i)}{x_j-x_i}\]
+\noindent resulta:
+
+\[\left|U[x_{i-3/2},x_{i-1/2},x_{i+1/2}]\right|=\left|\frac{\left(\frac{U(x_{i+1/2})-U(x_{i-1/2})}{x_{i+1/2}-x_{i-1/2}
+}\right)-\left(\frac{U(x_{i-1/2})-U(x_{i-3/2})}{x_{i-1/2}-x_{i-3/2}}\right)}{x_{i+1/2}-x_{i-3/2}}\right|\]
+\noindent De manera análoga:
+
+\[\left|U[x_{i-1/2},x_{i+1/2},x_{i+3/2}]\right|=\left|\frac{\left(\frac{U(x_{i+3/2})-U(x_{i+1/2})}{x_{i+3/2}-x_{i+1/2}}
+\right)-\left(\frac{U(x_{i+1/2})-U(x_{i-1/2})}{x_{i+1/2}-x_{i-1/2}}\right)}{x_{i+3/2}-x_{i-1/2}}\right|\]
+\noindent Finalmente, el criterio de selección queda dado por:
+
+\[\left|U[x_{i-3/2},x_{i-1/2},x_{i+1/2}]\right|<\left|U[x_{i-1/2},x_{i+1/2},x_{i+3/2}]\right|\]
+\noindent Si esta desigualdad se cumple, se selecciona el stencil izquierdo:
+
+\[S^{(3)}=\{x_{i-3/2},x_{i-1/2},x_{i+1/2}\}\]
+\noindent En caso contrario, se selecciona el stencil derecho:
+
+\[S^{(3)}=\{x_{i-1/2},x_{i+1/2},x_{i+3/2}\}\]
+
+
+
+
+\newpage
+\subsection{Ejemplo 4:\\ Reconstrucción de $u$ en el stencil 
+$S = \{I_{i-2}, I_{i-1}, I_i, I_{i+1}, I_{i+2}\}$}
+
+\noindent Consideremos ahora los promedios celulares \(\overline{u}_{i-2}\), \(\overline{u}_{i-1}\), \(\overline{u}_{i}\), \(\overline{u}_{i+1}\) y \(\overline{u}_{i+2}\), correspondientes a las celdas \(I_{i-2}, I_{i-1}, I_i, I_{i+1}\) e \(I_{i+2}\), respectivamente. Este stencil de cinco celdas nos permitirá construir una reconstrucción de quinto orden (polinomio de grado 4) para aproximar \(u(x_{i+1/2})\).
+
+%\vspace{-0.5cm}
+\noindent Los bordes de las celdas que conforman este stencil son:
+\[
+x_{i-2.5}, \quad x_{i-1.5}, \quad x_{i-0.5}, \quad x_{i+0.5}, \quad x_{i+1.5}, \quad x_{i+2.5}.
+\]
+
+
+
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{imagenes/imagen_12.png}}
+    \vspace{-5pt}
+    \caption{\textit{Esquema de reconstrucción del valor puntual $u(x_{i+0.5})$ en la interfaz a partir de los promedios celulares.} $u(x_{i+0.5})$}
+    \label{fig:imagen1}
+\end{figure}
+
+
+
+\noindent La primitiva que buscamos tiene como límite de integración inferior al punto de media malla $x=x_{i-2.5}$ que es un punto extremo del dominio de $u$, $\text{Dom}(u) \: = \: \left[ \: x_{i-2.5} \: , \: x_{i+2.5} \: \right] $, entonces:
+
+\begin{equation}
+U(x) = \int_{x_{i-2.5}}^{x} u(\varepsilon) \, d\varepsilon \quad , \quad \forall x \in \text{Dom}(u) \tag{2.75}
+\end{equation}
+
+
+
+
+\begin{comment}
+\noindent Este stencil de cinco celdas es el que resulta de combinar los tres stencils de tercer orden (\(S_1, S_2, S_3\)) mediante los pesos lineales \(\gamma_j\). La reconstrucción que se obtiene es la base para el esquema WENO5.
+\end{comment}
+
+
+\vspace{10pt}
+\noindent En la sección Apendice hemos hallado el polinomio de reconstrucción paso a paso y hemos obtenido:
+
+\begin{align}
+u^{(4)}_{i+\frac12} \: \approx \: p(x_{i+0.5})\: = \: P'(x_{i+0.5}) \nonumber  
+\end{align}
+
+
+\begin{equation}
+u^{(4)}_{i+\frac12}=
+\frac{1}{30}\,\overline{u}_{i-2}
+-\frac{13}{60}\,\overline{u}_{i-1}
++\frac{47}{60}\,\overline{u}_{i}
++\frac{9}{20}\,\overline{u}_{i+1}
+-\frac{1}{20}\,\overline{u}_{i+2}
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+\newpage
+\section{Método WENO (Weighted Essentially Non-Oscillatory)}
+\vspace{20pt}
+
+\subsubsection*{Idea principal}
+
+
+\noindent El método WENO (\emph{Weighted Essentially Non-Oscillatory}, o
+\emph{Esencialmente No Oscilatorio Ponderado}) fue desarrollado como una
+extensión del método ENO. La palabra ``Weighted'' hace referencia a que la
+reconstrucción final se obtiene mediante una combinación convexa de varias
+reconstrucciones candidatas, utilizando pesos que dependen de la suavidad
+local de la solución.\\
+ 
+\noindent Recordemos que el método ENO selecciona un único stencil entre varios
+stencils candidatos, escogiendo aquel que presenta la información más
+suave. Aunque esta estrategia resulta efectiva para evitar oscilaciones,
+tiene la desventaja de descartar parte de la información disponible en los
+demás stencils.
+
+\noindent El método WENO supera esta limitación utilizando simultáneamente todos los
+stencils candidatos. En lugar de elegir únicamente uno de ellos, construye
+una combinación convexa de todas las reconstrucciones disponibles,
+asignando a cada una un peso dependiente de la suavidad local de la
+solución.
+
+\vspace{15pt}
+
+\subsection{Paso 1: Construcción de los stencils candidatos}
+
+\noindent Se seleccionan varios stencils superpuestos alrededor de la celda objetivo.
+Para el esquema WENO de quinto orden se utilizan los tres stencils
+
+\[
+S_1=\{I_{i-2},I_{i-1},I_i\},
+\]
+
+\[
+S_2=\{I_{i-1},I_i,I_{i+1}\},
+\]
+
+\[
+S_3=\{I_i,I_{i+1},I_{i+2}\}.
+\]
+
+\noindent Cada stencil contiene tres celdas consecutivas y permite construir una
+reconstrucción local de tercer orden.
+
+\vspace{15pt}
+
+\subsection{Paso 2: Construcción de las reconstrucciones candidatas}
+
+\noindent Sobre cada stencil se construye un polinomio de reconstrucción que
+reproduce los promedios celulares disponibles.
+
+\noindent Al evaluar dichos polinomios en la interfaz \(x_{i+1/2}\), se obtienen las
+aproximaciones candidatas
+
+\[
+u^{(1)}_{i+1/2},
+\qquad
+u^{(2)}_{i+1/2},
+\qquad
+u^{(3)}_{i+1/2}.
+\]
+
+\noindent Cada una de estas aproximaciones posee precisión de tercer orden cuando la
+solución es suave en el stencil correspondiente.
+
+\vspace{15pt}
+
+\subsection{Paso 3: Construcción de la reconstrucción óptima}
+
+\noindent Si los tres stencils candidatos se consideran simultáneamente, se obtiene
+un stencil mayor
+
+\[
+S=
+\{I_{i-2},I_{i-1},I_i,I_{i+1},I_{i+2}\}.
+\]
+
+\noindent Sobre este stencil es posible construir una reconstrucción de quinto orden.
+Además, dicha reconstrucción puede expresarse como una combinación lineal
+de las tres reconstrucciones candidatas:
+
+\begin{equation}\label{eq:comb_lineal}
+u_{i+1/2}
+=
+\gamma_1 u^{(1)}_{i+1/2}
++
+\gamma_2 u^{(2)}_{i+1/2}
++
+\gamma_3 u^{(3)}_{i+1/2},
+\end{equation}
+
+\noindent donde los coeficientes
+
+\[
+\gamma_1,
+\qquad
+\gamma_2,
+\qquad
+\gamma_3
+\]
+
+\noindent se denominan \textbf{pesos lineales} u óptimos.
+
+\vspace{15pt}
+
+\subsection{Paso 4: Medición de la suavidad e Indicadores de Suavidad}
+
+\noindent Para determinar qué tan suave es la solución en cada stencil, se introducen
+los llamados \textbf{indicadores de suavidad}
+
+\[
+\beta_1,
+\qquad
+\beta_2,
+\qquad
+\beta_3.
+\]
+
+\noindent Estos indicadores miden las variaciones de la reconstrucción dentro de cada
+stencil. Siguiendo el marco matemático general propuesto por Jiang y Shu, el indicador de suavidad $\beta_j$ se define formalmente como la suma escalada de las normas $L^2$ de todas las derivadas del polinomio de reconstrucción $p_j(x)$ en la celda objetivo $I_i$:
+
+\begin{equation}
+\beta_j = \sum_{l=1}^{k} \Delta x^{2l-1} \int_{x_{i-1/2}}^{x_{i+1/2}} \left( \frac{d^l}{dx^l} p_j(x) \right)^2 dx,
+\end{equation}
+
+\noindent donde $k$ representa el grado del polinomio (en este caso, para una reconstrucción de tercer orden en cada stencil, se tiene $k=2$). El factor de escala $\Delta x^{2l-1}$ asegura que las expresiones finales resultantes sean independientes del tamaño de la malla $\Delta x$. 
+
+\noindent Al desarrollar explícitamente esta definición analítica para los tres polinomios de segundo grado correspondientes a cada stencil, se obtienen las siguientes funciones cuadráticas en términos de los promedios celulares $\overline{u}$:
+
+\begin{equation}
+\beta_1 = \frac{13}{12}(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)^2 + \frac{1}{4}(\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i)^2,
+\end{equation}
+
+\begin{equation}
+\beta_2 = \frac{13}{12}(\overline{u}_{i-1} - 2\overline{u}_i + \overline{u}_{i+1})^2 + \frac{1}{4}(\overline{u}_{i-1} - \overline{u}_{i+1})^2,
+\end{equation}
+
+\begin{equation}
+\beta_3 = \frac{13}{12}(\overline{u}_i - 2\overline{u}_{i+1} + \overline{u}_{i+2})^2 + \frac{1}{4}(3\overline{u}_i - 4\overline{u}_{i+1} + \overline{u}_{i+2})^2.
+\end{equation}
+
+\noindent Un valor pequeño de \(\beta_j\) indica que la solución es suave en
+el stencil correspondiente, mientras que un valor grande sugiere la
+presencia de una discontinuidad o de un gradiente pronunciado.
+
+\vspace{15pt}
+
+\subsection{Paso 5: Construcción de los pesos no lineales}
+
+\noindent A partir de los indicadores de suavidad calculados previamente, se definen primero los parámetros auxiliares $\alpha_j$ incorporando los pesos lineales $\gamma_j$ mediante la relación:
+
+\begin{equation}
+\alpha_j = \frac{\gamma_j}{(\epsilon + \beta_j)^2}, \qquad j=1,2,3,
+\end{equation}
+
+\noindent donde $\epsilon$ representa un número positivo infinitesimalmente pequeño introducido con el fin de evitar la división por cero en regiones de flujo constante donde la solución es perfectamente homogénea (típicamente fijado en $\epsilon = 10^{-6}$ en las simulaciones numéricas). 
+
+\noindent Posteriormente, mediante un proceso de normalización se construyen los llamados \textbf{pesos no lineales} $\omega_j$ a través de la fórmula:
+
+\begin{equation}
+\omega_j = \frac{\alpha_j}{\alpha_1 + \alpha_2 + \alpha_3},
+\end{equation}
+
+\noindent los cuales, por construcción, satisfacen de manera estricta las condiciones de cerradura convexa:
+
+\[
+\omega_j \ge 0,
+\qquad
+\sum_{j=1}^{3}\omega_j = 1.
+\]
+
+\noindent Estos pesos asignan adaptativamente mayor magnitud a los stencils donde la solución es más suave y reducen drásticamente la contribución de aquellos que contienen una discontinuidad.
+
+\vspace{15pt}
+
+\subsection{Paso 6: Aproximación final WENO}
+
+\noindent Finalmente, la reconstrucción WENO se obtiene reemplazando los pesos
+lineales por los pesos no lineales dentro de la formulación de interpolación:
+
+\begin{equation}\label{eq:weno_final}
+u^{WENO}_{i+1/2}
+=
+\omega_1 u^{(1)}_{i+1/2}
++
+\omega_2 u^{(2)}_{i+1/2}
++
+\omega_3 u^{(3)}_{i+1/2}.
+\end{equation}
+
+\noindent De esta manera, en regiones suaves la aproximación alcanza precisión formal de
+quinto orden, mientras que cerca de discontinuidades mantiene un
+comportamiento esencialmente no oscilatorio al anular de manera efectiva el peso de los stencils discontinuos.
+
+
+\newpage
+
+\vspace{25pt}
+\section{Obtención de los pesos lineales óptimos en malla uniforme}
+
+\noindent Para deducir explícitamente los valores numéricos de los pesos lineales óptimos $\gamma_j$, consideramos el caso  de una reconstrucción para el esquema WENO de quinto orden (WENO-5) sobre una malla espacial uniforme ($\Delta x_i = \Delta x$) 
+
+\noindent Los valores reconstruidos de tercer orden evaluados en la interfaz derecha \(x_{i+1/2}\) para cada uno de los tres stencils candidatos se expresan en función de los promedios celulares mediante las siguientes relaciones algebraicas fijas:
+
+\[
+u^{(1)}_{i+1/2}
+=
+\frac13\overline{u}_{i-2}
+-\frac76\overline{u}_{i-1}
++\frac{11}{6}\overline{u}_i
+\]
+
+\[
+u^{(2)}_{i+1/2}
+=
+-\frac16\overline{u}_{i-1}
++\frac56\overline{u}_i
++\frac13\overline{u}_{i+1}
+\]
+
+\[
+u^{(3)}_{i+1/2}
+=
+\frac13\overline{u}_i
++\frac56\overline{u}_{i+1}
+-\frac16\overline{u}_{i+2}
+\]
+
+\vspace{20pt}
+
+\noindent De este modo, la combinación lineal expresada en la ecuación \eqref{eq:comb_lineal} puede reescribirse de forma expandida sustituyendo los polinomios anteriores:
+
+\begin{equation}\label{eq:interp_desarrollada}
+\begin{aligned}
+u_{i+1/2}
+=
+{}&
+\gamma_1
+\left(
+\frac{1}{3}\overline{u}_{i-2}
+-
+\frac{7}{6}\overline{u}_{i-1}
++
+\frac{11}{6}\overline{u}_i
+\right)
++
+\\
+&
+\gamma_2
+\left(
+-\frac{1}{6}\overline{u}_{i-1}
++
+\frac{5}{6}\overline{u}_i
++
+\frac{1}{3}\overline{u}_{i+1}
+\right)
++
+\\
+&
+\gamma_3
+\left(
+\frac{1}{3}\overline{u}_i
++
+\frac{5}{6}\overline{u}_{i+1}
+-
+\frac{1}{6}\overline{u}_{i+2}
+\right)
+\end{aligned}
+\end{equation}
+
+\vspace{20pt}
+
+\noindent Por otro lado, se conoce teóricamente que la única aproximación polinomial de quinto orden basada en el stencil global acoplado de cinco celdas $S = \{I_{i-2}, \dots, I_{i+2}\}$ responde a la ecuación:
+
+\begin{equation}\label{eq:quinto_orden_teorico}
+u_{i+1/2}
+=
+\frac{1}{30}\overline{u}_{i-2}
+-
+\frac{13}{60}\overline{u}_{i-1}
++
+\frac{47}{60}\overline{u}_{i}
++
+\frac{9}{20}\overline{u}_{i+1}
+-
+\frac{1}{20}\overline{u}_{i+2}
+\end{equation}
+
+\newpage
+
+
+\noindent Para que ambas formulaciones resulten equivalentes en regiones de suavidad extrema, procedemos a realizar una igualación o comparación de los coeficientes asociados a cada promedio celular $\overline{u}_j$ entre las expresiones \eqref{eq:interp_desarrollada} y \eqref{eq:quinto_orden_teorico}, resultando:
+
+
+\[
+\gamma_1=\frac1{10},
+\]
+
+\[
+\gamma_2=\frac35,
+\]
+
+\[
+\gamma_3=\frac3{10}.
+\]
+
+
+
+\noindent Adicionalmente:
+
+\[
+\gamma_1+\gamma_2+\gamma_3
+=
+\frac1{10}
++
+\frac35
++
+\frac3{10}
+=
+1,
+\]
+
+\noindent y que se cumple de forma general para cada stencil:
+
+\[
+\gamma_j>0,
+\qquad j=1,2,3.
+\]
+
+\noindent En consecuencia, bajo las condiciones dadas se verifican las restricciones de normalización convexa:
+
+\[
+\gamma_j\ge 0,
+\qquad
+\sum_{j=1}^{3}\gamma_j=1.
+\]
+
+\noindent Esta propiedad algebraica de consistencia resulta fundamental en el desarrollo teórico de la formulación WENO, puesto que valida la viabilidad de sustituir dinámicamente los pesos lineales constantes $\gamma_j$ por sus contrapartes funcionales no lineales $\omega_j$ dependientes del estado local de la solución, preservando simultáneamente la estabilidad numérica ante discontinuidades y garantizando la precisión de alto orden en regiones suaves.
+
+
+
+\newpage
+
+
+\section{Cálculo del indicador de suavidad \(\beta_1\) cuando \\$I_i \neq \displaystyle\left[ \: -\frac12 \: , \: \frac12 \: \right]$}
+\vspace{10pt}
+
+
+\noindent Si tomamos los puntos $\widetilde{x}_{0}= 0\: \: , \:  \: \widetilde{x}_{1}= 1\: \: , \:  \: \widetilde{x}_{2}= 2\: \: , \:  \: \widetilde{x}_{3}= 3\: \: , \:  \:  $ entonces los intervalos serán: $I_{i-2}= \left[ \: 0 \: , \: 1 \: \right] \: \: , \:  \:  I_{i-1}= \left[ \: 1 \: , \: 2 \: \right] \: \: , \:  \:  I_{i}= \left[ \: 2 \: , \: 3 \: \right]  $
+
+
+\vspace{30pt}
+
+
+\noindent En la sección Apendice hemos hallado el indicador de suavidad paso a paso y hemos obtenido:
+
+
+\begin{equation}
+\beta_1 = \frac{13}{12}(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)^2
++ \frac{1}{4}(\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i)^2
+\end{equation}
+
+\vspace{30pt}
+
+\section{Cálculo del indicador de suavidad \(\beta_1\) cuando \\$I_i = \displaystyle\left[ \: -\frac12 \: , \: \frac12 \: \right]$}
+\vspace{10pt}
+
+
+\noindent Si tomamos los puntos \quad $
+\widetilde{{x}_0} = - \displaystyle \frac{5}{2}\: \: , \:  \: \widetilde{{x}_1} = -\frac{3}{2}\: \: , \:  \:\widetilde{{x}_2} = -\frac{1}{2}\: \: , \:  \:\widetilde{{x}_3} = \frac{1}{2}$ \\[10pt]
+entonces los intervalos serán: $I_{i-2}=\displaystyle \left[ \: -\frac{5}{2} \: , \: -\frac{3}{2} \: \right] \: \: ,  \: \: I_{i-1}=
+  \:  \: \left[  -\frac{3}{2}  \: ,  \: -\frac{1}{2} \: \right] \: \: , \: \: I_{i}=
+   \:  \: \left[ - \frac{1}{2}  \: , \: \frac{1}{2} \: \right]   $
+
+\vspace{30pt}
+
+\noindent En la sección Apendice hemos hallado el indicador de suavidad paso a paso y hemos obtenido:
+
+\begin{equation}
+\beta_1 = \frac{13}{12}(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)^2
++ \frac{1}{4}(\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i)^2.
+\end{equation}
+
+
+
+
+
+
+
+%DIFERENCIAS DIVIDIDAS 
+
+\newpage
+\begin{comment}
+\section{Diferencias divididas y su aplicación en ENO/WENO}
+
+\subsection{Motivación: problema de redondeo en la interpolación de Lagrange}
+
+\noindent En las secciones anteriores, hemos utilizado la interpolación de Lagrange para construir el polinomio \(P(x)\) que aproxima la primitiva \(U(x)\). Este enfoque es conceptualmente sencillo, pero presenta un problema práctico: cuando los nodos de interpolación están muy próximos entre sí (es decir, cuando \(\Delta x\) es pequeño), el cálculo de los polinomios base \(L_k(x)\) implica restar cantidades muy similares, lo que provoca una \textbf{cancelación de términos} y una pérdida significativa de cifras significativas.
+
+\noindent Al construir los polinomios base de Lagrange, aparecen expresiones como
+\[
+\frac{(x - x_j)}{(x_k - x_j)}.
+\]
+
+\noindent Cuando los nodos están muy próximos, los denominadores son restas de números casi iguales. Por ejemplo, si \(\Delta x = 10^{-8}\), entonces
+\[
+x_{i+0.5} - x_{i-0.5} = 10^{-8},
+\]
+\noindent y si estos números se almacenan en punto flotante, su resta puede tener un error relativo del orden de \(10^{-8}\) en sí, que al ser usado en productos y divisiones puede amplificarse. En particular, en el cálculo de las derivadas de los polinomios base, aparecen denominadores con potencias de \(\Delta x\) (hasta \((\Delta x)^3\)), lo que amplifica el error de redondeo de manera significativa.
+
+\subsection{Las diferencias divididas}
+
+\noindent Para evitar este problema, se utilizan las \textbf{diferencias divididas}. Dada una función \(f(x)\) y un conjunto de nodos \(x_0, x_1, \dots, x_n\), la diferencia dividida de orden \(n\) se define recursivamente como:
+
+\[
+f[x_k] = f(x_k),
+\]
+\[
+f[x_k, x_{k+1}] = \frac{f(x_{k+1}) - f(x_k)}{x_{k+1} - x_k},
+\]
+\[
+f[x_k, x_{k+1}, \dots, x_{k+n}] = \frac{f[x_{k+1}, \dots, x_{k+n}] - f[x_k, \dots, x_{k+n-1}]}{x_{k+n} - x_k}.
+\]
+
+\noindent Una propiedad fundamental es que la diferencia dividida de orden \(n\) está directamente relacionada con la derivada \(n\)-ésima de \(f\):
+\[
+f[x_0, x_1, \dots, x_n] = \frac{f^{(n)}(\xi)}{n!},
+\]
+\noindent para algún \(\xi\) en el intervalo que contiene los nodos. Por lo tanto, las diferencias divididas son una \textbf{medida natural de la suavidad local} de la función.
+
+\noindent Además, el coeficiente principal del polinomio interpolador de Newton es precisamente la diferencia dividida de orden \(n\). Esto establece una conexión directa entre las diferencias divididas y la construcción de polinomios interpoladores.
+
+
+
+
+\subsection{Ventaja numérica de las diferencias divididas}
+
+\noindent La principal ventaja de las diferencias divididas frente a la interpolación de Lagrange es su \textbf{estabilidad numérica}. En lugar de calcular los polinomios base \(L_k(x)\) y luego derivarlos, las diferencias divididas se construyen mediante \textbf{restas sucesivas de valores ya evaluados}, lo que reduce la pérdida de cifras significativas. Además, su cálculo es \textbf{independiente de la elección de los nodos} (no requiere resolver sistemas lineales).
+
+\subsection{Diferencias divididas de la primitiva \(U(x)\)}
+
+\noindent Recordemos que la primitiva \(U(x)\) está relacionada con los promedios celulares mediante
+\[
+U(x_{i+1/2}) = \sum_{k=0}^i \Delta x \, \bar{u}_k.
+\]
+
+\noindent Las diferencias divididas de \(U(x)\) en los puntos de media malla pueden expresarse \textbf{exclusivamente en términos de los promedios} \(\bar{u}_k\), sin necesidad de conocer \(U(x)\) explícitamente. Por ejemplo, para el stencil \(S_1 = \{I_{i-2}, I_{i-1}, I_i\}\), los nodos son \(x_{i-2.5}, x_{i-1.5}, x_{i-0.5}, x_{i+0.5}\). Las diferencias divididas relevantes son:
+
+\begin{enumerate}
+    \item \textbf{Orden 1} (pendiente en el borde izquierdo):
+    \[
+    U[x_{i-2.5}, x_{i-1.5}] = \frac{U(x_{i-1.5}) - U(x_{i-2.5})}{x_{i-1.5} - x_{i-2.5}} = \frac{\Delta x \, \bar{u}_{i-2}}{\Delta x} = \bar{u}_{i-2}.
+    \]
+
+    \item \textbf{Orden 1} (pendiente en el centro):
+    \[
+    U[x_{i-1.5}, x_{i-0.5}] = \frac{U(x_{i-0.5}) - U(x_{i-1.5})}{\Delta x} = \bar{u}_{i-1}.
+    \]
+
+    \item \textbf{Orden 1} (pendiente en el borde derecho):
+    \[
+    U[x_{i-0.5}, x_{i+0.5}] = \frac{U(x_{i+0.5}) - U(x_{i-0.5})}{\Delta x} = \bar{u}_i.
+    \]
+
+    \item \textbf{Orden 2} (curvatura en el stencil izquierdo):
+    \[
+    U[x_{i-2.5}, x_{i-1.5}, x_{i-0.5}] = \frac{U[x_{i-1.5}, x_{i-0.5}] - U[x_{i-2.5}, x_{i-1.5}]}{x_{i-0.5} - x_{i-2.5}} = \frac{\bar{u}_{i-1} - \bar{u}_{i-2}}{2\Delta x}.
+    \]
+
+    \item \textbf{Orden 2} (curvatura en el stencil derecho):
+    \[
+    U[x_{i-1.5}, x_{i-0.5}, x_{i+0.5}] = \frac{U[x_{i-0.5}, x_{i+0.5}] - U[x_{i-1.5}, x_{i-0.5}]}{x_{i+0.5} - x_{i-1.5}} = \frac{\bar{u}_i - \bar{u}_{i-1}}{2\Delta x}.
+    \]
+\end{enumerate}
+
+\subsection{Aplicación en ENO: selección del stencil mediante diferencias divididas}
+
+
+\noindent En el método ENO de tercer orden, la selección del stencil se basa en comparar la magnitud de las diferencias divididas de segundo orden de \(U(x)\):
+
+\[
+|U[x_{i-2.5}, x_{i-1.5}, x_{i-0.5}]| \quad \text{y} \quad |U[x_{i-1.5}, x_{i-0.5}, x_{i+0.5}]|.
+\]
+
+\noindent Si
+\[
+|U[x_{i-2.5}, x_{i-1.5}, x_{i-0.5}]| < |U[x_{i-1.5}, x_{i-0.5}, x_{i+0.5}]|,
+\]
+\noindent entonces la función es más suave hacia la izquierda, y se selecciona el stencil \(S_1 = \{I_{i-2}, I_{i-1}, I_i\}\). En caso contrario, se selecciona el stencil \(S_2 = \{I_{i-1}, I_i, I_{i+1}\}\) o \(S_3\), dependiendo de la siguiente comparación.
+
+\noindent Este criterio evita el cálculo explícito de los polinomios de Lagrange y sus derivadas, lo que reduce significativamente el error de redondeo. Además, estas comparaciones se realizan únicamente con operaciones aritméticas sobre los promedios, sin necesidad de evaluar la primitiva.
+
+
+\subsection{Experimento numérico: comparación entre Lagrange y Newton}
+\noindent Para evaluar cuantitativamente la estabilidad numérica de ambas formulaciones, se realizó un experimento con la función \(u(x) = e^x\), cuya primitiva es \(U(x) = e^x\). Se eligió el punto de evaluación \(x_{i+0.5} = 0.5 \Delta x\) (es decir, \(x_i = 0\)), de modo que el valor exacto de la reconstrucción es \(u(0.5 \Delta x) = e^{0.5 \Delta x}\). Los promedios celulares exactos se calcularon analíticamente.
+
+\subsubsection{Resultados para distintos \(\Delta x\)}
+
+\noindent Se ejecutó el experimento para \(\Delta x = 10^{-2}, 10^{-4}, \dots, 10^{-16}\). La Tabla~\ref{tab:resultados_reales} muestra los valores obtenidos, el error absoluto, el error relativo y el número de cifras significativas correctas para cada método.
+
+\begin{table}[h]
+\centering
+\caption{Resultados reales del experimento numérico para \(u(x)=e^x\) con \(x_{i+0.5}=0.5\Delta x\).}
+\label{tab:resultados_reales}
+\begin{tabular}{c|c|c|c|c|c|c}
+\toprule
+\(\Delta x\) & Método & Valor obtenido & \(E_{\text{abs}}\) & \(E_{\text{rel}}\) & Cifras correctas \\
+\midrule
+\(10^{-2}\) & Lagrange & 1.005012272600477 & \(5.01\times10^{-3}\) & \(5.01\times10^{-3}\) & 2.3 \\
+            & Newton   & 1.005012272600478 & \(5.01\times10^{-3}\) & \(5.01\times10^{-3}\) & 2.3 \\
+\(10^{-4}\) & Lagrange & 1.000050001249770 & \(5.00\times10^{-5}\) & \(5.00\times10^{-5}\) & 4.3 \\
+            & Newton   & 1.000050001249771 & \(5.00\times10^{-5}\) & \(5.00\times10^{-5}\) & 4.3 \\
+\(10^{-6}\) & Lagrange & 1.000000500000128 & \(5.00\times10^{-7}\) & \(5.00\times10^{-7}\) & 6.3 \\
+            & Newton   & 1.000000500000126 & \(5.00\times10^{-7}\) & \(5.00\times10^{-7}\) & 6.3 \\
+\(10^{-8}\) & Lagrange & 1.000000005000004 & \(5.00\times10^{-9}\) & \(5.00\times10^{-9}\) & 8.3 \\
+            & Newton   & 1.000000005000000 & \(5.00\times10^{-9}\) & \(5.00\times10^{-9}\) & 8.3 \\
+\(10^{-10}\)& Lagrange & 1.000000000050000 & \(5.00\times10^{-11}\) & \(5.00\times10^{-11}\) & 10.3 \\
+            & Newton   & 1.000000000050000 & \(5.00\times10^{-11}\) & \(5.00\times10^{-11}\) & 10.3 \\
+\(10^{-12}\)& Lagrange & 1.000000000000501 & \(5.01\times10^{-13}\) & \(5.01\times10^{-13}\) & 12.3 \\
+            & Newton   & 1.000000000000500 & \(5.00\times10^{-13}\) & \(5.00\times10^{-13}\) & 12.3 \\
+\(10^{-14}\)& Lagrange & 1.000000000000003 & \(3.11\times10^{-15}\) & \(3.11\times10^{-15}\) & 14.5 \\
+            & Newton   & 1.000000000000004 & \(4.00\times10^{-15}\) & \(4.00\times10^{-15}\) & 14.4 \\
+\(10^{-16}\)& Lagrange & 0.999999999999999 & \(8.88\times10^{-16}\) & \(8.88\times10^{-16}\) & 15.1 \\
+            & Newton   & 1.000000000000000 & \(2.22\times10^{-16}\) & \(2.22\times10^{-16}\) & 15.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{comment}
+
+\newpage
+
+
+\section{Aplicación Numérica: Reconstrucción ENO/WENO en un Problema de Advección Lineal}
+
+\noindent En este capítulo se aplica la metodología de reconstrucción ENO y WENO desarrollada en el capítulo anterior a un problema modelo de advección lineal con una condición inicial discontinua. El objetivo es ilustrar, paso a paso, cómo se construyen las reconstrucciones, cómo se selecciona el stencil en ENO, cómo se ponderan en WENO y cómo se obtienen las aproximaciones de alto orden para el flujo numérico. Este ejemplo es fundamental para comprender el comportamiento de los esquemas en presencia de discontinuidades y validar la teoría presentada.
+
+\subsection{Planteamiento del problema de Advección Lineal \label{eq:adveccion}}
+
+\noindent Consideramos la ecuación de advección lineal unidimensional con velocidad constante \(c = 1\):
+
+\begin{equation}
+u_t + u_x = 0, \qquad x \in [0, 2\pi], \quad t > 0,
+\end{equation}
+
+\noindent con condiciones de contorno periódicas y condición inicial dada por un \emph{choque artificial}:
+
+\begin{equation}
+u_0(x) = 
+\begin{cases}
+1, & \text{si } |x - \pi| < \frac{1}{k}, \\
+0, & \text{en otro caso},
+\end{cases}
+\end{equation}
+
+\noindent donde \(k\) es un parámetro que controla la pendiente de la transición. En este ejemplo tomamos \(k=10\). La solución exacta es la traslación de la condición inicial a velocidad \(1\):
+
+\begin{equation}
+u(x,t) = u_0(x - t).
+\end{equation}
+
+\noindent Este problema es especialmente relevante porque, aunque la ecuación es lineal, la solución presenta una discontinuidad que viaja en el tiempo, lo que permite evaluar la capacidad de los esquemas ENO y WENO para capturar choques sin oscilaciones espurias.
+
+\subsection{Discretización espacial y método de volúmenes finitos}
+
+\noindent Dividimos el dominio \([0,2\pi]\) en \(N\) celdas uniformes de tamaño \(\Delta x = 2\pi/N\). Definimos los centros de celda \(x_i = (i - 1/2)\Delta x\), \(i=1,\dots,N\), y las interfaces \(x_{i+1/2} = i\Delta x\). Los promedios celulares iniciales se calculan como:
+
+\begin{equation}
+\bar{u}_i(0) = \frac{1}{\Delta x} \int_{x_{i-1/2}}^{x_{i+1/2}} u_0(x) \, dx, \qquad i=1,\dots,N.
+\end{equation}
+
+\noindent En el método de volúmenes finitos, la evolución temporal de los promedios celulares se obtiene de la forma semidiscreta:
+
+\begin{equation}
+\frac{d\bar{u}_i}{dt} = -\frac{1}{\Delta x} \left( f_{i+1/2} - f_{i-1/2} \right),
+\end{equation}
+
+\noindent  donde \(f_{i+1/2}\) es el flujo numérico en la interfaz \(x_{i+1/2}\). Para la ecuación de advección lineal con \(c=1\), el flujo físico es \(f(u)=u\). Para garantizar estabilidad y capturar la dirección de propagación, utilizamos un flujo numérico de tipo upwind o Lax-Friedrichs. En este ejemplo empleamos el flujo de Lax-Friedrichs local:
+
+\begin{equation}
+f_{i+1/2} = \frac{1}{2} \left( u_{i+1/2}^- + u_{i+1/2}^+ - \alpha \left( u_{i+1/2}^+ - u_{i+1/2}^- \right) \right),
+\end{equation}
+
+\noindent  donde \(\alpha = \max |f'(u)| = 1\), y \(u_{i+1/2}^-\) y \(u_{i+1/2}^+\) son las reconstrucciones de la solución en la interfaz desde la izquierda y la derecha, respectivamente.
+
+\noindent  El siguiente paso es construir las reconstrucciones \(u_{i+1/2}^-\) y \(u_{i+1/2}^+\) a partir de los promedios celulares. Para ello utilizamos los esquemas ENO y WENO de tercer orden (grado \(k=2\)) que hemos desarrollado en el capítulo anterior.
+
+\subsection{Reconstrucción ENO de tercer orden}
+
+\noindent  Recordemos que, para un stencil dado, la reconstrucción se obtiene derivando el polinomio interpolador de la primitiva. Para el caso de tercer orden, disponemos de tres stencils posibles que contienen la celda objetivo \(I_i\):
+
+\begin{align}
+S_1 &= \{I_{i-2}, I_{i-1}, I_i\}, \\
+S_2 &= \{I_{i-1}, I_i, I_{i+1}\}, \\
+S_3 &= \{I_i, I_{i+1}, I_{i+2}\}.
+\end{align}
+
+\noindent Las reconstrucciones en la interfaz derecha \(x_{i+1/2}\) para cada stencil son (véanse las ecuaciones (3.28), (3.45) y (3.64) del capítulo anterior):
+
+\begin{align}
+u_{i+1/2}^{(1)} &= \frac{1}{3}\bar{u}_{i-2} - \frac{7}{6}\bar{u}_{i-1} + \frac{11}{6}\bar{u}_i, \\
+u_{i+1/2}^{(2)} &= -\frac{1}{6}\bar{u}_{i-1} + \frac{5}{6}\bar{u}_i + \frac{1}{3}\bar{u}_{i+1}, \\
+u_{i+1/2}^{(3)} &= \frac{1}{3}\bar{u}_i + \frac{5}{6}\bar{u}_{i+1} - \frac{1}{6}\bar{u}_{i+2}.
+\end{align}
+
+\noindent  El método ENO selecciona uno de estos stencils basándose en la suavidad local de la primitiva \(U(x)\), medida a través de las diferencias divididas de segundo orden. En malla uniforme, el criterio se reduce a comparar las segundas diferencias:
+
+\begin{equation}
+|\bar{u}_{i-1} - 2\bar{u}_{i-2} + \bar{u}_{i-3}| \quad \text{y} \quad |\bar{u}_{i} - 2\bar{u}_{i-1} + \bar{u}_{i-2}|.
+\end{equation}
+
+\noindent  Por simplicidad, en la implementación mostrada más adelante utilizamos directamente el algoritmo descrito en el artículo de referencia, que compara diferencias de los promedios de celda.
+
+\subsection{Algoritmo ENO para la reconstrucción en la interfaz}
+
+\noindent  Para cada interfaz \(x_{i+1/2}\), el algoritmo ENO de tercer orden procede de la siguiente manera:
+
+\begin{enumerate}
+\item Partimos del stencil de una sola celda \(S = \{I_i\}\), que proporciona una reconstrucción constante (orden 1).
+\item Evaluamos la suavidad de los dos posibles stencils de dos celdas: \(S_L = \{I_{i-1}, I_i\}\) y \(S_R = \{I_i, I_{i+1}\}\). Para ello, comparamos las magnitudes de las primeras diferencias divididas (o diferencias finitas) \(\Delta u_{i-1/2} = \bar{u}_i - \bar{u}_{i-1}\) y \(\Delta u_{i+1/2} = \bar{u}_{i+1} - \bar{u}_i\). Seleccionamos la dirección que produce la menor variación.
+\item Una vez elegido el stencil de dos celdas, extendemos a tres celdas comparando las segundas diferencias divididas en las dos posibles extensiones.
+\item Finalmente, utilizamos la reconstrucción de tercer orden correspondiente al stencil seleccionado.
+\end{enumerate}
+
+\noindent  Este procedimiento asegura que el stencil elegido evite, en la medida de lo posible, contener discontinuidades.
+
+\subsection{Reconstrucción WENO de quinto orden}
+
+\noindent  El método WENO mejora la selección discreta de ENO mediante una combinación convexa de las tres reconstrucciones de tercer orden. La reconstrucción WENO se escribe como:
+
+\begin{equation}
+u_{i+1/2}^{WENO} = \omega_1 u_{i+1/2}^{(1)} + \omega_2 u_{i+1/2}^{(2)} + \omega_3 u_{i+1/2}^{(3)},
+\end{equation}
+
+\noindent  donde los pesos no lineales \(\omega_j\) se construyen a partir de los pesos lineales \(\gamma_j\) y los indicadores de suavidad \(\beta_j\).
+
+\noindent  Para WENO de quinto orden (que usa tres stencils de tercer orden), los pesos lineales en malla uniforme son (véase la sección 3.11):
+
+\begin{equation}
+\gamma_1 = \frac{1}{10}, \qquad \gamma_2 = \frac{3}{5}, \qquad \gamma_3 = \frac{3}{10}.
+\end{equation}
+
+\noindent Los indicadores de suavidad \(\beta_j\) se calculan mediante las fórmulas (3.84)--(3.86):
+
+\begin{align}
+\beta_1 &= \frac{13}{12} (\bar{u}_{i-2} - 2\bar{u}_{i-1} + \bar{u}_i)^2 + \frac{1}{4} (\bar{u}_{i-2} - 4\bar{u}_{i-1} + 3\bar{u}_i)^2, \\
+\beta_2 &= \frac{13}{12} (\bar{u}_{i-1} - 2\bar{u}_i + \bar{u}_{i+1})^2 + \frac{1}{4} (\bar{u}_{i-1} - \bar{u}_{i+1})^2, \\
+\beta_3 &= \frac{13}{12} (\bar{u}_i - 2\bar{u}_{i+1} + \bar{u}_{i+2})^2 + \frac{1}{4} (3\bar{u}_i - 4\bar{u}_{i+1} + \bar{u}_{i+2})^2.
+\end{align}
+
+\noindent A continuación, definimos los pesos no lineales mediante la normalización de los parámetros auxiliares:
+
+\begin{equation}
+\alpha_j = \frac{\gamma_j}{(\epsilon + \beta_j)^2}, \qquad \omega_j = \frac{\alpha_j}{\alpha_1 + \alpha_2 + \alpha_3},
+\end{equation}
+
+\noindent donde \(\epsilon = 10^{-6}\) es un parámetro pequeño para evitar la división por cero.
+
+\noindent En regiones suaves, los pesos \(\omega_j\) se aproximan a los pesos lineales \(\gamma_j\), y la reconstrucción alcanza el quinto orden. Cerca de discontinuidades, el indicador de suavidad de un stencil que contiene la discontinuidad es grande, por lo que su peso se reduce drásticamente, evitando oscilaciones.
+
+
+
+\newpage
+
+\section{Implementación numérica y resultados}
+
+\noindent A continuación, se presenta el código MATLAB que implementa la solución del problema de advección lineal con el método de volúmenes finitos y reconstrucción WENO (y ENO como opción). Este código sigue la estructura del artículo de referencia y utiliza las fórmulas deducidas en los capítulos anteriores.
+
+
+
+
+\subsection{Integración temporal}
+
+Una vez obtenida la discretización espacial mediante el esquema WENO5, el problema continuo (\ref{eq:adveccion}) se transforma en un sistema de ecuaciones diferenciales ordinarias de la forma
+
+\begin{equation}
+\frac{d\bar{u}_i(t)}{dt}
+=
+L(\bar{u}(t)),
+\label{eq:sistemaODE}
+\end{equation}
+
+donde \(L(\bar{u})\) representa el operador espacial obtenido mediante el método de volúmenes finitos y la reconstrucción WENO5.
+
+La aproximación numérica de (\ref{eq:sistemaODE}) requiere un método de integración temporal que preserve la estabilidad y la precisión alcanzadas por la discretización espacial. En este trabajo se consideran dos métodos explícitos de Runge--Kutta ampliamente utilizados en la resolución de leyes de conservación hiperbólicas: el método TVD--Runge--Kutta de tercer orden y el método clásico de Runge--Kutta de cuarto orden.
+
+\subsection{Método TVD--Runge--Kutta de tercer orden}
+
+El método TVD--Runge--Kutta de tercer orden, propuesto por Shu y Osher, constituye uno de los integradores temporales más utilizados en combinación con esquemas WENO debido a sus propiedades de estabilidad y a la preservación de la variación total bajo determinadas restricciones sobre el paso temporal.
+
+Sea
+
+\[
+u^n
+\]
+
+la aproximación numérica en el instante
+
+\[
+t^n=n\Delta t.
+\]
+
+El esquema TVD--RK3 está dado por
+
+\begin{align}
+u^{(1)}
+&=
+u^n+\Delta t\,L(u^n),
+\\
+u^{(2)}
+&=
+\frac34u^n
++\frac14
+\left(
+u^{(1)}
++\Delta t\,L(u^{(1)})
+\right),
+\\
+u^{n+1}
+&=
+\frac13u^n
++\frac23
+\left(
+u^{(2)}
++\Delta t\,L(u^{(2)})
+\right).
+\end{align}
+
+Cada etapa utiliza el operador espacial \(L(\cdot)\), calculado mediante la reconstrucción WENO5 y el flujo numérico de Lax--Friedrichs.
+
+Este método posee precisión de tercer orden en el tiempo y presenta buenas propiedades de estabilidad para problemas hiperbólicos con soluciones que contienen gradientes pronunciados o discontinuidades.
+
+\subsection{Método clásico de Runge--Kutta de cuarto orden}
+
+Como alternativa se emplea el método clásico de Runge--Kutta de cuarto orden (RK4), ampliamente reconocido por su elevada precisión temporal en problemas con soluciones suaves.
+
+El método se expresa mediante las etapas
+
+\begin{align}
+k_1
+&=
+L(u^n),
+\\
+k_2
+&=
+L\left(
+u^n+\frac{\Delta t}{2}k_1
+\right),
+\\
+k_3
+&=
+L\left(
+u^n+\frac{\Delta t}{2}k_2
+\right),
+\\
+k_4
+&=
+L\left(
+u^n+\Delta tk_3
+\right),
+\end{align}
+
+y la actualización
+
+\begin{equation}
+u^{n+1}
+=
+u^n
++
+\frac{\Delta t}{6}
+\left(
+k_1
++
+2k_2
++
+2k_3
++
+k_4
+\right).
+\end{equation}
+
+El método RK4 posee precisión de cuarto orden en el tiempo; sin embargo, a diferencia del esquema TVD--RK3, no fue diseñado para preservar la propiedad TVD, por lo que en problemas con discontinuidades puede producir oscilaciones cuando se emplea sin mecanismos adicionales de estabilización.
+
+No obstante, al combinarse con un esquema espacial no oscilatorio como WENO5, constituye una alternativa adecuada para estudiar la influencia del integrador temporal sobre la precisión de la solución numérica.
+
+\subsection{Condición de estabilidad}
+
+En ambos métodos de integración temporal el paso de tiempo se determina mediante la condición CFL (Courant--Friedrichs--Lewy), dada por
+
+\begin{equation}
+\Delta t
+=
+\mathrm{CFL}
+\,
+\frac{\Delta x}{|a|},
+\end{equation}
+
+donde \(a\) representa la velocidad de propagación de la ecuación de advección lineal.
+
+En las simulaciones numéricas desarrolladas en este trabajo se emplea
+
+\[
+\mathrm{CFL}=0.8,
+\]
+
+valor que garantiza la estabilidad del esquema para los experimentos considerados.
+
+\subsection{Algoritmo numérico}
+
+El procedimiento computacional implementado en MATLAB puede resumirse mediante los siguientes pasos:
+
+\begin{enumerate}
+\item Construcción de la malla uniforme del dominio espacial.
+
+\item Cálculo de los promedios celulares de la condición inicial mediante cuadratura de Gauss--Legendre.
+
+\item Reconstrucción de los valores en las interfaces utilizando el esquema WENO5.
+
+\item Cálculo del flujo numérico mediante el método de Lax--Friedrichs.
+
+\item Evaluación del operador espacial \(L(u)\).
+
+\item Integración temporal mediante el método TVD--RK3 o RK4.
+
+\item Repetición del proceso hasta alcanzar el tiempo final de simulación.
+
+\item Comparación de la solución numérica con la solución exacta mediante la norma infinito.
+\end{enumerate}
+
+La implementación completa de ambos algoritmos se desarrolló en MATLAB y se presenta en el Apéndice correspondiente.
+
+
+
+
+
+
+
+
+
+
+\begin{comment}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{imagen_12.png}
+\caption{Solución de la ecuación de advección lineal con condición inicial de choque artificial, utilizando WENO-5. Línea continua: solución numérica; línea discontinua: solución exacta.}
+\label{fig:weno_advection}
+\end{figure}
+\end{comment}
+
+
+
+
+\section{Simulación numérica de la ecuación de advección lineal $ \alpha = 1 $}
+
+\noindent Con el propósito de evaluar el comportamiento del esquema WENO5 acoplado a diferentes métodos de integración temporal, se realizaron diversas simulaciones numéricas sobre la ecuación de advección lineal. En esta sección se presentan los resultados obtenidos mediante distintos experimentos computacionales implementados en MATLAB. La evaluación se realiza mediante la comparación gráfica de las soluciones aproximadas con la solución exacta y el análisis de los errores numéricos correspondientes.
+
+
+
+
+
+
+\section{Simulación numérica de la ecuación de Burges}
+
+
+
+\subsection{Planteamiento del problema de Burgers}
+
+Consideramos la ecuación de Burgers (Euler escalar) unidimensional:
+
+\[
+u_t + \left( \frac{u^2}{2} \right)_x = 0, \qquad x \in [0, 2\pi], \quad t > 0, \tag{3.63}
+\]
+
+con condiciones de contorno periódicas:
+
+\[
+u(0,t) = u(2\pi,t), \qquad t \geq 0, \tag{3.64}
+\]
+
+y condición inicial suave:
+
+\[
+u_0(x) = 0.5 + \sin(x), \qquad x \in [0, 2\pi]. \tag{3.65}
+\]
+
+Esta condición inicial es particularmente útil porque, aunque es suave, la ecuación de Burgers desarrolla un choque en tiempo finito aproximadamente en $t \approx 1$. En la Sección 2.3.5 se demostró que para la ecuación de Burgers, la condición de entropía de Lax exige que un choque satisfaga $u_L > u_R$, donde $u_L$ y $u_R$ son los estados a la izquierda y derecha del choque, respectivamente.
+
+
+La solución exacta de la ecuación de Burgers no está disponible en forma cerrada para todo tiempo. Sin embargo, mediante el método de las características, la solución puede expresarse de forma implícita. Para la condición inicial (3.65), la solución exacta está dada por:
+
+\[
+u(x,t) = u_0(\xi) = 0.5 + \sin(\xi), \tag{3.66}
+\]
+
+donde $\xi$ es la solución de la ecuación implícita:
+
+\[
+x = \xi + t \, u_0(\xi) = \xi + t \, (0.5 + \sin(\xi)). \tag{3.67}
+\]
+
+Esta ecuación se resuelve numéricamente mediante el método de Newton para cada punto $x$ en el dominio.
+
+\subsection{Discretización espacial}
+
+dividimos el dominio $[0, 2\pi]$ en $N$ celdas uniformes de tamaño $\Delta x = 2\pi/N$. Definimos los centros de celda $x_i = (i - 1/2)\Delta x$, $i = 1, \dots, N$, y las interfaces $x_{i+1/2} = i\Delta x$. Los promedios celulares iniciales se calculan mediante cuadratura de Gauss-Legendre:
+
+\[
+\bar{u}_i(0) = \frac{1}{\Delta x} \int_{x_{i-1/2}}^{x_{i+1/2}} u_0(x) \, dx \approx 0.5 \sum_{j=1}^{3} w_j u_0(x_g), \quad i = 1, \dots, N, \tag{3.68}
+\]
+
+donde $x_g$ son los puntos de Gauss y $w_j$ sus pesos asociados.
+
+El flujo físico para la ecuación de Burgers es:
+
+\[
+f(u) = \frac{u^2}{2}, \tag{3.69}
+\]
+
+la velocidad de propagación local es:
+
+\[
+f'(u) = u, \tag{3.70}
+\]
+
+que depende del estado de la solución.
+
+\subsection{Reconstrucción ENO de tercer orden para Burgers}
+
+La reconstrucción ENO para la ecuación de Burgers en el caso de tercer orden, disponemos de tres stencils posibles que contienen la celda objetivo $I_i$:
+
+
+\begin{align}
+S_1 &= \{I_{i-2}, I_{i-1}, I_i\}, \tag{3.71} \\
+S_2 &= \{I_{i-1}, I_i, I_{i+1}\}, \tag{3.72} \\
+S_3 &= \{I_i, I_{i+1}, I_{i+2}\}. \tag{3.73}
+\end{align}
+
+
+
+
+\begin{align}
+u_{i+1/2}^{(1)} &= \frac{1}{3} \bar{u}_{i-2} - \frac{7}{6} \bar{u}_{i-1} + \frac{11}{6} \bar{u}_i, \tag{3.74} \\
+u_{i+1/2}^{(2)} &= -\frac{1}{6} \bar{u}_{i-1} + \frac{5}{6} \bar{u}_i + \frac{1}{3} \bar{u}_{i+1}, \tag{3.75} \\
+u_{i+1/2}^{(3)} &= \frac{1}{3} \bar{u}_i + \frac{5}{6} \bar{u}_{i+1} - \frac{1}{6} \bar{u}_{i+2}. \tag{3.76}
+\end{align}
+
+El método ENO selecciona uno de estos stencils basándose en la suavidad local de la primitiva $U(x)$, medida a través de las diferencias divididas de segundo orden. En malla uniforme, el criterio se reduce a comparar las segundas diferencias finitas:
+
+\[
+|\bar{u}_{i-1} - 2\bar{u}_{i-2} + \bar{u}_{i-3}| \quad \text{y} \quad |\bar{u}_i - 2\bar{u}_{i-1} + \bar{u}_{i-2}|. \tag{3.77}
+\]
+
+\subsection{Reconstrucción WENO de quinto orden para Burgers}
+
+La reconstrucción WENO se escribe como:
+
+\[
+u_{i+1/2}^{\text{WENO}} = \omega_1 u_{i+1/2}^{(1)} + \omega_2 u_{i+1/2}^{(2)} + \omega_3 u_{i+1/2}^{(3)}, \tag{3.78}
+\]
+
+donde los pesos no lineales $\omega_j$ se construyen a partir de los pesos lineales $\gamma_j$ y los indicadores de suavidad $\beta_j$.
+
+Para WENO de quinto orden, los pesos lineales en malla uniforme son:
+
+\[
+\gamma_1 = \frac{1}{10}, \quad \gamma_2 = \frac{3}{5}, \quad \gamma_3 = \frac{3}{10}. \tag{3.79}
+\]
+
+Los indicadores de suavidad $\beta_j$ son 
+
+
+\begin{align}
+\beta_1 &= \frac{13}{12} (\bar{u}_{i-2} - 2\bar{u}_{i-1} + \bar{u}_i)^2 + \frac{1}{4} (\bar{u}_{i-2} - 4\bar{u}_{i-1} + 3\bar{u}_i)^2, \tag{3.80} \\
+\beta_2 &= \frac{13}{12} (\bar{u}_{i-1} - 2\bar{u}_i + \bar{u}_{i+1})^2 + \frac{1}{4} (\bar{u}_{i-1} - \bar{u}_{i+1})^2, \tag{3.81} \\
+\beta_3 &= \frac{13}{12} (\bar{u}_i - 2\bar{u}_{i+1} + \bar{u}_{i+2})^2 + \frac{1}{4} (3\bar{u}_i - 4\bar{u}_{i+1} + \bar{u}_{i+2})^2. \tag{3.82}
+\end{align}
+
+
+Los pesos no lineales se definen como:
+
+\[
+\alpha_j = \frac{\gamma_j}{(\epsilon + \beta_j)^2}, \quad \omega_j = \frac{\alpha_j}{\alpha_1 + \alpha_2 + \alpha_3}, \quad \epsilon = 10^{-6}. \tag{3.83}
+\]
+
+\subsection{Flujo numérico para Burgers}
+
+el flujo numérico para Burgers es cuadrático ($f(u) = u^2/2$). Por lo tanto, el flujo de Lax-Friedrichs para Burgers se escribe como:
+
+\[
+f_{i+1/2} = \frac{1}{2} \left( f(u_{i+1/2}^-) + f(u_{i+1/2}^+) - \alpha \left( u_{i+1/2}^+ - u_{i+1/2}^- \right) \right), \tag{3.84}
+\]
+
+donde:
+
+\[
+\alpha = \max_{u} |f'(u)| = \max_{u} |u|. \tag{3.85}
+\]
+
+
+El operador espacial se define como:
+
+\[
+L(\bar{u}) = -\frac{1}{\Delta x} \left( f_{i+1/2} - f_{i-1/2} \right). \tag{3.86}
+\]
+
+\subsection{Integración temporal}
+
+Al igual que en la advección lineal, se utiliza el método TVD-RK3 para la integración temporal:
+
+
+\begin{align}
+u^{(1)} &= u^n + \Delta t L(u^n), \tag{3.87} \\
+u^{(2)} &= \frac{3}{4} u^n + \frac{1}{4} \left( u^{(1)} + \Delta t L(u^{(1)}) \right), \tag{3.88} \\
+u^{n+1} &= \frac{1}{3} u^n + \frac{2}{3} \left( u^{(2)} + \Delta t L(u^{(2)}) \right). \tag{3.89}
+\end{align}
+
+
+La condición CFL para Burgers debe adaptarse a la velocidad variable:
+
+\[
+\Delta t = \text{CFL} \cdot \frac{\Delta x}{\max |u^n|}. \tag{3.90}
+\]
+
+\subsection{Solución exacta mediante el método de las características}
+
+La solución exacta de la ecuación de Burgers con condición inicial $u_0(x) = 0.5 + \sin(x)$ se obtiene mediante el método de las características. La solución está dada por:
+
+\[
+u(x,t) = u_0(\xi) = 0.5 + \sin(\xi), \tag{3.91}
+\]
+
+donde $\xi$ es la solución de la ecuación implícita:
+
+\[
+x = \xi + t \, u_0(\xi) = \xi + t \, (0.5 + \sin(\xi)). \tag{3.92}
+\]
+
+Esta ecuación se resuelve numéricamente para cada punto $x$ mediante el método de Newton, cuyo algoritmo se describe a continuación.
+
+\textbf{Algoritmo de Newton para la solución exacta:}
+
+Para cada punto $x_i$, se define la función:
+
+\[
+F(\xi) = \xi + t(0.5 + \sin(\xi)) - x_i. \tag{3.93}
+\]
+
+Su derivada es:
+
+\[
+F'(\xi) = 1 + t\cos(\xi). \tag{3.94}
+\]
+
+El método de Newton itera:
+
+\[
+\xi^{(m+1)} = \xi^{(m)} - \frac{F(\xi^{(m)})}{F'(\xi^{(m)})}, \tag{3.95}
+\]
+
+hasta que $|\xi^{(m+1)} - \xi^{(m)}| < 10^{-12}$. Una vez encontrado $\xi$, se calcula $u(x_i,t) = 0.5 + \sin(\xi)$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\
+
+

@@ -1,0 +1,33 @@
+\question
+
+Dada la función de \emph{log-verosimilitud}
+$\forall \theta>0$:
+$g\left(\theta\right)\coloneqq 10\ln\left(\theta\right)-5\theta$,
+obtenida al estimar un parámetro por máxima verosimilitud:
+
+\begin{parts}
+	\part[3]
+
+	Halle el punto crítico $\hat{\theta}$ tal que
+	$g^{\prime}\big(\hat{\theta}\big)=0$.
+
+	\part[2]
+
+	Mediante el criterio de la segunda derivada, compruebe si
+	$\hat{\theta}$ es un máximo local.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part Derivando respecto a $\theta$:
+		\begin{equation*}
+			g^{\prime}\left(\theta\right) = \frac{10}{\theta} - 5 = 0 \iff 5\theta = 10 \implies \hat{\theta} = 2.
+		\end{equation*}
+
+		\part Calculando la segunda derivada:
+		\begin{equation*}
+			g^{\prime\prime}\left(\theta\right) = -\frac{10}{\theta^{2}} \implies g^{\prime\prime}\big(\hat{\theta}\big) = g^{\prime\prime}\left(2\right) = -\frac{10}{4} = -\frac{5}{2} < 0.
+		\end{equation*}
+		Por tanto, según el criterio de la segunda derivada, $\hat{\theta} = 2$ es un máximo local (y global para $\theta > 0$).
+	\end{parts}
+\end{solution}

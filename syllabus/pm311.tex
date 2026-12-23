@@ -1,0 +1,37 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'out', 'pdf', 'run.xml']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'out', 'run.xml']
+% arara: --> }
+\input{preamble}
+\addbibresource{referencespm311.bib}
+\begin{document}
+\input{headerpm311}
+
+\input{generalinformationpm311}
+\input{summarypm311}
+\input{competenciespm311}
+\input{learningunitspm311}
+\input{methodologypm311}
+\input{evaluationsystempm311}
+\input{referencespm311}
+\end{document}

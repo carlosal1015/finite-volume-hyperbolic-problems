@@ -1,0 +1,72 @@
+\documentclass[
+    aspectratio=1610,
+    c,
+    spanish,
+    12pt,
+    handout,
+    professionalfonts,
+    xcolor={svgnames,table},
+    usepdftitle=false,
+    hyperref={
+        pdfencoding=auto,
+        linktocpage=true,
+        colorlinks=true,
+        linkcolor=granate,
+        urlcolor=white,
+        pdfpagelabels,
+        pdftex,
+        pdfauthor={Universidad Nacional de Ingeniería},
+        pdftitle={Plantilla Beamer UNI},
+        pdfsubject={Tema Beamer de la UNI},
+        pdfkeywords={unimaths, beamer, UNI, LaTeX},
+        pdfproducer={pdfTeX}
+    },
+    notes
+]{beamer}
+\usepackage[spanish]{babel}
+\usetheme{unimaths}
+\usepackage{csquotes}
+\usepackage[
+    citestyle=numeric,
+    backend=biber,
+    defernumbers=true,
+    maxcitenames=4
+]{biblatex}
+\addbibresource{example-references.bib}
+\usepackage[overridenote=true]{pdfpc}
+\usepackage{booktabs}
+
+\ifdefined\pdfvariable
+  \pdfvariable compresslevel = 9
+  \pdfvariable objcompresslevel = 3
+\else
+  \pdfcompresslevel=9
+  \pdfobjcompresslevel=3
+\fi
+
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{theorems}[ams style]
+\addtobeamertemplate{theorem begin}{\normalfont}{}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamertemplate{items}[ball]
+\setbeamersize{text margin left=10pt,text margin right=10pt}
+\setbeamercolor{structure}{fg=granate}
+
+\makeatletter
+\newenvironment<>{proofs}[1][\proofname]{%
+    \par
+    \def\insertproofname{#1\@addpunct{.}}%
+    \usebeamertemplate{proof begin}#2}
+{\usebeamertemplate{proof end}}
+\makeatother
+
+\let\oldforall\forall
+\renewcommand{\forall}{\oldforall \, }
+\let\oldexist\exists
+\renewcommand{\exists}{\oldexist \: }
+\newcommand\existu{\oldexist! \: }
+
+\newcommand{\MVAt}{{\usefont{U}{mvs}{m}{n}\symbol{`@}}}
+
+\newenvironment<>{solution}{\begin{block}#1{Solución}\itshape}{\end{block}}

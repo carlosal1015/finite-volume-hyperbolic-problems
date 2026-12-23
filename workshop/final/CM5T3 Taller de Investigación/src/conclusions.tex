@@ -1,0 +1,71 @@
+\chapter*{Conclusiones}
+\addcontentsline{toc}{chapter}{Conclusiones}
+
+A lo largo de este trabajo de investigación, se ha investigado la
+aplicación de métodos numéricos de volúmenes finitos a la simulación
+de leyes de conservación hiperbólicas, tomando como caso de estudio
+fundamental la propagación de ondas acústicas lineales.
+Utilizando el paquete de software \texttt{CLAWPACK}, se ha validado
+la robustez y precisión del método para capturar la dinámica de
+ondas.
+
+Las principales conclusiones que se desprenden de este estudio son
+las siguientes:
+
+\begin{enumerate}
+	\item[Validación del método numérico]
+
+	      Se ha demostrado que el método de volúmenes finitos de alta
+	      resolución implementado en \texttt{CLAWPACK} es una
+	      herramienta poderosa y precisa para la simulación de sistemas
+	      hiperbólicos.
+	      Las simulaciones del pulso acústico reproducen fielmente el
+	      comportamiento físico esperado, incluyendo la propagación a
+	      la velocidad del sonido y la conservación de la forma de
+	      la onda en ausencia de efectos geométricos.
+
+	\item[Eficacia del modelo con término fuente]
+
+	      Se ha validado que la formulación 1D con un término fuente
+	      geométrico es un enfoque extremadamente eficaz para modelar
+	      problemas con simetría radial.
+	      Los resultados obtenidos con este modelo son prácticamente
+	      idénticos a los de una simulación cartesiana 2D completa,
+	      pero se logran con un costo computacional y de memoria
+	      órdenes de magnitud menor.
+	      Esto resalta la importancia de explotar las simetrías de un
+	      problema para construir modelos simplificados y eficientes.
+
+	\item[Importancia de la alta resolución]
+
+	      El análisis comparativo, aunque no se detalla explícitamente
+	      con figuras en este texto, confirma que los esquemas de alta
+	      resolución (de segundo orden con limitadores de onda) son
+	      cruciales para prevenir la excesiva difusión numérica
+	      inherente a los métodos de primer orden.
+	      Permiten capturar frentes de onda agudos con pocas celdas, lo
+	      cual es indispensable para la simulación precisa de fenómenos
+	      que involucran discontinuidades.
+
+	\item[Fundamento para problemas no lineales]
+
+	      El estudio exhaustivo de un sistema lineal como la acústica
+				ha proporcionado una comprensión profunda de conceptos clave
+				como la hiperbolicidad, las ondas características, los
+				problemas de Riemann y los métodos de paso fraccionario.
+				Este conocimiento constituye una base indispensable para
+				abordar con éxito la simulación de sistemas no lineales más
+				complejos, como las ecuaciones de Euler para la dinámica de
+				gases, donde aparecen fenómenos como las ondas de choque y
+				las discontinuidades de contacto.
+\end{enumerate}
+
+En síntesis, este trabajo de investigación ha cumplido su objetivo de
+analizar y aplicar un método numérico avanzado a un problema físico
+fundamental.
+Se ha verificado la capacidad de \texttt{CLAWPACK} como herramienta
+de simulación y se ha establecido un punto de partida sólido para
+futuras investigaciones en el campo de las leyes de conservación no
+lineales, demostrando la transición lógica desde el análisis de
+sistemas lineales hacia los desafíos que presentan los flujos
+compresibles.

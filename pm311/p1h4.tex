@@ -1,0 +1,276 @@
+\question
+
+Considere una función $f\in C^{6}\left(\mathbb{R}\right)$ y una
+partición uniforme de la recta real con espaciamiento $h>0$.
+Para aproximar la primera derivada $f^{\prime}\left(x_{0}\right)$ se
+emplea el esténcil simétrico de cinco nodos.
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[scale=1.0, >=latex]
+		\draw[->, thick, color=black!70] (-4.6, 0) -- (4.6, 0) node[right] {\small $x$};
+		\foreach \x/\nodelabel/\weight in {
+		-3.6/{x_0-2h}/{c_{-2} = 1},
+		-1.8/{x_0-h}/{c_{-1} = -8},
+		0/{x_0}/{c_0 = 0},
+		1.8/{x_0+h}/{c_1 = 8},
+		3.6/{x_0+2h}/{c_2 = -1}
+		} {
+		\draw[thick] (\x, 0.15) -- (\x, -0.15);
+		\filldraw[fill=blue!20, draw=blue!80, thick] (\x, 0) circle (2.8pt);
+		\node[below=4pt] at (\x, -0.1) {\footnotesize $\nodelabel$};
+		\node[above=4pt, fill=white, inner sep=1pt] at (\x, 0.2) {\scriptsize $\weight$};
+		}
+
+		\draw[<->, blue!60!black, thin] (-3.6, -0.85) -- (-1.8, -0.85) node[midway, below] {\scriptsize $h$};
+		\draw[<->, blue!60!black, thin] (-1.8, -0.85) -- (0, -0.85) node[midway, below] {\scriptsize $h$};
+		\draw[<->, blue!60!black, thin] (0, -0.85) -- (1.8, -0.85) node[midway, below] {\scriptsize $h$};
+		\draw[<->, blue!60!black, thin] (1.8, -0.85) -- (3.6, -0.85) node[midway, below] {\scriptsize $h$};
+	\end{tikzpicture}
+\end{figure}
+
+\begin{parts}
+	\part[2]
+
+	A partir del desarrollo en serie de Taylor de
+	$f\left(x_{0}\pm h\right)$ y $f\left(x_{0}\pm 2h\right)$, deduzca
+	la fórmula en diferencias finitas centradas de cuarto orden
+	\begin{equation*}
+		f^{\prime}\left(x_{0}\right)=
+		\frac{
+			-f\left(x_{0}+2h\right)+
+			8f\left(x_{0}+h\right)-
+			8f\left(x_{0}-h\right)+
+			f\left(x_{0}-2h\right)}{12h}+
+		E_{\text{trunc}}\left(h\right),
+	\end{equation*}
+	y muestre que el error de truncamiento es
+	\begin{math}
+		E_{\text{trunc}}\left(h\right)=
+		\dfrac{h^{4}}{30}f^{\left(5\right)}
+		\left(\xi\right)
+	\end{math},
+	para algún $\xi\in\left(x_{0}-2h,x_{0}+2h\right)$.
+
+	\part[1]
+
+	Si cada evaluación funcional presenta un error de redondeo acotado
+	por $\left|e_{k}\right|\leq\varepsilon_{\text{mach}}$, muestre que
+	la cota del error numérico total satisface
+	\begin{equation*}
+		E_{\text{total}}\left(h\right)\leq
+		\frac{M_5}{30}h^{4}+
+		\frac{3\varepsilon_{\text{mach}}}{2h},
+	\end{equation*}
+	donde
+	\begin{math}
+		M_{5}=
+		\max_{\xi\in\left(x_{0}-2h,x_{0}+2h\right)}
+		\left|
+		\smash{f^{\left(5\right)}\left(\xi\right)}
+		\right|
+	\end{math}.
+	Deduzca la expresión del paso óptimo $h^{\ast}$ que
+	minimiza dicha cota.
+
+	\part
+
+	Para $f\left(x\right)=\exp\left(2x\right)$ en $x_{0}=0$.
+
+	\begin{subparts}
+		\subpart[\half]
+
+		Analice el error efectivo al fijar $h = 10^{-8}$ y explique
+		por qué la cancelación catastrófica invalida la
+		convergencia teórica $\mathcal{O}\left(h^{4}\right)$.
+
+		\subpart[\half]
+
+		Calcule el paso óptimo $h^{\ast}$ y el error mínimo
+		alcanzable en precisión doble IEEE-754
+		($\varepsilon_{\text{mach}}\approx 1.11\times 10^{-16}$).
+	\end{subparts}
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part
+
+		Desarrollamos en serie de Taylor $f\left(x_{0}\pm h\right)$ y
+		$f\left(x_{0}\pm 2h\right)$ hasta orden $h^{5}$:
+		\begin{align*}
+			f\left(x_{0}+h\right)  & =
+			f_{0}+
+			h
+			f^{\prime}_{0}+
+			\frac{h^{2}}{2}
+			f^{\prime\prime}_{0}+
+			\frac{h^{3}}{6}
+			f^{\prime\prime\prime}_{0}+
+			\frac{h^{4}}{24}
+			f^{\left(4\right)}_{0}+
+			\frac{h^{5}}{120}
+			f^{\left(5\right)}_{0}+
+			\mathcal{O}\left(h^6\right).   \\
+			f\left(x_0 - h\right)  & =
+			f_{0}-
+			h
+			f^{\prime}_{0}+
+			\frac{h^2}{2}
+			f^{\prime\prime}_{0}-
+			\frac{h^{3}}{6}
+			f^{\prime\prime\prime}_{0}+
+			\frac{h^{4}}{24}
+			f^{\left(4\right)}_{0}-
+			\frac{h^{5}}{120}
+			f^{\left(5\right)}_{0}+
+			\mathcal{O}\left(h^{6}\right). \\
+			f\left(x_{0}+2h\right) & =
+			f_{0}+
+			2h
+			f^{\prime}_{0}+
+			2h^{2}
+			f^{\prime\prime}_{0}+
+			\frac{4h^{3}}{3}
+			f^{\prime\prime\prime}_{0}+
+			\frac{2h^{4}}{3}
+			f^{\left(4\right)}_{0}+
+			\frac{4h^{5}}{15}
+			f^{\left(5\right)}_{0}+
+			\mathcal{O}\left(h^{6}\right). \\
+			f\left(x_{0}-2h\right) & =
+			f_{0}-
+			2h
+			f^{\prime}_{0}+
+			2h^{2}
+			f^{\prime\prime}_{0}-
+			\frac{4h^3}{3}
+			f^{\prime\prime\prime}_{0}+
+			\frac{2h^{4}}{3}
+			f^{\left(4\right)}_{0}-
+			\frac{4h^{5}}{15}
+			f^{\left(5\right)}_{0}+
+			\mathcal{O}\left(h^{6}\right).
+		\end{align*}
+		Restando las expansiones de paso $h$ y de paso $2h$, las
+		potencias pares se anulan:
+		\begin{align*}
+			f\left(x_{0}+h\right)-
+			f\left(x_{0}-h\right)  & =
+			2h
+			f^{\prime}_{0}+
+			\frac{h^{3}}{3}
+			f^{\prime\prime\prime}_{0}+
+			\frac{h^{5}}{60}
+			f^{\left(5\right)}_{0}+
+			\mathcal{O}\left(h^{7}\right). \\
+			f\left(x_{0}+2h\right)-
+			f\left(x_{0}-2h\right) & =
+			4h
+			f^{\prime}_{0}+
+			\frac{8h^{3}}{3}
+			f^{\prime\prime\prime}_{0}+
+			\frac{8h^{5}}{15}
+			f^{\left(5\right)}_{0}+
+			\mathcal{O}\left(h^{7}\right).
+		\end{align*}
+		Multiplicamos la primera diferencia por $8$ y restamos la segunda
+		para eliminar el término en $h^{3}f^{\prime\prime\prime}_{0}$:
+		\begin{align*}
+			8
+			\big[
+				f\left(x_{0}+h\right)-
+				f\left(x_{0}-h\right)
+				\big]-
+			\big[
+				f\left(x_{0}+2h\right)-
+				f\left(x_{0}-2h\right)
+			\big] & =
+			12h
+			f^{\prime}_{0}-
+			\frac{2}{5}
+			h^{5}f^{\left(5\right)}_{0}+
+			\mathcal{O}\left(h^{7}\right).
+		\end{align*}
+		Despejando $f^\prime\left(x_{0}\right)$:
+		\begin{equation*}
+			f^{\prime}\left(x_{0}\right)=
+			\frac{-f\left(x_{0}+2h\right)+8f\left(x_{0}+h\right)-8f\left(x_{0}-h\right)+f\left(x_{0}-2h\right)}{12h}+
+			\frac{h^4}{30}
+			f^{\left(5\right)}
+			\left(\xi\right),
+		\end{equation*}
+		lo que demuestra que la fórmula tiene orden de convergencia local
+		$\mathcal{O}\left(h^{4}\right)$ con constante $C=\frac{1}{30}$.
+
+		\part
+
+		En aritmética finita, la función evaluada es
+		$\tilde{f}\left(x\right)=f\left(x\right)+e\left(x\right)$ con
+		$\left|e(x)\right|\leq\varepsilon_{\text{mach}}$.
+		Aplicando la desigualdad triangular
+		\begin{equation*}
+			\left|
+			\tilde{D}_{4}\left(h\right)-
+			f^{\prime}_{0}
+			\right|\leq
+			\left|
+			D_{4}\left(h\right)-
+			f^{\prime}_{0}
+			\right|+
+			\frac{\left|e_{2}\right|+8\left|e_{1}\right|+8\left|e_{-1}\right|+\left|e_{-2}\right|}{12h}\leq
+			\frac{M_{5}}{30}
+			h^{4}+
+			\frac{3\varepsilon_{\text{mach}}}{2h}.
+		\end{equation*}
+		Derivando la cota respecto a $h$ e igualando a cero
+		\begin{equation*}
+			\diff{E_{\text{total}}}{h}=
+			\frac{2M_{5}}{15}
+			h^{3}-
+			\frac{3\varepsilon_{\text{mach}}}{2h^{2}}=
+			0\implies
+			h^{\ast}=
+				{\left(\frac{45\varepsilon_{\text{mach}}}{4 M_5}\right)}^{\frac{1}{5}}.
+		\end{equation*}
+
+		\part
+
+		Para $f\left(x\right)=\exp\left(2x\right)$,
+		\begin{math}
+			f^{\left(5\right)}\left(x\right)=
+			32\exp\left(2x\right)\implies
+			M_{5}\approx 32
+		\end{math}
+		en $x_{0}=0$:
+		\begin{enumerate}[(i)]
+			\item
+
+			      Con $h=10^{-8}$, el error de truncamiento analítico es
+			      $\sim 10^{-32}$, pero el error de redondeo amplificado
+			      domina completamente
+			      \begin{equation*}
+				      E_{\text{redondeo}}\approx
+				      \frac{3\times 1.11\times 10^{-16}}{2\times 10^{-8}}\approx
+				      1.67\times 10^{-8}.
+			      \end{equation*}
+
+			\item
+
+			      Sustituyendo los parámetros en
+			      \begin{equation*}
+				      h^{\ast}=
+					      {\left(\frac{45\times 1.11\times 10^{-16}}{4\times 32}\right)}^{\frac{1}{5}}\approx
+				      5.09\times 10^{-4}.
+			      \end{equation*}
+			      El error numérico mínimo alcanzable es
+			      \begin{equation*}
+				      E_{\text{total}}\left(h^{\ast}\right)\approx
+				      \frac{32}{30}
+				      \left(5.09 \times 10^{-4}\right)^{4}+
+				      \frac{1.5\times 1.11\times 10^{-16}}{5.09\times 10^{-4}}\approx
+				      4.0\times 10^{-13}.
+			      \end{equation*}
+		\end{enumerate}
+	\end{parts}
+\end{solution}

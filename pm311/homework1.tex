@@ -1,0 +1,668 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+\begin{center}
+	\sffamily\bfseries\Large
+	Métodos Numéricos~PM 311\\
+	Tarea N$^{\circ}$1
+\end{center}
+
+\begin{center}
+	\fbox{\fbox{\parbox{5.5in}
+			{\centering
+				Responda las preguntas en los espacios provistos en las hojas
+				de preguntas.
+				Los argumentos, el rigor matemático y la claridad de las
+				respuestas se considerarán en la puntuación final.
+			}}}
+\end{center}
+\vspace{0.1in}
+\makebox[\textwidth]{Nombres y apellidos del alumno:\enspace\hrulefill}
+\providecommand{\name}{Fidel Jara Huanca}
+\makebox[\textwidth]{Nombres y apellidos del profesor:\enspace \name.\hfill}
+
+\begin{questions}
+	\question
+
+	Recipiente cilíndrico con dos cabezales semiesféricos (bullet / separador bifásico).
+	Valores para patio Pisco:
+	\begin{equation*}
+		L=\qty{10.00}{\metre}\pm\qty{0.005}{\metre},\quad
+		r=\qty{1.75}{\metre}\pm\qty{0.018}{\metre}.
+	\end{equation*}
+
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9, every node/.style={transform shape}]
+			% Fondo contenedor
+			\path[proffillbox] (-4.5, -1.6) rectangle (6.5, 2.6);
+			% Gráficos del separador (Cilindro con tapas esféricas)
+			\draw[uniblue!80, thick, top color=uniteal!20, bottom color=uniteal!5]
+			(-2.5, 0.9) -- (2.5, 0.9) arc (90:-90:0.4cm and 0.9cm) -- (-2.5, -0.9) arc (-90:90:0.4cm and 0.9cm);
+			% Tapas esféricas externas
+			\draw[uniblue!80, thick] (-2.5, 0.9) arc (90:270:0.9cm and 0.9cm);
+			\draw[uniblue!80, thick] (2.5, 0.9) arc (90:-90:0.9cm and 0.9cm);
+			\draw[unidarkgray, dashed] (-2.5, 0.9) arc (90:-90:0.4cm and 0.9cm);
+			\draw[unidarkgray, dashed] (2.5, 0.9) arc (90:270:0.4cm and 0.9cm);
+			% Nivel de Líquido
+			\fill[uniblue!30, opacity=0.6] (-3.3, -0.2) -- (3.3, -0.2) arc (-12:-168:3.38cm and 0.7cm) -- cycle;
+			\draw[uniblue, thick] (-3.3, -0.2) -- (3.3, -0.2) node[midway, above, font=\tiny] {NIF (Nivel de Interfase)};
+			% Cotas
+			\draw[profdim] (-2.5, 1.4) -- (2.5, 1.4) node[midway, above, font=\footnotesize\bfseries] {$L = \qty{10.00}{\metre}$};
+			\draw[profdim] (3.4, 0) -- (3.4, 0.9) node[midway, right, font=\footnotesize\bfseries] {$r = \qty{1.75}{\metre}$};
+			% Fórmulas
+			\node[anchor=west, font=\small] at (4.0, 0.8) {$V = \pi r^{2}L + \frac{4}{3}\pi r^{3}$};
+			\node[anchor=west, font=\small] at (4.0, -0.2) {$A = 2\pi rL + 4\pi r^{2}$};
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{parts}
+		\part
+
+		Halle la incertidumbre absoluta $\eabs_V$ y el intervalo coherente $V\pm\eabs_V$.
+
+		\part
+
+		Halle el error relativo $\erel_A$ y su intervalo.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part
+
+			El volumen del separador cilíndrico con cabezales semiesféricos es
+			\begin{math}
+				V\left(r,L\right)=
+				\pi r^{2}L+
+				\frac{4}{3}
+				\pi r^{3}
+			\end{math}.
+
+			Evaluando en los valores nominales $L_{0}=\qty{10.00}{\metre}$
+			y $r_{0}=\qty{1.75}{\metre}$:
+			\begin{equation*}
+				V\left(r_{0},L_{0}\right)=
+				\pi\left(1.75\right)^{2}\left(10.00\right)+
+				\frac{4}{3}\pi\left(1.75\right)^{3}=
+				\frac{1813}{48}\pi\approx
+				\qty{118.66}{\cubic\metre}.
+			\end{equation*}
+			Las derivadas parciales de $V$ respecto a las variables medidas
+			son:
+			\begin{align*}
+				\left.\diffp{V}{L}\right|_{\left(r_{0},L_{0}\right)} & =
+				\pi\left(1.75\right)^{2}=3.0625\pi\approx\qty{9.621}{\square\metre}, \\
+				\left.\diffp{V}{r}\right|_{\left(r_{0},L_{0}\right)} & =
+				2\pi\left(1.75\right)\left(10.00\right)+4\pi\left(1.75\right)^{2}=
+				47.25\pi\approx\qty{148.44}{\square\metre}.
+			\end{align*}
+			Aplicando la propagación diferencial del error absoluto en el caso más desfavorable:
+			\begin{align*}
+				\eabs_{V} & \approx
+				\left|\diffp{V}{L}\right|\eabs_{L}+
+				\left|\diffp{V}{r}\right|\eabs_{r}      \\
+				          & =
+				\left(3.0625\pi\right)\left(0.005\right)+
+				\left(47.25\pi\right)\left(0.018\right) \\
+				          & =
+				0.8658125\pi\approx\qty{2.72}{\cubic\metre}.
+			\end{align*}
+			(En metrología cuadrática RMS:
+			\begin{math}
+				\eabs_{V}^{\mathrm{rms}}=
+				\sqrt{
+					(\diffp{V}{L}\eabs_{L})^{2}+(\diffp{V}{r}\eabs_{r})^{2}}\approx
+				\qty{2.67}{\cubic\metre}
+			\end{math}).
+			Siguiendo las reglas de cifras significativas y redondeo
+			coherente, como el orden del error es de unidades
+			($\sim\qty{2.7}{\cubic\metre}$), el valor nominal se redondea a
+			las décimas o centésimas de acuerdo a $\eabs_{V}$.
+			El intervalo coherente es:
+			\begin{equation*}
+				V\pm\eabs_{V}=
+				\left(118.66\pm 2.72\right)\unit{\cubic\metre}\text{ o }
+				V\in\left[\qty{115.94}{\cubic\metre},\qty{121.38}{\cubic\metre}\right].
+			\end{equation*}
+
+			\part
+
+			El área superficial exterior total es
+			\begin{equation*}
+				A\left(r,L\right)=
+				2\pi rL+
+				4\pi r^{2}.
+			\end{equation*}
+			Evaluando en el valor nominal:
+			\begin{equation*}
+				A_{0}=
+				2\pi\left(1.75\right)\left(10.00\right)+
+				4\pi\left(1.75\right)^{2}=
+				47.25\pi\approx\qty{148.44}{\square\metre}.
+			\end{equation*}
+			Las derivadas parciales del área son:
+			\begin{align*}
+				\diffp{A}{L} & =
+				2\pi r=
+				3.5\pi\approx
+				\qty{10.996}{\metre}.
+				\diffp{A}{r} & =
+				2\pi L+8\pi r=
+				34\pi\approx
+				\qty{106.814}{\metre}.
+			\end{align*}
+			Los coeficientes de condicionamiento (sensibilidad) para cada variable son:
+			\begin{align*}
+				\cond_{L} & =
+				\left|\frac{L}{A}\diffp{A}{L}\right|=
+				\frac{10.00\times 3.5\pi}{47.25\pi}=
+				\frac{20}{27}\approx 0.7407, \\
+				\cond_{r} & =
+				\left|\frac{r}{A}\diffp{A}{r}\right|=
+				\frac{1.75\times 34\pi}{47.25\pi}=
+				\frac{34}{27}\approx 1.2593.
+			\end{align*}
+			(Nótese que $\cond_{L}+\cond_{r}=2$ debido a que $A$ es una
+			función homogénea de segundo grado en las dimensiones lineales).
+			Los errores relativos de entrada son
+			$\erel_{L}=\frac{0.005}{10.00}=0.05\%$ y
+			$\erel_{r}=\frac{0.018}{1.75}\approx 1.0286\%$.
+			Por lo tanto, el error relativo total acotado es:
+			\begin{equation*}
+				\erel_{A}\approx\cond_{L}\erel_{L}+\cond_{r}\erel_{r}=
+				\frac{20}{27}\left(0.0005\right)+
+				\frac{34}{27}\left(0.010286\right)\approx
+				0.01332=
+				\qty{1.33}{\percent}.
+			\end{equation*}
+			La incertidumbre absoluta inducida en el área es
+			$\eabs_{A}=A_{0}\erel_{A}\approx\qty{1.98}{\square\metre}$,
+			por lo que el intervalo coherente de área es:
+			\begin{equation*}
+				A\pm\eabs_{A}=
+				\left(148.4\pm 2.0\right)\unit{\square\metre}\text{ o }
+				A\in
+				\left[
+					\qty{146.46}{\square\metre},
+					\qty{150.42}{\square\metre}
+					\right].
+			\end{equation*}
+		\end{parts}
+
+		\inputminted[
+			frame=lines,
+			framesep=2mm,
+			fontsize=\scriptsize,
+			linenos
+		]{python}{scripts/pregunta1.py}
+	\end{solution}
+
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,24);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\question
+
+	Para $n\in\mathbb N\cup\{0\}$:
+	\begin{math}
+		I_{n}\coloneqq
+		\displaystyle
+		\int_{0}^{1}t^{n}
+		\frac{\dl t}{t+5}
+	\end{math}.
+
+	\begin{parts}
+		\part
+
+		Demuestre $I_{0}=\ln\left(1.2\right)$.
+
+		\part
+
+		Demuestre $\forall n\in\mathbb{N}$: $I_{n}=\frac{1}{n}-5I_{n-1}$.
+
+		\part
+
+		Halle $I_{0},\dotsc,I_{9}$ con aritmética exacta y estime
+		la precisión de $I_{10}$.
+	\end{parts}
+
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,42);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\begin{solution}
+		\begin{parts}
+			\part
+
+			Para $n=0$, evaluando la integral de forma directa:
+			\begin{equation*}
+				I_{0}=
+				\int_{0}^{1}\frac{\dl t}{t+5}=
+				\left.\ln\left(t+5\right)\right|_{0}^{1}=
+				\ln\left(6\right)-\ln\left(5\right)=
+				\ln\left(\frac{6}{5}\right)=
+				\ln\left(1.2\right).
+			\end{equation*}
+
+			\part
+
+			Para todo $n\in\mathbb{N}$, sumando y restando $5t^{n-1}$ en el numerador:
+			\begin{equation*}
+				t^{n}=
+				t^{n-1}t=
+				t^{n-1}\left(t+5-5\right)=
+				t^{n-1}\left(t+5\right)-5t^{n-1}.
+			\end{equation*}
+			Sustituyendo en la definición de $I_{n}$:
+			\begin{align*}
+				I_{n} & =
+				\int_{0}^{1}
+				\frac{t^{n-1}\left(t+5\right)-5t^{n-1}}{t+5}\dl t    \\
+				      & =
+				\int_{0}^{1}t^{n-1}\dl t-5\int_{0}^{1}\frac{t^{n-1}}{t+5}\dl t \\
+				      & =
+				\left.\frac{t^{n}}{n}\right|_{0}^{1}-5I_{n-1}=\frac{1}{n}-5I_{n-1}.
+			\end{align*}
+			lo que demuestra la fórmula de recurrencia.
+
+			\part
+			En aritmética exacta, cada término se expresa como $I_{n}=a_{n}+(-5)^{n}\ln\left(1.2\right)$, con $a_{n}\in\mathbb{Q}$:
+			\begin{align*}
+				I_{0} & =\ln\left(1.2\right)\approx 0.18232156,                              \\
+				I_{1} & =1-5\ln\left(1.2\right)\approx 0.08839222,                           \\
+				I_{2} & =-\frac{9}{2}+25\ln\left(1.2\right)\approx 0.05803892,               \\
+				I_{3} & =\frac{137}{6}-125\ln\left(1.2\right)\approx 0.04313873,             \\
+				I_{4} & =-\frac{1367}{12}+625\ln\left(1.2\right)\approx 0.03430633,          \\
+				I_{5} & =\frac{34187}{60}-3125\ln\left(1.2\right)\approx 0.02846835,         \\
+				I_{6} & =-\frac{11395}{4}+15625\ln\left(1.2\right)\approx 0.02432491,        \\
+				I_{7} & =\frac{398829}{28}-78125\ln\left(1.2\right)\approx 0.02123262,       \\
+				I_{8} & =-\frac{3988283}{56}+390625\ln\left(1.2\right)\approx 0.01883692,    \\
+				I_{9} & =\frac{179472791}{504}-1953125\ln\left(1.2\right)\approx 0.01692649.
+			\end{align*}
+			Para $n=10$, el valor exacto es:
+			\begin{equation*}
+				I_{10}=\frac{1}{10}-5I_{9}=-\frac{4486819523}{2520}+9765625\ln\left(1.2\right)\approx 0.01536755.
+			\end{equation*}
+			\textbf{Estimación de la precisión y estabilidad numérica:}
+			\begin{itemize}
+				\item \textbf{Propagación del error:} Si $I_{n-1}$ tiene una incertidumbre $\eabs_{n-1}$, entonces $\eabs_{n}=5\eabs_{n-1}$, y por inducción $\eabs_{n}=5^{n}\eabs_{0}$. Para $n=10$, el factor de amplificación es $5^{10}=9765625\approx 10^{7}$.
+				\item \textbf{Cancelación catastrófica:} En $I_{10}$ se sustraen dos magnitudes grandes:
+				      \begin{equation*}
+					      \frac{4486819523}{2520}\approx 1780483.9377\quad\text{y}\quad 9765625\ln\left(1.2\right)\approx 1780483.9531,
+				      \end{equation*}
+				      que coinciden en sus primeras 8 cifras. Al restarse para obtener un resultado del orden de $10^{-2}$, se pierden cerca de 7 cifras decimales de precisión.
+				\item Por tanto, si $\ln\left(1.2\right)$ posee un error de redondeo $\eabs_{0}\sim 10^{-8}$, el error en $I_{10}$ será $\sim 10^{-1}$, perdiendo toda exactitud. Este algoritmo hacia adelante es \textbf{numéricamente inestable}. Para calcularlo de forma estable se debe usar la recurrencia hacia atrás $I_{n-1}=\frac{1/n - I_{n}}{5}$, que amortigua el error por $1/5$ en cada paso.
+			\end{itemize}
+		\end{parts}
+
+		\inputminted[
+			frame=lines,
+			framesep=2mm,
+			fontsize=\scriptsize,
+			linenos
+		]{python}{scripts/pregunta2.py}
+	\end{solution}
+
+	\question
+
+	Sarta de perforación modelada como alambre a tracción:
+	$E=\frac{LP}{\pi r^{2}d}$.
+	Datos: $L=\qty{1000}{\milli\metre}$,
+	$P=\qty{2}{\kilo\gram}$,
+	$r=\qty{0.5}{\milli\metre}$,
+	$d=\qty{0.3}{\milli\metre}$.
+	Se exige $\erel_E\leq\qty{1}{\percent}$.
+
+	\begin{center}
+		\begin{tikzpicture}[scale=0.9, every node/.style={transform shape}]
+			% Soporte superior
+			\fill[pattern=north east lines, draw=unidarkgray] (-1, 2.5) rectangle (1, 2.7);
+			\draw[thick, unidarkgray] (-1, 2.5) -- (1, 2.5);
+
+			% Cable tensado
+			\draw[uniblue, ultra thick] (0, 2.5) -- (0, -0.5) node[midway, right, font=\small] {Sarta ($L, r$)};
+
+			% Alargamiento y Carga
+			\draw[profarr, unicoral] (0, -0.5) -- (0, -1.3) node[below, font=\small\bfseries] {Carga $P$};
+			\draw[profdim] (0.5, -0.5) -- (0.5, -1.0) node[midway, right, font=\tiny\bfseries] {Deformación $d$};
+
+			% Ecuación
+			\node[profblock, fill=unigray] at (4, 1.0) {$E = \dfrac{LP}{\pi r^2 d}$};
+		\end{tikzpicture}
+	\end{center}
+
+	\begin{parts}
+		\part Analice la influencia de cada variable en $\erel_E$ (coeficientes de condicionamiento $\cond$).
+		\part Determine cotas máximas de apreciación instrumental para no superar el \qty{1}{\percent}.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part
+			Dada la relación física $E=\dfrac{LP}{\pi r^{2}d}=\dfrac{1}{\pi}L^{1}P^{1}r^{-2}d^{-1}$, calculamos los coeficientes de condicionamiento (sensibilidad) respecto a cada variable independiente mediante la definición dada en clase:
+			\begin{equation*}
+				\cond_{k}=\left|\frac{x_{k}}{E}\diffp{E}{x_{k}}\right|.
+			\end{equation*}
+			Al tratarse de una expresión de tipo potencial monómica, el coeficiente de condicionamiento coincide con el valor absoluto del exponente de cada variable:
+			\begin{align*}
+				\diffp{E}{L} & =\frac{P}{\pi r^{2}d}=\frac{E}{L}\implies\cond_{L}=\left|\frac{L}{E}\cdot\frac{E}{L}\right|=1,                 \\
+				\diffp{E}{P} & =\frac{L}{\pi r^{2}d}=\frac{E}{P}\implies\cond_{P}=\left|\frac{P}{E}\cdot\frac{E}{P}\right|=1,                 \\
+				\diffp{E}{r} & =-\frac{2LP}{\pi r^{3}d}=-\frac{2E}{r}\implies\cond_{r}=\left|\frac{r}{E}\left(-\frac{2E}{r}\right)\right|=2,  \\
+				\diffp{E}{d} & =-\frac{LP}{\pi r^{2}d^{2}}=-\frac{E}{d}\implies\cond_{d}=\left|\frac{d}{E}\left(-\frac{E}{d}\right)\right|=1.
+			\end{align*}
+			El error relativo total acotado en $E$ satisface:
+			\begin{equation*}
+				\erel_{E}\approx\cond_{L}\erel_{L}+\cond_{P}\erel_{P}+\cond_{r}\erel_{r}+\cond_{d}\erel_{d}=\erel_{L}+\erel_{P}+2\erel_{r}+\erel_{d}.
+			\end{equation*}
+			\textbf{Conclusión:} La variable de mayor influencia crítica es el radio $r$ de la sarta, con $\cond_{r}=2$, el cual duplica el error relativo transmitido a $E$ debido a su dependencia cuadrática en el denominador. Las demás variables ($L, P, d$) influyen con factor unitario ($\cond=1$).
+
+			\part
+			Se exige que el error relativo global no supere $\erel_{E}\leq\qty{1}{\percent}=0.01$.
+			Aplicando el \textbf{criterio de equipartición} (principio de igual contribución de errores, donde cada una de las 4 fuentes aporta a lo sumo una cuarta parte del presupuesto total de error $\frac{\erel_{E}}{4}=\qty{0.25}{\percent}=0.0025$):
+			\begin{itemize}
+				\item \textbf{Longitud $L=\qty{1000}{\milli\metre}$:}
+				      \begin{equation*}
+					      \cond_{L}\erel_{L}\leq 0.0025\implies\erel_{L}\leq 0.0025\implies\eabs_{L}\leq L\times 0.0025=\qty{2.5}{\milli\metre}.
+				      \end{equation*}
+				\item \textbf{Carga $P=\qty{2}{\kilo\gram}$:}
+				      \begin{equation*}
+					      \cond_{P}\erel_{P}\leq 0.0025\implies\erel_{P}\leq 0.0025\implies\eabs_{P}\leq P\times 0.0025=\qty{0.005}{\kilo\gram}=\qty{5}{\gram}.
+				      \end{equation*}
+				\item \textbf{Radio $r=\qty{0.5}{\milli\metre}$:}
+				      \begin{equation*}
+					      \cond_{r}\erel_{r}=2\erel_{r}\leq 0.0025\implies\eabs_{r}\leq r\times 0.00125=\qty{0.625}{\micro\metre}.
+				      \end{equation*}
+				\item \textbf{Deformación $d=\qty{0.3}{\milli\metre}$:}
+				      \begin{equation*}
+					      \cond_{d}\erel_{d}\leq 0.0025\implies\eabs_{d}\leq d\times 0.0025=\qty{0.75}{\micro\metre}.
+				      \end{equation*}
+			\end{itemize}
+			(Si alternativamente se exige igual cota de error relativo $\erel_{L}=\erel_{P}=\erel_{r}=\erel_{d}\leq\frac{1\%}{1+1+2+1}=\qty{0.2}{\percent}$, se obtienen cotas de $\eabs_{L}\leq\qty{2.0}{\milli\metre}$, $\eabs_{P}\leq\qty{4}{\gram}$, $\eabs_{r}\leq\qty{1.0}{\micro\metre}$ y $\eabs_{d}\leq\qty{0.6}{\micro\metre}$).
+			En ambos criterios se concluye que el radio y la deformación demandan instrumental de precisión micrométrica.
+		\end{parts}
+
+		\inputminted[
+			frame=lines,
+			framesep=2mm,
+			fontsize=\scriptsize,
+			linenos
+		]{python}{scripts/pregunta3.py}
+	\end{solution}
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,34);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\question
+
+	La ecuación de estado de Peng--Robinson para \ch{CO2} es
+	\begin{equation*}
+		P=
+		\frac{RT}{V-b}-
+		\frac{a}{V\left(V+b\right)+b\left(V-b\right)}.
+	\end{equation*}
+	Donde $a=364.61$, $b=0.02664$, $T$ es la temperatura absoluta a
+	la que se encuentra el gas, $V$ es el volumen específico y $R$ es
+	la constante de los gases ideales $\qty{8.31441}{\joule\per\mole\per\kelvin}$.
+	Supongamos que se desea encontrar la presión $P$ del \ch{CO2} a una temperatura
+	de $T=\qty{340}{\kelvin}$ y un volumen específico $V$ de
+	$\qty{0.168}{\cubic\metre\per\mole}$.
+	Si $V$ es medido con una precisión de $\qty{1}{\percent}$, $a$ y $b$ tienen todas
+	sus cifras decimales expresadas exactas.
+	Halle el intervalo coherente de la presión $P$.
+
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,38);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\begin{solution}
+		La ecuación de estado de Peng--Robinson evaluada para $P\left(V\right)$ con temperatura $T=\qty{340}{\kelvin}$ constante es:
+		\begin{equation*}
+			P\left(V\right)=\frac{RT}{V-b}-\frac{a}{V^{2}+2bV-b^{2}}.
+		\end{equation*}
+		Con los datos numéricos $R=\qty{8.31441}{\joule\per\mole\per\kelvin}$, $T=\qty{340}{\kelvin}$, $V_{0}=\qty{0.168}{\cubic\metre\per\mole}$, $a=364.61$ y $b=0.02664$:
+		\begin{align*}
+			V_{0}-b                 & =0.168-0.02664=0.14136,                                                                              \\
+			V_{0}^{2}+2bV_{0}-b^{2} & =\left(0.168\right)^{2}+2\left(0.02664\right)\left(0.168\right)-\left(0.02664\right)^{2}=0.03646535.
+		\end{align*}
+		Calculando los términos repulsivo y atractivo:
+		\begin{align*}
+			\frac{RT}{V_{0}-b}                & =\frac{8.31441\times 340}{0.14136}\approx\qty{19997.87}{\pascal}, \\
+			\frac{a}{V_{0}^{2}+2bV_{0}-b^{2}} & =\frac{364.61}{0.03646535}\approx\qty{9998.81}{\pascal}.
+		\end{align*}
+		Por consiguiente, la presión nominal calculada es:
+		\begin{equation*}
+			P_{0}=19997.87-9998.81=\qty{9999.07}{\pascal}\approx\qty{10.00}{\kilo\pascal}.
+		\end{equation*}
+		La derivada respecto al volumen específico $V$ es:
+		\begin{equation*}
+			\diff{P}{V}=-\frac{RT}{{\left(V-b\right)}^{2}}+\frac{2a\left(V+b\right)}{{\left(V^{2}+2bV-b^{2}\right)}^{2}}.
+		\end{equation*}
+		Evaluando los términos diferenciales en $V_{0}$:
+		\begin{align*}
+			-\frac{RT}{{\left(V_{0}-b\right)}^{2}}                                    & =-\frac{2826.8994}{{\left(0.14136\right)}^{2}}\approx -141467.70\unit{\pascal\mole\per\cubic\metre},                                 \\
+			\frac{2a\left(V_{0}+b\right)}{{\left(V_{0}^{2}+2bV_{0}-b^{2}\right)}^{2}} & =\frac{2\left(364.61\right)\left(0.19464\right)}{{\left(0.03646535\right)}^{2}}\approx 106741.45\unit{\pascal\mole\per\cubic\metre}, \\
+			\diff{P}{V}                                                               & =-141467.70+106741.45=-34726.25\unit{\pascal\mole\per\cubic\metre}.
+		\end{align*}
+		Dado que la precisión en el volumen es del $\qty{1}{\percent}$ ($\erel_{V}=0.01$), su incertidumbre absoluta es:
+		\begin{equation*}
+			\eabs_{V}=0.01\times V_{0}=0.01\times 0.168=\qty{0.00168}{\cubic\metre\per\mole}.
+		\end{equation*}
+		Mediante la propagación diferencial del error (slide 467 de clase 1):
+		\begin{equation*}
+			\eabs_{P}\approx\left|\diff{P}{V}\right|\eabs_{V}=\left(34726.25\right)\left(0.00168\right)\approx\qty{58.34}{\pascal}.
+		\end{equation*}
+		El coeficiente de condicionamiento del cálculo de la presión respecto al volumen es:
+		\begin{equation*}
+			\cond_{V}=\left|\frac{V_{0}}{P_{0}}\diff{P}{V}\right|=\frac{0.168\times 34726.25}{9999.07}\approx 0.5835<1,
+		\end{equation*}
+		lo que confirma que el problema está \textbf{bien condicionado} ($\erel_{P}\approx 0.58\%<\erel_{V}$).
+		Conforme a las reglas de redondeo coherente con el orden de la incertidumbre ($\eabs_{P}\sim\qty{58}{\pascal}$), el intervalo coherente para la presión es:
+		\begin{equation*}
+			P\pm\eabs_{P}=\left(9999\pm 58\right)\unit{\pascal}=\left(10.00\pm 0.06\right)\unit{\kilo\pascal},
+		\end{equation*}
+		o de forma equivalente en notación de intervalos:
+		\begin{equation*}
+			P\in\left[\qty{9941}{\pascal},\qty{10057}{\pascal}\right]=\left[\qty{9.94}{\kilo\pascal},\qty{10.06}{\kilo\pascal}\right].
+		\end{equation*}
+
+		\inputminted[
+			frame=lines,
+			framesep=2mm,
+			fontsize=\scriptsize,
+			linenos
+		]{python}{scripts/pregunta4.py}
+	\end{solution}
+
+	\question
+
+	Se define
+	\begin{equation*}
+		\forall n\in\mathbb{N}:
+		I_{n}\coloneqq
+		\int_{0}^{1}
+		x^{n}e^{x-1}\dl x,\quad
+		I_{0}=1-\frac{1}{e}.
+	\end{equation*}
+	Pruebe que $\forall n\in\mathbb{N}$:
+	$\eabs_{n}=n!\eabs_{0}$.
+
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,17);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\begin{solution}
+		\textbf{1. Deducción analítica de la relación de recurrencia:}
+		Aplicando el método de integración por partes a la integral $I_{n}=\displaystyle\int_{0}^{1}x^{n}e^{x-1}\dl x$:
+		\begin{equation*}
+			\text{Sean }\quad u=x^{n}\implies\dl u=n x^{n-1}\dl x,\qquad\dl v=e^{x-1}\dl x\implies v=e^{x-1}.
+		\end{equation*}
+		Integrando por partes:
+		\begin{align*}
+			I_{n} & =\left. x^{n}e^{x-1}\right|_{0}^{1}-\int_{0}^{1}nx^{n-1}e^{x-1}\dl x \\
+			      & =\left(1^{n}e^{0}-0\right)-n\int_{0}^{1}x^{n-1}e^{x-1}\dl x          \\
+			      & =1-n I_{n-1}.
+		\end{align*}
+
+		\textbf{2. Modelo de propagación de perturbaciones:}
+		Sea $\widetilde{I}_{n}$ la aproximación numérica calculada de $I_{n}$, y sea $E_{n}\coloneqq\widetilde{I}_{n}-I_{n}$ el error numérico en el paso $n$. Al ejecutar la recurrencia:
+		\begin{equation*}
+			\widetilde{I}_{n}=1-n\widetilde{I}_{n-1}.
+		\end{equation*}
+		Restando la solución exacta $I_{n}=1-n I_{n-1}$, se tiene:
+		\begin{equation*}
+			E_{n}=\widetilde{I}_{n}-I_{n}=-n\left(\widetilde{I}_{n-1}-I_{n-1}\right)=-n E_{n-1}.
+		\end{equation*}
+		Tomando valor absoluto para el error absoluto $\eabs_{n}\coloneqq\left|E_{n}\right|$:
+		\begin{equation*}
+			\eabs_{n}=n\eabs_{n-1}.
+		\end{equation*}
+
+		\textbf{3. Demostración por Inducción Matemática:}
+		\begin{itemize}
+			\item \textbf{Base de inducción ($n=1$):}
+			      \begin{equation*}
+				      \eabs_{1}=1\cdot\eabs_{0}=1!\eabs_{0}.
+			      \end{equation*}
+			      La proposición se cumple para $n=1$.
+			\item \textbf{Paso inductivo:} Supongamos cierta la propiedad para $k\geq 1$, esto es, $\eabs_{k}=k!\eabs_{0}$ (hipótesis inductiva).
+			      Para $n=k+1$, aplicando la regla de recurrencia del error:
+			      \begin{equation*}
+				      \eabs_{k+1}=\left(k+1\right)\eabs_{k}=\left(k+1\right)\left(k!\eabs_{0}\right)=\left(k+1\right)!\eabs_{0}.
+			      \end{equation*}
+		\end{itemize}
+		Por el principio de inducción matemática, queda demostrado que:
+		\begin{equation*}
+			\forall n\in\mathbb{N}:\quad\eabs_{n}=n!\eabs_{0}.
+		\end{equation*}
+
+		\textbf{Conclusión sobre estabilidad numérica:}
+		El error inicial $\eabs_{0}$ se multiplica por el factor factorial $n!$. Puesto que $n!\to\infty$ de forma extraordinariamente veloz (e.g., $10!\approx 3.63\times 10^{6}$ y $20!\approx 2.43\times 10^{18}$), cualquier error de redondeo inicial $\eabs_{0}$ destruye por completo las cifras significativas y provoca divergencia con oscilaciones de signo, a pesar de que la integral analítica satisface $0<I_{n}<\frac{1}{n+1}\to 0$. Esto demuestra que la recurrencia hacia adelante es un \textbf{algoritmo numéricamente inestable}. Para calcular la sucesión con estabilidad se debe invertir la recurrencia hacia atrás: $I_{n-1}=\frac{1 - I_{n}}{n}$, donde el factor de propagación es $\frac{1}{n}<1$.
+
+		\inputminted[
+			frame=lines,
+			framesep=2mm,
+			fontsize=\scriptsize,
+			linenos
+		]{python}{scripts/pregunta5.py}
+	\end{solution}
+
+	\question
+
+	Se define $\forall n\in\mathbb{N}\cup\left\{0\right\}$:
+	$x_{n+1}\coloneqq\dfrac{1}{2}\left(x_{n}+\dfrac{p}{x_{n}}\right)$.
+	Pruebe que $\forall x_{0}\in\mathbb{R}$:
+	$x_{n}\xrightarrow[n\to\infty]{}\sqrt{p}$.
+
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,17);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\begin{solution}
+		Sea $p>0$ constante y consideremos la iteración de Herón (método de Newton-Raphson para $f(x)=x^2-p=0$):
+		\begin{equation*}
+			x_{n+1}=\frac{1}{2}\left(x_{n}+\frac{p}{x_{n}}\right),\qquad\forall n\in\mathbb{N}\cup\{0\}.
+		\end{equation*}
+		Demostraremos que para cualquier condición inicial positiva $x_{0}>0$, la sucesión converge monótonamente a $\sqrt{p}$:
+
+		\textbf{1. Acotación inferior ($x_{n}\geq\sqrt{p}$ para todo $n\geq 1$):}
+		Analizamos la diferencia respecto a $\sqrt{p}$ para cualquier término:
+		\begin{equation*}
+			x_{n+1}-\sqrt{p}=\frac{1}{2}\left(x_{n}+\frac{p}{x_{n}}\right)-\sqrt{p}=\frac{x_{n}^{2}-2x_{n}\sqrt{p}+p}{2x_{n}}=\frac{{\left(x_{n}-\sqrt{p}\right)}^{2}}{2x_{n}}.
+		\end{equation*}
+		Dado que $x_{0}>0$, el numerador ${\left(x_{0}-\sqrt{p}\right)}^{2}\geq 0$ y el denominador $2x_{0}>0$, lo que garantiza que:
+		\begin{equation*}
+			x_{1}-\sqrt{p}\geq 0\implies x_{1}\geq\sqrt{p}>0.
+		\end{equation*}
+		Por inducción, para todo $n\geq 1$ se cumple:
+		\begin{equation*}
+			x_{n}\geq\sqrt{p}>0.
+		\end{equation*}
+		(Este resultado también se deduce directamente de la desigualdad entre la media aritmética y la media geométrica: $\frac{1}{2}\left(x_{n}+\frac{p}{x_{n}}\right)\geq\sqrt{x_{n}\cdot\frac{p}{x_{n}}}=\sqrt{p}$).
+
+		\textbf{2. Monotonía decreciente para $n\geq 1$:}
+		Evaluamos la diferencia entre dos términos sucesivos para $n\geq 1$:
+		\begin{equation*}
+			x_{n+1}-x_{n}=\frac{1}{2}\left(x_{n}+\frac{p}{x_{n}}\right)-x_{n}=\frac{p-x_{n}^{2}}{2x_{n}}.
+		\end{equation*}
+		Puesto que $x_{n}\geq\sqrt{p}$ para $n\geq 1$, se cumple $x_{n}^{2}\geq p$, lo que implica $p-x_{n}^{2}\leq 0$. Como $2x_{n}>0$, se tiene:
+		\begin{equation*}
+			x_{n+1}-x_{n}\leq 0\implies x_{n+1}\leq x_{n}\quad\left(\forall n\geq 1\right).
+		\end{equation*}
+		Por tanto, $\{x_{n}\}_{n=1}^{\infty}$ es una sucesión monótona no creciente.
+
+		\textbf{3. Existencia del límite y convergencia a $\sqrt{p}$:}
+		Al ser $\{x_{n}\}_{n=1}^{\infty}$ monótona decreciente y acotada inferiormente por $\sqrt{p}$, el \textbf{Teorema de la Convergencia Monótona} garantiza que existe el límite finito:
+		\begin{equation*}
+			L\coloneqq\lim_{n\to\infty}x_{n},\qquad\text{con }L\geq\sqrt{p}>0.
+		\end{equation*}
+		Tomando límite cuando $n\to\infty$ en ambos miembros de la ecuación de recurrencia:
+		\begin{equation*}
+			L=\frac{1}{2}\left(L+\frac{p}{L}\right)\implies 2L=L+\frac{p}{L}\implies L=\frac{p}{L}\implies L^{2}=p.
+		\end{equation*}
+		Como $L\geq\sqrt{p}>0$, la única solución admisible es $L=\sqrt{p}$. En consecuencia:
+		\begin{equation*}
+			\forall x_{0}>0:\quad x_{n}\xrightarrow[n\to\infty]{}\sqrt{p}.
+		\end{equation*}
+
+		\textbf{4. Observaciones sobre el dominio general y estabilidad (slide 733--755 de clase 1):}
+		\begin{itemize}
+			\item Si $x_{0}<0$, definiendo $y_{n}=-x_{n}>0$, la sucesión satisface idéntica relación $y_{n+1}=\frac{1}{2}(y_{n}+p/y_{n})\to\sqrt{p}$, por lo que $x_{n}\xrightarrow[n\to\infty]{}-\sqrt{p}$.
+			\item Si $x_{0}=0$, la iteración no está definida (indeterminación por división entre cero).
+			\item \textbf{Propiedad de autocorrección:} A partir de $x_{n+1}-\sqrt{p}=\frac{{\left(x_{n}-\sqrt{p}\right)}^{2}}{2x_{n}}\leq\frac{1}{2\sqrt{p}}{\left(x_{n}-\sqrt{p}\right)}^{2}$, el algoritmo posee convergencia cuadrática local y es \textbf{autocorrector}: los inevitables errores de redondeo en pasos intermedios no se acumulan exponencialmente, sino que actúan simplemente como un nuevo punto inicial, restableciendo de inmediato la convergencia al punto fijo atractivo $\sqrt{p}$.
+		\end{itemize}
+
+		\inputminted[
+			frame=lines,
+			framesep=2mm,
+			fontsize=\scriptsize,
+			linenos
+		]{python}{scripts/pregunta6.py}
+	\end{solution}
+\end{questions}
+\vfill
+\begin{flushright}\bfseries
+	Facultad de Ingeniería de Petróleo y Petroquímica\\[2mm]
+	Universidad Nacional de Ingeniería\\[2mm]
+	1 de septiembre de 2026
+\end{flushright}
+\end{document}

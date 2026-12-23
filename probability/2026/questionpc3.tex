@@ -1,0 +1,223 @@
+\question[5]
+
+Sea $X$ una variable aleatoria cuya función de densidad de
+probabilidad se define mediante
+\begin{equation*}
+	f\left(x\right)=
+	\begin{cases}
+		ax^{2}+b, & \text{si }0<x<2.       \\
+		0,        & \text{caso contrario}.
+	\end{cases}
+\end{equation*}
+
+Determínese los valores de $a$ y $b$ sabiendo que
+\begin{math}
+	\mathbb{P}\left(\frac{1}{2}<x<1\right)=
+	\dfrac{1}{6}
+\end{math}.
+
+\begin{solutionordottedlines}
+	Por ser función de densidad de probabilidad,
+	\begin{equation*}
+		1=
+		\int_{-\infty}^{\infty}
+		f\left(x\right)\dl x=
+		\int_{0}^{2}
+		\left(ax^{2}+b\right)\dl x=
+		\left.a\frac{x^{3}}{3}+bx
+		\right|_{0}^{2}=
+		\frac{8a}{3}+2b.
+	\end{equation*}
+	Además,
+	\begin{equation*}
+		\frac{1}{6}=
+		\mathbb{P}
+		\left[\frac{1}{2}\leq x\leq 1\right]=
+		\int_{\frac{1}{2}}^{1}
+		\left(ax^{2}+b\right)\dl x=
+		\left.
+		a\frac{x^{3}}{3}+bx
+		\right|_{\frac{1}{2}}^{1}=
+		\left(\frac{a}{3}+b\right)-
+		\left(\frac{a}{24}+\frac{b}{2}\right)=
+		\frac{7a}{24}+\frac{b}{2}.
+	\end{equation*}
+	Resolviendo el sistema:
+	$\frac{8a}{3}+2b=1$ y $\frac{7a}{24}+\frac{b}{2}=\frac{1}{6}$ se
+	obtiene $a=\dfrac{2}{9}$ y $b=\dfrac{11}{54}$.
+\end{solutionordottedlines}
+
+\question
+
+La función de distribución acumulada asociada a la producción de una
+máquina, en miles de unidades, es
+\begin{equation*}
+	F\left(x\right)=
+	\begin{cases}
+		0,        & \text{si }x<0                \\
+		2x-x^{2}, & \text{si } 0\leq x\leq\kappa \\
+		1,        & \text{si } x>\kappa
+	\end{cases}
+\end{equation*}
+
+\begin{parts}
+	\part[1]
+
+	Determine el valor de $\kappa$ para que $F$ sea función de
+	distribución acumulada.
+
+	\part[2]
+
+	Halle la función de densidad de probabilidad $f\left(x\right)$.
+
+	\part[2]
+
+	Calcule la media, mediana, moda y varianza de la producción.
+
+	\part[1]
+
+	Halle $\mathbb{P}\left(X<\frac{1}{2}\right)$ y
+	$\mathbb{P}\left(X>\frac{1}{4}\right)$.
+\end{parts}
+
+\begin{solutionordottedlines}
+	\begin{parts}
+		\part
+
+		Para que $F$ sea CDF, debe cumplirse
+		$\lim_{x\to\kappa^{-}}F(x)=1$:
+		\begin{equation*}
+			2\kappa-\kappa^{2}=1\iff
+			{\left(\kappa-1\right)}^{2}=0\iff
+			\kappa=1.
+		\end{equation*}
+
+		\part
+
+		La función de densidad se obtiene derivando $F$:
+		\begin{equation*}
+			f(x)=
+			\begin{cases}
+				2-2x, & \text{si } 0\leq x\leq 1 \\
+				0,    & \text{caso contrario}
+			\end{cases}
+		\end{equation*}
+
+		\part
+
+		\textbf{Media:}
+		\begin{equation*}
+			\mathbb{E}(X)=
+			\int_{0}^{1}
+			x(2-2x)\,dx=
+			\left[
+				x^{2}-\frac{2x^{3}}{3}
+				\right]_{0}^{1}=
+			\frac{1}{3}.
+		\end{equation*}
+
+		\textbf{Moda:} Como $f^{\prime}\left(x\right)=-2<0$, la densidad
+		es decreciente, por lo que $M_d=0$.
+
+		\textbf{Mediana:} Resolviendo $F\left(M_{e}\right)=\frac{1}{2}$,
+		se obtiene $M_{e}=1-\frac{\sqrt{2}}{2}$.
+
+		\textbf{Varianza:}
+		\begin{equation*}
+			\mathbb{E}\left(X^{2}\right)=
+			\int_{0}^{1}
+			\left(2x^{2}-2x^{3}\right)\dl x=
+			\frac{1}{6}.
+		\end{equation*}
+		Por tanto,
+		$\operatorname{Var}(X)=\frac{1}{6}-\frac{1}{9}=\frac{1}{18}$.
+
+		\part
+
+		A partir de la función de distribución:
+		\begin{equation*}
+			\mathbb{P}\big(X<\frac{1}{2}\big)=
+			F\big(\frac{1}{2}\big)=
+			\frac{1}{2}\left(2-\frac{1}{2}\right)=\frac{3}{4},\quad
+			\mathbb{P}\big(X>\frac{1}{4}\big)=
+			1-F\big(\frac{1}{4}\big)=1-0.4375=0.5625.
+		\end{equation*}
+	\end{parts}
+\end{solutionordottedlines}
+
+\question[3]
+
+Se desea conocer el número de automóviles que se deben poner a la
+venta durante un período determinado para que se satisfaga una
+demanda media de $300$ unidades con una desviación típica de $100$
+unidades, con una probabilidad no inferior al $75\%$.
+
+Sugerencia: Para cualquier variable aleatoria $X$ con media $\mu$ y
+desviación típica $\sigma$, se tiene que para cualquier $\kappa>0$:
+\begin{equation*}
+	\mathbb{P}\bigl(\left|X-\mu\right|\leq\kappa\bigr)\geq
+	1-\frac{\sigma^{2}}{\kappa^{2}}.
+\end{equation*}
+
+\begin{solutionordottedlines}
+	Sea $X$ el número de automóviles con $\mu=300$ y $\sigma=100$.
+	Aplicando Chebyshev:
+	\begin{equation*}
+		1-\frac{10000}{k^{2}}\geq 0.75 \iff k\geq 200.
+	\end{equation*}
+	El número mínimo es $\boxed{500 \text{ automóviles}}$.
+\end{solutionordottedlines}
+
+\question
+
+El peso de los estudiantes varones de cierta institución de
+preparación a la Universidad Nacional de Ingeniería se puede
+aproximar mediante una distribución normal
+con media \qty{74}{\kilogram} y desviación típica \qty{6}{\kilogram}.
+Se solicita:
+
+\begin{parts}
+	\part[2]
+
+	Determine el porcentaje de estudiantes varones cuyo peso está
+	comprendido entre \qty{68}{\kilogram} y \qty{80}{\kilogram}.
+
+	\part[2]
+
+	Estime cuántos de los $1500$ estudiantes varones que se han
+	presentado al examen de admisión de la Universidad Nacional de
+	Ingeniería exceden a \qty{80}{\kilogram}.
+
+	\part[2]
+
+	Si se sabe que cierto estudiante pesa más de \qty{76}{\kilogram},
+	¿cuál es la probabilidad condicional de que su peso exceda \qty{86}{\kilogram}?
+\end{parts}
+
+\begin{solutionordottedlines}
+	Sea $X\sim\mathcal{N}(74,6)$.
+	Tipificamos:
+	$Z=\frac{X-74}{6}\sim\mathcal{N}(0,1)$.
+
+	\begin{parts}
+		\part
+		\begin{equation*}
+			\mathbb{P}(68<X\leq 80)=
+			\mathbb{P}(-1<Z\leq 1)=2(0.8413)-1=0.6826 \quad (68.26\%).
+		\end{equation*}
+
+		\part
+		\begin{equation*}
+			\mathbb{P}(X>80)=1-\mathbb{P}(Z\leq 1)=1-0.8413=0.1587.
+		\end{equation*}
+		Número de estudiantes: $0.1587 \times 1500 \approx \boxed{238}$.
+
+		\part
+		\begin{equation*}
+			\mathbb{P}(X>86 \mid X>76)=
+			\frac{\mathbb{P}(X>86)}{\mathbb{P}(X>76)}=
+			\frac{1-0.9772}{1-0.6293}=\frac{0.0228}{0.3707}\approx
+			0.0615.
+		\end{equation*}
+	\end{parts}
+\end{solutionordottedlines}

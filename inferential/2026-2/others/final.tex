@@ -1,0 +1,56 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+\begin{center}
+	\sffamily\bfseries\Large
+	Estadística Inferencial~CM 2H2 A y B\\
+	Examen Final\\
+	Ciclo 2026-II
+\end{center}
+
+\begin{center}
+	\fbox{\fbox{\parbox{5.5in}
+			{\centering
+				Responda las preguntas justificando detalladamente cada paso.
+				Se evaluará el rigor matemático, la claridad en el desarrollo
+				y la interpretación probabilística de los resultados.
+			}}}
+\end{center}
+\vspace{0.1in}
+\noindent Nombres y apellidos del alumno:\enspace\hrulefill
+
+\providecommand{\name}{Fidel Jara Huanca / Joaquin Pérez}
+\noindent Nombres y apellidos del profesor:\enspace \name.\hfill
+
+\begin{questions}
+	\input{final_q1}
+	\input{final_q2}
+	\input{final_q3}
+	\input{final_q4}
+\end{questions}
+\vfill
+\begin{flushright}\bfseries
+	Facultad de Ciencias\\[2mm]
+	Universidad Nacional de Ingeniería\\[2mm]
+	17 de diciembre de 2026
+\end{flushright}
+\end{document}
+agy --conversation=ee5400f5-832f-4f0e-8b50-7307a94b399f

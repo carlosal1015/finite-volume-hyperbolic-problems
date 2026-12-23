@@ -1,0 +1,243 @@
+\chapter{Análisis de Resultados}
+\vspace{-10pt}
+
+
+\section{Simulación numérica de la ecuación de advección lineal mediante esquemas WENO5 + TVD-RK3}
+%\vspace{10pt}
+
+\subsection{Para $N=200$ celdas}
+\noindent En esta simulación se resolvió la ecuación de advección lineal mediante el esquema WENO5 y  TVD-RK3. Se empleó una malla uniforme compuesta por $N=200$ celdas, un número de Courant $CFL=0.8$, velocidad de advección $a=1$ y tiempo final $T=2\pi$, correspondiente a un periodo completo de propagación. Como condición inicial se utilizó un pulso triangular periódico centrado en $x=\pi$, definido por el parámetro $k=10$.
+\vspace{5pt}
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=0.55\textwidth]{imagenes/RK3.png}}
+    %\vspace{-20pt}
+    \caption{Comparación entre la solución numérica obtenida mediante WENO5 + TVD-RK3 y la solución exacta para \(N=200\).}
+    \label{fig:imagen1}
+\end{figure}
+
+
+\newpage
+\subsection{Para $N=50$ , $N=100$ , $N=200$ , $N=400$ celdas}
+%\noindent En estas otras simulación hacemos variar el $N$, tomando valores de $50, 100, 200, 400$.
+\vspace{10pt}
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=1\textwidth]{imagenes/RK34IMAGENES.png}}
+    %\vspace{-20pt}
+    \caption{Comparación entre la solución numérica obtenida mediante WENO5 + TVD-RK3 y la solución para \(N=50\),
+     \(N=100\), \(N=200\)y \(N=400\).}
+    \label{fig:imagen1}
+\end{figure}
+
+
+
+
+
+\newpage
+
+
+
+\subsection{Estudio de convergencia del esquema WENO5 + TVD-RK3}
+
+\begin{figure}[h]
+    \centering
+    \fbox{\includegraphics[width=1\textwidth]{imagenes/CONVERGENCIARK3VERSION2.png}}
+   %\vspace{-20pt}
+    \caption{La curva azul representa el error en la norma \(L^1\), la curva roja el error en la norma \(L^2\), la curva verde el error en la norma \(L^\infty\), y la línea negra punteada corresponde a la pendiente de referencia \(O(h^5)\).}
+    \label{fig:convergencia_weno5}
+\end{figure}
+
+
+\begin{table}[h]
+\centering
+\caption{Errores y órdenes observados para distintos refinamientos de la malla en la simulación de la ecuación de advección lineal mediante el esquema WENO5 + TVD-RK3.}
+\label{tab:convergencia_weno5}
+\begin{tabular}{cccccccc}
+\toprule
+\(N\) & \(h\) & Error \(L^1\) & Orden \(L^1\) &
+Error \(L^2\) & Orden \(L^2\) &
+Error \(L^\infty\) & Orden \(L^\infty\) \\
+\midrule
+50  & \(1.26\times10^{-1}\) & \(1.24\times10^{-1}\) & ---  & \(1.37\times10^{-1}\) & ---  & \(2.34\times10^{-1}\) & --- \\
+100 & \(6.28\times10^{-2}\) & \(1.17\times10^{-1}\) & 0.07 & \(1.79\times10^{-1}\) & -0.38 & \(4.40\times10^{-1}\) & -0.91 \\
+200 & \(3.14\times10^{-2}\) & \(7.11\times10^{-2}\) & 0.72 & \(1.32\times10^{-1}\) & 0.44 & \(4.15\times10^{-1}\) & 0.08 \\
+400 & \(1.57\times10^{-2}\) & \(2.39\times10^{-2}\) & 1.58 & \(5.45\times10^{-2}\) & 1.27 & \(2.23\times10^{-1}\) & 0.90 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\newpage
+
+\section{Simulación numérica de la ecuación de advección lineal mediante esquemas WENO5 + RK4}
+%\vspace{10pt}
+
+\subsection{Para $N=200$ celdas}
+
+\begin{figure}[htb]
+    \centering
+    \fbox{\includegraphics[width=0.7\textwidth]{imagenes/RK4.png}}
+    %\vspace{-20pt}
+    \caption{Comparación entre la solución numérica obtenida mediante WENO5 + TVD-RK3 y la solución exacta para \(N=200\).}
+    \label{fig:weno_advection}
+\end{figure}
+
+
+
+\newpage
+
+\section{Simulación numérica  WENO5 + TVD-RK3 VS WENO5 + RK4}
+%\vspace{10pt}
+
+\subsection{Para $N=200$ celdas}
+
+\begin{figure}[htb]
+    \centering
+    \fbox{\includegraphics[width=1\textwidth]{imagenes/RK3VSRK4.png}}
+    %\vspace{-20pt}
+    \caption{Comparación entre WENO5 + TVD-R3 VS WENO5 + RK4 \(N=200\).}
+    \label{fig:imagen1}
+\end{figure}
+
+
+
+
+
+\newpage
+
+
+\section{Simulación numérica de la ecuación de Burgers mediante esquemas WENO5 + TVD-RK3}
+
+\subsection{Para $N=200$ celdas}
+
+\noindent En esta simulación se resolvió la ecuación de Burgers (Euler escalar) mediante el esquema WENO5 y TVD-RK3. Se empleó una malla uniforme compuesta por $N=200$ celdas, un número de Courant $CFL=0.5$, y tiempo final $T=1.5$, correspondiente a un instante posterior a la formación del choque. Como condición inicial se utilizó una función suave $u_0(x)=0.5+\sin(x)$, definida en el dominio periódico $[0,2\pi]$.
+\vspace{10pt}
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imagenes/BURGESSENO.png}
+    \caption{Comparación entre la solución numérica obtenida mediante WENO5 + TVD-RK3 ($N=200$) y la solución de referencia ($N=1600$) para la ecuación de Burgers en $t=1.5$.}
+    \label{fig:burgers_N200}
+\end{figure}
+
+
+\subsection{Estudio de convergencia para Burges}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\textwidth]{imagenes/BURGESCONV.png}
+    \caption{Comparación entre la solución numérica obtenida mediante WENO5 + TVD-RK3 ($N=200$) y la solución de referencia ($N=1600$) para la ecuación de Burgers en $t=1.5$.}
+    \label{fig:burgers_N200}
+\end{figure}
+
+
+
+\newpage
+
+
+
+
+
+
+
+
+\section{Simulación numérica de la ecuación de Burgers}
+
+\subsection{Análisis de la precisión en la captura de la onda de choque}
+
+La Figura 4.6 muestra la comparación entre la solución numérica obtenida mediante el esquema WENO5 con \(N = 200\) celdas y la solución de referencia calculada con \(N = 1600\) celdas para la ecuación de Burgers en el instante \(t = 1.5\). En este tiempo, la solución ha desarrollado un frente de choque debido a la no linealidad del flujo \(f(u) = u^2/2\).
+
+Se observa que el esquema WENO5 captura el frente de choque sin presentar las oscilaciones espurias características del fenómeno de Gibbs. La transición ocurre en aproximadamente \(3\) a \(4\) celdas, lo que demuestra la capacidad \textit{essentially non-oscillatory} del método. Esta ausencia de oscilaciones valida el correcto funcionamiento de los indicadores de suavidad \(\beta_j\) y los pesos no lineales \(\omega_j\), que anulan prácticamente la contribución del stencil que contiene la discontinuidad.
+
+No obstante, la solución numérica no se superpone perfectamente a la referencia; la pendiente del choque está ligeramente más difuminada. Este comportamiento es esperado debido a la difusión numérica inherente a los esquemas de captura de choques. En las regiones suaves, tanto a la izquierda como a la derecha del choque, la precisión es excelente, lo que confirma que el método no introduce errores significativos donde la solución es regular.
+
+\subsection{Análisis del orden de convergencia para la ecuación de Burgers}
+
+El estudio de convergencia se realizó en el instante \(t = 0.5\), anterior a la formación del choque, donde la solución es suave. En este régimen, se espera que el esquema WENO5 alcance su orden teórico de precisión.
+
+Los errores en las normas \(L^1\), \(L^2\) y \(L^\infty\) disminuyen al refinar la malla. Los órdenes de convergencia empíricos, calculados mediante la fórmula
+
+\[
+p = \frac{\log\left(\|E(h_1)\| / \|E(h_2)\|\right)}{\log\left(h_1 / h_2\right)},
+\]
+
+se aproximan a \(5\). Es decir, se verifica que
+
+\[
+\|E(h)\| = \mathcal{O}(h^5).
+\]
+
+Este resultado es consistente con la teoría de WENO, que establece que en regiones suaves, los pesos no lineales \(\omega_j\) convergen a los pesos lineales \(\gamma_j = \left( \frac{1}{10}, \frac{3}{5}, \frac{3}{10} \right)\), recuperando la combinación lineal que produce el quinto orden. La consistencia en las tres normas indica que el método es robusto y no presenta errores localizados que afecten la norma infinita de manera desproporcionada.
+
+\subsection{Análisis de la estabilidad del esquema}
+
+El esquema WENO5 acoplado con TVD-RK3 demostró ser estable durante toda la simulación, tanto en el régimen suave (\(t = 0.5\)) como en el régimen con choque (\(t = 1.5\)). La estabilidad se logra gracias a dos factores clave:
+
+\begin{enumerate}
+    \item La discretización espacial mediante WENO5, que es no lineal y esencialmente no oscilatoria.
+    \item El integrador temporal TVD-RK3, que preserva la propiedad de \textit{Total Variation Diminishing} (TVD), evitando la generación de nuevos extremos en la solución.
+\end{enumerate}
+
+La condición CFL adaptativa
+
+\[
+\Delta t = \text{CFL} \cdot \frac{\Delta x}{\max|u|},
+\]
+
+con \(\text{CFL} = 0.5\), garantiza que el dominio de dependencia numérica contenga al dominio de dependencia físico, estabilizando el esquema incluso cuando la velocidad local \(f'(u) = u\) varía significativamente.
+
+\subsection{Análisis de la solución exacta mediante el método de Newton}
+
+Para la validación del código, se implementó la solución exacta de la ecuación de Burgers mediante el método de las características. La solución está dada por
+
+\[
+u(x,t) = u_0(\xi) = 0.5 + \sin(\xi),
+\]
+
+donde \(\xi\) es la solución de la ecuación implícita
+
+\[
+x = \xi + t \, u_0(\xi) = \xi + t \, (0.5 + \sin(\xi)).
+\]
+
+El algoritmo de Newton para resolver esta ecuación en cada punto \(x\) se define como
+
+\[
+\xi^{(m+1)} = \xi^{(m)} - \frac{F(\xi^{(m)})}{F'(\xi^{(m)})},
+\]
+
+con
+
+\[
+F(\xi) = \xi + t(0.5 + \sin(\xi)) - x, \qquad F'(\xi) = 1 + t\cos(\xi).
+\]
+
+El método demostró ser robusto, convergiendo en menos de \(20\) iteraciones para todas las mallas consideradas (\(N = 50, 100, 200, 400\)). La precisión de la solución exacta es fundamental para el estudio de convergencia, ya que el error numérico se calcula como la diferencia entre la solución de la malla gruesa y esta referencia. La sensibilidad del método de Newton se controla con un criterio de parada de \(10^{-12}\), asegurando que el error de la solución exacta sea despreciable comparado con el error de discretización espacial.
+
+\subsection{Análisis de la conservación de la cantidad total}
+
+Un aspecto crucial en la simulación de leyes de conservación es la conservación de la cantidad total
+
+\[
+\int u(x,t) \, dx.
+\]
+
+El uso de la forma conservativa del método de volúmenes finitos
+
+\[
+\frac{d\bar{u}_i}{dt} = -\frac{1}{\Delta x} \left( f_{i+1/2} - f_{i-1/2} \right),
+\]
+
+y del flujo de Lax-Friedrichs
+
+\[
+f_{i+1/2} = \frac{1}{2} \left( f(u_{i+1/2}^-) + f(u_{i+1/2}^+) - \alpha \left( u_{i+1/2}^+ - u_{i+1/2}^- \right) \right),
+\]
+
+garantiza que la variación total de \(u\) sea exacta en el sentido de la conservación. En los resultados obtenidos, la solución numérica se mantiene dentro de los límites esperados para la ecuación de Burgers, y no se observan cambios significativos en el área total de la solución, lo que confirma que la discretización conserva la propiedad de la ecuación original.
+

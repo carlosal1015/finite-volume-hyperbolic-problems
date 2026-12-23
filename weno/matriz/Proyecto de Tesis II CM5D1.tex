@@ -1,0 +1,210 @@
+\documentclass[a4paper,openany,oneside,12pt]{report}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[colorlinks=true, linkcolor=blue]{hyperref}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{makeidx}
+\usepackage{verbatim}
+\usepackage{anysize}
+\usepackage{ragged2e}
+\usepackage{multicol}
+\usepackage[left=2.50cm,right=2.50cm,top=2.50cm,bottom=2.50cm]{geometry}
+\usepackage[pdftex]{color}
+\usepackage{graphicx}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\mn}{\mathnormal}
+\newcommand{\sen}{\text{\sin}}
+\newcommand{\arcsen}{\arcsin}
+\usepackage{amsthm}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usepackage{booktabs}
+\usepackage{float}
+
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+
+\usepackage{hyperref}
+
+
+\usepackage{amsthm}    % Para teoremas, lemas, etc.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[none]{hyphenat}
+%\usepackage{blindtext}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\lstset{
+    language=Matlab,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny,
+    stepnumber=1,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4
+}
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newtheorem{definicion}{Definici\'on}[section]
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{prueba*}{Prueba}[section]
+\newtheorem{corolario}{Corolario}[section]
+\newtheorem{lema}{Lema}[section]
+\newtheorem{observacion}{Observaci\'on}[section]
+\newtheorem{ejemplo}{Ejemplo}[section]
+\newtheorem{solucion*}{Soluci\'on}[section]
+\newtheorem{algoritmo}{Algoritmo}[section]
+\newtheorem{proposicion}{Proposici\'on}[section]
+\newtheorem{notacion}{Notaci\'on}[section]
+
+\linespread{1.4} \sloppy
+
+\newcommand{\R}{\mathbf{R}}
+\newcommand{\N}{\mathbf{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Lr}{\mathcal{L}}
+\newcommand{\fc}{\displaystyle\frac}
+
+\newtheorem{theorem}{Teorema}
+\newtheorem{proposition}{Proposici\'on}
+\newtheorem{corollary}{Corolario}[theorem]
+\newtheorem{lemma}{Lema}
+\theoremstyle{definition}
+\newtheorem*{prueba}{Demostraci\'on}
+\DeclareMathOperator{\Dom}{Dom}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,       % <--- Esto cambia el color de tus enlaces a azul
+    citecolor=blue
+}
+
+
+\begin{document}
+\begin{titlepage}
+\begin{center}
+\begin{Large}
+\textsc{UNIVERSIDAD NACIONAL DE INGENIERÍA}\\
+\textsc{FACULTAD DE CIENCIAS}\\
+\textsc{ESCUELA PROFESIONAL DE MATEMÁTICA}\\
+\end{Large}
+\begin{figure}[htb]
+\centering
+\includegraphics[scale=0.13]{uni.PNG}
+\end{figure}
+\begin{large}
+\textsc{APLICACIÓN DE ENO Y WENO EN SISTEMAS HIPERBÓLICOS}\\
+%\textsc{En caso de ser Título extenso}\\
+%\textsc{ continuación del título de ser necesario}\\
+\textsc{EN EL CONTEXTO DE LA LEY DE CONSERVACIÓN}\\[0.8cm]
+\textsc{PROYECTO DE TESIS II- CM5D1}\\[0.4cm]
+\textsc{ELABORADO POR: \: Wilson Francisco, Vergara Ccalla}\\[0.4cm]
+\textbf{}\\[0.2cm]
+\textbf{Código:\: 20060229I}\\[0.8cm]
+\textsc{ASESOR: \: Fidel, Jara Huanca}\\[0.2cm]
+\textbf{}\\[0.8cm]
+\textbf{Lima-Perú}\\[0.2cm]
+\textbf{2026}
+\end{large}
+\end{center}
+\end{titlepage}
+
+\thispagestyle{empty}
+\tableofcontents
+\listoffigures
+\listoftables
+\pagenumbering{arabic}
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+\noindent
+\thispagestyle{empty}
+
+\noindent En esta investigación estudiaremos la aplicación de los métodos numéricos ENO (Essentially Non-Oscillatory) y WENO (Weighted Essentially Non-Oscillatory) para la solución de ecuaciones diferenciales parciales hiperbólicas, en el contexto de las leyes de conservación. \\[5pt]
+
+\noindent Veremos las discontinuidades (shocks) en las soluciones de ecuaciones diferenciales como:
+\begin{equation}
+u_t + f(u)_x = 0
+\end{equation}
+
+\[
+\frac{\partial u}{\partial t} + \frac{\partial f(u)}{\partial x} = 0
+\]
+\\
+\noindent y también las limitaciones de los métodos clásicos cuando aparecen oscilaciones no físicas (ondulaciones artificiales que aparecen en la solución numérica, pero que no existen en la solución real del problema).\\[5pt]
+Se implementan esquemas numéricos basados en volúmenes finitos utilizando reconstrucción ENO y WENO, aplicados a la ecuación de Burgers como caso de estudio. Los resultados muestran que el método WENO presenta mayor precisión en regiones
+suaves y mejor comportamiento no oscilatorio cerca de discontinuidades en comparación con métodos de menor orden.\\
+
+
+
+
+\noindent
+\textbf{Palabras clave:} Leyes de conservación, ENO, WENO, métodos numéricos, ecuaciones hiperbólicas, shocks.
+\newpage
+
+\noindent
+\thispagestyle{empty}
+\vspace*{2cm}
+\begin{flushright}
+  Dedicado a aquellos que ven un patrón errante como un cabello que se pierde en el aire, pero lo persiguen hasta encontrarlo.
+\end{flushright}
+\newpage
+\thispagestyle{empty}
+\vspace*{2cm}
+\begin{center}
+  \Large 
+ AGRADECIMIENTO
+ \vspace{5pt}
+\end{center}
+  Agradezco a mi profesor Fidel, Jara Huanca por su gran apoyo, a mis padres por confiar en mi  y a todas las personas que moralmente hicieron culminar el presente trabajo
+\newpage
+\pagenumbering{arabic}
+%=========================================
+
+\input{cap01.tex}
+\input{cap02.tex}
+\input{cap03.tex}
+\input{cap04.tex}
+\input{cap05.tex}
+\input{apendice.tex}
+\input{bibliograf.tex}
+
+
+
+
+% Apéndices
+%\chapter*{Apéndices}
+%\addcontentsline{toc}{chapter}{Apéndices}
+
+
+
+
+
+
+
+
+
+\end{document} 

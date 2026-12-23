@@ -1,0 +1,973 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+
+\noindent\parbox[c]{.18\textwidth}{\includegraphics[width=2.8cm]{logouni}}\hfill
+\parbox[c]{.80\textwidth}{\raggedright%
+	{\large\textbf{Universidad Nacional de Ingeniería} \par\smallskip}
+	{\large\textbf{Facultad de Ciencias} \par\smallskip}
+	{\large\textbf{Escuela Profesional de Matemática}\hfil\qquad\qquad\qquad\textbf{Ciclo 2026-II}}
+}
+
+\begin{center}\bfseries\large
+	Práctica Dirigida N$^{\circ}$7 de Estadística Inferencial (CM 2H2) %\\
+	% \normalsize Análisis de Varianza de un Factor: Modelo Lineal y Diseños Completamente Aleatorizados
+\end{center}
+
+\vspace{-0.5cm}
+
+\hrulefill
+\vspace{-2.5mm}
+
+\noindent\rule{\linewidth}{0.8mm}
+
+\begin{questions}
+
+	\question % Ejercicio 1: Contenido de azúcar en cereales
+	Un nutriólogo desea determinar si existe una diferencia estadísticamente significativa en el contenido de azúcar (en gramos) de las tres principales marcas de cereal para el desayuno ($A$, $B$ y $C$). Para evaluar la cantidad de azúcar, se selecciona una muestra aleatoria independiente de seis paquetes de cada marca y se realiza un examen químico del contenido de cada uno, obteniéndose los siguientes registros:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Observación}                & \textbf{Marca $A$} & \textbf{Marca $B$} & \textbf{Marca $C$} \\ \hline
+			1                                   & 1                  & 7                  & 5                  \\
+			2                                   & 4                  & 5                  & 4                  \\
+			3                                   & 3                  & 3                  & 4                  \\
+			4                                   & 3                  & 6                  & 5                  \\
+			5                                   & 2                  & 4                  & 7                  \\
+			6                                   & 5                  & 7                  & 8                  \\ \hline
+			Media muestral ($\bar{y}_{i\cdot}$) & 3.000              & 5.333              & 5.500              \\ \hline
+		\end{tabular}
+	\end{center}
+	Con un nivel de significación $\alpha = 0.05$, determine si alguna de las marcas tiene un contenido de azúcar significativamente diferente bajo el modelo de análisis de varianza unifactorial.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			Sea $\mu_i$ el contenido medio poblacional de azúcar en la marca $i$ ($i \in \{A, B, C\}$). El modelo lineal de efectos fijos es $Y_{ij} = \mu + \tau_i + \varepsilon_{ij}$, con $\varepsilon_{ij} \overset{\text{iid}}{\sim} \mathcal{N}(0, \sigma^2)$ y restricción $\sum_{i=1}^3 \tau_i = 0$:
+			\[
+				H_0: \mu_A = \mu_B = \mu_C \iff \tau_A = \tau_B = \tau_C = 0 \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculo de medias y descomposición de la variabilidad:}
+			Los tamaños muestrales son balanceados con $n = 6$ y tamaño total $N = 18$.
+			\[
+				\bar{y}_{A\cdot} = 3.000, \quad \bar{y}_{B\cdot} = 5.333, \quad \bar{y}_{C\cdot} = 5.500, \quad \bar{y}_{\cdot\cdot} = \frac{18 + 32 + 33}{18} = 4.611.
+			\]
+			Suma de cuadrados entre tratamientos ($SS_{\text{Trat}}$):
+			\[
+				SS_{\text{Trat}} = 6\left[(3.000 - 4.611)^2 + (5.333 - 4.611)^2 + (5.500 - 4.611)^2\right] = 23.444.
+			\]
+			Suma de cuadrados residual del error ($SS_{\text{Error}}$):
+			\[
+				SS_{\text{Error}} = \sum_{i=1}^3 \sum_{j=1}^6 (y_{ij} - \bar{y}_{i\cdot})^2 = 10.000 + 13.333 + 13.500 = 36.833.
+			\]
+			Suma de cuadrados total: $SS_{\text{Total}} = 23.444 + 36.833 = 60.278$.
+
+			\part \textbf{Tabla de análisis de varianza (ANOVA):}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre tratamientos           & 23.444                     & 2           & 11.722                  & 4.7735                   & 0.0249             \\
+					Intra tratamientos (Error)   & 36.833                     & 15          & 2.456                   &                          &                    \\ \hline
+					Total                        & 60.278                     & 17          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Regla de decisión y conclusión:}
+			Para $\alpha = 0.05$, el cuantil crítico de la distribución de Snedecor es $\mathcal{F}_{0.95; 2, 15} = 3.6823$.
+			Puesto que $F_{\text{obs}} = 4.7735 > 3.6823$ (y $p = 0.0249 < 0.05$), se rechaza $H_0$ al nivel de significación del 5\%. Existe evidencia empírica suficiente para afirmar que al menos una marca de cereal difiere significativamente en su contenido promedio de azúcar (la marca $A$ presenta un contenido significativamente inferior).
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p1.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p1.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 2: Privación de sueño y atención constante
+	Un investigador realiza un experimento para evaluar si la privación del sueño afecta la capacidad para mantener constante la atención. Quince individuos son distribuidos aleatoriamente en tres grupos independientes de 5 personas:
+	\begin{itemize}
+		\item Grupo 1: Sueño normal (7 a 8 horas).
+		\item Grupo 2: Privación de sueño durante 24 horas continuas.
+		\item Grupo 3: Privación de sueño durante 48 horas continuas.
+	\end{itemize}
+	A los tres grupos se les administra una prueba de percepción auditiva de una hora que mide la detección de microtonos. Los porcentajes de aciertos obtenidos son:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}                     & \textbf{Sueño normal} & \textbf{Sin dormir 24 h} & \textbf{Sin dormir 48 h} \\ \hline
+			1                                   & 85                    & 60                       & 60                       \\
+			2                                   & 83                    & 58                       & 48                       \\
+			3                                   & 76                    & 76                       & 38                       \\
+			4                                   & 64                    & 52                       & 47                       \\
+			5                                   & 75                    & 63                       & 50                       \\ \hline
+			Media muestral ($\bar{y}_{i\cdot}$) & 76.600                & 61.800                   & 48.600                   \\ \hline
+		\end{tabular}
+	\end{center}
+	Determine si existe un efecto estadísticamente significativo de la privación de sueño sobre la atención auditiva empleando $\alpha = 0.05$.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			Sean $\mu_1, \mu_2, \mu_3$ los rendimientos medios poblacionales:
+			\[
+				H_0: \mu_1 = \mu_2 = \mu_3 \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Tamaños de muestra $n = 5$, $k = 3$, $N = 15$. La gran media es $\bar{y}_{\cdot\cdot} = \frac{383 + 309 + 243}{15} = 62.333$.
+			\begin{align*}
+				SS_{\text{Trat}}  & = 5\left[(76.6 - 62.333)^2 + (61.8 - 62.333)^2 + (48.6 - 62.333)^2\right] = 1962.133, \\
+				SS_{\text{Error}} & = 267.200 + 318.800 + 251.200 = 837.200,                                              \\
+				SS_{\text{Total}} & = 1962.133 + 837.200 = 2799.333.
+			\end{align*}
+			Los cuadrados medios son $MS_{\text{Trat}} = \frac{1962.133}{2} = 981.067$ y $MS_{\text{Error}} = \frac{837.200}{12} = 69.767$.
+			\[
+				F_{\text{obs}} = \frac{981.067}{69.767} = 14.0621.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre tratamientos           & 1962.133                   & 2           & 981.067                 & 14.0621                  & 0.0007             \\
+					Intra tratamientos (Error)   & 837.200                    & 12          & 69.767                  &                          &                    \\ \hline
+					Total                        & 2799.333                   & 14          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico es $\mathcal{F}_{0.95; 2, 12} = 3.8853$.
+			Como $F_{\text{obs}} = 14.0621 > 3.8853$ ($p = 0.00072 < 0.05$), se rechaza $H_0$. La privación del sueño afecta severamente la capacidad de atención sostenida, registrándose una degradación monótona conforme se prolonga el desvelo.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p2.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p2.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 3: Efecto de la edad en la memoria
+	Para estudiar cómo cambia la retención nemotécnica a través de las etapas del ciclo vital, se diseñó un experimento con cuatro grupos de seis sujetos homogéneos en escolaridad y cociente intelectual, clasificados según su edad:
+	\begin{itemize}
+		\item Grupo 1: 30 años de edad.
+		\item Grupo 2: 40 años de edad.
+		\item Grupo 3: 50 años de edad.
+		\item Grupo 4: 60 años de edad.
+	\end{itemize}
+	A cada sujeto se le presentó una lista de sílabas sin sentido a razón de una sílaba cada 4 segundos, evaluando luego el total de ítems recordados:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lcccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{30 años} & \textbf{40 años} & \textbf{50 años} & \textbf{60 años} \\ \hline
+			1                          & 14               & 12               & 17               & 13               \\
+			2                          & 13               & 15               & 14               & 10               \\
+			3                          & 15               & 16               & 14               & 7                \\
+			4                          & 17               & 11               & 9                & 8                \\
+			5                          & 12               & 12               & 13               & 6                \\
+			6                          & 10               & 18               & 15               & 9                \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 13.500           & 14.000           & 13.667           & 8.833            \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determine si la edad ejerce un efecto significativo sobre la capacidad de recuerdo.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{30} = \mu_{40} = \mu_{50} = \mu_{60} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Descomposición de sumas de cuadrados:}
+			Tamaños: $k = 4, n = 6, N = 24$. La gran media es $\bar{y}_{\cdot\cdot} = \frac{81 + 84 + 82 + 53}{24} = 12.500$.
+			\begin{align*}
+				SS_{\text{Trat}}  & = 6\big[(13.5 - 12.5)^2 + (14.0 - 12.5)^2                    \\
+				                  & \quad + (13.667 - 12.5)^2 + (8.833 - 12.5)^2\big] = 108.333, \\
+				SS_{\text{Error}} & = 27.500 + 36.000 + 39.333 + 30.833 = 133.667,               \\
+				SS_{\text{Total}} & = 108.333 + 133.667 = 242.000.
+			\end{align*}
+			Los cuadrados medios son $MS_{\text{Trat}} = \frac{108.333}{3} = 36.111$ y $MS_{\text{Error}} = \frac{133.667}{20} = 6.683$.
+			\[
+				F_{\text{obs}} = \frac{36.111}{6.683} = 5.4032.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre grupos (Edad)          & 108.333                    & 3           & 36.111                  & 5.4032                   & 0.0069             \\
+					Intra grupos (Error)         & 133.667                    & 20          & 6.683                   &                          &                    \\ \hline
+					Total                        & 242.000                    & 23          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el cuantil de rechazo es $\mathcal{F}_{0.95; 3, 20} = 3.0984$.
+			Puesto que $F_{\text{obs}} = 5.4032 > 3.0984$ ($p = 0.00689 < 0.05$), se rechaza $H_0$. El grupo de 60 años muestra un rendimiento nemotécnico sustancialmente menor al de las cohortes más jóvenes.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p3.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p3.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 4: Acumuladores de automóvil
+	Una agencia de protección al consumidor evalúa la vida útil (en meses) de los acumuladores eléctricos para automóvil producidos por tres fabricantes ($A$, $B$ y $C$). Se seleccionan cuatro acumuladores al azar de cada marca y se someten a ensayos acelerados de fatiga:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Muestra}           & \textbf{Fabricante $A$} & \textbf{Fabricante $B$} & \textbf{Fabricante $C$} \\ \hline
+			1                          & 52                      & 46                      & 44                      \\
+			2                          & 57                      & 52                      & 53                      \\
+			3                          & 55                      & 51                      & 50                      \\
+			4                          & 59                      & 50                      & 51                      \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 55.750                  & 49.750                  & 49.500                  \\ \hline
+		\end{tabular}
+	\end{center}
+	Con un nivel de significación $\alpha = 0.05$, pruebe si existe diferencia significativa en la vida útil promedio de las tres marcas.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_A = \mu_B = \mu_C \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculo de componentes ANOVA:}
+			Parámetros: $k = 3$, $n = 4$, $N = 12$. La media global es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{223 + 199 + 198}{12} = 51.667.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 4\left[(55.75 - 51.667)^2 + (49.75 - 51.667)^2 + (49.50 - 51.667)^2\right] = 100.167, \\
+				SS_{\text{Error}} & = 26.750 + 20.750 + 45.000 = 92.500,                                                    \\
+				SS_{\text{Total}} & = 100.167 + 92.500 = 192.667.
+			\end{align*}
+			Los cuadrados medios son $MS_{\text{Trat}} = \frac{100.167}{2} = 50.083$ y $MS_{\text{Error}} = \frac{92.500}{9} = 10.278$.
+			\[
+				F_{\text{obs}} = \frac{50.083}{10.278} = 4.8730.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre fabricantes            & 100.167                    & 2           & 50.083                  & 4.8730                   & 0.0368             \\
+					Intra fabricantes (Error)    & 92.500                     & 9           & 10.278                  &                          &                    \\ \hline
+					Total                        & 192.667                    & 11          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			El valor crítico al 5\% es $\mathcal{F}_{0.95; 2, 9} = 4.2565$. Como $F_{\text{obs}} = 4.8730 > 4.2565$ ($p = 0.0368 < 0.05$), se rechaza $H_0$. El fabricante $A$ exhibe una duración promedio significativamente superior a la de sus competidores.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p4.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p4.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 5: Técnicas terapéuticas para la depresión (Beck)
+	Un equipo clínico evalúa la eficacia de tres intervenciones para la depresión leve frente a un grupo de control: reestructuración cognitiva, entrenamiento de asertividad y programa de ejercicio y nutrición. Cuarenta pacientes son asignados aleatoriamente en cuatro grupos homogéneos de diez participantes. Al cabo de 10 semanas se aplica el inventario de depresión de Beck (BDI):
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lcccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Placebo} & \textbf{Cognitiva} & \textbf{Asertividad} & \textbf{Ejercicio} \\ \hline
+			1                          & 27               & 10                 & 16                   & 26                 \\
+			2                          & 16               & 8                  & 18                   & 24                 \\
+			3                          & 18               & 14                 & 12                   & 17                 \\
+			4                          & 26               & 16                 & 15                   & 23                 \\
+			5                          & 18               & 18                 & 9                    & 25                 \\
+			6                          & 28               & 8                  & 13                   & 22                 \\
+			7                          & 25               & 12                 & 17                   & 16                 \\
+			8                          & 20               & 14                 & 20                   & 15                 \\
+			9                          & 24               & 9                  & 21                   & 18                 \\
+			10                         & 26               & 7                  & 19                   & 23                 \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 22.800           & 11.600             & 16.000               & 20.900             \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determine si existen diferencias significativas en las puntuaciones de depresión pos-tratamiento.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Plac}} = \mu_{\text{Cogn}} = \mu_{\text{Asert}} = \mu_{\text{Ejerc}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Descomposición de sumas de cuadrados:}
+			Parámetros: $k = 4$, $n = 10$, $N = 40$. La media global es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{228 + 116 + 160 + 209}{40} = 17.825.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 10\big[(22.8 - 17.825)^2 + (11.6 - 17.825)^2                \\
+				                  & \quad + (16.0 - 17.825)^2 + (20.9 - 17.825)^2\big] = 762.875, \\
+				SS_{\text{Error}} & = 163.600 + 130.400 + 130.000 + 150.900 = 574.900,            \\
+				SS_{\text{Total}} & = 762.875 + 574.900 = 1337.775.
+			\end{align*}
+			Los cuadrados medios son $MS_{\text{Trat}} = \frac{762.875}{3} = 254.292$ y $MS_{\text{Error}} = \frac{574.900}{36} = 15.969$.
+			\[
+				F_{\text{obs}} = \frac{254.292}{15.969} = 15.9237.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre tratamientos           & 762.875                    & 3           & 254.292                 & 15.9237                  & $< 0.0001$         \\
+					Intra tratamientos (Error)   & 574.900                    & 36          & 15.969                  &                          &                    \\ \hline
+					Total                        & 1337.775                   & 39          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el punto crítico es $\mathcal{F}_{0.95; 3, 36} = 2.8663$. Puesto que $F_{\text{obs}} = 15.9237 \gg 2.8663$ ($p = 7.6 \times 10^{-7}$), se rechaza categóricamente $H_0$. La terapia de reestructuración cognitiva produce la mayor reducción en los índices de depresión.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p5.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p5.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 6: Acupuntura y reducción del deseo de cocaína
+	Un ensayo clínico estudia si la estimulación por acupuntura auricular disminuye el deseo de consumir cocaína en adictos en rehabilitación. Dieciocho participantes reciben 10 semanas de asesoría terapéutica y son asignados al azar a tres grupos de seis sujetos:
+	\begin{itemize}
+		\item Grupo 1: Acupuntura en puntos auriculares activos $+$ asesoría.
+		\item Grupo 2: Acupuntura placebo (puntos no activos) $+$ asesoría.
+		\item Grupo 3: Terapia de relajación $+$ asesoría.
+	\end{itemize}
+	La variable dependiente es el número de episodios agudos de avidez durante la última semana:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Acupuntura} & \textbf{Placebo} & \textbf{Relajación} \\ \hline
+			1                          & 4                   & 8                & 12                  \\
+			2                          & 7                   & 12               & 7                   \\
+			3                          & 6                   & 11               & 9                   \\
+			4                          & 5                   & 8                & 6                   \\
+			5                          & 2                   & 10               & 11                  \\
+			6                          & 3                   & 7                & 6                   \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 4.500               & 9.333            & 8.500               \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determine si existe diferencia en la avidez media entre los tratamientos.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Acup}} = \mu_{\text{Plac}} = \mu_{\text{Relaj}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Descomposición de variabilidad:}
+			Parámetros: $k = 3$, $n = 6$, $N = 18$. La media global es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{27 + 56 + 51}{18} = 7.444.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 6\left[(4.500 - 7.444)^2 + (9.333 - 7.444)^2 + (8.500 - 7.444)^2\right] = 80.111, \\
+				SS_{\text{Error}} & = 17.500 + 19.333 + 33.500 = 70.333,                                                \\
+				SS_{\text{Total}} & = 80.111 + 70.333 = 150.444.
+			\end{align*}
+			Los cuadrados medios son $MS_{\text{Trat}} = \frac{80.111}{2} = 40.056$ y $MS_{\text{Error}} = \frac{70.333}{15} = 4.689$.
+			\[
+				F_{\text{obs}} = \frac{40.056}{4.689} = 8.5427.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre tratamientos           & 80.111                     & 2           & 40.056                  & 8.5427                   & 0.0033             \\
+					Intra tratamientos (Error)   & 70.333                     & 15          & 4.689                   &                          &                    \\ \hline
+					Total                        & 150.444                    & 17          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico es $\mathcal{F}_{0.95; 2, 15} = 3.6823$.
+			Como $F_{\text{obs}} = 8.5427 > 3.6823$ ($p = 0.00334 < 0.05$), se rechaza $H_0$. El protocolo de acupuntura auricular reduce de manera estadísticamente significativa la frecuencia de episodios de abstinencia en comparación con el placebo y la relajación.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p6.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p6.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 7: Dificultad entre versiones de exámenes
+	Una docente imparte tres secciones del curso de introducción a la psicología y prepara tres versiones distintas de la prueba final. Para contrastar la hipótesis de que las tres formas son equivalentes en grado de dificultad, aplica cada versión a una muestra aleatoria independiente de cinco estudiantes:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Estudiante}        & \textbf{Versión 1} & \textbf{Versión 2} & \textbf{Versión 3} \\ \hline
+			1                          & 70                 & 95                 & 88                 \\
+			2                          & 92                 & 75                 & 76                 \\
+			3                          & 85                 & 81                 & 84                 \\
+			4                          & 83                 & 83                 & 93                 \\
+			5                          & 78                 & 72                 & 77                 \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 81.600             & 81.200             & 83.600             \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determine si existe evidencia de diferencias en la dificultad promedio de las versiones.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_1 = \mu_2 = \mu_3 \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 5$, $N = 15$. La media general es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{408 + 406 + 418}{15} = 82.133.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 5\left[(81.600 - 82.133)^2 + (81.200 - 82.133)^2 + (83.600 - 82.133)^2\right] = 16.533, \\
+				SS_{\text{Error}} & = 259.200 + 316.800 + 219.200 = 795.200,                                                  \\
+				SS_{\text{Total}} & = 16.533 + 795.200 = 811.733.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{16.533}{2} = 8.267$ y $MS_{\text{Error}} = \frac{795.200}{12} = 66.267$.
+			\[
+				F_{\text{obs}} = \frac{8.267}{66.267} = 0.1247.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre versiones              & 16.533                     & 2           & 8.267                   & 0.1247                   & 0.8839             \\
+					Intra versiones (Error)      & 795.200                    & 12          & 66.267                  &                          &                    \\ \hline
+					Total                        & 811.733                    & 14          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico es $\mathcal{F}_{0.95; 2, 12} = 3.8853$. Dado que $F_{\text{obs}} = 0.1247 \ll 3.8853$ ($p = 0.8839$), no se rechaza $H_0$. No existe evidencia alguna de discrepancia en la dificultad de los tres exámenes.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p7.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p7.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 8: Ideología política y origen étnico
+	Se evalúa si la ideología política medida en una escala cuantitativa de 0 (extremadamente conservador) a 15 (extremadamente liberal) difiere entre tres grupos étnicos: angloamericanos, afroamericanos e hispanos. Se recopila una muestra balanceada de 7 participantes por grupo:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Angloamericano} & \textbf{Afroamericano} & \textbf{Hispano} \\ \hline
+			1                          & 7                       & 10                     & 8                \\
+			2                          & 8                       & 10                     & 7                \\
+			3                          & 7                       & 7                      & 10               \\
+			4                          & 5                       & 8                      & 9                \\
+			5                          & 4                       & 9                      & 8                \\
+			6                          & 8                       & 8                      & 12               \\
+			7                          & 4                       & 10                     & 11               \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 6.143                   & 8.857                  & 9.286            \\ \hline
+		\end{tabular}
+	\end{center}
+	Con un nivel de significación $\alpha = 0.05$, contraste la hipótesis de homogeneidad en la ideología media entre los tres grupos.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Anglo}} = \mu_{\text{Afro}} = \mu_{\text{Hisp}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 7$, $N = 21$. La media global es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{43 + 62 + 65}{21} = 8.095.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 7\left[(6.143 - 8.095)^2 + (8.857 - 8.095)^2 + (9.286 - 8.095)^2\right] = 40.667, \\
+				SS_{\text{Error}} & = 18.857 + 8.857 + 19.429 = 47.143,                                                 \\
+				SS_{\text{Total}} & = 40.667 + 47.143 = 87.810.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{40.667}{2} = 20.333$ y $MS_{\text{Error}} = \frac{47.143}{18} = 2.619$.
+			\[
+				F_{\text{obs}} = \frac{20.333}{2.619} = 7.7636.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre grupos étnicos         & 40.667                     & 2           & 20.333                  & 7.7636                   & 0.0037             \\
+					Intra grupos (Error)         & 47.143                     & 18          & 2.619                   &                          &                    \\ \hline
+					Total                        & 87.810                     & 20          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico es $\mathcal{F}_{0.95; 2, 18} = 3.5546$.
+			Puesto que $F_{\text{obs}} = 7.7636 > 3.5546$ ($p = 0.00371 < 0.05$), se rechaza $H_0$. Existen diferencias ideológicas significativas; el grupo angloamericano se sitúa significativamente más hacia el espectro conservador en comparación con las otras dos poblaciones.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p8.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p8.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 9: Grado de obesidad e insatisfacción corporal
+	Se estudia el impacto de la obesidad sobre la autopercepción mediante una escala estandarizada de insatisfacción con la apariencia corporal (de 0 a 30 puntos). Quince adultos son clasificados en tres estratos según su masa corporal: peso normal, sobrepeso/casi obeso (20\%--30\% sobre peso normal) y obesidad severa ($>30\%$ sobre peso normal), con cinco sujetos por grupo:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Peso normal} & \textbf{Casi obeso} & \textbf{Obeso} \\ \hline
+			1                          & 11                   & 15                  & 16             \\
+			2                          & 9                    & 13                  & 19             \\
+			3                          & 13                   & 14                  & 17             \\
+			4                          & 12                   & 16                  & 15             \\
+			5                          & 10                   & 11                  & 15             \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 11.000               & 13.800              & 16.400         \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determine si la condición ponderal incide sobre la insatisfacción corporal.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Norm}} = \mu_{\text{Casi}} = \mu_{\text{Obes}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 5$, $N = 15$. La media global es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{55 + 69 + 82}{15} = 13.733.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 5\left[(11.0 - 13.733)^2 + (13.8 - 13.733)^2 + (16.4 - 13.733)^2\right] = 72.933, \\
+				SS_{\text{Error}} & = 10.000 + 14.800 + 11.200 = 36.000,                                                \\
+				SS_{\text{Total}} & = 72.933 + 36.000 = 108.933.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{72.933}{2} = 36.467$ y $MS_{\text{Error}} = \frac{36.000}{12} = 3.000$.
+			\[
+				F_{\text{obs}} = \frac{36.467}{3.000} = 12.1556.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre grupos de peso         & 72.933                     & 2           & 36.467                  & 12.1556                  & 0.0013             \\
+					Intra grupos (Error)         & 36.000                     & 12          & 3.000                   &                          &                    \\ \hline
+					Total                        & 108.933                    & 14          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico es $\mathcal{F}_{0.95; 2, 12} = 3.8853$. Dado que $F_{\text{obs}} = 12.1556 > 3.8853$ ($p = 0.00130 < 0.05$), se rechaza $H_0$. El grado de obesidad incrementa significativamente la insatisfacción con la imagen corporal.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p9.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p9.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 10: Cafeína y longevidad en ratas
+	Un laboratorio toxicológico investiga los posibles efectos sobre la longevidad del consumo crónico de dos fuentes de cafeína (café y chocolate) en ratas de laboratorio. Veinticuatro ejemplares de edad homogénea se dividen en tres grupos de ocho animales:
+	\begin{itemize}
+		\item Grupo 1: Cafeína proveniente de infusión de café.
+		\item Grupo 2: Cafeína proveniente de cacao/chocolate.
+		\item Grupo 3: Grupo de control (agua purificada sin aditivos).
+	\end{itemize}
+	Se registran los días totales de supervivencia:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Cafeína de café} & \textbf{Cafeína de chocolate} & \textbf{Control} \\ \hline
+			1                          & 398                      & 401                           & 412              \\
+			2                          & 372                      & 389                           & 386              \\
+			3                          & 413                      & 413                           & 394              \\
+			4                          & 419                      & 396                           & 409              \\
+			5                          & 408                      & 406                           & 415              \\
+			6                          & 393                      & 378                           & 401              \\
+			7                          & 387                      & 382                           & 384              \\
+			8                          & 414                      & 417                           & 398              \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 400.500                  & 397.750                       & 399.875          \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determine si existe alteración del tiempo medio de vida inducida por la cafeína.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Café}} = \mu_{\text{Choc}} = \mu_{\text{Ctrl}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 8$, $N = 24$. La media global es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{3204 + 3182 + 3199}{24} = 399.375.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 8\left[(400.5 - 399.375)^2 + (397.75 - 399.375)^2 + (399.875 - 399.375)^2\right] = 33.250, \\
+				SS_{\text{Error}} & = 1756.000 + 1423.500 + 956.875 = 4136.375,                                                  \\
+				SS_{\text{Total}} & = 33.250 + 4136.375 = 4169.625.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{33.250}{2} = 16.625$ y $MS_{\text{Error}} = \frac{4136.375}{21} = 196.970$.
+			\[
+				F_{\text{obs}} = \frac{16.625}{196.970} = 0.0844.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre fuentes de cafeína     & 33.250                     & 2           & 16.625                  & 0.0844                   & 0.9194             \\
+					Intra tratamientos (Error)   & 4136.375                   & 21          & 196.970                 &                          &                    \\ \hline
+					Total                        & 4169.625                   & 23          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico es $\mathcal{F}_{0.95; 2, 21} = 3.4668$.
+			Puesto que $F_{\text{obs}} = 0.0844 \ll 3.4668$ ($p = 0.9194$), no se rechaza $H_0$. El consumo de cafeína en las dosis evaluadas no produce variaciones estadísticamente detectables en la longevidad de las ratas.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p10.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p10.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 11: Ideas religiosas y actitud ambientalista (Guth et al.)
+	Siguiendo el diseño empírico de Guth et al. (1995), se estudia si la filiación doctrinal de líderes religiosos influye en las actitudes hacia la protección del medio ambiente (medida en una escala estandarizada donde puntuaciones altas indican mayor compromiso ecológico). Se evalúan muestras independientes de seis clérigos de tres ramas:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Ministro evangélico} & \textbf{Ministro protestante} & \textbf{Sacerdote católico} \\ \hline
+			1                          & 14                           & 26                            & 30                          \\
+			2                          & 12                           & 24                            & 25                          \\
+			3                          & 23                           & 31                            & 34                          \\
+			4                          & 17                           & 22                            & 28                          \\
+			5                          & 22                           & 28                            & 24                          \\
+			6                          & 19                           & 32                            & 25                          \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 17.833                       & 27.167                        & 27.667                      \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, contraste si la orientación religiosa influye en la sensibilidad ambiental.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Evang}} = \mu_{\text{Prot}} = \mu_{\text{Cat}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 6$, $N = 18$. La media general es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{107 + 163 + 166}{18} = 24.222.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 6\left[(17.833 - 24.222)^2 + (27.167 - 24.222)^2 + (27.667 - 24.222)^2\right] = 368.111, \\
+				SS_{\text{Error}} & = 86.833 + 82.833 + 75.333 = 245.000,                                                      \\
+				SS_{\text{Total}} & = 368.111 + 245.000 = 613.111.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{368.111}{2} = 184.056$ y $MS_{\text{Error}} = \frac{245.000}{15} = 16.333$.
+			\[
+				F_{\text{obs}} = \frac{184.056}{16.333} = 11.2687.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre denominaciones         & 368.111                    & 2           & 184.056                 & 11.2687                  & 0.0010             \\
+					Intra denominaciones (Error) & 245.000                    & 15          & 16.333                  &                          &                    \\ \hline
+					Total                        & 613.111                    & 17          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			El valor crítico al 5\% es $\mathcal{F}_{0.95; 2, 15} = 3.6823$. Puesto que $F_{\text{obs}} = 11.2687 > 3.6823$ ($p = 0.00103 < 0.05$), se rechaza $H_0$. Los pastores evangélicos manifiestan una actitud de apoyo significativamente menor hacia las políticas ambientales en comparación con sacerdotes católicos y pastores protestantes.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p11.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p11.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 12: Ocupación laboral y depresión (CES-D)
+	Se analiza la posible asociación entre el ámbito ocupacional y el grado de depresión valorado mediante la Escala del Centro de Estudios Epidemiológicos (CES-D). Se extraen muestras aleatorias independientes de 7 profesionales en tres sectores laborales:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Cajero de banco} & \textbf{Paramédico} & \textbf{Profesor universitario} \\ \hline
+			1                          & 6                        & 14                  & 8                               \\
+			2                          & 9                        & 18                  & 13                              \\
+			3                          & 11                       & 15                  & 9                               \\
+			4                          & 6                        & 13                  & 9                               \\
+			5                          & 4                        & 19                  & 12                              \\
+			6                          & 5                        & 14                  & 7                               \\
+			7                          & 3                        & 13                  & 14                              \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 6.286                    & 15.143              & 10.286                          \\ \hline
+		\end{tabular}
+	\end{center}
+	Con un nivel de significación $\alpha = 0.05$, determine si el nivel medio de depresión difiere según la ocupación.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Cajero}} = \mu_{\text{Param}} = \mu_{\text{Prof}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 7$, $N = 21$. La media general es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{44 + 106 + 72}{21} = 10.571.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 7\left[(6.286 - 10.571)^2 + (15.143 - 10.571)^2 + (10.286 - 10.571)^2\right] = 275.429, \\
+				SS_{\text{Error}} & = 45.429 + 30.857 + 49.429 = 125.714,                                                     \\
+				SS_{\text{Total}} & = 275.429 + 125.714 = 401.143.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{275.429}{2} = 137.714$ y $MS_{\text{Error}} = \frac{125.714}{18} = 6.984$.
+			\[
+				F_{\text{obs}} = \frac{137.714}{6.984} = 19.7182.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre ocupaciones            & 275.429                    & 2           & 137.714                 & 19.7182                  & $< 0.0001$         \\
+					Intra ocupaciones (Error)    & 125.714                    & 18          & 6.984                   &                          &                    \\ \hline
+					Total                        & 401.143                    & 20          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico es $\mathcal{F}_{0.95; 2, 18} = 3.5546$.
+			Puesto que $F_{\text{obs}} = 19.7182 \gg 3.5546$ ($p = 2.87 \times 10^{-5}$), se rechaza $H_0$. Los paramédicos evidencian una carga de depresión sustancialmente mayor que los profesores y cajeros, congruente con el estrés agudo de los servicios de emergencia médica.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p12.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p12.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 13: Ingresos del vecindario y acceso a comida saludable
+	Una investigación sociológica estudia la disponibilidad de alimentos nutritivos en función del nivel socioeconómico barrial. Se seleccionan al azar dieciocho comunidades agrupadas en tres estratos de ingresos familiares (bajo, medio y alto), registrando el número de establecimientos comerciales con oferta de productos frescos y saludables:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Comunidad}         & \textbf{Ingreso bajo} & \textbf{Ingreso medio} & \textbf{Ingreso alto} \\ \hline
+			1                          & 7                     & 9                      & 14                    \\
+			2                          & 4                     & 10                     & 12                    \\
+			3                          & 6                     & 13                     & 15                    \\
+			4                          & 8                     & 11                     & 10                    \\
+			5                          & 10                    & 8                      & 13                    \\
+			6                          & 5                     & 10                     & 10                    \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 6.667                 & 10.167                 & 12.333                \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determine si el nivel de ingresos del vecindario influye significativamente en la cantidad de locales de alimentos saludables.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Bajo}} = \mu_{\text{Medio}} = \mu_{\text{Alto}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 6$, $N = 18$. La media general es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{40 + 61 + 74}{18} = 9.722.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 6\left[(6.667 - 9.722)^2 + (10.167 - 9.722)^2 + (12.333 - 9.722)^2\right] = 98.111, \\
+				SS_{\text{Error}} & = 23.333 + 14.833 + 21.333 = 59.500,                                                  \\
+				SS_{\text{Total}} & = 98.111 + 59.500 = 157.611.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{98.111}{2} = 49.056$ y $MS_{\text{Error}} = \frac{59.500}{15} = 3.967$.
+			\[
+				F_{\text{obs}} = \frac{49.056}{3.967} = 12.3667.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre niveles de ingreso     & 98.111                     & 2           & 49.056                  & 12.3667                  & 0.0007             \\
+					Intra niveles (Error)        & 59.500                     & 15          & 3.967                   &                          &                    \\ \hline
+					Total                        & 157.611                    & 17          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el cuantil de rechazo es $\mathcal{F}_{0.95; 2, 15} = 3.6823$.
+			Puesto que $F_{\text{obs}} = 12.3667 > 3.6823$ ($p = 0.00067 < 0.05$), se rechaza $H_0$. Los vecindarios de ingresos bajos sufren una carencia estadísticamente comprobada de opciones de acceso a comida saludable («desiertos alimentarios»).
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p13.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p13.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 14: Vitaminas antioxidantes y respuesta inmunológica
+	Un ensayo biológico evalúa el efecto inmunopotenciador de suplementos vitamínicos antioxidantes. Se distribuyen veinticuatro voluntarios en tres condiciones de ocho individuos:
+	\begin{itemize}
+		\item Grupo 1: Antioxidantes sintéticos comerciales (tabletas).
+		\item Grupo 2: Antioxidantes de extractos naturales enteros.
+		\item Grupo 3: Grupo de control sin suplementación.
+	\end{itemize}
+	Se cuantifica el índice sérico de respuesta inmune tras un periodo de 30 días:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Fabricado} & \textbf{Natural} & \textbf{Control} \\ \hline
+			1                          & 21                 & 27               & 15               \\
+			2                          & 23                 & 19               & 17               \\
+			3                          & 19                 & 18               & 19               \\
+			4                          & 17                 & 28               & 14               \\
+			5                          & 26                 & 21               & 15               \\
+			6                          & 28                 & 23               & 13               \\
+			7                          & 16                 & 24               & 20               \\
+			8                          & 23                 & 20               & 15               \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 21.625             & 22.500           & 16.000           \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, compruebe si existe diferencia en la capacidad inmune promedio conferida por los suplementos.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Fab}} = \mu_{\text{Nat}} = \mu_{\text{Ctrl}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 8$, $N = 24$. La media general es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{173 + 180 + 128}{24} = 20.042.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 8\left[(21.625 - 20.042)^2 + (22.500 - 20.042)^2 + (16.000 - 20.042)^2\right] = 199.083, \\
+				SS_{\text{Error}} & = 117.875 + 104.000 + 38.000 = 259.875,                                                    \\
+				SS_{\text{Total}} & = 199.083 + 259.875 = 458.958.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{199.083}{2} = 99.542$ y $MS_{\text{Error}} = \frac{259.875}{21} = 12.375$.
+			\[
+				F_{\text{obs}} = \frac{99.542}{12.375} = 8.0438.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre suplementos            & 199.083                    & 2           & 99.542                  & 8.0438                   & 0.0025             \\
+					Intra tratamientos (Error)   & 259.875                    & 21          & 12.375                  &                          &                    \\ \hline
+					Total                        & 458.958                    & 23          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico es $\mathcal{F}_{0.95; 2, 21} = 3.4668$. Puesto que $F_{\text{obs}} = 8.0438 > 3.4668$ ($p = 0.00255 < 0.05$), se rechaza $H_0$. Ambas formas de suplementación elevan significativamente los índices inmunológicos frente al control sin suplementos.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p14.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p14.txt}
+	\end{solution}
+
+
+	\question % Ejercicio 15: Nivel de satisfacción en congregaciones religiosas
+	Un estudio psicosocial examina si el grado de satisfacción comunitaria difiere entre feligreses de iglesias protestantes, católicas y no denominacionales. Se toma una muestra de seis miembros en cada congregación aplicando una escala de satisfacción de 0 a 30 puntos:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Sujeto}            & \textbf{Protestante} & \textbf{Católico} & \textbf{Sin denominación} \\ \hline
+			1                          & 20                   & 27                & 22                        \\
+			2                          & 15                   & 16                & 24                        \\
+			3                          & 14                   & 28                & 23                        \\
+			4                          & 23                   & 13                & 27                        \\
+			5                          & 16                   & 15                & 21                        \\
+			6                          & 22                   & 19                & 15                        \\ \hline
+			Media ($\bar{y}_{i\cdot}$) & 18.333               & 19.667            & 22.000                    \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determine si existe una diferencia estadísticamente detectable en el nivel de satisfacción entre las tres agrupaciones.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			\[
+				H_0: \mu_{\text{Prot}} = \mu_{\text{Cat}} = \mu_{\text{SinD}} \quad \text{vs.} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+			\]
+
+			\part \textbf{Cálculos estadísticos:}
+			Parámetros: $k = 3$, $n = 6$, $N = 18$. La media general es:
+			\[
+				\bar{y}_{\cdot\cdot} = \frac{110 + 118 + 132}{18} = 20.000.
+			\]
+			\begin{align*}
+				SS_{\text{Trat}}  & = 6\left[(18.333 - 20.000)^2 + (19.667 - 20.000)^2 + (22.000 - 20.000)^2\right] = 41.333, \\
+				SS_{\text{Error}} & = 77.333 + 201.333 + 78.000 = 356.667,                                                    \\
+				SS_{\text{Total}} & = 41.333 + 356.667 = 398.000.
+			\end{align*}
+			Cuadrados medios: $MS_{\text{Trat}} = \frac{41.333}{2} = 20.667$ y $MS_{\text{Error}} = \frac{356.667}{15} = 23.778$.
+			\[
+				F_{\text{obs}} = \frac{20.667}{23.778} = 0.8692.
+			\]
+
+			\part \textbf{Tabla ANOVA:}
+			\begin{center}\small\setlength{\tabcolsep}{3.5pt}
+				\begin{tabular}{lccccc}
+					\hline
+					\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+					Entre congregaciones         & 41.333                     & 2           & 20.667                  & 0.8692                   & 0.4394             \\
+					Intra congregaciones (Error) & 356.667                    & 15          & 23.778                  &                          &                    \\ \hline
+					Total                        & 398.000                    & 17          &                         &                          &                    \\ \hline
+				\end{tabular}
+			\end{center}
+
+			\part \textbf{Conclusión:}
+			Para $\alpha = 0.05$, el valor crítico de rechazo es $\mathcal{F}_{0.95; 2, 15} = 3.6823$.
+			Puesto que $F_{\text{obs}} = 0.8692 < 3.6823$ ($p = 0.4394 > 0.05$), no se rechaza $H_0$. No existe evidencia muestral de diferencias en el nivel de satisfacción de los feligreses entre las tres denominaciones.
+		\end{parts}
+
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd7_assets/p15.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd7_assets/p15.txt}
+	\end{solution}
+
+\end{questions}
+
+\end{document}

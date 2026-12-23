@@ -1,0 +1,110 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+    language=Matlab,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    frame=single,
+    breaklines=true
+}
+
+\begin{document}
+
+\begin{center}
+    \Large \textbf{Documento Muestra para el Alumno}\\
+    \small \textit{Ejemplo de Estructura Académica Óptima para una Tesis de Métodos Numéricos}
+\end{center}
+
+\vspace{1cm}
+
+\section*{Capítulo 3: Metodología Numérica (Ejemplo)}
+
+En este capítulo describimos la discretización espacial utilizando el esquema WENO de quinto orden (WENO5). En lugar de detallar cada paso algebraico de la derivación de los polinomios interpoladores, presentamos directamente la formulación final, la cual ha sido rigurosamente validada en la literatura [Citar a Shu, 1998]. 
+
+\subsection*{3.1. Reconstrucción WENO5}
+Dada una celda objetivo $I_i$, construimos una aproximación polinomial de quinto orden evaluada en la interfaz derecha $x_{i+1/2}$ mediante una combinación convexa de tres reconstrucciones candidatas de tercer orden:
+\begin{equation}
+    u_{i+1/2}^{WENO} = \omega_1 u_{i+1/2}^{(1)} + \omega_2 u_{i+1/2}^{(2)} + \omega_3 u_{i+1/2}^{(3)},
+\end{equation}
+donde las aproximaciones candidatas $u_{i+1/2}^{(k)}$ están dadas por:
+\begin{align}
+    u_{i+1/2}^{(1)} &= \frac{1}{3}\bar{u}_{i-2} - \frac{7}{6}\bar{u}_{i-1} + \frac{11}{6}\bar{u}_i, \\
+    u_{i+1/2}^{(2)} &= -\frac{1}{6}\bar{u}_{i-1} + \frac{5}{6}\bar{u}_i + \frac{1}{3}\bar{u}_{i+1}, \\
+    u_{i+1/2}^{(3)} &= \frac{1}{3}\bar{u}_i + \frac{5}{6}\bar{u}_{i+1} - \frac{1}{6}\bar{u}_{i+2}.
+\end{align}
+Los pesos no lineales $\omega_k$ se calculan a partir de los indicadores de suavidad $\beta_k$ como sigue:
+\begin{equation}
+    \omega_k = \frac{\alpha_k}{\sum_{l=1}^3 \alpha_l}, \quad \alpha_k = \frac{\gamma_k}{(\epsilon + \beta_k)^2},
+\end{equation}
+con pesos ideales $\gamma_1=1/10, \gamma_2=3/5, \gamma_3=3/10$. El parámetro empírico $\epsilon = 10^{-6}$ se introduce para evitar la división por cero en regiones donde la solución es constante. Para el lector interesado en las engorrosas derivaciones detalladas de los polinomios base mediante diferencias divididas, remitimos al \textbf{Apéndice A}.
+
+\section*{Capítulo 4: Resultados (Ejemplo)}
+
+\subsection*{4.1. Análisis de Convergencia en Zonas Suaves}
+Para validar formalmente el orden de convergencia empírico del esquema WENO5 implementado, consideramos el problema de advección lineal $u_t + u_x = 0$ con condición inicial suave $u(x,0) = \sin(x)$ en $x \in [0, 2\pi]$ con condiciones de contorno periódicas. Computamos la solución hasta $t=2.0$ empleando TVD-RK3 y evaluamos el error numérico en las normas $L_1$ y $L_\infty$. 
+
+Como se observa en el Cuadro \ref{tab:convergencia}, al refinar iterativamente la malla, el orden empírico computado alcanza progresivamente el valor de 5, comprobando que nuestra implementación cumple exitosamente la teoría subyacente.
+
+\begin{table}[h!]
+\centering
+\caption{Errores y orden de convergencia empírico para WENO5 con condición inicial suave.}
+\label{tab:convergencia}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{c c c c c}
+\toprule
+\textbf{$N$ (Celdas)} & \textbf{Error $L_1$} & \textbf{Orden $L_1$} & \textbf{Error $L_\infty$} & \textbf{Orden $L_\infty$} \\
+\midrule
+10 & $2.45 \times 10^{-3}$ & -- & $3.12 \times 10^{-3}$ & -- \\
+20 & $8.50 \times 10^{-5}$ & 4.84 & $1.15 \times 10^{-4}$ & 4.76 \\
+40 & $2.75 \times 10^{-6}$ & 4.95 & $3.65 \times 10^{-6}$ & 4.97 \\
+80 & $8.65 \times 10^{-8}$ & 4.99 & $1.15 \times 10^{-7}$ & 4.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{4.2. Captura de Choques y Fenómeno de Gibbs}
+Se simuló una condición inicial discontinua (onda cuadrada/función escalón). En la Figura \ref{fig:shock_capture} comprobamos que el esquema WENO5 evita por completo las oscilaciones espurias (fenómeno de Gibbs) cerca de la discontinuidad, resolviendo de manera nítida el choque en tan solo 3 a 4 celdas computacionales, marcando un claro contraste con los esquemas lineales centrados convencionales.
+
+\begin{figure}[h!]
+    \centering
+    % Aquí el alumno colocaría la ruta de su imagen real generada en Matlab o Python
+    % \includegraphics[width=0.7\textwidth]{ruta/grafica_shock.eps}
+    \fbox{\rule{0pt}{2in} \rule{0.9\linewidth}{0pt}} % Este es un recuadro ilustrativo
+    \caption{Perfil de la solución exacta vs numérica para WENO5, mostrando la captura estricta y no oscilatoria de un choque en el tiempo $t=2\pi$ usando $N=200$ celdas.}
+    \label{fig:shock_capture}
+\end{figure}
+
+\clearpage
+\appendix
+\section*{Apéndice B: Código Fuente Computacional}
+A fin de no entorpecer la fluidez de lectura del manuscrito principal, proporcionamos el siguiente listado que conforma el núcleo del algoritmo WENO5, implementado y evaluado en el entorno MATLAB:
+
+\begin{lstlisting}
+function v = WENO5(a, b, c, d, e)
+    % Reconstrucciones base de tercer orden
+    v0 = (1/3)*a - (7/6)*b + (11/6)*c;
+    v1 = -(1/6)*b + (5/6)*c + (1/3)*d;
+    v2 = (1/3)*c + (5/6)*d - (1/6)*e;
+    
+    % Indicadores funcionales de suavidad (beta)
+    beta0 = (13/12)*(a - 2*b + c)^2 + (1/4)*(a - 4*b + 3*c)^2;
+    beta1 = (13/12)*(b - 2*c + d)^2 + (1/4)*(b - d)^2;
+    beta2 = (13/12)*(c - 2*d + e)^2 + (1/4)*(3*c - 4*d + e)^2;
+    
+    % Los pesos y la reconstrucción final omitidos para brevedad...
+end
+\end{lstlisting}
+
+\end{document}

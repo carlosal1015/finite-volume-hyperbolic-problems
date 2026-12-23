@@ -1,3 +1,278 @@
+In this paper we are interested in studying the combustion from and
+thus we assume that the reaction does not occur at the boundaries,
+i.e., the reaction rate $\Phi$ in~\eqref{PHI} vanish when: there
+is no oxygen $(Y=0)$, which we call ``Oxygen Controlled'' case
+(OC); there is no fuel $(S_{\text{o}}=0)$, which we call
+``Fuel Controlled'' case (FC).
+In order to approximate applications, we consider that the left
+injection end of the domain is FC, and the production right end of
+the domain is OC.
+The FC and OC equilibria are given by~\eqref{eq:Riemann_boundary},
+then
+\begin{align*}
+	\text{FC: }
+	\big(S_{\text{o}}^{\text{L}},\theta^{\text{L}}\big) & =
+	\left(0,0\right).                                       \\
+	\text{OC: }
+	\big(S_{\text{o}}^{\text{R}},\theta^{\text{R}}\big) & =
+	\big(S_{\text{o}}^{\text{R}},0\big).
+\end{align*}
+
+% From~\eqref{eq:39}, we obtain:
+% \setcounter{equation}{47}
+% \begin{equation}
+% 	g\left(0\right)=
+% 	-b_{1}\left(c-a_{3}\right)\Phi\left(0\right).
+% \end{equation}
+From~\eqref{PHI}, we obtain:
+\begin{equation}
+	\Phi\left(0\right)=
+	t^{\ast}
+	k_{p}
+	\exp\left(-\frac{E_{\text{r}}}{RT_{\text{res}}}\right).
+\end{equation}
+At FC and OC equilibria, the matrix $JF$ has the forms
+\begin{equation}\label{eq:50}
+	\text{JF}_{\text{FC}}=
+	\begin{bmatrix}
+		\dfrac{b_{3}S_{\text{y}}^{\text{L}}}{c-a_{3}}\Phi\left(0\right) & 0                \\
+		-\dfrac{b_{1}S_{\text{y}}^{\text{L}}}{c}\Phi\left(0\right)      & \dfrac{\beta}{c}
+	\end{bmatrix}.
+\end{equation}
+\begin{equation}\label{eq:51}
+	\text{JF}_{\text{OC}}=
+	\begin{bmatrix}
+		-\dfrac{b_{3}S_{\text{y}}^{\text{L}}}{c-a_{3}}\Phi\left(0\right)                       & 0                                             \\[.5\baselineskip]
+		\dfrac{b_{1}S_{\text{y}}^{\text{L}}}{c-a_{1}S_{\text{o}}^{\text{R}}}\Phi\left(0\right) & \dfrac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}
+	\end{bmatrix}.
+\end{equation}
+% because from~\eqref{eq:35} we obtain:
+% \begin{equation*}
+% 	S_{\text{y}}
+% 	\big(S^{\text{R}}_{\text{o}}\big)=0
+% 	\quad\text{ and }\quad
+% 	\diff{S_{\text{y}}}{S_{\text{o}}}=
+% 	-\frac{S^{\text{L}}_{\text{y}}}{S^{\text{R}}_{\text{o}}}.
+% \end{equation*}
+Defining $e\coloneqq S_{\text{y}}^{\text{L}}\Phi\left(0\right)$,
+for the FC state their corresponding eigenvalues and eigenvectors of~\eqref{eq:50} are
+\begin{equation*}
+	\begin{vmatrix}
+		\text{JF}_{\text{FC}}-\lambda I
+	\end{vmatrix}=
+	\begin{vmatrix}
+		\dfrac{b_{3}e}{c-a_{3}}-\lambda & 0                        \\
+		-\dfrac{b_{1}e}{c}              & \dfrac{\beta}{c}-\lambda
+	\end{vmatrix}=
+	\left(\dfrac{b_{3}e}{c-a_{3}}-\lambda\right)
+	\left(\dfrac{\beta}{c}-\lambda\right)=
+	0.
+\end{equation*}
+Then
+\begin{equation*}
+	\lambda^{1}_{\text{FC}}=
+	\frac{b_{3}e}{c-a_{3}},\qquad
+	\lambda^{2}_{\text{FC}}=
+	\frac{\beta}{c}.
+\end{equation*}
+
+For $\lambda^{1}_{\text{FC}}$:
+\begin{equation*}
+	\begin{bmatrix}
+		0                  & 0                                        \\
+		-\dfrac{b_{1}e}{c} & \dfrac{\beta}{c}-\dfrac{b_{3}e}{c-a_{3}}
+	\end{bmatrix}
+	\begin{bmatrix}
+		v_{1} \\
+		v_{2}
+	\end{bmatrix}=
+	\begin{bmatrix}
+		0 \\
+		0
+	\end{bmatrix}\implies
+	v_{2}=1\implies
+	v=\begin{bmatrix}
+		\dfrac{
+			\left(c-a_{3}\right)\beta-b_{3}ec
+		}{b_{1}e\left(c-a_{3}\right)} \\
+		1
+	\end{bmatrix}.
+\end{equation*}
+
+For $\lambda^{2}_{\text{FC}}$:
+\begin{equation*}
+	\begin{bmatrix}
+		\dfrac{b_{3}e}{c-a_{3}}-\dfrac{\beta}{c} & 0 \\
+		-\dfrac{b_{1}e}{c}                       & 0
+	\end{bmatrix}
+	\begin{bmatrix}
+		v_{1} \\
+		v_{2}
+	\end{bmatrix}=
+	\begin{bmatrix}
+		0 \\
+		0
+	\end{bmatrix}\implies
+	v=\begin{bmatrix}
+		0 \\
+		1
+	\end{bmatrix}.
+\end{equation*}
+
+For the OC state their corresponding eigenvalues and eigenvectors of~\eqref{eq:51}
+are
+\begin{equation*}
+	\begin{vmatrix}
+		\text{JF}_{\text{OC}}-\lambda I
+	\end{vmatrix}=
+	\begin{vmatrix}
+		-\dfrac{b_{3}e}{c-a_{3}}-\lambda        & 0                                              \\[.5\baselineskip]
+		\dfrac{b_{1}e}{c-a_{1}S^{R}_{\text{o}}} & \dfrac{\beta}{c-a_{1}S^{R}_{\text{o}}}-\lambda
+	\end{vmatrix}=
+	\left(-\dfrac{b_{3}e}{c-a_{3}}-\lambda\right)
+	\left(\dfrac{\beta}{c-a_{1}S^{R}_{\text{o}}}-\lambda\right)=
+	0.
+\end{equation*}
+Then
+\begin{equation*}
+	\lambda^{1}_{\text{OC}}=
+	-\frac{b_{3}e}{c-a_{3}},\qquad
+	\lambda^{2}_{\text{OC}}=
+	\frac{\beta}{c-a_{1}S^{R}_{\text{o}}}.
+\end{equation*}
+
+For $\lambda^{1}_{\text{OC}}$:
+\begin{equation*}
+	\begin{bmatrix}
+		0                                      & 0                                                            \\[.5\baselineskip]
+		\frac{b_{1}e}{c-a_{1}S^{R}_{\text{o}}} & \frac{\beta}{c-a_{1}S^{R}_{\text{o}}}+\frac{b_{3}e}{c-a_{3}}
+	\end{bmatrix}
+	\begin{bmatrix}
+		v_{1} \\
+		v_{2}
+	\end{bmatrix}=
+	\begin{bmatrix}
+		0 \\
+		0
+	\end{bmatrix}\implies
+	v_{1}=0\implies
+	v=\begin{bmatrix}
+		\frac{-\left[\beta\left(c-a_{3}\right)+b_{1}e\left(c-a_{1}S^{R}_{\text{o}}\right)\right]}{b_{1}e\left(c-a_{3}\right)} \\
+		1
+	\end{bmatrix}.
+\end{equation*}
+
+For $\lambda^{2}_{\text{OC}}$:
+\begin{equation*}
+	\begin{bmatrix}
+		-\frac{b_{3}e}{c-a_{3}}-\frac{\beta}{c-a_{1}S^{R}_{\text{o}}} & 0 \\[.5\baselineskip]
+		\frac{b_{1}e}{c-a_{1}S^{R}_{\text{o}}}                        & 0
+	\end{bmatrix}
+	\begin{bmatrix}
+		v_{1} \\
+		v_{2}
+	\end{bmatrix}=
+	\begin{bmatrix}
+		0 \\
+		0
+	\end{bmatrix}\implies
+	v=\begin{bmatrix}
+		0 \\
+		1
+	\end{bmatrix}.
+\end{equation*}
+
+% The OC equilibrium of the Jacobian matrix of System (5.18)-(5.19) is:
+Analyzing the eigenvalues yields the following lemmas.
+\begin{lemma}
+	\label{lem:lemma1}
+	If $c>a_{3}$ and $c>a_{1}S_{\text{o}}^{\text{R}}$, then the FC
+	equilibrium is a repulsor and the OC equilibrium is of saddle type.
+\end{lemma}
+
+\begin{proof}
+	For the FC equilibrium, since $c>a_{3}$, we have $c-a_{3}>0$.
+	Since $b_{3}>0$ and $e>0$, it holds that
+	$\lambda^{1}_{\text{FC}}=\frac{b_{3}e}{c-a_{3}}>0$.
+	On the other hand, since $\beta>0$ and $c>0$, we have
+	$\lambda^{2}_{\text{FC}}=\frac{\beta}{c}>0$.
+	Since both eigenvalues are real and positive
+	($\lambda^{2}_{\text{FC}}>0$ and $\lambda^{1}_{\text{FC}}>0$),
+	the FC equilibrium is a repulsor node.
+
+	For the OC equilibrium, since $c > a_{3}$, we have
+	$\lambda^{1}_{\text{OC}}=-\frac{b_{3}e}{c-a_{3}}<0$.
+	Furthermore, since $c>a_{1}S_{\text{o}}^{\text{R}}$, it yields
+	$c-a_{1}S_{\text{o}}^{\text{R}}>0$, from which
+	$\lambda^{2}_{\text{OC}}=\frac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}>0$.
+	Having eigenvalues of opposite signs ($\lambda^{2}_{\text{OC}}>0>\lambda^{1}_{\text{OC}}$),
+	the OC equilibrium is of saddle point type.
+\end{proof}
+
+\begin{lemma}
+	\label{lem:lemma2}
+	If $c>a_{3}$ and $c<a_{1}S_{\text{o}}^{\text{R}}$, then the FC
+	equilibrium is a repulsor and the OC equilibrium is an attractor.
+\end{lemma}
+
+\begin{proof}
+	For the FC equilibrium, as in Lemma~\ref{lem:lemma1}, since
+	$c>a_{3}$, we have
+	$\lambda^{1}_{\text{FC}}=\frac{b_{3}e}{c-a_{3}}>0$, and since
+	$c>0$, we have $\lambda^{2}_{\text{FC}}=\frac{\beta}{c}>0$.
+	Being both eigenvalues positive, the FC equilibrium is a repulsor node.
+
+	For the OC equilibrium, since $c>a_{3}$, we have
+	$\lambda^{1}_{\text{OC}}=-\frac{b_{3}e}{c-a_{3}}<0$.
+	Furthermore, since $c<a_{1}S_{\text{o}}^{\text{R}}$, we have
+	$c-a_{1}S_{\text{o}}^{\text{R}}<0$, so that
+	$\lambda^{2}_{\text{OC}}=\frac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}<0$.
+	Since both eigenvalues are negative ($\lambda^{1}_{\text{OC}}<0$
+	and $\lambda^{2}_{\text{OC}}<0$), the OC
+	equilibrium is an attractor node.
+\end{proof}
+
+% \begin{lemma}
+% 	\label{lem:lemma3}
+% 	If $c<a_{3}$ and $c>a_{1}S_{\text{o}}^{\text{R}}$, then the FC
+% 	equilibrium is of saddle type and the OC equilibrium is a repulsor.
+% \end{lemma}
+
+% \begin{proof}
+% 	For the FC equilibrium, since $c<a_{3}$, we have $c-a_{3}<0$, from
+% 	which we deduce that $\lambda^{1}_{\text{FC}}=\frac{b_{3}e}{c-a_{3}}<0$.
+% 	On the other hand, since $c>0$, we have $\lambda^{2}_{\text{FC}}=\frac{\beta}{c}>0$.
+% 	Having eigenvalues with opposite signs ($\lambda^2_{\text{FC}}>0>\lambda^{1}_{\text{FC}}$),
+% 	the FC equilibrium is of saddle point type.
+
+% 	For the OC equilibrium, since $c<a_{3}$, we have $c-a_{3}<0$, which implies
+% 	$\lambda^{1}_{\text{OC}}=-\frac{b_{3}e}{c-a_{3}}>0$.
+% 	Since $c>a_{1}S_{\text{o}}^{\text{R}}$, we have
+% 	$c-a_{1}S_{\text{o}}^{\text{R}}>0$, from which
+% 	$\lambda^{2}_{\text{OC}}=\frac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}>0$.
+% 	Being both eigenvalues real and positive, the OC equilibrium is a repulsor node.
+% \end{proof}
+
+% \begin{lemma}
+% 	\label{lem:lemma4}
+% 	If $c<a_{3}$ and $c<a_{1}S_{\text{o}}^{\text{R}}$, then the FC
+% 	equilibrium is of saddle type and the OC equilibrium is of saddle type.
+% \end{lemma}
+
+% \begin{proof}
+% 	For the FC equilibrium, as in Lemma~\ref{lem:lemma3}, since
+% 	$c<a_{3}$, we have $\lambda^{1}_{\text{FC}}<0$, and since $c>0$,
+% 	$\lambda^{2}_{\text{FC}}>0$.
+% 	Therefore, the FC equilibrium is of saddle point type.
+
+% 	For the OC equilibrium, since $c<a_{3}$, we have $c-a_{3}<0$,
+% 	so that $\lambda^{1}_{\text{OC}}=-\frac{b_{3}e}{c-a_{3}}>0$.
+% 	On the other hand, since $c < a_{1} S_{\text{o}}^{\text{R}}$, we
+% 	have $c - a_{1} S_{\text{o}}^{\text{R}} < 0$, which gives
+% 	$\lambda^{2}_{\text{OC}}=\frac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}<0$.
+% 	Since the eigenvalues have opposite signs, the OC equilibrium is of saddle point type.
+% \end{proof}
+
 \subsection{Phase portrait analysis}
 
 % Being
@@ -11,10 +286,10 @@
 % 	c-a_{3}>0\iff
 % 	c>a_{3}.
 % \end{equation*}
-Given the system~\eqref{eq:system}.
-Setting $\diff{\theta}{\xi}=0$ and if $c-a_{1}S_{\text{o}}\neq 0$,
-$c-a_{3}\neq 0$ and~\eqref{Sy}, then
+Assuming $c-a_{1}S_{\text{o}}\neq 0$ and $c-a_{3}\neq 0$,
+it follows from~\eqref{eq:system} and~\eqref{eq:Sy} that
 \begin{equation}\label{eq:dfase}
+	\diff{\theta}{\xi}=0\implies
 	S_{\text{o}}\left(S^{\text{R}}_{\text{o}}-S_{\text{o}}\right)=
 	\left[
 		\frac{\beta\theta\left(c-a_{3}\right)}{b_{1}\left(c-a_{3}\right)-a_{1}b_{3}\theta}
@@ -22,39 +297,52 @@ $c-a_{3}\neq 0$ and~\eqref{Sy}, then
 	\frac{S^{\text{R}}_{\text{o}}}{S^{\text{L}}_{\text{y}}}
 	\frac{1}{\Phi\left(\theta\right)}.
 \end{equation}
-
-\subsubsection{The curve $\Gamma$}
-
 From~\eqref{eq:dfase}, we define the function
 \begin{equation}
 	f\left(\theta\right)\coloneqq
 	\left[
-		\frac{\beta\theta\left(c-a_{3}\right)}{b_{1}\left(c-a_{3}\right)-a_{1}b_{3}\theta}
+		\frac{
+			\beta\theta\left(c-a_{3}\right)
+		}{
+			b_{1}\left(c-a_{3}\right)-a_{1}b_{3}\theta
+		}
 		\right]
 	\frac{S^{R}_{\text{o}}}{S^{L}_{y}}
 	\frac{1}{\Phi\left(\theta\right)}.
 	% \exp\left(\frac{E_{r}}{R\left(T^{\ast}\theta+T_{\text{res}}\right)}\right)
 \end{equation}
 Letting
-\begin{equation*}
+\begin{equation}\label{eq:fparameters}
 	m\coloneqq
-	\frac{\beta S^{\text{R}}_{\text{o}}}{b_{1}S^{\text{L}}_{\text{y}}t^{\ast}k_{p}},\quad
+	\frac{
+		\beta S^{\text{R}}_{\text{o}}
+	}{
+		b_{1}S^{\text{L}}_{\text{y}}t^{\ast}k_{p}
+	},\quad
 	\varepsilon\coloneqq
 	\frac{E_{\text{r}}}{RT^{\ast}},\qquad
 	\theta_{0}\coloneqq
 	\frac{T_{\text{res}}}{T^{\ast}},\qquad
 	q\coloneqq
 	\frac{a_{1}b_{3}}{b_{1}\left(c-a_{3}\right)}.
-\end{equation*}
+\end{equation}
 We obtain
 \begin{equation*}
 	f\left(\theta\right)=
 	\frac{m\theta}{1-q\theta}
-	\exp\left(\frac{\varepsilon}{\theta+\theta_{0}}\right),\quad\theta\neq\frac{1}{q}.
+	\exp\left(\frac{\varepsilon}{\theta+\theta_{0}}\right),\quad
+	\theta\neq\frac{1}{q}.
 \end{equation*}
-Therefore, we define the curve $\Gamma$ as follows:
+For $f\left(\theta\right)$ analysis we need
+$\diff{f\left(\theta\right)}{\theta}$ analysis dimensional.
+Its vertical asymptote of $f$ is $\theta=\dfrac{1}{q}$ and its
+horizontal asymptote is $f\left(\theta\right)=-\dfrac{m}{q}$.
+
+\subsubsection{The curve $\Gamma$}
+
+Defining the curve $\Gamma$ as
 \begin{equation*}
-	\Gamma=
+	\Gamma\coloneqq
 	\left\{
 	\left(S_{\text{o}},\theta\right)\mid
 	S_{\text{o}}
@@ -65,13 +353,35 @@ Therefore, we define the curve $\Gamma$ as follows:
 	f\left(\theta\right),\theta\geq0
 	\right\}.
 \end{equation*}
-From the function given above, we have two cases to analyze.
-\begin{itemize}
-	\item If $\theta<\frac{1}{q}$, then $f\left(\theta\right)>0$.
-	\item If $\theta>\frac{1}{q}$, then $f\left(\theta\right)<0$.
-\end{itemize}
-Therefore, by analyzing the asymptotes of $f\left(\theta\right)$, we have that $-\frac{m}{q}$ is a horizontal asymptote
-and $\frac{1}{q}$ is a vertical asymptote.
+
+Notice that $\Gamma$ contains both equilibria FC and OC and if $\left(S_{\text{o}},\theta\right)\in\Gamma$,
+then $\Gamma$ is described by
+\begin{equation}
+	S_{\text{o}^{\pm}}\left(\theta\right)=
+	\frac{S^{R}_{\text{o}}\pm\sqrt{\left(S^{R}_{\text{o}}\right)^{2}-4f\left(\theta\right)}}{2}.
+	\label{eq:So_theta}
+\end{equation}
+
+From the function given above, we have two cases to analyze,
+when $c>a_{3}$ and $c<a_{3}$.
+
+	{\bfseries If $\mathbf{c>a_{3}}$}, (from \eqref{eq:fparameters} $q>0$).
+
+Analyzing $f$ we have
+
+% On the other hand,
+\begin{enumerate}
+	\item
+
+	      If we consider the values of $\theta<\dfrac{1}{q}$, then it
+	      is observed that the function $f$ is positive.
+
+	\item
+
+	      If we consider the values of $\theta>\dfrac{1}{q}$, then it
+	      is observed that the function $f$ is negative.
+\end{enumerate}
+For the moment we only analyze item 1.
 On the other hand, taking into account
 \begin{equation*}
 	\diff{f\left(\theta\right)}{\theta}=
@@ -89,7 +399,8 @@ Since we want to analyze the behavior of $f\left(\theta\right)$, we analyze the 
 	p\left(\theta\right)\coloneqq
 	\left(1+q\varepsilon\right)\theta^{2}+\left(2\theta_{0}-\varepsilon\right)\theta+\theta_{0}^{2}.
 \end{equation*}
-Since $1+q\varepsilon>1>0$, and if we consider the $x$-coordinate of
+As $q>0$, it follows that $1+q\varepsilon>1>0$.
+Considering the $x$-coordinate of
 the parabola's vertex as follows
 \begin{equation*}
 	h=
@@ -109,294 +420,572 @@ and taking into account the discriminant
 		\right]
 \end{math}
 of $p\left(\theta\right)=0$.
-In the graphs of $\theta$ versus $f\left(\theta\right)$, the ordered
+In the graphs of $f\left(\theta\right)$ versus $\theta$, the ordered
 pair $\left(\theta_{\text{M}},S^{\ast}_{\text{o}}\right)$ is
 considered, where
-$S^{\ast}_{\text{o}}=f\left(\theta_{\text{M}}\right)=\frac{{\left(S^{\text{R}}_{\text{o}}\right)}^{2}}{4}$.
-The graphs of the function $f\left(\theta\right)$ that generate their
-corresponding phase diagram in their different case are presented
-below.
-\begin{figure}[ht!]
-	\noindent
-	\textbf{Case 1:}
-	Given the graphs of $f$ we obtain a phase diagram.\\[.2\baselineskip]
-
-	\centering
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{q_p_delt_neg_h_neg}
-		\caption{$q>0$, $\Delta<0$, $\varepsilon<2\theta_{0}$.}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{q_p_delt_neg_h_neg}
-		\caption{$q>0$, $\Delta<0$, $\varepsilon=2\theta_{0}$.}
-	\end{subfigure}
-	\vspace{0.5em}
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{q_p_delt_neg_h_neg}
-		\caption{$q>0$, $\Delta<0$, $\varepsilon>2\theta_{0}$.}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{q_p_delt_zero_h_posit}
-		\caption{$q>0$, $\Delta=0$, $\varepsilon>2\theta_{0}$.}
-	\end{subfigure}
-	\vspace{0.5em}
-	% fila 3 (imagen centrada ocupando ancho)
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{q_p_delt_posit_h_posit_1}
-		\caption{$q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $S^{\ast}_{\text{o}}<f\left(\theta_{2}\right)<f\left(\theta_{1}\right)$.}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\begin{tikzpicture}[scale=0.5]
-			% Ejes
-			\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_o$};
-			\draw[->] (0,-2) -- (0,6) node[anchor=east] {$\theta$};
-			% Parábola hacia abajo: y = a*x*(S_o^R - x)
-			\draw[thick, blue, domain=-0.9:4.9, samples=100]
-			plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
-			%hiperbolas
-			\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
-			plot ({\x},{ -0.5/( \x +1)+3 });
-			\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
-			plot ({\x},{ 0.5/( \x -5)+3 });
-			%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
-			%   \node at (3,1.8) {$\Gamma$};
-			% Etiquetas de los puntos
-			\node[below left] at (0,0) {$0$};
-			\node[below] at (4,0) {$S^{\text{R}}_{\text{o}}$};
-			%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
-			\node[below] at (-0.25,2) {$\theta_{\text{M}}$};
-			%\node[below left] at (0,0) {$(0,0)$};
-			%\node[below] at (4,0) {$(S_o^R,0)$};
-			% Línea vertical punteada en x = -1 y 5
-			\draw[dashed] (5,-3.) -- (5,5);
-			\draw[dashed] (-1,-3) -- (-1,5);
-			% Línea horizontal punteada en y=3
-			\draw[blue, dashed] (-3,3) -- (6.25,3);
-			\node[below] at (-.25,3.5) {$\frac{1}{q}$};
-			\draw[red, thick] (4,-2.5) -- (4,4);
-			\draw[red, thick] (0,-2.5) -- (0,4);
-			%\draw[dashed] (2,0) -- (2,2);
-			%\draw[dashed] (0,2) -- (2,2);
-		\end{tikzpicture}
-		\caption{Portrait for $S^{\ast}_{\text{o}}<f\left(\theta_{2}\right)<f\left(\theta_{1}\right)$.}
-	\end{subfigure}
-	\caption{$f\left(\theta\right)$ with the same $\theta$ vs $S_{\text{o}}$ representation. $q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $S^{\ast}_{\text{o}}<f\left(\theta_{2}\right)<f\left(\theta_{1}\right)$.}
-	% \label{fig:5en221}
-\end{figure}
-
-\begin{figure}[ht!]
-	\noindent
-	\textbf{Case 2:}
-	Given the graph of $f$ we originate a phase diagrams.\\[.2\baselineskip]
-
-	\centering
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{q_p_delt_posit_h_posit_2}
-		\caption{$f\left(\theta\right)$ for $f\left(\theta_{2}\right)<S^{\ast}_{\text{o}}<f\left(\theta_{1}\right)$.}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		% TODO: Coloca las ordenadas \theta^{\text{M}}_{1}, \theta^{\text{M}}_{2} y \theta^{\text{M}}_{3} sobre el eje Y para el valor
-		% máximo de la parábola, el valor mínimo del elipse y el valor máximo de la misma elipse usando una línea discontinua
-		\begin{tikzpicture}[scale=0.5]
-			\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
-			\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
-			% Parábola hacia abajo: y = a*x*(S_o^R - x)
-			\draw[thick, blue, domain=-0.9:4.9, samples=100]
-			plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
-			%elipse
-			\draw[thick,blue] (2,3) ellipse [x radius=1.5, y radius=0.6];
-			%hiperbolas
-			\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
-			plot ({\x},{ -0.5/( \x +1)+4 });
-			\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
-			plot ({\x},{ 0.5/( \x -5)+4 });
-			%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
-			%   \node at (3,1.8) {$\Gamma$};
-			% Etiquetas de los puntos
-			\node[below left] at (0,0) {$0$};
-			\node[below] at (4,0) {$S^{\text{R}}_{\text{o}}$};
-			%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
-			\node[below] at (-0.25,2) {$\theta_{M}$};
-			%\node[below left] at (0,0) {$(0,0)$};
-			%\node[below] at (4,0) {$(S_o^R,0)$};
-			% Línea vertical punteada en x = -1 y 5
-			\draw[dashed] (5,-3.) -- (5,6);
-			\draw[dashed] (-1,-3) -- (-1,6);
-			% Línea horizontal punteada en y=4
-			\draw[blue, dashed] (-3,4) -- (6.25,4);
-			\node[below] at (-.25,4.5) {$\frac{1}{q}$};
-			\draw[red, thick] (4,-2.5) -- (4,5);
-			\draw[red, thick] (0,-2.5) -- (0,5);
-			%\draw[dashed] (2,0) -- (2,2);
-			%\draw[dashed] (0,2) -- (2,2);
-		\end{tikzpicture}
-		\caption{Portrait for $f\left(\theta_{2}\right)<S^{\ast}_{\text{o}}<f\left(\theta_{1}\right)$.}
-	\end{subfigure}
-\end{figure}
-
-\begin{figure}[ht!]
-	\noindent
-	\textbf{Case 3:}
-	Given the graph of $f$ we originate a phase diagrams.\\[.2\baselineskip]
-
-	\centering
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\includegraphics[width=\linewidth]{q_p_delt_posit_h_posit_3}
-		\caption{$f\left(\theta\right)$ for $f\left(\theta_{2}\right)<f\left(\theta_{1}\right)<S^{\ast}_{\text{o}}$.}
-		\label{num_case}
-	\end{subfigure}
-	\hfill
-	\begin{subfigure}[ht!]{0.35\textwidth}
-		\centering
-		\begin{tikzpicture}[scale=0.5]
-			% Ejes
-			\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
-			\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
-			% Parábola hacia abajo: y = a*x*(S_o^R - x)
-			\draw[thick, blue, domain=-1:1, samples=100]
-			plot(\x,{0.5*\x*(4 - \x)}) ;
-			\draw[thick, blue, domain=3:5, samples=100]
-			plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
-			% Parte izquierda inferior
-			\draw[thick, blue, samples=50, domain=180:130.87]
-			plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
-			% Parte superior completa
-			\draw[thick, blue, samples=100, domain=0:180]
-			plot ({2. + 1.5*cos(\x)}, {2.2 + 1*sin(\x)});
-			% Parte derecha inferior
-			\draw[thick, blue, samples=50, domain=45.13:0]
-			plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
-			%hiperbolas
-			\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
-			plot ({\x},{ -0.5/( \x +1)+4 });
-			\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
-			plot ({\x},{ 0.5/( \x -5)+4 });
-			%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
-			%   \node at (3,1.8) {$\Gamma$};
-			% Etiquetas de los puntos
-			\node[below left] at (0,0) {$0$};
-			\node[below] at (4,0) {$S_o^R$};
-			%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
-			\node[below] at (-0.25,1.7) {$\theta_{1}$};
-			\node[below] at (-0.25,2.55) {$\theta_{2}$};
-			\node[below] at (-0.25,3.4) {$\theta_{\text{M}}$};
-			%\node[below left] at (0,0) {$(0,0)$};
-			%\node[below] at (4,0) {$(S_o^R,0)$};
-			% Línea vertical punteada en x = -1 y 5
-			\draw[dashed] (5,-3.) -- (5,6);
-			\draw[dashed] (-1,-3) -- (-1,6);
-			% Línea horizontal punteada en y=4
-			\draw[blue, dashed] (-3,4) -- (6.25,4);
-			\node[below] at (-.25,4.5) {$\frac{1}{q}$};
-			\draw[red, thick] (4,-2.5) -- (4,5);
-			\draw[red, thick] (0,-2.5) -- (0,5);
-			%\draw[dashed] (2,0) -- (2,2);
-			%\draw[dashed] (0,2) -- (2,2);
-		\end{tikzpicture}
-		\caption{Portrait for $f\left(\theta_{2}\right)<f\left(\theta_{1}\right)<S^{\ast}_{\text{o}}$.}
-	\end{subfigure}
-\end{figure}
-
-\cleardoublepage
-We determined the phase diagram of the system
+\begin{math}
+	S^{\ast}_{\text{o}}=
+	f\left(\theta_{\text{M}}\right)=
+	\frac{{\left(S^{\text{R}}_{\text{o}}\right)}^{2}}{4}
+\end{math}.
+% The graphs of the function $f\left(\theta\right)$ that generate their
+% corresponding phase portrait in their different case are presented
+% below.
+Besides, we are going to determinate the phase portrait of the system
 \begin{equation*}
-	\left\{
 	\begin{aligned}
 		\diff{S_{\text{o}}}{\xi} & =
 		F_{1}\left(S_{\text{o}},\theta\right). \\
 		\diff{\theta}{\xi}       & =
 		F_{2}\left(S_{\text{o}},\theta\right).
 	\end{aligned}
-	\right.
 \end{equation*}
-for all the $f\left(\theta\right)$ graphs.
+For all the $f\left(\theta\right)$ graphs.
 Where
 \begin{align*}
-	F_{1}
-	\left(S_{\text{o}},\theta\right) & =
-	\frac{b_{3}S^{\text{L}}_{\text{y}}
+	F_{1}\left(S_{\text{o}},\theta\right) & =
+	\frac{
+		b_{3}
+		S_{y}^{L}
 		\Phi\left(\theta\right)
-		\left(S^{\text{R}}_{\text{o}}-S_{\text{o}}\right)S_{\text{o}}}{S^{\text{R}}_{\text{o}}\left(c-a_{3}\right)},
-	\shortintertext{and}
-	F_{2}
-	\left(S_{\text{o}},\theta\right) & =
+		\left(S_{\text{o}}^{\text{R}}-S_{\text{o}}\right)
+		S_{\text{o}}}{
+		S_{\text{o}}^{\text{R}}\left(c-a_{3}\right)
+	}.                                        \\
+	F_{2}\left(S_{\text{o}},\theta\right) & =
 	\frac{
 		b_{1}
 		\left(1-q\theta\right)
 		\Phi\left(\theta\right)
-		S^{\text{L}}_{\text{y}}
+		S_{\text{y}}^{\text{L}}
 		\left[
-			S^{2}_{\text{o}}-
-			S^{\text{R}}_{\text{o}}S_{\text{o}}+
+			S_{\text{o}}^{2}-
+			S_{\text{o}}^{\text{R}}
+			S_{\text{o}}+
 			f\left(\theta\right)
-			\right]
-	}{
-		\left(c-a_{1}S_{\text{o}}\right)
-		S^{\text{R}}_{\text{o}}
-	}.
+			\right]}{
+		\left(c-a_{1}S_{\text{o}}\right)S_{\text{o}}^{\text{R}}}.
 \end{align*}
 
-We found two cases
-\begin{itemize}
-	\item  If $\frac{c}{a_{1}}<S^{\text{R}}_{\text{o}}$, then
-	      \begin{itemize}
-		      \item OC: $\left(0,0\right)$ is a repulsor.
-		      \item FC: $\left(S^{\text{R}}_{\text{o}},0\right) $ is an atractor.
-	      \end{itemize}
-	      Which coincides with the eigenvalue analysis.
+In every case we are going to consider the vertical line
+$S_{\text{o}}=\dfrac{c}{a_{1}}$ and his position relative to
+$S_{\text{o}}^{\text{R}}$.
 
-	\item If $S^{\text{R}}_{\text{o}}<\frac{c}{a_1}$
-	      \begin{itemize}
-		      \item OC: $\left(0,0\right)$ is a repulsor.
-		      \item FC: $\left(S^{\text{R}}_{\text{o}},0\right)$ is a saddle.
-	      \end{itemize}
-	      Which coincides with the eigenvalue analysis.
-\end{itemize}
+% \cleardoublepage
 
-\newpage
-To verify the specific case we are analyzing, we perform the
-following calculations.
-In our case, taking into account the values of the
-table~\ref{Tabla1}.
-\begin{itemize}
-	\item $q=6.54979\times 10^{-5}$.
-	\item $\Delta=298.866$
-	\item  $\varepsilon = 20.5465$
-	\item 	$\theta_0 =1.5 $
-	\item $S_o^R=1$
-	\item $  S_o^* = \dfrac{  ( S_o^R)^2 }{4}  = \dfrac{1}{4}=0.25$
-	\item $ f(\theta_1)= 0.000000157446 $
-	\item $ f(\theta_2)= 0.000000000210 $
-\end{itemize}
-So
+\subsubsubsection{Case 1}
 
-$q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$,
-$f(\theta_2)<f(\theta_{1})<S_{\text{o}}^{\ast}$
+In this case, we must consider that if
+$\theta\in\big]\theta_{\text{M}},\frac{1}{q}\big[$, the curve
+		$\Gamma$ is not defined due~\eqref{eq:So_theta}.
 
-this corresponds to the case~\ref{num_case}
+			The curve $\Gamma$ shown in Figure~\ref{fig:case1_gamma} corresponds to the graphs of $f\left(\theta\right)$
+			in the Figure~\ref{fig:case1_f_theta}.
 
-Besides
-\[  \dfrac{c}{a_1} = 15235.9  \]
+			\begin{figure}[ht!]
+				\centering
+				\begin{tikzpicture}[scale=0.6]
+					% Ejes
+					\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_o$};
+					\draw[->] (0,-2) -- (0,6) node[anchor=east] {$\theta$};
+					% Parábola hacia abajo: y = a*x*(S_{o}^{R} - x)
+					\draw[thick, blue, domain=-0.9:4.9, samples=100]
+					plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+					%hiperbolas
+					\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+					plot ({\x},{ -0.5/( \x +1)+3 });
+					\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+					plot ({\x},{ 0.5/( \x -5)+3 });
+					%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+					%   \node at (3,1.8) {$\Gamma$};
+					% Etiquetas de los puntos
+					\node[below left] at (0,0) {$0$};
+					\node[below] at (4,0) {$S^{\text{R}}_{\text{o}}$};
+					%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
+					\node[below] at (-0.25,2) {$\theta_{\text{M}}$};
+					%\node[below left] at (0,0) {$(0,0)$};
+					%\node[below] at (4,0) {$(S_o^R,0)$};
+					% Línea vertical punteada en x = -1 y 5
+					\draw[dashed] (5,-3.) -- (5,5);
+					\draw[dashed] (-1,-3) -- (-1,5);
+					% Línea horizontal punteada en y=3
+					\draw[blue, dashed] (-3,3) -- (6.25,3);
+					\node[below] at (-.25,3.5) {$\frac{1}{q}$};
+					\draw[red, thick] (4,-2.5) -- (4,4);
+					\draw[red, thick] (0,-2.5) -- (0,4);
+					%\draw[dashed] (2,0) -- (2,2);
+					%\draw[dashed] (0,2) -- (2,2);
+				\end{tikzpicture}
+				\caption{Curve $\Gamma$: Case 1}
+				\label{fig:case1_gamma}
+			\end{figure}
 
-Then the flux diagram
+			\begin{figure}[ht!]
+				\centering
+				\begin{subfigure}[ht!]{.3\paperwidth}
+					\centering
+					\includegraphics[width=.25\paperwidth]{q_p_delt_neg_h_neg}
+					\caption{$q>0$, $\Delta<0$, $\varepsilon<2\theta_{0}$.}
+				\end{subfigure}
+				\hfill
+				\begin{subfigure}[ht!]{.3\paperwidth}
+					\centering
+					\includegraphics[width=.25\paperwidth]{q_p_delt_neg_h_neg}
+					\caption{$q>0$, $\Delta<0$, $\varepsilon=2\theta_{0}$.}
+				\end{subfigure}
+				\vspace{0.5em}
+				\begin{subfigure}[ht!]{.3\paperwidth}
+					\centering
+					\includegraphics[width=.25\paperwidth]{q_p_delt_neg_h_neg}
+					\caption{$q>0$, $\Delta<0$, $\varepsilon>2\theta_{0}$.}
+				\end{subfigure}
+				\hfill
+				\begin{subfigure}[ht!]{.3\paperwidth}
+					\centering
+					\includegraphics[width=.25\paperwidth]{q_p_delt_zero_h_posit}
+					\caption{$q>0$, $\Delta=0$, $\varepsilon>2\theta_{0}$.}
+				\end{subfigure}
+				\vspace{0.5em}
+				\begin{subfigure}[ht!]{.3\paperwidth}
+					\centering
+					\includegraphics[width=.25\paperwidth]{q_p_delt_posit_h_posit_1}
+					\caption{$q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $S^{\ast}_{\text{o}}<f\left(\theta_{2}\right)<f\left(\theta_{1}\right)$.}
+				\end{subfigure}
+				\caption{
+					$f\left(\theta\right)$ with the same curve $\Gamma$: Case 1.
+				}\label{fig:case1_f_theta}
+			\end{figure}
 
-\begin{center}
-	\begin{tikzpicture}[scale=1.2]
+			\subsubsubsubsection{Phase portrait when $\dfrac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$}
+
+			If we consider the vertical line
+		$S_{\text{o}}=\dfrac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$.
+			The phase portrait will be shown in Figure~\ref{fig:case1_gamma_phase_portrait_ca1_low_sor}.
+
+			\begin{figure}[ht!]
+				\centering
+				\begin{tikzpicture}[scale=0.65]
+					% Ejes
+					\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_o$};
+					\draw[->] (0,-2) -- (0,6) node[anchor=east] {$\theta$};
+					% Parábola hacia abajo: y = a*x*(S_o^R - x)
+					\draw[thick, blue, domain=-0.9:4.9, samples=100]
+					plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+					% Hipérbolas
+					\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+					plot ({\x},{ -0.5/( \x +1)+3 });
+					\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+					plot ({\x},{ 0.5/( \x -5)+3 });
+					%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+					% \node at (3,1.8) {$\Gamma$};
+					% Etiquetas de los puntos
+					\node[below left] at (0,0) {$0$};
+					\node[below] at (4,0) {$S_o^R$};
+					%\node[below] at (2,0) {$\dfrac{S_{\text{o}}^{\text{R}}{2}$};
+					\node[below] at (-0.25,2.2) {$\theta_{\text{M}} $};
+					%\node[below left] at (0,0) {$\left(0,0\right)$};
+					%\node[below] at (4,0) {$\left(S_{\text{o}}^{\text{R}},0\right)$};
+					% Línea vertical punteada en x = -1 y 5
+					\draw[dashed] (5,-3.) -- (5,5);
+					\draw[dashed] (-1,-3) -- (-1,5);
+					% Línea horizontal punteada en y=3
+					\draw[blue, dashed] (-3,3) -- (6.25,3);
+					\node[below] at (-0.25,3.5) {$\frac{1}{q}$};
+					\draw[red, thick] (4,-2.5) -- (4,4);
+					\draw[red, thick] (0,-2.5) -- (0,4);
+					%\draw[dashed] (2,0) -- (2,2);
+					%\draw[dashed] (0,2) -- (2,2);
+					% Línea vertical punteada en S_{\text{o}}=\frac{c}{a_{1}}
+					\draw[red, dashed] (1.5,-1.75) -- (1.5,4.25);
+					\node[below] at (1.5,-1.75) {$S_{\text{o}}=\dfrac{c}{a_{1}}$};
+					% Diagram arrows
+					\draw[->,line width=2pt, shorten >=2pt](0.75,1.5) -- (1.25,2);
+					\draw[->,line width=2pt, shorten >=2pt](0.75,0.75) -- (1.25,0.25);
+					\draw[->,line width=2pt, shorten >=2pt](2.5,2.5) -- (3.0,2);
+					\draw[->,line width=2pt, shorten >=2pt](2.5,0.75) -- (3,1.25);
+					% Espacios generados por los vectores propios
+					% En FC
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,-1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (1/4,1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (-1/4,-1);
+					% En OC
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,1) -- (4,0);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,-1) -- (4,0);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (3.75,1) -- (4,0);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4.25,-1) -- (4,0);
+				\end{tikzpicture}
+				\caption{Phase portrait for curve $\Gamma$: Case 1 and $\frac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$.}
+				\label{fig:case1_gamma_phase_portrait_ca1_low_sor}
+			\end{figure}
+
+			According to the phase diagram we have FC: $\left(0,0\right)$ is a repulsor
+			and OC: $\left(S_{\text{o}}^{\text{R}},0\right)$ is an attractor.
+			Now, analyzing the eigenvalues.
+			\begin{itemize}
+				\item
+
+				      For FC:
+				      $\lambda_{\text{FC}}^{1}=\dfrac{b_{3}e}{c-a_{3}}>0$ and
+				      $\lambda_{\text{FC}}^{2}=\dfrac{\beta}{c}>0$.
+				      Therefore, FC is a repulsor.
+
+				\item
+
+				      For OC:
+				      $\lambda_{\text{OC}}^{1}=-\dfrac{b_{3}e}{c-a_{3}}<0$ and
+				      $\lambda_{\text{OC}}^{2}=\dfrac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}<0$.
+				      Therefore, OC is an
+				      attractor.
+			\end{itemize}
+
+			This result coincides with the statement made in Lemma~\ref{lem:lemma2}.
+
+			\subsubsubsubsection{Phase portrait when $\dfrac{c}{a_{1}}>S_{\text{o}}^{\text{R}}$}
+
+			If we consider the vertical line
+		$S_{\text{o}}=\dfrac{c}{a_{1}}>S_{\text{o}}^{\text{R}}$.
+			The phase portrait will be shown in
+			Figure~\ref{fig:case1_gamma_phase_portrait_ca1_great_sor}.
+
+			\begin{figure}[ht!]
+				\centering
+				\begin{tikzpicture}[scale=0.65]
+					% Ejes
+					\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
+					\draw[->] (0,-2) -- (0,6) node[anchor=east] {$\theta$};
+					% Parábola hacia abajo: y = a*x*(S_{o}^{R} - x)
+					\draw[thick, blue, domain=-0.9:5.2, samples=100]
+					plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+					% Hipérbolas
+					\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+					plot ({\x},{ -0.5/( \x +1)+3 });
+					\draw[domain=5.75:6.5,smooth,variable=\x,blue,thick]
+					plot ({\x},{ 0.5/( \x -5.55)+3 });
+					%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+					% \node at (3,1.8) {$\Gamma$};
+					% Etiquetas de los puntos
+					\node[below left] at (0,0) {$0$};
+					\node[below] at (4,0) {$S_{\text{o}}^{\text{R}}$};
+					%\node[below] at (2,0) {$\dfrac{S_{\text{o}}^{\text{R}}}{2}$};
+					\node[below] at (-0.25,2.2) {$\theta_{\text{M}}$};
+					%\node[below left] at (0,0) {$\left(0,0\right)$};
+					%\node[below] at (4,0) {$\left(S_{\text{o}}^{\text{R}},0\right)$};
+					% Línea vertical punteada en x = -1 y 5.5
+					\draw[dashed] (5.5,-3.) -- (5.5,5);
+					\draw[dashed] (-1,-3) -- (-1,5);
+					% Línea horizontal punteada en y=3
+					\draw[blue, dashed] (-3,3) -- (6.25,3);
+					\node[below] at (-0.25,3.5) {$\frac{1}{q}$};
+					\draw[red, thick] (4,-2.5) -- (4,4);
+					\draw[red, thick] (0,-2.5) -- (0,4);
+					%\draw[dashed] (2,0) -- (2,2);
+					%\draw[dashed] (0,2) -- (2,2);
+					% Línea vertical punteada en S_{o}=c/a_1
+					\draw[red, dashed] (4.75,-2.75) -- (4.75,4.25);
+					\node[below] at (4.75,-2.75) {$S_{\text{o}}=\dfrac{c}{a_{1}}$};
+					% Diagram arrows
+					% arrows
+					\draw[->,line width=2pt, shorten >=2pt](0.75,1.5) -- (1.25,2);
+					\draw[->,line width=2pt, shorten >=2pt](0.75,0.75) -- (1.25,0.25);
+					\draw[->,line width=2pt, shorten >=2pt](2.5,2) -- (3.0,2.5);
+					\draw[->,line width=2pt, shorten >=2pt](2.5,1.25) -- (3,0.75);
+					% Espacios generados por los vectores propios
+					% En FC
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,-1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (1/4,1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (-1/4,-1);
+					% En OC
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,0) -- (4,1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,0) -- (4,-1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (3.75,1) -- (4,0);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4.25,-1) -- (4,0);
+				\end{tikzpicture}
+				\caption{Phase portrait for curve $\Gamma$: Case 1 and $\frac{c}{a_{1}}>S_{\text{o}}^{\text{R}}$.}
+				\label{fig:case1_gamma_phase_portrait_ca1_great_sor}
+			\end{figure}
+
+			According to the phase diagram we have FC: $\left(0,0\right)$ is a repulsor
+			and OC: $\left(S_{\text{o}}^{\text{R}},0\right)$ is a saddle.
+			Now, analyzing the eigenvalues.
+
+			\begin{itemize}
+				\item
+
+				      For FC:
+				      $\lambda_{\text{FC}}^{1}=\dfrac{b_{3}e}{c-a_{3}}>0$ and
+				      $\lambda_{\text{FC}}^{2}=\dfrac{\beta}{c}>0$.
+				      Therefore, FC is a repulsor.
+
+				\item
+
+				      For OC:
+				      $\lambda_{\text{OC}}^{1}=-\dfrac{b_{3}e}{c-a_{3}}<0$ and
+				      $\lambda_{\text{OC}}^{2}=\dfrac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}>0$.
+				      Therefore, OC is a saddle.
+			\end{itemize}
+
+			This result coincides with the statement made in Lemma~\ref{lem:lemma1}.
+
+			\subsubsubsection{Case 2}
+
+			In this case we must consider than if
+			\begin{math}
+				\theta\in
+				\big]
+				\theta_{\text{M}}^{1},
+				\theta_{\text{M}}^{2}
+				\big[\cup
+					\big]
+				\theta_{\text{M}}^{3},\frac{1}{q}
+				\big[
+			\end{math},
+			the curve $\Gamma$ is not defined due~\eqref{eq:So_theta}.
+
+			The curve $\Gamma$ shown in Figure~\ref{fig:case2_gamma} corresponds to the graph of $f\left(\theta\right)$
+			in the Figure~\ref{fig:case2_f_theta}.
+
+			\begin{figure}[ht!]
+				\centering
+				\begin{tikzpicture}[scale=0.55]
+					\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
+					\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
+					% Parábola hacia abajo: y = a*x*(S_o^R - x)
+					\draw[thick, blue, domain=-0.9:4.9, samples=100]
+					plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+					%elipse
+					\draw[thick,blue] (2,3) ellipse [x radius=1.5, y radius=0.6];
+					%hiperbolas
+					\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+					plot ({\x},{ -0.5/( \x +1)+4 });
+					\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+					plot ({\x},{ 0.5/( \x -5)+4 });
+					%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+					%   \node at (3,1.8) {$\Gamma$};
+					% Etiquetas de los puntos
+					\node[below left] at (0,0) {$0$};
+					\node[below] at (4,0) {$S^{\text{R}}_{\text{o}}$};
+					%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
+					% Ordenadas θM1, θM2, θM3
+					\draw[dashed] (2,2) -- (0,2) node[left] {$\theta^{1}_{\text{M}}$};
+					\draw[dashed] (2,2.4) -- (0,2.4) node[left] {$\theta^{2}_{\text{M}}$};
+					\draw[dashed] (2,3.6) -- (0,3.6) node[left] {$\theta^{3}_{\text{M}}$};
+					%\node[below left] at (0,0) {$(0,0)$};
+					%\node[below] at (4,0) {$(S_o^R,0)$};
+					% Línea vertical punteada en x = -1 y 5
+					\draw[dashed] (5,-3.) -- (5,6);
+					\draw[dashed] (-1,-3) -- (-1,6);
+					% Línea horizontal punteada en y=4
+					\draw[blue, dashed] (-3,4) -- (6.25,4);
+					\node[above] at (-.25,3.9) {$\frac{1}{q}$};
+					\draw[red, thick] (4,-2.5) -- (4,5);
+					\draw[red, thick] (0,-2.5) -- (0,5);
+					%\draw[dashed] (2,0) -- (2,2);
+					%\draw[dashed] (0,2) -- (2,2);
+				\end{tikzpicture}
+				\caption{Curve $\Gamma$: Case 2.}
+				\label{fig:case2_gamma}
+			\end{figure}
+
+			\begin{figure}[ht!]
+				\centering
+				\includegraphics[width=.25\paperwidth]{q_p_delt_posit_h_posit_2}
+				\caption{$q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $f\left(\theta_{2}\right)<S^{\ast}_{\text{o}}<f\left(\theta_{1}\right)$.}
+				\label{fig:case2_f_theta}
+			\end{figure}
+
+			\subsubsubsubsection{Phase portrait when $\dfrac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$}
+
+			If we consider the vertical line $S_{\text{o}}=\dfrac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$.
+			The phase portrait will be shown in Figure~\ref{fig:case2_gamma_phase_portrait_ca1_low_sor}.
+
+			\begin{figure}[ht!]
+				\centering
+				\begin{tikzpicture}[scale=0.55]
+					% Ejes
+					\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
+					\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
+					% Parábola hacia abajo: y = a*x*(S_{o}^{R}-x)
+					\draw[thick, blue, domain=-0.9:4.9, samples=100]
+					plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+					% Elipse
+					\draw[thick,blue] (2,3) ellipse [x radius=1.5, y radius=0.6];
+					% Hipérbolas
+					\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+					plot ({\x},{ -0.5/( \x +1)+4 });
+					\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+					plot ({\x},{ 0.5/( \x -5)+4 });
+					%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+					% \node at (3,1.8) {$\Gamma$};
+					% Etiquetas de los puntos
+					\node[below left] at (0,0) {$0$};
+					\node[below] at (4,0) {$S_{\text{o}}^{\text{R}}$};
+					%\node[below] at (2,0) {$\dfrac{S_{\text{o}}^{\text{R}}}{2}$};
+					\node[below] at (-0.25,2.2) {$\theta_{\text{M}}^{1}$};
+					\node[below] at (-0.25,2.8) {$\theta_{\text{M}}^{2}$};
+					\node[below] at (-0.25,3.8) {$\theta_{\text{M}}^{3}$};
+					%\node[below left] at (0,0) {$\left(0,0\right)$};
+					%\node[below] at (4,0) {$\left(S_{\text{o}}^{\text{R}},0\right)$};
+					% Línea vertical punteada en x = -1 y 5
+					\draw[dashed] (5,-3.) -- (5,6);
+					\draw[dashed] (-1,-3) -- (-1,6);
+					% Línea vertical punteada en S_{o}=\frac{c}{a_{1}}
+					\draw[red, dashed] (1.5,-1.75) -- (1.5,5.25);
+					\node[below] at (1.5,-1.75) {$S_{\text{o}}=\dfrac{c}{a_{1}}$};
+					% Línea horizontal punteada en y=4
+					\draw[blue, dashed] (-3,4) -- (6.25,4);
+					\node[above] at (-.25,3.9) {$\frac{1}{q}$};
+					\draw[red, thick] (4,-2.5) -- (4,5);
+					\draw[red, thick] (0,-2.5) -- (0,5);
+					%\draw[dashed] (2,0) -- (2,2);
+					%\draw[dashed] (0,2) -- (2,2);
+					% Diagram arrows
+					% arrows
+					\draw[->,line width=2pt, shorten >=2pt](0.75,1.5) -- (1.25,2);
+					\draw[->,line width=2pt, shorten >=2pt](0.75,0.75) -- (1.25,0.25);
+					\draw[->,line width=2pt, shorten >=2pt](3,2.25) -- (3.5,1.75);
+					\draw[->,line width=2pt, shorten >=2pt](2.5,0.75) -- (3,1.25);
+					%ellipse
+					\draw[->,line width=2pt, shorten >=2pt](0.75,3.25) -- (1.25,2.75);
+					\draw[->,line width=2pt, shorten >=2pt](2.5,2.75) -- (3,3.25);
+				\end{tikzpicture}
+				\caption{Phase portrait for curve $\Gamma$: Case 2 and $\frac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$.}
+				\label{fig:case2_gamma_phase_portrait_ca1_low_sor}
+			\end{figure}
+
+			According to the phase diagram we have FC: $\left(0,0\right)$ is a repulsor
+			and OC: $\left(S_{\text{o}}^{\text{R}},0\right)$ is an attractor.
+			Now, analyzing the eigenvalues.
+			\begin{itemize}
+				\item
+
+				      For FC:
+				      $\lambda_{\text{FC}}^{1}=\dfrac{b_{3}e}{c-a_{3}}>0$ and
+				      $\lambda_{\text{FC}}^{2}=\dfrac{\beta}{c}>0$.
+				      Therefore, FC is a repulsor.
+
+				\item
+
+				      For OC:
+				      $\lambda_{\text{OC}}^{1}=-\dfrac{b_{3}e}{c-a_{3}}<0$ and
+				      $\lambda_{\text{OC}}^{2}=\dfrac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}<0$.
+				      Therefore, OC is an attractor.
+			\end{itemize}
+
+			This result coincides with the statement made in Lemma~\ref{lem:lemma2}.
+
+			\subsubsubsubsection{Phase portrait when $\dfrac{c}{a_{1}}>S_{\text{o}}^{\text{R}}$}
+
+			If we consider the vertical line $S_{\text{o}}=\dfrac{c}{a_{1}}>S_{\text{o}}^{\text{R}}$.
+			The phase portrait will be shown in
+			Figure~\ref{fig:case2_gamma_phase_portrait_ca1_great_sor}.
+
+			\begin{figure}[ht!]
+				\centering
+				\begin{tikzpicture}[scale=0.7]
+					% Ejes
+					\draw[->] (-3,0) -- (7,0) node[anchor=north] {$S_{\text{o}}$};
+					\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
+					% Parábola hacia abajo: y = a*x*(S_{o}^{R} - x)
+					\draw[thick, blue, domain=-0.9:4.9, samples=100]
+					plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+					% Elipse
+					\draw[thick,blue] (2,3) ellipse [x radius=1.5, y radius=0.6];
+					% Hipérbolas
+					\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+					plot ({\x},{ -0.5/( \x +1)+4 });
+					\draw[domain=5.9:6.5,smooth,variable=\x,blue,thick]
+					plot ({\x},{ 0.5/( \x -5.7)+4 });
+					%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+					% \node at (3,1.8) {$\Gamma$};
+					% Etiquetas de los puntos
+					\node[below left] at (0,0) {$0$};
+					\node[below] at (4,0) {$S_{\text{o}}^{\text{R}}$};
+					%\node[below] at (2,0) {$\dfrac{S_{\text{o}}^{\text{R}}}{2}$};
+					\node[below] at (-0.25,2.2) {$\theta_{\text{M}}^{1}$};
+					\node[below] at (-0.25,2.8) {$\theta_{\text{M}}^{2}$};
+					\node[below] at (-0.25,3.8) {$\theta_{\text{M}}^{3}$};
+					%\node[below left] at (0,0) {$\left(0,0\right)$};
+					%\node[below] at (4,0) {$\left(S_{\text{o}}^{\text{R}},0\right)$};
+
+					% Línea vertical punteada en x = -1 y 5.75
+					\draw[dashed] (5.75,-3.) -- (5.75,6);
+					\draw[dashed] (-1,-3) -- (-1,6);
+
+					% Línea vertical punteada en S_{o}=c/a_{1}
+					\draw[red, dashed] (4.85,-1.75) -- (4.85,5.25);
+					\node[below] at (4.85,-1.75) {$S_{\text{o}}=\dfrac{c}{a_{1}}$};
+					% Línea horizontal punteada en y=4
+					\draw[blue, dashed] (-3,4) -- (6.5,4);
+					\node[above] at (-.25,3.9) {$\frac{1}{q}$};
+					\draw[red, thick] (4,-2.5) -- (4,5);
+					\draw[red, thick] (0,-2.5) -- (0,5);
+					%\draw[dashed] (2,0) -- (2,2);
+					%\draw[dashed] (0,2) -- (2,2);
+					% Diagram arrows
+					% Arrows
+					\draw[->,line width=2pt, shorten >=2pt](0.75,1.5) -- (1.25,2);
+					\draw[->,line width=2pt, shorten >=2pt](0.75,0.75) -- (1.25,0.25);
+					\draw[->,line width=2pt, shorten >=2pt](3.25,1.75) -- (3.75,2.25);
+					\draw[->,line width=2pt, shorten >=2pt](2.5,1.25) -- (3,0.75);
+					% Ellipse
+					\draw[->,line width=2pt, shorten >=2pt](0.75,3.25) -- (1.25,2.75);
+					\draw[->,line width=2pt, shorten >=2pt](2.25,3.25) -- (2.75,2.75);
+					% Espacios generados por los vectores propios
+					% En FC
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,-1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (1/4,1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (-1/4,-1);
+					% En OC
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,0) -- (4,1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,0) -- (4,-1);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (3.75,1) -- (4,0);
+					\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4.25,-1) -- (4,0);
+				\end{tikzpicture}
+				\caption{Phase portrait for curve $\Gamma$: Case 2 and $\frac{c}{a_{1}}>S_{\text{o}}^{\text{R}}$.}
+				\label{fig:case2_gamma_phase_portrait_ca1_great_sor}
+			\end{figure}
+
+			According to the phase diagram we have FC: $\left(0,0\right)$ is a repulsor
+			and OC is a saddle.
+			Now, analyzing the eigenvalues.
+
+			\begin{itemize}
+				\item
+
+				      For FC:
+				      $\lambda_{\text{FC}}^{1}=\dfrac{b_{3}e}{c-a_{3}}>0$ and
+				      $\lambda_{\text{FC}}^{2}=\dfrac{\beta}{c}>0$.
+				      Therefore, FC is a repulsor.
+
+				\item
+
+				      For OC:
+				      $\lambda_{\text{OC}}^{1}=-\dfrac{b_{3}e}{c-a_{3}}<0$ and
+				      $\lambda_{\text{OC}}^{2}=\dfrac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}>0$.
+				      Therefore, OC is a saddle.
+			\end{itemize}
+
+			This result coincides with the statement made in Lemma~\ref{lem:lemma1}.
+
+			\cleardoublepage
+
+			\subsubsubsection{Case 3}
+
+			In this case we must consider than if
+		$\theta\in\big]\theta_{\text{M}},\dfrac{1}{q}\big[$, the curve
+$\Gamma$ is not defined due~\eqref{eq:So_theta}.
+
+The curve $\Gamma$ shown in Figure~\ref{fig:case3_gamma} corresponds to the graph of $f\left(\theta\right)$
+in the Figure~\ref{fig:case3_f_theta}.
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[scale=0.47]
 		% Ejes
-		\draw[->] (-3,0) -- (9,0) node[anchor=north] {$S_o$};
+		\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
 		\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
 		% Parábola hacia abajo: y = a*x*(S_o^R - x)
 		\draw[thick, blue, domain=-1:1, samples=100]
@@ -415,102 +1004,439 @@ Then the flux diagram
 		%hiperbolas
 		\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
 		plot ({\x},{ -0.5/( \x +1)+4 });
-		\draw[domain=5.9:8.5,smooth,variable=\x,blue,thick]
-		plot ({\x},{ 0.5/( \x -5.7)+4 });
+		\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+		plot ({\x},{ 0.5/( \x -5)+4 });
 		%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
 		%   \node at (3,1.8) {$\Gamma$};
 		% Etiquetas de los puntos
 		\node[below left] at (0,0) {$0$};
-		\node[below] at (4,0) {$S_o^R$};
-		%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
-		\node[below] at (-0.25,1.7) {$\theta_1 $};
-		\node[below] at (-0.25,2.55) {$\theta_2 $};
-		\node[below] at (-0.25,3.4) {$\theta_M $};
+		\node[below] at (4,0) {$S_{\text{o}}^{\text{R}}$};
+		%\node[below] at (2,0) {$\dfrac{S_{\text{o}}^{\text{R}}}{2}$};
+		\node[below] at (-0.25,1.7) {$\theta_{1}$};
+		\node[below] at (-0.25,2.55) {$\theta_{2}$};
+		\node[below] at (-0.25,3.4) {$\theta_{\text{M}}$};
 		%\node[below left] at (0,0) {$(0,0)$};
 		%\node[below] at (4,0) {$(S_o^R,0)$};
-		% Línea vertical punteada en x = -1 y 5.75
-		\draw[dashed] (5.75,-3.) -- (5.75,6.5);
-		\draw[dashed] (-1,-3) -- (-1,6.5);
-		% Línea vertical punteada en S_o=c/a_1
-		\draw[red, dashed] (6.85,-1.75) -- (6.85,6.25);
-		\node[below] at (6.85,-1.75) {$S_o=\dfrac{c}{a_1}$};
+		% Línea vertical punteada en x = -1 y 5
+		\draw[dashed] (5,-3.) -- (5,6);
+		\draw[dashed] (-1,-3) -- (-1,6);
 		% Línea horizontal punteada en y=4
-		\draw[blue, dashed] (-3,4) -- (8.5,4);
-		\node[below] at (-.25,4.5) {$1/q$};
+		\draw[blue, dashed] (-3,4) -- (6.25,4);
+		\node[above] at (-.25,3.9) {$\frac{1}{q}$};
+		\draw[red, thick] (4,-2.5) -- (4,5);
+		\draw[red, thick] (0,-2.5) -- (0,5);
+		%\draw[dashed] (2,0) -- (2,2);
+		%\draw[dashed] (0,2) -- (2,2);
+	\end{tikzpicture}
+	\caption{Curve $\Gamma$: Case 3.}
+	\label{fig:case3_gamma}
+\end{figure}
+
+\begin{figure}[ht!]
+	\centering
+	\includegraphics[width=.4\paperwidth]{q_p_delt_posit_h_posit_3}
+	\caption{$q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $f\left(\theta_{2}\right)<f\left(\theta_{1}\right)<S^{\ast}_{\text{o}}$.}
+	\label{fig:case3_f_theta}
+\end{figure}
+
+\subsubsubsubsection{Phase portrait when $\dfrac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$}
+
+If we consider the vertical line $S_{\text{o}}=\dfrac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$.
+The phase portrait will be shown in Figure~\ref{fig:case3_gamma_phase_portrait_ca1_low_sor}.
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[scale=0.7]
+		% Ejes
+		\draw[->] (-3,0) -- (6.5,0) node[anchor=north] {$S_{\text{o}}$};
+		\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
+		% Parábola hacia abajo: y = a*x*(S_{o}^{R}-x)
+		\draw[thick, blue, domain=-1:1, samples=100]
+		plot(\x,{0.5*\x*(4 - \x)}) ;
+		\draw[thick, blue, domain=3:5, samples=100]
+		plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+		% Parte izquierda inferior
+		\draw[thick, blue, samples=50, domain=180:130.87]
+		plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
+		% Parte superior completa
+		\draw[thick, blue, samples=100, domain=0:180]
+		plot ({2. + 1.5*cos(\x)}, {2.2 + 1*sin(\x)});
+		% Parte derecha inferior
+		\draw[thick, blue, samples=50, domain=45.13:0]
+		plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
+		%hiperbolas
+		\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+		plot ({\x},{ -0.5/( \x +1)+4 });
+		\draw[domain=5.25:6.5,smooth,variable=\x,blue,thick]
+		plot ({\x},{ 0.5/( \x -5)+4 });
+		%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+		% \node at (3,1.8) {$\Gamma$};
+		% Etiquetas de los puntos
+		\node[below left] at (0,0) {$0$};
+		\node[below] at (4,0) {$S_{\text{o}}^{\text{R}}$};
+		%\node[below] at (2,0) {$\dfrac{S_{\text{o}}^{\text{R}}}{2}$};
+		\node[below] at (-0.25,1.7) {$\theta_{1}$};
+		\node[below] at (-0.25,2.55) {$\theta_{2}$};
+		\node[below] at (-0.25,3.4) {$\theta_{\text{M}}$};
+		%\node[below left] at (0,0) {$\left(0,0\right)$};
+		%\node[below] at (4,0) {$\left(S_{\text{o}}^{\text{R}},0\right)$};
+		% Línea vertical punteada en x = -1 y 5
+		\draw[dashed] (5,-3.) -- (5,6);
+		\draw[dashed] (-1,-3) -- (-1,6);
+		% Línea vertical punteada en S_{o}=c/a_{1}
+		\draw[red, dashed] (1.5,-1.75) -- (1.5,5.25);
+		\node[below] at (1.5,-1.75) {$S_{\text{o}}=\dfrac{c}{a_{1}}$};
+		% Línea horizontal punteada en y=4
+		\draw[blue, dashed] (-3,4) -- (6.25,4);
+		\node[above] at (-.25,3.9) {$\frac{1}{q}$};
 		\draw[red, thick] (4,-2.5) -- (4,5);
 		\draw[red, thick] (0,-2.5) -- (0,5);
 		%\draw[dashed] (2,0) -- (2,2);
 		%\draw[dashed] (0,2) -- (2,2);
 		% Diagram arrows
-		%A_1
-		\draw[->,line width=2pt, shorten >=2pt](-0.3,0.25) -- (-0.9,0.25);
-		\draw[->,line width=2pt, shorten >=2pt] (-.3,0.25) -- (-0.3,0.85);
-		\draw[->,line width=2pt, shorten >=2pt] (-0.45,-0.75) -- (-0.45,-0.2);
-		\draw[->,line width=2pt, shorten >=2pt](-0.45,-0.75) -- (-0.95,-0.75);
-		%A_2
-		\draw[->,line width=2pt, shorten >=2pt](0.2,1.25) -- (0.7,1.25);
-		\draw[->,line width=2pt, shorten >=2pt] (0.2,1.25) -- (0.2,1.75);
-		%	\draw[->,line width=2pt, shorten >=2pt](2.5,2.25) -- (3,2.25);
-		%	\draw[->,line width=2pt, shorten >=2pt] (2.5,2.25) -- (2.5,2.75);
-		\draw[->,line width=2pt, shorten >=2pt](2.0,3.45) -- (2.5,3.45);
-		\draw[->,line width=2pt, shorten >=2pt] (2.0,3.45) -- (2.0,3.85);
-		\draw[->,line width=2pt, shorten >=2pt](3.45,1.35) -- (3.95,1.35);
-		\draw[->,line width=2pt, shorten >=2pt] (3.45,1.35) -- (3.45,1.85);
-		%A_3
-		\draw[->,line width=2pt, shorten >=2pt](4.55,0.7) -- (4.05,0.7);
-		\draw[->,line width=2pt, shorten >=2pt] (4.55,0.7) -- (4.55,1.5);
-		\draw[->,line width=2pt, shorten >=2pt](8.3 ,1.3) -- (7.8 ,1.3);
-		\draw[->,line width=2pt, shorten >=2pt] (8.3 ,1.3) -- (8.3 ,0.6);
-		\draw[->,line width=2pt, shorten >=2pt](8.3 ,-0.7) -- (7.8 ,-0.7);
-		\draw[->,line width=2pt, shorten >=2pt] (8.3 ,-0.7) -- (8.3 ,-1.5);
-		\draw[->,line width=2pt, shorten >=2pt](6.55,0.7) -- (6.05,0.7);
-		\draw[->,line width=2pt, shorten >=2pt] (6.55,0.7) -- (6.55,1.5);
-		\draw[->,line width=2pt, shorten >=2pt](6.55,-1.5) -- (6.05,-1.5);
-		\draw[->,line width=2pt, shorten >=2pt] (6.55,-1.5) -- (6.55,-0.7);
-		%U_1
-		\draw[->,line width=2pt, shorten >=2pt] (-0.15,-1.75) -- (-0.15,-2.35);
-		\draw[->,line width=2pt, shorten >=2pt](-0.15,-1.75) -- (-0.65,-1.75);
-		%U_2^l
-		\draw[->,line width=2pt, shorten >=2pt] (0.95,0.75) -- (0.95,0.2);
-		\draw[->,line width=2pt, shorten >=2pt](0.95,0.75) -- (1.45,0.75);
-		\draw[->,line width=2pt, shorten >=2pt] (0.95,-0.5) -- (0.95,-1.25);
-		\draw[->,line width=2pt, shorten >=2pt](0.95,-0.5) -- (1.45,-0.5);
-		%U_2^r
-		\draw[->,line width=2pt, shorten >=2pt](2.5,1.25) -- (3,1.25);
-		\draw[->,line width=2pt, shorten >=2pt] (2.5,1.25)
-		-- (2.5,0.5);
-		\draw[->,line width=2pt, shorten >=2pt](3.25,-0.35) -- (3.75,-0.35);
-		\draw[->,line width=2pt, shorten >=2pt] (3.25,-0.35)
-		-- (3.25,-1.05);
-		% U_3
-		\draw[->,line width=2pt, shorten >=2pt] (4.4,-1.15) -- (4.4,-1.65);
-		\draw[->,line width=2pt, shorten >=2pt](4.4,-1.15) -- (4.01,-1.15);
-		%over 1/q similar to U
-		\draw[->,line width=2pt, shorten >=2pt] (-0.15,4.95) -- (-0.15,4.45);
-		\draw[->,line width=2pt, shorten >=2pt](-0.15,4.95) -- (-0.65,4.95);
-		\draw[->,line width=2pt, shorten >=2pt] (0.95,4.95) -- (0.95,4.45);
-		\draw[->,line width=2pt, shorten >=2pt](0.95,4.95) -- (1.45,4.95);
-		\draw[->,line width=2pt, shorten >=2pt](2.5,4.95) -- (3,4.95);
-		\draw[->,line width=2pt, shorten >=2pt] (2.5,4.95) -- (2.5,4.45);
-		\draw[->,line width=2pt, shorten >=2pt] (4.8,4.95) -- (4.8,4.45);
-		\draw[->,line width=2pt, shorten >=2pt](4.8,4.95) -- (4.41,4.95);
-		\draw[->,line width=2pt, shorten >=2pt] (6.3,4.55) -- (6.3,4.05);
-		\draw[->,line width=2pt, shorten >=2pt](6.3,4.55) -- (5.81,4.55);
-		\draw[->,line width=2pt, shorten >=2pt] (6.5,5.45) -- (6.5,5.95);
-		\draw[->,line width=2pt, shorten >=2pt](6.5,5.45) -- (6.1,5.45);
-		\draw[->,line width=2pt, shorten >=2pt] (7.9,5.95) -- (7.9,5.45);
-		\draw[->,line width=2pt, shorten >=2pt](7.9,5.95) -- (7.51,5.95);
-		%ellipse  similar to under
-		\draw[->,line width=2pt, shorten >=2pt](1.75,2.75) -- (2.25,2.75);
-		\draw[->,line width=2pt, shorten >=2pt] (1.75,2.75) -- (1.75,2.25);
+		% arrows
+		\draw[->,line width=2pt, shorten >=2pt](0.15,1.25) -- (0.65,1.75);
+		\draw[->,line width=2pt, shorten >=2pt](0.5,3.25) -- (1,3.75);
+		\draw[->,line width=2pt, shorten >=2pt](0.75,0.75) -- (1.25,0.25);
+		\draw[->,line width=2pt, shorten >=2pt](0.75,2.5) -- (1.25,2.0);
+		\draw[->,line width=2pt, shorten >=2pt](2.5,3.75) -- (3.0,3.25);
+		\draw[->,line width=2pt, shorten >=2pt](2.5,0.75) -- (3,1.25);
+		\draw[->,line width=2pt, shorten >=2pt](2.5,1.75) -- (3,2.25);
+		\draw[->,line width=2pt, shorten >=2pt](3.35,1.5) -- (3.85,1.0);
+		% Espacios generados por los vectores propios
+		% En FC
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,1);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,-1);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (1/4,1);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (-1/4,-1);
+		% En OC
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,1) -- (4,0);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,-1) -- (4,0);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (3.75,1) -- (4,0);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4.25,-1) -- (4,0);
 	\end{tikzpicture}
-\end{center}
+	\caption{Phase portrait for curve $\Gamma$: Case 3 and $\frac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$.}
+	\label{fig:case3_gamma_phase_portrait_ca1_low_sor}
+\end{figure}
 
-According to the phase diagram we have
+According to the phase diagram we have FC: $\left(0,0\right)$ is a repulsor
+and OC: $\left(S_{\text{o}}^{\text{R}},0\right)$ is an attractor.
+Now, analyzing the eigenvalues.
 \begin{itemize}
-	\item OC:$\left(0,0\right)$ is a repulsor point.
-	\item FC:$\left(S^{\text{R}}_{\text{o}},0\right)$ is a saddle point.
+	\item
+
+	      For FC:
+	      $\lambda_{\text{FC}}^{1}=\dfrac{b_{3}e}{c-a_{3}}>0$ and
+	      $\lambda_{\text{FC}}^{2}=\dfrac{\beta}{c}>0$.
+	      Therefore, FC is a repulsor.
+
+	\item
+
+	      For OC:
+	      $\lambda_{\text{OC}}^{1}=-\dfrac{b_{3}e}{c-a_{3}}<0$ and
+	      $\lambda_{\text{OC}}^{2}=\dfrac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}<0$.
+	      Therefore, OC is an attractor.
 \end{itemize}
+
+This result coincides with the statement made in Lemma~\ref{lem:lemma2}.
+
+\subsubsubsubsection{Phase portrait when $\dfrac{c}{a_{1}}>S_{\text{o}}^{\text{R}}$}
+
+If we consider the vertical line $S_{\text{o}}=\dfrac{c}{a_{1}}<S_{\text{o}}^{\text{R}}$.
+The phase portrait will be shown in
+Figure~\ref{fig:case3_gamma_phase_portrait_ca1_great_sor}.
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[scale=0.7]
+		% Ejes
+		\draw[->] (-3,0) -- (7,0) node[anchor=north] {$S_{\text{o}}$};
+		\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
+		% Parábola hacia abajo: y = a*x*(S_{o}^{R}-x)
+		\draw[thick, blue, domain=-1:1, samples=100]
+		plot(\x,{0.5*\x*(4 - \x)}) ;
+		\draw[thick, blue, domain=3:5, samples=100]
+		plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+		% Parte izquierda inferior
+		\draw[thick, blue, samples=50, domain=180:130.87]
+		plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
+		% Parte superior completa
+		\draw[thick, blue, samples=100, domain=0:180]
+		plot ({2. + 1.5*cos(\x)}, {2.2 + 1*sin(\x)});
+		% Parte derecha inferior
+		\draw[thick, blue, samples=50, domain=45.13:0]
+		plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
+		% Hipérbolas
+		\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+		plot ({\x},{ -0.5/( \x +1)+4 });
+		\draw[domain=5.9:6.5,smooth,variable=\x,blue,thick]
+		plot ({\x},{ 0.5/( \x -5.7)+4 });
+		%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+		% \node at (3,1.8) {$\Gamma$};
+		% Etiquetas de los puntos
+		\node[below left] at (0,0) {$0$};
+		\node[below] at (4,0) {$S_{\text{o}}^{\text{R}}$};
+		%\node[below] at (2,0) {$\dfrac{S_{\text{o}}^{\text{R}}}{2}$};
+		\node[below] at (-0.25,1.7) {$\theta_{1}$};
+		\node[below] at (-0.25,2.55) {$\theta_{2}$};
+		\node[below] at (-0.25,3.4) {$\theta_{M}$};
+		%\node[below left] at (0,0) {$\left(0,0\right)$};
+		%\node[below] at (4,0) {$\left(S_{\text{o}}^{\text{R}},0\right)$};
+		% Línea vertical punteada en x = -1 y 5.75
+		\draw[dashed] (5.75,-3.) -- (5.75,6);
+		\draw[dashed] (-1,-3) -- (-1,6);
+		% Línea vertical punteada en S_{o}=c/a_{1}
+		\draw[red, dashed] (4.85,-1.75) -- (4.85,5.25);
+		\node[below] at (4.85,-1.75) {$S_{\text{o}}=\dfrac{c}{a_{1}}$};
+		% Línea horizontal punteada en y=4
+		\draw[blue, dashed] (-3,4) -- (6.5,4);
+		\node[above] at (-.25,3.9) {$\frac{1}{q}$};
+		\draw[red, thick] (4,-2.5) -- (4,5);
+		\draw[red, thick] (0,-2.5) -- (0,5);
+		%\draw[dashed] (2,0) -- (2,2);
+		%\draw[dashed] (0,2) -- (2,2);
+		% Diagram arrows
+		% Arrows
+		\draw[->,line width=2pt, shorten >=2pt](0.15,1.25) -- (0.65,1.75);
+		\draw[->,line width=2pt, shorten >=2pt](0.5,3.25) -- (1,3.75);
+		\draw[->,line width=2pt, shorten >=2pt](0.75,0.75) -- (1.25,0.25);
+		\draw[->,line width=2pt, shorten >=2pt](0.75,2.5) -- (1.25,2.0);
+		\draw[->,line width=2pt, shorten >=2pt](2.5,3.25) -- (3.0,3.75);
+		\draw[->,line width=2pt, shorten >=2pt](2.5,1.25) -- (3,0.75);
+		\draw[->,line width=2pt, shorten >=2pt](2.5,2.5) -- (3,2);
+		\draw[->,line width=2pt, shorten >=2pt](3.35,1.25) -- (3.85,1.75);
+		% Espacios generados por los vectores propios
+		% En FC
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,1);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (0,-1);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (1/4,1);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (0,0) -- (-1/4,-1);
+		% En OC
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,0) -- (4,1);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4,0) -- (4,-1);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (3.75,1) -- (4,0);
+		\draw[thick,postaction={decorate,decoration={markings,mark=at position 0.5 with {\arrow{stealth}}}}] (4.25,-1) -- (4,0);
+	\end{tikzpicture}
+	\caption{Phase portrait for curve $\Gamma$: Case 3 and $\frac{c}{a_{1}}>S_{\text{o}}^{\text{R}}$.}
+	\label{fig:case3_gamma_phase_portrait_ca1_great_sor}
+\end{figure}
+
+According to the phase diagram we have FC: $\left(0,0\right)$ is a repulsor
+and OC: $\left(S_{\text{o}}^{\text{R}},0\right)$ is a saddle.
+Now, analyzing the eigenvalues.
+
+\begin{itemize}
+	\item
+
+	      For FC:
+	      $\lambda_{\text{FC}}^{1}=\dfrac{b_{3}e}{c-a_{3}}>0$ and
+	      $\lambda_{\text{FC}}^{2}=\dfrac{\beta}{c}>0$.
+	      Therefore, FC is a repulsor.
+
+	\item
+
+	      For OC:
+	      $\lambda_{\text{OC}}^{1}=-\dfrac{b_{3}e}{c-a_{3}}<0$ and
+	      $\lambda_{\text{OC}}^{2}=\dfrac{\beta}{c-a_{1}S_{\text{o}}^{\text{R}}}>0$.
+	      Therefore, OC is a saddle.
+\end{itemize}
+
+This result coincides with the statement made in Lemma~\ref{lem:lemma1}.
+
+% We determined the phase portrait of the system
+% \begin{equation*}
+% 	\left\{
+% 	\begin{aligned}
+% 		\diff{S_{\text{o}}}{\xi} & =
+% 		F_{1}\left(S_{\text{o}},\theta\right). \\
+% 		\diff{\theta}{\xi}       & =
+% 		F_{2}\left(S_{\text{o}},\theta\right).
+% 	\end{aligned}
+% 	\right.
+% \end{equation*}
+% for all the $f\left(\theta\right)$ graphs.
+% Where
+% \begin{align*}
+% 	F_{1}
+% 	\left(S_{\text{o}},\theta\right) & =
+% 	\frac{b_{3}S^{\text{L}}_{\text{y}}
+% 		\Phi\left(\theta\right)
+% 		\left(S^{\text{R}}_{\text{o}}-S_{\text{o}}\right)S_{\text{o}}}{S^{\text{R}}_{\text{o}}\left(c-a_{3}\right)},
+% 	\shortintertext{and}
+% 	F_{2}
+% 	\left(S_{\text{o}},\theta\right) & =
+% 	\frac{
+% 		b_{1}
+% 		\left(1-q\theta\right)
+% 		\Phi\left(\theta\right)
+% 		S^{\text{L}}_{\text{y}}
+% 		\left[
+% 			S^{2}_{\text{o}}-
+% 			S^{\text{R}}_{\text{o}}S_{\text{o}}+
+% 			f\left(\theta\right)
+% 			\right]
+% 	}{
+% 		\left(c-a_{1}S_{\text{o}}\right)
+% 		S^{\text{R}}_{\text{o}}
+% 	}.
+% \end{align*}
+
+% We found two cases
+% \begin{itemize}
+% 	\item  If $\frac{c}{a_{1}}<S^{\text{R}}_{\text{o}}$, then
+% 	      \begin{itemize}
+% 		      \item OC: $\left(0,0\right)$ is a repulsor.
+% 		      \item FC: $\left(S^{\text{R}}_{\text{o}},0\right) $ is an atractor.
+% 	      \end{itemize}
+% 	      Which coincides with the eigenvalue analysis.
+
+% 	\item If $S^{\text{R}}_{\text{o}}<\frac{c}{a_{1}}$
+% 	      \begin{itemize}
+% 		      \item OC: $\left(0,0\right)$ is a repulsor.
+% 		      \item FC: $\left(S^{\text{R}}_{\text{o}},0\right)$ is a saddle.
+% 	      \end{itemize}
+% 	      Which coincides with the eigenvalue analysis.
+% \end{itemize}
+%% Taking into account the case $3$ and taking the values from Table~\ref{Tabla1}, we have to
+% To verify the specific case we are analyzing, we perform the
+% following calculations.
+% In our case, taking into account the values of the
+% table~\ref{Tabla1}.
+% \begin{itemize}
+% 	\item $q=6.54979\times 10^{-5}$.
+% 	\item $\Delta=298.866$
+% 	\item  $\varepsilon = 20.5465$
+% 	\item $\theta_0 =1.5 $
+% 	\item $S_o^R=1$
+% 	\item $  S_o^* = \dfrac{  ( S_o^R)^2 }{4}  = \dfrac{1}{4}=0.25$
+% 	\item $ f(\theta_{1})= 0.000000157446 $
+% 	\item $ f(\theta_{2})= 0.000000000210 $
+% \end{itemize}
+% So $q>0$, $\Delta>0$, $\varepsilon>2\theta_{0}$, $f(\theta_{2})<f(\theta_{1})<S_{\text{o}}^{\ast}$ this corresponds to the case~\ref{num_case}.
+% Besides $\frac{c}{a_{1}}=15235.9$.
+% Obtenemos el diagrama de fase.%Then the flux diagram
+
+% \begin{center}
+% 	\begin{tikzpicture}[scale=1.2]
+% 		% Ejes
+% 		\draw[->] (-3,0) -- (9,0) node[anchor=north] {$S_{\text{o}}$};
+% 		\draw[->] (0,-2) -- (0,7.5) node[anchor=east] {$\theta$};
+% 		% Parábola hacia abajo: y = a*x*(S_o^R - x)
+% 		\draw[thick, blue, domain=-1:1, samples=100]
+% 		plot(\x,{0.5*\x*(4 - \x)}) ;
+% 		\draw[thick, blue, domain=3:5, samples=100]
+% 		plot(\x,{0.5*\x*(4 - \x)}) node at (3,1.8) {$\Gamma$};
+% 		% Parte izquierda inferior
+% 		\draw[thick, blue, samples=50, domain=180:130.87]
+% 		plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
+% 		% Parte superior completa
+% 		\draw[thick, blue, samples=100, domain=0:180]
+% 		plot ({2. + 1.5*cos(\x)}, {2.2 + 1*sin(\x)});
+% 		% Parte derecha inferior
+% 		\draw[thick, blue, samples=50, domain=45.13:0]
+% 		plot ({2. + 1.5*cos(\x)}, {2.2 - 1*sin(\x)});
+% 		%hiperbolas
+% 		\draw[domain=-2.75:-1.25,smooth,variable=\x,blue,thick]
+% 		plot ({\x},{ -0.5/( \x +1)+4 });
+% 		\draw[domain=5.9:8.5,smooth,variable=\x,blue,thick]
+% 		plot ({\x},{ 0.5/( \x -5.7)+4 });
+% 		%plot ({\x},{(1.75)*(\x+2.75)^2 + 3});
+% 		%   \node at (3,1.8) {$\Gamma$};
+% 		% Etiquetas de los puntos
+% 		\node[below left] at (0,0) {$0$};
+% 		\node[below] at (4,0) {$S_o^R$};
+% 		%\node[below] at (2,0) {$\dfrac{S_o^R}{2}$};
+% 		\node[below] at (-0.25,1.7) {$\theta_{1} $};
+% 		\node[below] at (-0.25,2.55) {$\theta_{2} $};
+% 		\node[below] at (-0.25,3.4) {$\theta_{M} $};
+% 		%\node[below left] at (0,0) {$(0,0)$};
+% 		%\node[below] at (4,0) {$(S_o^R,0)$};
+% 		% Línea vertical punteada en x = -1 y 5.75
+% 		\draw[dashed] (5.75,-3.) -- (5.75,6.5);
+% 		\draw[dashed] (-1,-3) -- (-1,6.5);
+% 		% Línea vertical punteada en S_o=c/a_{1}
+% 		\draw[red, dashed] (6.85,-1.75) -- (6.85,6.25);
+% 		\node[below] at (6.85,-1.75) {$S_o=\dfrac{c}{a_{1}}$};
+% 		% Línea horizontal punteada en y=4
+% 		\draw[blue, dashed] (-3,4) -- (8.5,4);
+% 		\node[below] at (-.25,4.5) {$1/q$};
+% 		\draw[red, thick] (4,-2.5) -- (4,5);
+% 		\draw[red, thick] (0,-2.5) -- (0,5);
+% 		%\draw[dashed] (2,0) -- (2,2);
+% 		%\draw[dashed] (0,2) -- (2,2);
+% 		% Diagram arrows
+% 		%a_{1}
+% 		\draw[->,line width=2pt, shorten >=2pt](-0.3,0.25) -- (-0.9,0.25);
+% 		\draw[->,line width=2pt, shorten >=2pt] (-.3,0.25) -- (-0.3,0.85);
+% 		\draw[->,line width=2pt, shorten >=2pt] (-0.45,-0.75) -- (-0.45,-0.2);
+% 		\draw[->,line width=2pt, shorten >=2pt](-0.45,-0.75) -- (-0.95,-0.75);
+% 		%a_{2}
+% 		\draw[->,line width=2pt, shorten >=2pt](0.2,1.25) -- (0.7,1.25);
+% 		\draw[->,line width=2pt, shorten >=2pt] (0.2,1.25) -- (0.2,1.75);
+% 		%	\draw[->,line width=2pt, shorten >=2pt](2.5,2.25) -- (3,2.25);
+% 		%	\draw[->,line width=2pt, shorten >=2pt] (2.5,2.25) -- (2.5,2.75);
+% 		\draw[->,line width=2pt, shorten >=2pt](2.0,3.45) -- (2.5,3.45);
+% 		\draw[->,line width=2pt, shorten >=2pt] (2.0,3.45) -- (2.0,3.85);
+% 		\draw[->,line width=2pt, shorten >=2pt](3.45,1.35) -- (3.95,1.35);
+% 		\draw[->,line width=2pt, shorten >=2pt] (3.45,1.35) -- (3.45,1.85);
+% 		%a_{3}
+% 		\draw[->,line width=2pt, shorten >=2pt](4.55,0.7) -- (4.05,0.7);
+% 		\draw[->,line width=2pt, shorten >=2pt] (4.55,0.7) -- (4.55,1.5);
+% 		\draw[->,line width=2pt, shorten >=2pt](8.3 ,1.3) -- (7.8 ,1.3);
+% 		\draw[->,line width=2pt, shorten >=2pt] (8.3 ,1.3) -- (8.3 ,0.6);
+% 		\draw[->,line width=2pt, shorten >=2pt](8.3 ,-0.7) -- (7.8 ,-0.7);
+% 		\draw[->,line width=2pt, shorten >=2pt] (8.3 ,-0.7) -- (8.3 ,-1.5);
+% 		\draw[->,line width=2pt, shorten >=2pt](6.55,0.7) -- (6.05,0.7);
+% 		\draw[->,line width=2pt, shorten >=2pt] (6.55,0.7) -- (6.55,1.5);
+% 		\draw[->,line width=2pt, shorten >=2pt](6.55,-1.5) -- (6.05,-1.5);
+% 		\draw[->,line width=2pt, shorten >=2pt] (6.55,-1.5) -- (6.55,-0.7);
+% 		%U_1
+% 		\draw[->,line width=2pt, shorten >=2pt] (-0.15,-1.75) -- (-0.15,-2.35);
+% 		\draw[->,line width=2pt, shorten >=2pt](-0.15,-1.75) -- (-0.65,-1.75);
+% 		%U_2^l
+% 		\draw[->,line width=2pt, shorten >=2pt] (0.95,0.75) -- (0.95,0.2);
+% 		\draw[->,line width=2pt, shorten >=2pt](0.95,0.75) -- (1.45,0.75);
+% 		\draw[->,line width=2pt, shorten >=2pt] (0.95,-0.5) -- (0.95,-1.25);
+% 		\draw[->,line width=2pt, shorten >=2pt](0.95,-0.5) -- (1.45,-0.5);
+% 		%U_2^r
+% 		\draw[->,line width=2pt, shorten >=2pt](2.5,1.25) -- (3,1.25);
+% 		\draw[->,line width=2pt, shorten >=2pt] (2.5,1.25)
+% 		-- (2.5,0.5);
+% 		\draw[->,line width=2pt, shorten >=2pt](3.25,-0.35) -- (3.75,-0.35);
+% 		\draw[->,line width=2pt, shorten >=2pt] (3.25,-0.35)
+% 		-- (3.25,-1.05);
+% 		% U_3
+% 		\draw[->,line width=2pt, shorten >=2pt] (4.4,-1.15) -- (4.4,-1.65);
+% 		\draw[->,line width=2pt, shorten >=2pt](4.4,-1.15) -- (4.01,-1.15);
+% 		%over 1/q similar to U
+% 		\draw[->,line width=2pt, shorten >=2pt] (-0.15,4.95) -- (-0.15,4.45);
+% 		\draw[->,line width=2pt, shorten >=2pt](-0.15,4.95) -- (-0.65,4.95);
+% 		\draw[->,line width=2pt, shorten >=2pt] (0.95,4.95) -- (0.95,4.45);
+% 		\draw[->,line width=2pt, shorten >=2pt](0.95,4.95) -- (1.45,4.95);
+% 		\draw[->,line width=2pt, shorten >=2pt](2.5,4.95) -- (3,4.95);
+% 		\draw[->,line width=2pt, shorten >=2pt] (2.5,4.95) -- (2.5,4.45);
+% 		\draw[->,line width=2pt, shorten >=2pt] (4.8,4.95) -- (4.8,4.45);
+% 		\draw[->,line width=2pt, shorten >=2pt](4.8,4.95) -- (4.41,4.95);
+% 		\draw[->,line width=2pt, shorten >=2pt] (6.3,4.55) -- (6.3,4.05);
+% 		\draw[->,line width=2pt, shorten >=2pt](6.3,4.55) -- (5.81,4.55);
+% 		\draw[->,line width=2pt, shorten >=2pt] (6.5,5.45) -- (6.5,5.95);
+% 		\draw[->,line width=2pt, shorten >=2pt](6.5,5.45) -- (6.1,5.45);
+% 		\draw[->,line width=2pt, shorten >=2pt] (7.9,5.95) -- (7.9,5.45);
+% 		\draw[->,line width=2pt, shorten >=2pt](7.9,5.95) -- (7.51,5.95);
+% 		%ellipse  similar to under
+% 		\draw[->,line width=2pt, shorten >=2pt](1.75,2.75) -- (2.25,2.75);
+% 		\draw[->,line width=2pt, shorten >=2pt] (1.75,2.75) -- (1.75,2.25);
+% 	\end{tikzpicture}
+% \end{center}
+
+% According to the phase portrait we have
+% \begin{itemize}
+% 	\item FC:$\left(0,0\right)$ is a repulsor point.
+% 	\item OC:$\left(S^{\text{R}}_{\text{o}},0\right)$ is a saddle point.
+% \end{itemize}
+% Which would confirm the results found in the
+% Lemma~\ref{lem:lemma1},~\ref{lem:lemma2},~\ref{lem:lemma3} and~\ref{lem:lemma4},
+% where the respective eigenvalues are analyzed.
 
 % On the other hand, for physical criteria $q>0$.
 % Next, we plot $\theta\mapsto f\left(\theta\right)$ and the phase portrait.
@@ -518,8 +1444,8 @@ According to the phase diagram we have
 % Comment: Numerical Analysis
 % TODO: Before the Gamma curve, place the ODE.
 
-% TODO: Add an introduction to the Gamma curve, rewriting the original ODEs for Sy' and theta'. By rewriting using f(theta), it is observed that to determine the phase diagram, it is necessary to know the behavior of f(theta).
-% Considering q>0, the following phase diagram is obtained, and a source and a saddle are observed.
+% TODO: Add an introduction to the Gamma curve, rewriting the original ODEs for Sy' and theta'. By rewriting using f(theta), it is observed that to determine the phase portrait, it is necessary to know the behavior of f(theta).
+% Considering q>0, the following phase portrait is obtained, and a source and a saddle are observed.
 % \begin{equation*}
 % 	F\left(S_{\text{o}},\theta\right)=
 % 	\begin{bmatrix}
@@ -557,132 +1483,697 @@ According to the phase diagram we have
 % Let us analyze when system~\eqref{ec35c}-\eqref{ec39c} possesses a solution satisfying limits~\eqref{eq:limits} and~\eqref{eq:Riemann_boundary}.
 % \begin{theorem}
 % 	\label{teo4}
-% 	Assuming $c > a_1$ and $c > a_3$ then there exists a solution of system~\eqref{ec35c}-\eqref{ec39c} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary}.
+% 	Assuming $c > a_{1}$ and $c > a_{3}$ then there exists a solution of system~\eqref{ec35c}-\eqref{ec39c} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary}.
 % \end{theorem}
 
 % \begin{theorem}
 % 	\label{t:domain}
-% 	Consider $c > a_1$, $c < a_2$, and $c > a_3$. The solution of system~\eqref{ec35c}-\eqref{ec39c} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary} with initial condition in the physical domain $S_o\in [0,1]$, $S_y\in [0,1]$, $\theta\in [0,\infty)$ stays inside this physical domain.
+% 	Consider $c > a_{1}$, $c < a_{2}$, and $c > a_{3}$. The solution of system~\eqref{ec35c}-\eqref{ec39c} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary} with initial condition in the physical domain $S_o\in [0,1]$, $S_y\in [0,1]$, $\theta\in [0,\infty)$ stays inside this physical domain.
 % \end{theorem}
+
+{\bfseries If $\mathbf{c<a_{3}}$.}
+
+\begin{lemma}
+	If $c<a_{3}$, then a physical contradiction is reached.
+\end{lemma}
+
+\begin{proof}
+	Indeed, if we assume that
+	$$c<a_{3}$$
+	from~\eqref{eq:wave_speed}
+	\begin{align*}
+		c=
+		\frac{
+			a_{2}b_{3}S_{\text{y}}^{\text{L}}+
+			a_{3}b_{2}S_{\text{o}}^{\text{R}}
+		}{
+			b_{2}S_{\text{o}}^{\text{R}}+
+			b_{3}S_{\text{y}}^{\text{L}}
+		}                                 & <a_{3}.  \\
+		a_{2}b_{3}S_{\text{y}}^{\text{L}}+
+		a_{3}b_{2}S_{\text{o}}^{\text{R}} & <
+		a_{3}b_{2}S_{\text{o}}^{\text{R}}+
+		a_{3}b_{3}S_{\text{y}}^{\text{L}}.           \\
+		a_{2}                             & < a_{3}.
+	\end{align*}
+	This means that the speed of oxygen (gas) is less than the speed of
+	fuel (oil).
+	Which is a contradiction.
+\end{proof}
 
 \subsection{Existence and uniqueness of solution}
 
-\subsubsection{Without heat losses}
+% \subsubsection{Without heat losses}
 
-By setting $\beta=0$ in systems (15) to (18) and considering
-conditions (13) and (14), we obtain the following results:
-\begin{equation}
-	\label{eq:theta_nl}
-	-c\diff{\theta}{\xi}+
-	a_{1}\diff{\left(S_{\text{o}}\theta\right)}{\xi}=
-	b_{1}S_{\text{o}}S_{\text{y}}\Phi\left(\theta\right),
-\end{equation}
-\begin{equation}
-	\label{eq:Sy_nl}
-	\left(a_{2}-c\right)\diff{S_{\text{y}}}{\xi}=
-	-b_{2}S_{\text{o}}S_{\text{y}}\Phi\left(\theta\right),
-\end{equation}
-\begin{equation}
-	\label{eq:So_nl}
-	\left(a_{3}-c\right)\diff{S_{\text{o}}}{\xi}=
-	-b_{3}S_{\text{o}}S_{\text{y}}\Phi\left(\theta\right).
-\end{equation}
+% By setting $\beta=0$ in systems (15) to (18) and considering
+% conditions (13) and (14), we obtain the following results:
+% \begin{equation}
+% 	\label{eq:theta_nl}
+% 	-c\diff{\theta}{\xi}+
+% 	a_{1}\diff{\left(S_{\text{o}}\theta\right)}{\xi}=
+% 	b_{1}S_{\text{o}}S_{\text{y}}\Phi\left(\theta\right),
+% \end{equation}
+% \begin{equation}
+% 	\label{eq:Sy_nl}
+% 	\left(a_{2}-c\right)\diff{S_{\text{y}}}{\xi}=
+% 	-b_{2}S_{\text{o}}S_{\text{y}}\Phi\left(\theta\right),
+% \end{equation}
+% \begin{equation}
+% 	\label{eq:So_nl}
+% 	\left(a_{3}-c\right)\diff{S_{\text{o}}}{\xi}=
+% 	-b_{3}S_{\text{o}}S_{\text{y}}\Phi\left(\theta\right).
+% \end{equation}
 
-We find:
-\begin{equation*}
-	\theta^{\text{L}}=
-	\theta^{\text{R}}
-	\left(
-	\frac{c-a_{1}S_{\text{o}}^{\text{R}}}{c}
-	\right)-
-	\frac{\left(a_{3}-a_{2}\right)b_{1}S_{\text{o}}^{\text{R}}S_{\text{y}}^{\text{L}}}{a_{2}b_{3}S_{\text{y}}^{\text{L}}+a_{3}b_{2}S_{\text{o}}^{\text{R}}},
-\end{equation*}
-
-\begin{equation*}
-	\theta=
-	\theta^{\text{R}}
-	\left(\frac{c-a_{1}S_{\text{o}}^{\text{R}}}{c-a_{1}S_{\text{o}}}\right)-
-	\frac{b_{1}}{b_{2}}
-	\left(\frac{c-a_{2}}{c-a_{1}S_{\text{o}}}\right)
-	\left(S_{\text{o}}^{\text{R}}-S_{\text{o}}\right)
-	\frac{S_{\text{y}}^{\text{L}}}{S_{\text{o}}^{\text{R}}}.
-\end{equation*}
-
-To find the traveling wave solution of the system~\eqref{eq:theta_nl}-\eqref{eq:So_nl}
-is equivalent to finding the solution of the system composed of one ODE
-\begin{equation}
-	\label{eq:So_ode_nl}
-	\diff{S_{\text{o}}}{\xi}=
-	\frac{b_{3}S_{\text{o}}S_{\text{y}}}{c-a_{3}}
-	\Phi\left(\theta\right),
-\end{equation}
-and two algebraic equations
-\begin{equation}
-	\label{eq:Sy_alg_nl}
-	S_{\text{y}}=
-	\left(S_{\text{o}}^{\text{R}}-S_{\text{o}}\right)
-	\frac{S_{\text{y}}^{\text{L}}}{S_{\text{o}}^{\text{R}}}
-\end{equation}
-and
-\begin{equation}
-	\label{eq:theta_alg_nl}
-	\theta=
-	\theta^{\text{R}}
-	\left(\frac{c-a_{1}S_{\text{o}}^{\text{R}}}{c-a_{1}S_{\text{o}}}\right)-
-	\frac{b_{1}}{b_{2}}
-	\left(\frac{c-a_{2}}{c-a_{1}S_{\text{o}}}\right)
-	\left(S_{\text{o}}^{\text{R}}-S_{\text{o}}\right)
-	\frac{S_{\text{y}}^{\text{L}}}{S_{\text{o}}^{\text{R}}}.
-\end{equation}
-
-% In this case, the Jacobian matrices at the equilibrium points OC and FC, denoted as $JF_{\text{OC}}$ and $JF_{\text{FC}}$, are given by:
+% We find:
 % \begin{equation*}
-% 	JF_{\text{OC}}=
-% 	\begin{bmatrix}
-% 		\frac{b_{3}e}{c-a_{3}} & 0 \\
-% 		-\frac{b_{1}e}{c}      & 0
-% 	\end{bmatrix},
+% 	\theta^{\text{L}}=
+% 	\theta^{\text{R}}
+% 	\left(
+% 	\frac{c-a_{1}S_{\text{o}}^{\text{R}}}{c}
+% 	\right)-
+% 	\frac{\left(a_{3}-a_{2}\right)b_{1}S_{\text{o}}^{\text{R}}S_{\text{y}}^{\text{L}}}{a_{2}b_{3}S_{\text{y}}^{\text{L}}+a_{3}b_{2}S_{\text{o}}^{\text{R}}},
 % \end{equation*}
+
 % \begin{equation*}
-% 	JF_{\text{FC}}=
-% 	\begin{bmatrix}
-% 		-\frac{b_{3}e}{c-a_{3}}                & 0 \\
-% 		\frac{b_{1}e}{c-a_{1}S^{R}_{\text{o}}} & 0
-% 	\end{bmatrix}.
+% 	\theta=
+% 	\theta^{\text{R}}
+% 	\left(\frac{c-a_{1}S_{\text{o}}^{\text{R}}}{c-a_{1}S_{\text{o}}}\right)-
+% 	\frac{b_{1}}{b_{2}}
+% 	\left(\frac{c-a_{2}}{c-a_{1}S_{\text{o}}}\right)
+% 	\left(S_{\text{o}}^{\text{R}}-S_{\text{o}}\right)
+% 	\frac{S_{\text{y}}^{\text{L}}}{S_{\text{o}}^{\text{R}}}.
 % \end{equation*}
-% The corresponding eigenvalues are $\lambda^{1}_{\text{OC}}= \frac{b_{3}e}{c-a_{3}}$, $\lambda^{2}_{\text{OC}}= 0$ and $\lambda^{1}_{\text{FC}}= -\frac{b_{3}e}{c-a_{3}}$, $\lambda^{2}_{\text{FC}}= 0$.
-% The fact that one of the eigenvalues is zero implies that the equilibrium points are non-hyperbolic, which distinguishes this case from the one with heat losses ($\beta > 0$).
 
-Let us analyze when system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} possesses a solution satisfying limits~\eqref{eq:limits} and~\eqref{eq:Riemann_boundary}.
-\begin{theorem}
-	\label{teo4_nl}
-	Assuming $c > a_1$ and $c > a_3$, then there exists a solution of system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary}.
-\end{theorem}
+% To find the traveling wave solution of the system~\eqref{eq:theta_nl}-\eqref{eq:So_nl}
+% is equivalent to finding the solution of the system composed of one ODE
+% \begin{equation}
+% 	\label{eq:So_ode_nl}
+% 	\diff{S_{\text{o}}}{\xi}=
+% 	\frac{b_{3}S_{\text{o}}S_{\text{y}}}{c-a_{3}}
+% 	\Phi\left(\theta\right),
+% \end{equation}
+% and two algebraic equations
+% \begin{equation}
+% 	\label{eq:Sy_alg_nl}
+% 	S_{\text{y}}=
+% 	\left(S_{\text{o}}^{\text{R}}-S_{\text{o}}\right)
+% 	\frac{S_{\text{y}}^{\text{L}}}{S_{\text{o}}^{\text{R}}}
+% \end{equation}
+% and
+% \begin{equation}
+% 	\label{eq:theta_alg_nl}
+% 	\theta=
+% 	\theta^{\text{R}}
+% 	\left(\frac{c-a_{1}S_{\text{o}}^{\text{R}}}{c-a_{1}S_{\text{o}}}\right)-
+% 	\frac{b_{1}}{b_{2}}
+% 	\left(\frac{c-a_{2}}{c-a_{1}S_{\text{o}}}\right)
+% 	\left(S_{\text{o}}^{\text{R}}-S_{\text{o}}\right)
+% 	\frac{S_{\text{y}}^{\text{L}}}{S_{\text{o}}^{\text{R}}}.
+% \end{equation}
 
-\begin{theorem}
-	\label{t:domain_nl}
-	Consider $c > a_1$, $c < a_2$, and $c > a_3$. The solution of system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary} with initial condition in the physical domain $S_o\in [0,1]$, $S_y\in [0,1]$, $\theta\in [0,\infty)$ stays inside this physical domain.
-\end{theorem}
+%% In this case, the Jacobian matrices at the equilibrium points OC and FC, denoted as $\text{JF}_{\text{OC}}$ and $\text{JF}_{\text{FC}}$, are given by:
+%% \begin{equation*}
+%% 	\text{JF}_{\text{OC}}=
+%% 	\begin{bmatrix}
+%% 		\frac{b_{3}e}{c-a_{3}} & 0 \\
+%% 		-\frac{b_{1}e}{c}      & 0
+%% 	\end{bmatrix},
+%% \end{equation*}
+%% \begin{equation*}
+%% 	\text{JF}_{\text{FC}}=
+%% 	\begin{bmatrix}
+%% 		-\frac{b_{3}e}{c-a_{3}}                & 0 \\
+%% 		\frac{b_{1}e}{c-a_{1}S^{R}_{\text{o}}} & 0
+%% 	\end{bmatrix}.
+%% \end{equation*}
+%% The corresponding eigenvalues are $\lambda^{1}_{\text{OC}}= \frac{b_{3}e}{c-a_{3}}$, $\lambda^{2}_{\text{OC}}= 0$ and $\lambda^{1}_{\text{FC}}= -\frac{b_{3}e}{c-a_{3}}$, $\lambda^{2}_{\text{FC}}= 0$.
+%% The fact that one of the eigenvalues is zero implies that the equilibrium points are non-hyperbolic, which distinguishes this case from the one with heat losses ($\beta > 0$).
+
+% Let us analyze when system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} possesses a solution satisfying limits~\eqref{eq:limits} and~\eqref{eq:Riemann_boundary}.
+% \begin{theorem}
+% 	\label{teo4_nl}
+% 	Assuming $c > a_{1}$ and $c > a_{3}$, then there exists a solution of system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary}.
+% \end{theorem}
+% % \eqref{ec36c}
+% \begin{proof}
+% 	First of all, as the right side in~\eqref{eq:So_ode_nl} only vanishes at~\eqref{eq8c},~\eqref{eq9c}, or~\eqref{eq10c}, it needs to be a strictly increasing function in $\xi$. As
+% 	$S_{\text{y}}\geq 0$, $S_{\text{o}}\geq 0$, and $\Phi>0$, it follows that $-b_{3}/(a_{3} - c)>0$, yielding $c > a_{3}$ (since $b_{3} = 1 > 0$). Notice that the same formulas show that if $c > a_{3}$, the right side in~\eqref{eq:So_ode_nl} is positive, yielding that the function $S_{\text{o}}$ is strictly increasing in $\xi$ for $S_{\text{o}}\in(0,S_{\text{o}}^{\text{R}})$.
+
+% 	Indeed, for $c > a_{3}$, the right side in~\eqref{eq:So_ode_nl} is positive, yielding the connection with the limits we seek. For $S_{\text{o}}\in [0,S_{\text{o}}^{\text{R}}]$, the relation~\eqref{eq:Sy_alg_nl} results in $S_{\text{y}}\in [0,S_{\text{y}}^{\text{L}}]$.
+% \end{proof}
+
+% \begin{theorem}
+% 	\label{t:domain_nl}
+% 	Consider $c > a_{1}$, $c < a_{2}$, and $c > a_{3}$. The solution of system~\eqref{eq:theta_nl}-\eqref{eq:So_nl} satisfying the limits~\eqref{eq:limits},~\eqref{eq:Riemann_boundary} with initial condition in the physical domain $S_o\in [0,1]$, $S_y\in [0,1]$, $\theta\in [0,\infty)$ stays inside this physical domain.
+% \end{theorem}
+% \begin{proof}
+% 	Inequalities $S_{\text{o}}\in [0,1]$ and $S_{\text{y}}\in [0,1]$ follow from the proof of Theorem~\ref{teo4_nl}. The inequality $\theta \geq 0$ is equivalent, from~\eqref{eq:Riemann_boundary} and~\eqref{eq:theta_alg_nl}, to
+% 	\begin{equation}\label{eq41c_nl}
+% 		\theta =
+% 		- \frac{b_{1}}{b_{2}}\left(\frac{c - a_{2}}{c - a_{1} S_{\text{o}}} \right)
+% 		\left(S_{\text{o}}^{\text{R}} - S_{\text{o}}\right)\frac{S_{\text{y}}^{\text{L}}}{S_{\text{o}}^{\text{R}}}
+% 		\geq 0.
+% 	\end{equation}
+% 	Since $b_{1}$ and $b_{2}$ are positive and $S_{\text{y}} \in [0,1]$, equation~\eqref{eq:Sy_alg_nl} implies:
+% 	\begin{equation}
+% 		\theta = -\frac{b_{1}}{b_{2}}\left(\frac{c - a_{2}}{c - a_{1} S_{\text{o}}}\right)S_{\text{y}} \geq 0.
+% 	\end{equation}
+% 	From the hypothesis $c>a_{1}\geq a_{1}S_{\text{o}}$ and $c < a_{2}$, the last equation yields $\theta \geq 0$.
+% \end{proof}
 
 \subsubsection{With heat losses}
 
-Taking into account the results of Section 3.2, where $JF_{\text{OC}}$,
-$JF_{\text{FC}}$ and their respective eigenvalues $\lambda^{OC}_{1}$, $\lambda^{OC}_{2}$, $\lambda^{FC}_{1}$, $\lambda^{FC}_{2}$ were determined.
-The linearization of system~\eqref{eq:system} at the point $\left(S_{\text{o}},\theta\right)$ yields the derivative matrix  $JF\left(S_{\text{o}},\theta\right)$.
+Taking into account the results of Section 3.2, where $\text{JF}_{\text{FC}}$,
+$\text{JF}_{\text{OC}}$ and their respective eigenvalues $\lambda^{1}_{\text{FC}}$, $\lambda^{2}_{\text{FC}}$,
+$\lambda^{1}_{\text{OC}}$, $\lambda^{2}_{\text{OC}}$ were determined.
 
 For the non-resonant case both equilibrium are strictly hyperbolic
 allowing to prove the following proposition.
 
 \begin{proposition}
-	In the case $c\neq a_{3}$ and $c\neq a_{1}S_{\text{o}}^{\text{R}}$,
-	there exists a unique traveling combustion wave solution for system
-	\eqref{eq:14}-\eqref{eq:16}.
+	\label{prop:slow_comb_rep_sad}
+	There exists a unique solution in the form of a slow combustion
+	traveling wave ($c>a_{3}$ and $c<a_{1}S_{\text{o}}^{\text{R}}$) for
+	the system~\eqref{eq:14}-\eqref{eq:16}.
 \end{proposition}
 
+\begin{proof}
+	Since $c > a_{3}$ and $c < a_{1} S_{\text{o}}^{\text{R}}$, by Lemma~\ref{lem:lemma2} the OC equilibrium is an attractor and the FC equilibrium is a repulsor.
+	Therefore, the only possible combustion connection in the phase portrait is from FC to OC.
+	Analyzing the phase portrait in the space $(S_{\text{o}}, \theta)$, the horizontal component of the vector field is strictly positive for $S_{\text{o}} \in (0, S_{\text{o}}^{\text{R}})$.
+	The vertical component changes sign on the curve $\Gamma$, which defines the geometric locus where the numerator of the field of $\theta$ is zero.
+
+	Since FC is a repelling node (source), all nearby orbits in positive time move away from it.
+	Using the Stable Manifold Theorem, there exists an unstable manifold exiting FC tangent to the corresponding eigenvector $V^1_{\text{FC}}$.
+	Since the slope of this eigenvector is smaller than that of the curve $\Gamma$ at the FC equilibrium, the orbit enters the region of the phase portrait where the vertical component is positive.
+	Since this region is compact, the orbit crosses the curve $\Gamma$ at some point $P$. Outside this region, the vertical component of the field is negative, which attracts the orbit towards the attractor OC.
+	This guarantees the existence and uniqueness of the heteroclinic orbit from FC to OC.
+
+	\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\draw[->] (-0.5,0) -- (5,0) node[anchor=north] {$S_{\text{o}}$};
+			\draw[->] (0,-0.5) -- (0,3.5) node[anchor=east] {$\theta$};
+			\draw[thick, red, domain=0:4, samples=100] plot(\x,{0.4*\x*(4-\x)}) node[above] {$\Gamma$};
+			\filldraw[black] (0,0) circle (2pt) node[anchor=north east] {FC (repulsor)};
+			\filldraw[black] (4,0) circle (2pt) node[anchor=north west] {OC (attractor)};
+			\draw[thick, blue, ->, >=stealth, domain=0:2, samples=50] plot(\x,{0.18*\x*(4-\x)});
+			\draw[thick, blue, domain=2:4, samples=50] plot(\x,{0.18*\x*(4-\x)});
+			\node[blue, above] at (2,0.8) {Slow wave};
+			\node at (2,1.8) {$\Omega$};
+			\draw[->, >=stealth, gray] (1,0.2) -- (1.3,0.3);
+			\draw[->, >=stealth, gray] (3,0.2) -- (3.3,0.3);
+			\draw[->, >=stealth, gray] (2,1.2) -- (2.3,1.1);
+		\end{tikzpicture}
+	\end{center}
+\end{proof}
+
+% \begin{proposition}
+% 	\label{prop:slow_comb_sad_sad}
+% 	There exists a unique solution in the form of a slow combustion
+% 	traveling wave ($c<a_{3}$ and $c<a_{1}S_{\text{o}}^{\text{R}}$) for
+% 	the system~\eqref{eq:14}-\eqref{eq:16}.
+% \end{proposition}
+
+% \begin{proof}
+% 	Since $c<a_{3}$ and $c<a_{1}S_{\text{o}}^{\text{R}}$, by Lemma~\ref{lem:lemma4} the FC and OC equilibria are of saddle point type. Thus, the only possible combustion connection is from FC to OC. The horizontal component of the field is strictly positive for $S_{\text{o}} \in (0, S_{\text{o}}^{\text{R}})$, which ensures unidirectional movement in that variable.
+
+% 	Since the eigenvalue $\lambda^2_{\text{FC}} > 0$, by the Stable Manifold Theorem, there exists a one-dimensional unstable manifold exiting FC tangent to the corresponding eigenvector $V^2_{\text{FC}}$. Since the eigenvector corresponding to the positive eigenvalue has a vertical direction and its slope is smaller than that of the curve $\Gamma$ at FC, the orbit enters the compact region where the vertical component of the field is positive. Therefore, the orbit crosses the curve $\Gamma$ at some point $P$. Once it crosses $\Gamma$, it enters the region where the vertical component is negative and is directed towards the stable manifold of the saddle point OC, achieving the connection. The local uniqueness of the stable manifold of the saddle point OC guarantees the uniqueness of the heteroclinic orbit.
+
+% 	\begin{center}
+% 		\begin{tikzpicture}[scale=0.8]
+% 			\draw[->] (-0.5,0) -- (5,0) node[anchor=north] {$S_{\text{o}}$};
+% 			\draw[->] (0,-0.5) -- (0,3.5) node[anchor=east] {$\theta$};
+% 			\draw[thick, red, domain=0:4, samples=100] plot(\x,{0.4*\x*(4-\x)}) node[above] {$\Gamma$};
+% 			\filldraw[black] (0,0) circle (2pt) node[anchor=north east] {FC (saddle)};
+% 			\filldraw[black] (4,0) circle (2pt) node[anchor=north west] {OC (saddle)};
+% 			\draw[thick, blue, <-, >=stealth, domain=0:2, samples=50] plot(\x,{0.25*\x*(4-\x)});
+% 			\draw[thick, blue, domain=2:4, samples=50] plot(\x,{0.25*\x*(4-\x)});
+% 			\node[blue, above] at (2,1.2) {Slow wave};
+% 			\node at (2,1.8) {$\Omega$};
+% 			\draw[->, >=stealth, gray] (1.3,0.3) -- (1,0.2);
+% 			\draw[->, >=stealth, gray] (3.3,0.3) -- (3,0.2);
+% 			\draw[->, >=stealth, gray] (2.3,1.1) -- (2,1.2);
+% 		\end{tikzpicture}
+% 	\end{center}
+% \end{proof}
+
 \begin{proposition}
-	For the resonance case $c=a_{3}\vee c=a_{1}S_{\text{o}}^{\text{R}}$,
-	system~\eqref{eq:14}-\eqref{eq:16} possesses a unique traveling combustion wave
-	solution if and only if there is $\theta_{M}>0$ such that
-	$4f\left(\theta_{M}\right)=\left(S_{\text{o}}^{\text{R}}\right)^2$
-	with $f$ strictly increasing on $0\leq\theta\leq\theta_{M}$.
+	\label{prop:fast_comb_rep_sad}
+	There exists a unique solution in the form of a fast combustion traveling wave
+	($c > a_{3}$ and $c > a_{1} S_{\text{o}}^{\text{R}}$) for the system~\eqref{eq:14}-\eqref{eq:16}.
 \end{proposition}
+
+\begin{proof}
+	For $c > a_{3}$ and $c > a_{1} S_{\text{o}}^{\text{R}}$, by Lemma~\ref{lem:lemma1} the FC equilibrium is a repulsor and the OC equilibrium is a saddle point.
+	Therefore, the only heteroclinic combustion connection is from FC to OC.
+	As before, the horizontal component of the field is strictly positive between the invariant lines $S_{\text{o}} = 0$ and $S_{\text{o}} = S_{\text{o}}^{\text{R}}$.
+
+	Since the eigenvalue $\lambda^1_{\text{OC}} < 0$ at the saddle point OC, by the Stable Manifold Theorem there exists a one-dimensional stable manifold arriving at OC tangent to its corresponding eigenvector $V^1_{\text{OC}}$.
+	Since the slope of this eigenvector is negative and smaller than the slope of the curve $\Gamma$ at OC, the stable orbit arriving at OC remains inside the region where the vertical component of the field is negative.
+	This stable manifold crosses the curve $\Gamma$ at some point $P$ in negative time. Outside this region, the vertical component is positive, so when going backward in time, the orbit is repelled and attracted towards the source FC.
+	This proves the existence of the heteroclinic connection, and the uniqueness follows from the uniqueness of the stable manifold of the saddle point OC.
+
+	\begin{center}
+		\begin{tikzpicture}[scale=0.8]
+			\draw[->] (-0.5,0) -- (5,0) node[anchor=north] {$S_{\text{o}}$};
+			\draw[->] (0,-0.5) -- (0,3.5) node[anchor=east] {$\theta$};
+			\draw[thick, red, domain=0:4, samples=100] plot(\x,{0.4*\x*(4-\x)}) node[above] {$\Gamma$};
+			\filldraw[black] (0,0) circle (2pt) node[anchor=north east] {FC (repulsor)};
+			\filldraw[black] (4,0) circle (2pt) node[anchor=north west] {OC (saddle)};
+			\draw[thick, blue, ->, >=stealth, domain=0:2, samples=50] plot(\x,{0.18*\x*(4-\x)});
+			\draw[thick, blue, domain=2:4, samples=50] plot(\x,{0.18*\x*(4-\x)});
+			\node[blue, above] at (2,0.8) {Fast wave};
+			\node at (2,1.8) {$\Omega$};
+			\draw[->, >=stealth, gray] (1,0.2) -- (1.3,0.3);
+			\draw[->, >=stealth, gray] (3,0.2) -- (3.3,0.3);
+			\draw[->, >=stealth, gray] (2,1.2) -- (2.3,1.1);
+		\end{tikzpicture}
+	\end{center}
+\end{proof}
+
+% \begin{proposition}
+% 	\label{prop:fast_comb_sad_rep}
+% 	There exists a unique solution in the form of a fast combustion
+% 	traveling wave ($c<a_{3}$ and $c>a_{1}S_{\text{o}}^{\text{R}}$) for
+% 	the system~\eqref{eq:14}-\eqref{eq:16}.
+% \end{proposition}
+
+% \begin{proof}
+% 	For $c<a_{3}$ and $c>a_{1}S_{\text{o}}^{\text{R}}$, by
+% 	Lemma~\ref{lem:lemma3} the FC equilibrium is a saddle point and the OC equilibrium is a repulsor.
+% 	In this case, the heteroclinic combustion connection is made from FC to OC.
+% 	The horizontal component of the field is strictly positive in the interval $S_{\text{o}} \in (0, S_{\text{o}}^{\text{R}})$.
+
+% 	Since the eigenvalue $\lambda^2_{\text{FC}} > 0$ at FC, there
+% 	exists a one-dimensional unstable manifold exiting FC tangent to
+% 	its corresponding eigenvector $V^2_{\text{FC}}$.
+% 	Similarly to the previous analysis, this orbit enters the region
+% 	where the vertical component of the field is positive and crosses
+% 	the curve $\Gamma$ at a point $P$.
+% 	In the outer region, the vertical component is negative.
+% 	Since the OC equilibrium is a repulsor in this case, the local
+% 	dynamics repels the orbits towards OC in negative time, completing
+% 	the heteroclinic connection from FC to OC in a unique way.
+
+% 	\begin{center}
+% 		\begin{tikzpicture}[scale=0.8]
+% 			\draw[->] (-0.5,0) -- (5,0) node[anchor=north] {$S_{\text{o}}$};
+% 			\draw[->] (0,-0.5) -- (0,3.5) node[anchor=east] {$\theta$};
+% 			\draw[thick, red, domain=0:4, samples=100] plot(\x,{0.4*\x*(4-\x)}) node[above] {$\Gamma$};
+% 			\filldraw[black] (0,0) circle (2pt) node[anchor=north east] {FC (saddle)};
+% 			\filldraw[black] (4,0) circle (2pt) node[anchor=north west] {OC (repulsor)};
+% 			\draw[thick, blue, <-, >=stealth, domain=0:2, samples=50] plot(\x,{0.25*\x*(4-\x)});
+% 			\draw[thick, blue, domain=2:4, samples=50] plot(\x,{0.25*\x*(4-\x)});
+% 			\node[blue, above] at (2,1.2) {Fast wave};
+% 			\node at (2,1.8) {$\Omega$};
+% 			\draw[->, >=stealth, gray] (1.3,0.3) -- (1,0.2);
+% 			\draw[->, >=stealth, gray] (3.3,0.3) -- (3,0.2);
+% 			\draw[->, >=stealth, gray] (2.3,1.1) -- (2,1.2);
+% 		\end{tikzpicture}
+% 	\end{center}
+% \end{proof}
+
+\begin{proposition}
+	\label{prop:resonant_case}
+	For the resonant case $c=a_{1}S_{\text{o}}^{\text{R}}$ with
+	$c\neq a_{3}$, a combustion wave exists if and only if there exists
+	$\theta_{M}>0$ such that
+	$f\left(\theta_{M}\right)=\frac{(S_{\text{o}}^{\text{R}})^2}{4}$
+	and $f$ is strictly increasing in $\left[0,\theta_{M}\right]$.
+\end{proposition}
+
+\begin{proof}
+	For the resonant case $c = a_{1} S_{\text{o}}^{\text{R}}$ of the
+	system~\eqref{eq:ode_So_hl}--\eqref{eq:ode_theta_hl},
+	recalling that
+	\begin{math}
+		f\left(\theta\right)=
+		-\frac{
+			\beta\theta\left(c-a_{3}\right)S_{\text{o}}^{\text{R}}
+		}{
+			S_{\text{y}}^{\text{L}}g\left(\theta\right)
+		},
+	\end{math}
+	where
+	\begin{math}
+		g\left(\theta\right)=
+		\left[
+			a_{1}b_{3}\theta-
+			b_{1}\left(c-a_{3}\right)
+			\right]
+		\Phi\left(\theta\right)
+	\end{math}
+	we obtain the algebraic relationship along the curve $\Gamma$
+	\begin{equation}
+		S_{\text{o}}
+		\left(
+		S_{\text{o}}^{\text{R}}-
+		S_{\text{o}}
+		\right)=
+		f\left(\theta\right).
+	\end{equation}
+	Assuming that $f$ is injective (strictly increasing) on
+	$\left[0,\theta_{M}\right]$, we can write
+	$\theta = f^{-1}(S_{\text{o}}(S_{\text{o}}^{\text{R}} - S_{\text{o}}))$.
+	Substituting this into the ODE for $S_{\text{o}}$, the system
+	reduces to a single differential equation:
+	\begin{equation}
+		\frac{dS_{\text{o}}}{d\xi}=
+		\frac{b_{3} S_{\text{y}}^{\text{L}}}{S_{\text{o}}^{\text{R}}(c-a_{3})} S_{\text{o}} (S_{\text{o}}^{\text{R}} - S_{\text{o}}) \Phi\left( f^{-1}(S_{\text{o}}(S_{\text{o}}^{\text{R}} - S_{\text{o}})) \right).
+	\end{equation}
+	Since $f$ is strictly increasing in $[0, \theta_{M}]$ and its
+	maximum value is $f\left(\theta_{M}\right)=\frac{(S_{\text{o}}^{\text{R}})^2}{4}$,
+	the inverse function $f^{-1}$ is well-defined for all $S_{\text{o}} \in [0, S_{\text{o}}^{\text{R}}]$.
+	This ensures that the trajectory lies entirely on the curve $\Gamma$,
+	connecting the equilibrium points FC ($S_{\text{o}} = 0$) and OC ($S_{\text{o}} = S_{\text{o}}^{\text{R}}$).
+	The horizontal component of the flow is positive, which guarantees that the orbit starts at FC and terminates at OC.
+	The uniqueness of the trajectory follows directly from the uniqueness of the curve $\Gamma$.
+\end{proof}
+
+% \begin{proposition}
+% 	In the case $c\neq a_{3}$ and $c\neq a_{1}S_{\text{o}}^{\text{R}}$,
+% 	there exists a unique traveling combustion front solution for system
+% 	\eqref{eq:14}-\eqref{eq:16}.
+% \end{proposition}
+
+% \begin{proof}
+% 	Under the non-resonant conditions $c \neq a_{3}$ and $c \neq a_{1} S_{\text{o}}^{\text{R}}$, the equilibrium points $OC(0,0)$ and $FC(S_{\text{o}}^{\text{R}}, 0)$ are strictly hyperbolic. According to Lemma~\ref{lemma:1} and Lemma~\ref{lemma:2}, under the physically relevant parameter regime $c > a_{3}$ and $c > a_{1} S_{\text{o}}^{\text{R}}$ (or equivalently $S_{\text{o}}^{\text{R}} < \frac{c}{a_{1}}$):
+% 	\begin{itemize}
+% 		\item The left boundary state $OC(0,0)$ is a repulsor (unstable node) in the phase plane $\left(S_{\text{o}}, \theta\right)$ with positive eigenvalues $\lambda^1_{\text{OC}} = \frac{b_{3} e}{c - a_{3}} > 0$ and $\lambda^2_{\text{OC}} = \frac{\beta}{c} > 0$.
+% 		\item The right boundary state $FC(S_{\text{o}}^{\text{R}}, 0)$ is a saddle point with eigenvalues $\lambda^1_{\text{FC}} = -\frac{b_{3} e}{c - a_{3}} < 0$ and $\lambda^2_{\text{FC}} = \frac{\beta}{c - a_{1} S_{\text{o}}^{\text{R}}} > 0$.
+% 	\end{itemize}
+% 	The stable manifold of the saddle point $FC(S_{\text{o}}^{\text{R}}, 0)$ corresponds to the negative eigenvalue $\lambda^1_{\text{FC}} < 0$. The associated eigenvector is $v_{\text{FC}}^1 = [v_1, 1]^T$, where:
+% 	\begin{equation}\label{eq:v1_proof}
+% 		v_1 = -\frac{\beta(c-a_{3}) + b_{1} e(c-a_{1} S_{\text{o}}^{\text{R}})}{b_{1} e(c-a_{3})} < 0.
+% 	\end{equation}
+% 	Since $v_1 < 0$ and the temperature component is positive ($1 > 0$), the stable manifold $W^{\text{s}}(FC)$ enters the saddle point $FC$ from the region where $S_{\text{o}} < S_{\text{o}}^{\text{R}}$ and $\theta > 0$, which lies inside the physical domain.
+
+% 	By tracing this stable manifold backward in the traveling coordinate $\xi$ (i.e., $\xi \to -\infty$), we observe that:
+% 	\begin{enumerate}
+% 		\item The vertical lines $S_{\text{o}} = 0$ and $S_{\text{o}} = S_{\text{o}}^{\text{R}}$ are invariant under the flow of system~\eqref{eq:system} because $F_1(0, \theta) = 0$ and $F_1(S_{\text{o}}^{\text{R}}, \theta) = 0$. On these boundaries, the vector field is strictly directed upwards since $F_2(0, \theta) = \frac{\beta\theta}{c} > 0$ and $F_2(S_{\text{o}}^{\text{R}}, \theta) = \frac{\beta\theta}{c-a_{1} S_{\text{o}}^{\text{R}}} > 0$ for $\theta > 0$.
+% 		\item Along any trajectory in the region $S_{\text{o}} \in (0, S_{\text{o}}^{\text{R}})$ and $\theta > 0$, we have $F_1(S_{\text{o}}, \theta) > 0$. Thus, $S_{\text{o}}(\xi)$ is strictly increasing in $\xi$, which implies that the backward trajectory must have strictly decreasing $S_{\text{o}}(\xi)$ bounded below by $0$.
+% 		\item The temperature nullcline $\Gamma$ is given by $S_{\text{o}}(S_{\text{o}}^{\text{R}} - S_{\text{o}}) = f(\theta)$, which defines a bounded region inside the physical quadrant. For $\theta$ sufficiently large, $f(\theta) > \frac{(S_{\text{o}}^{\text{R}})^2}{4}$, meaning the curve $\Gamma$ does not exist and $F_2(S_{\text{o}}, \theta) < 0$ (or the trajectory cannot escape to $\theta \to \infty$).
+% 	\end{enumerate}
+% 	By phase space analysis, since there are no other equilibrium points inside this region and the domain is bounded, the backward trajectory along the stable manifold $W^{\text{s}}(FC)$ must originate from the only other equilibrium point in the region, which is the unstable node $OC(0,0)$. This establishes the existence of a unique heteroclinic connection from $OC$ to $FC$, corresponding to a unique traveling combustion wave solution.
+% \end{proof}
+
+% \begin{proposition}
+% 	For the resonance case $c=a_{3}\vee c=a_{1}S_{\text{o}}^{\text{R}}$,
+% 	system~\eqref{eq:14}-\eqref{eq:16} possesses a unique traveling combustion wave
+% 	solution if and only if there is $\theta_{M}>0$ such that
+% 	$4f\left(\theta_{M}\right)=\left(S_{\text{o}}^{\text{R}}\right)^2$
+% 	with $f$ strictly increasing on $0\leq\theta\leq\theta_{M}$.
+% \end{proposition}
+
+% \begin{proof}
+% 	At the resonance case $c = a_{3}$ or $c = a_{1} S_{\text{o}}^{\text{R}}$, the hyperbolic structure is lost as one of the eigenvalues of the equilibrium points becomes zero, meaning they are non-hyperbolic. To analyze the existence of a heteroclinic trajectory under these conditions, we inspect the geometry of the temperature nullcline $\Gamma$ defined by $F_2(S_{\text{o}}, \theta) = 0$, which is equivalent to:
+% 	\begin{equation}\label{eq:gamma_prop2}
+% 		S_{\text{o}}(S_{\text{o}}^{\text{R}} - S_{\text{o}}) = f(\theta).
+% 	\end{equation}
+% 	The left-hand side of~\eqref{eq:gamma_prop2} is a concave parabola in $S_{\text{o}}$ with a maximum value of $\frac{(S_{\text{o}}^{\text{R}})^2}{4}$ at $S_{\text{o}} = \frac{S_{\text{o}}^{\text{R}}}{2}$.
+
+% 	$(\implies)$ Suppose there exists a unique traveling wave solution connecting $OC(0,0)$ and $FC(S_{\text{o}}^{\text{R}}, 0)$. In the phase plane $\left(S_{\text{o}}, \theta\right)$, this corresponds to a unique heteroclinic trajectory in the upper-half plane $\theta \geq 0$ connecting the two equilibria. Since $\diff{S_{\text{o}}}{\xi} > 0$ for $S_{\text{o}} \in (0, S_{\text{o}}^{\text{R}})$, the trajectory must traverse from $S_{\text{o}} = 0$ to $S_{\text{o}} = S_{\text{o}}^{\text{R}}$ with positive temperature $\theta > 0$. The trajectory is bounded above by the nullcline $\Gamma$ where $\diff{\theta}{\xi} = 0$. For a continuous trajectory to exist and be bounded, the nullcline $\Gamma$ must form a closed, bounded dome (or loop) in the region $S_{\text{o}} \in [0, S_{\text{o}}^{\text{R}}]$, which requires the function $f(\theta)$ to reach the peak value $\frac{(S_{\text{o}}^{\text{R}})^2}{4}$ at some maximum temperature $\theta_{\text{M}} > 0$. This implies that there is a $\theta_{\text{M}} > 0$ such that $4f(\theta_{\text{M}}) = (S_{\text{o}}^{\text{R}})^2$, and since the dome starts at $\theta = 0$, the function $f(\theta)$ must be strictly increasing on $0 \leq \theta \leq \theta_{\text{M}}$ to ensure the boundary of the dome is well-defined and continuous.
+
+% 	$(\impliedby)$ Conversely, assume there exists a $\theta_{\text{M}} > 0$ such that $4f(\theta_{\text{M}}) = (S_{\text{o}}^{\text{R}})^2$, with $f(\theta)$ strictly increasing on $0 \leq \theta \leq \theta_{\text{M}}$. In this case, for each $\theta \in (0, \theta_{\text{M}})$, there are two distinct real solutions for $S_{\text{o}}$ on the nullcline $\Gamma$:
+% 	\begin{equation}
+% 		S_{\text{o}}^{\pm}(\theta) = \frac{S_{\text{o}}^{\text{R}} \pm \sqrt{(S_{\text{o}}^{\text{R}})^2 - 4f(\theta)}}{2},
+% 	\end{equation}
+% 	which form two continuous branches $S_{\text{o}}^-(\theta)$ and $S_{\text{o}}^+(\theta)$ that start at $(0,0)$ and $(S_{\text{o}}^{\text{R}}, 0)$ respectively, and meet at the peak temperature $(S_{\text{o}}^{\text{R}}/2, \theta_{\text{M}})$. The curve $\Gamma$ thus forms a closed continuous dome bounding a trapping region in the phase plane.
+% 	Inside this region, $S_{\text{o}}^2 - S_{\text{o}}^{\text{R}} S_{\text{o}} + f(\theta) < 0$, which yields $\diff{\theta}{\xi} > 0$ for $1 - q\theta > 0$, while outside the dome $\diff{\theta}{\xi} < 0$. On the nullcline $\Gamma$ itself, $\diff{\theta}{\xi} = 0$ and $\diff{S_{\text{o}}}{\xi} = F_1(S_{\text{o}}, \theta) > 0$. Consequently, the vector field on $\Gamma$ points horizontally to the right. Any trajectory starting from a neighborhood of $OC(0,0)$ in the interior of the dome is pushed upwards and to the right, and cannot cross $\Gamma$ vertically. The topology of the vector field forces a unique trajectory to exit the non-hyperbolic point $OC(0,0)$, reach a maximum temperature, and enter the stable manifold of the non-hyperbolic point $FC(S_{\text{o}}^{\text{R}}, 0)$, establishing the existence of a unique traveling wave solution.
+% \end{proof}
+
+\begin{theorem}
+	The system possesses a traveling combustion wave in the following
+	cases
+	\begin{enumerate}
+		\item\textbf{Slow Combustion:}
+		      If
+		      \begin{equation*}
+			      a_{2}b_{3}S_{\text{y}}^{\text{L}}+
+			      a_{3}b_{2}S_{\text{o}}^{\text{R}}>
+			      a_{3}
+			      \left(
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}+
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}
+			      \right)
+			      \text{ and }
+			      a_{2}b_{3}
+			      S_{\text{y}}^{\text{L}}+
+			      a_{3}
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}<
+			      a_{1}S_{\text{o}}^{\text{R}}
+			      \left(
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}+
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}
+			      \right),
+		      \end{equation*}
+		      then there exists a unique slow combustion wave with speed
+		      $c<a_{1}S_{\text{o}}^{\text{R}}$.
+
+		      % \item[\textbf{(II)}] \textbf{Slow Combustion:}
+		      %       If
+		      %       \begin{equation*}
+		      % 	      a_{2}
+		      % 	      b_{3}
+		      % 	      S_{\text{y}}^{\text{L}}+
+		      % 	      a_{3}
+		      % 	      b_{2}
+		      % 	      S_{\text{o}}^{\text{R}}<
+		      % 	      a_{3}
+		      % 	      \left(
+		      % 	      b_{2}
+		      % 	      S_{\text{o}}^{\text{R}}+
+		      % 	      b_{3}
+		      % 	      S_{\text{y}}^{\text{L}}
+		      % 	      \right)
+		      % 	      \text{ and }
+		      % 	      a_{2}
+		      % 	      b_{3}
+		      % 	      S_{\text{y}}^{\text{L}}+
+		      % 	      a_{3}
+		      % 	      b_{2}
+		      % 	      S_{\text{o}}^{\text{R}}<
+		      % 	      a_{1}
+		      % 	      S_{\text{o}}^{\text{R}}
+		      % 	      \left(
+		      % 	      b_{2}
+		      % 	      S_{\text{o}}^{\text{R}}+
+		      % 	      b_{3}
+		      % 	      S_{\text{y}}^{\text{L}}
+		      % 	      \right),
+		      %       \end{equation*}
+		      %       then there exists a unique slow combustion wave with speed
+		      %       $c<a_{1} S_{\text{o}}^{\text{R}}$.
+
+		\item\textbf{Fast Combustion:}
+		      If
+		      \begin{equation*}
+			      a_{2}
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}+
+			      a_{3}
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}>
+			      a_{3}
+			      \left(
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}+
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}\right)
+			      \text{ and }
+			      a_{2}
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}+
+			      a_{3}
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}>
+			      a_{1}
+			      S_{\text{o}}^{\text{R}}
+			      \left(
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}+
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}
+			      \right),
+		      \end{equation*}
+		      then there exists a unique fast combustion wave with speed
+		      $c>a_{1}S_{\text{o}}^{\text{R}}$.
+
+		      % \item[\textbf{(IV)}] \textbf{Fast Combustion:}
+		      %       If
+		      %       \begin{equation*}
+		      % 	      a_{2}b_{3}
+		      % 	      S_{\text{y}}^{\text{L}}+
+		      % 	      a_{3}
+		      % 	      b_{2}
+		      % 	      S_{\text{o}}^{\text{R}}<
+		      % 	      a_{3}
+		      % 	      \left(
+		      % 	      b_{2}
+		      % 	      S_{\text{o}}^{\text{R}}+
+		      % 	      b_{3}
+		      % 	      S_{\text{y}}^{\text{L}}
+		      % 	      \right)
+		      % 	      \text{ and }
+		      % 	      a_{2}
+		      % 	      b_{3}
+		      % 	      S_{\text{y}}^{\text{L}}+
+		      % 	      a_{3}
+		      % 	      b_{2}
+		      % 	      S_{\text{o}}^{\text{R}}>
+		      % 	      a_{1}
+		      % 	      S_{\text{o}}^{\text{R}}
+		      % 	      \left(
+		      % 	      b_{2}
+		      % 	      S_{\text{o}}^{\text{R}}+
+		      % 	      b_{3}
+		      % 	      S_{\text{y}}^{\text{L}}
+		      % 	      \right),
+		      %       \end{equation*}
+		      %       then there exists a unique fast combustion wave with speed
+		      %       $c>a_{1}S_{\text{o}}^{\text{R}}$.
+
+		\item\textbf{Resonant Case:}
+		      If
+		      \begin{equation*}
+			      \frac{a_{2}b_{3}S_{\text{y}}^{\text{L}} + a_{3} b_{2} S_{\text{o}}^{\text{R}}
+			      }{
+				      b_{2} S_{\text{o}}^{\text{R}} + b_{3} S_{\text{y}}^{\text{L}}} \neq a_{3} \quad \text{and} \quad a_{2} b_{3} S_{\text{y}}^{\text{L}} + a_{3} b_{2} S_{\text{o}}^{\text{R}} = a_{1} S_{\text{o}}^{\text{R}} (b_{2} S_{\text{o}}^{\text{R}} + b_{3} S_{\text{y}}^{\text{L}}),
+		      \end{equation*}
+		      then a combustion wave exists if and only if there exists $\theta_{M} > 0$ such that $f(\theta_{M}) = \frac{(S_{\text{o}}^{\text{R}})^2}{4}$ and $f$ is strictly increasing in $[0, \theta_{M}]$.
+	\end{enumerate}
+	In all cases, the combustion wave is of the type $\text{FC} \to \text{OC}$, where its propagation speed $c$ is given by:
+	\begin{equation}\label{eq:wave_speed_thm}
+		c=
+		\frac{
+			a_{2}b_{3}S_{\text{y}}^{\text{L}}+
+			a_{3}b_{2}S_{\text{o}}^{\text{R}}
+		}{
+			b_{2}S_{\text{o}}^{\text{R}}+
+			b_{3}S_{\text{y}}^{\text{L}}
+		}.
+	\end{equation}
+\end{theorem}
+
+\begin{proof}
+	The wave speed $c$ in~\eqref{eq:wave_speed_thm} can be rewritten as
+	\begin{equation*}
+		c=
+		\frac{
+			a_{2}b_{3}S_{\text{y}}^{\text{L}}+
+			a_{3}b_{2}S_{\text{o}}^{\text{R}}
+		}{
+			b_{2}
+			S_{\text{o}}^{\text{R}}+
+			b_{3}
+			S_{\text{y}}^{\text{L}}
+		}.
+	\end{equation*}
+	The sign of $c-a_{3}$ and $c-a_{1}S_{\text{o}}^{\text{R}}$
+	determines the nature of the equilibria FC and OC, via
+	Lemmas~\ref{lem:lemma1}--\ref{lem:lemma2}, and consequently the
+	existence of the traveling wave connection.
+
+	\begin{enumerate}
+		\item\textbf{Slow Combustion:}
+		      The hypothesis
+		      \begin{math}
+			      a_{2}b_{3}
+			      S_{\text{y}}^{\text{L}}+
+			      a_{3}b_{2}
+			      S_{\text{o}}^{\text{R}}>
+			      a_{3}
+			      \left(
+			      b_{2}S_{\text{o}}^{\text{R}}+
+			      b_{3}S_{\text{y}}^{\text{L}}
+			      \right)
+		      \end{math}
+		      is equivalent to $c > a_{3}$.
+		      The hypothesis
+		      \begin{math}
+			      a_{2}b_{3}S_{\text{y}}^{\text{L}}+
+			      a_{3}b_{2}S_{\text{o}}^{\text{R}}<
+			      a_{1}S_{\text{o}}^{\text{R}}
+			      \left(
+			      b_{2}S_{\text{o}}^{\text{R}}+
+			      b_{3}S_{\text{y}}^{\text{L}}
+			      \right)
+		      \end{math}
+		      is equivalent to $c<a_{1}S_{\text{o}}^{\text{R}}$.
+		      Therefore, by Proposition~\ref{prop:slow_comb_rep_sad},
+		      there exists a unique slow combustion traveling wave.
+
+		      % \textbf{Case (II):}
+		      % The hypothesis $a_{2} b_{3} S_{\text{y}}^{\text{L}} + a_{3} b_{2} S_{\text{o}}^{\text{R}} < a_{3}(b_{2} S_{\text{o}}^{\text{R}} + b_{3} S_{\text{y}}^{\text{L}})$ is equivalent to $c < a_{3}$, and $a_{2} b_{3} S_{\text{y}}^{\text{L}} + a_{3} b_{2} S_{\text{o}}^{\text{R}} < a_{1} S_{\text{o}}^{\text{R}}(b_{2} S_{\text{o}}^{\text{R}} + b_{3} S_{\text{y}}^{\text{L}})$ is equivalent to $c < a_{1} S_{\text{o}}^{\text{R}}$. Therefore, by Proposition~\ref{prop:slow_comb_sad_sad}, there exists a unique slow combustion traveling wave.
+		\item\textbf{Fast Combustion:}
+		      The hypothesis
+		      \begin{math}
+			      a_{2}
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}+
+			      a_{3}
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}>
+			      a_{3}
+			      \left(
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}+
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}
+			      \right)
+		      \end{math}
+		      is equivalent to $c>a_{3}$, and
+		      \begin{math}
+			      a_{2}
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}+
+			      a_{3}b_{2}
+			      S_{\text{o}}^{\text{R}}>
+			      a_{1}
+			      S_{\text{o}}^{\text{R}}
+			      \left(
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}+
+			      b_{3}S_{\text{y}}^{\text{L}}
+			      \right)
+		      \end{math}
+		      is equivalent to $c>a_{1}S_{\text{o}}^{\text{R}}$.
+		      Therefore, by Proposition~\ref{prop:fast_comb_rep_sad},
+		      there exists a unique fast combustion traveling wave.
+		      % \textbf{Case (IV):} The hypothesis $a_{2} b_{3} S_{\text{y}}^{\text{L}} + a_{3} b_{2} S_{\text{o}}^{\text{R}} < a_{3}(b_{2} S_{\text{o}}^{\text{R}} + b_{3} S_{\text{y}}^{\text{L}})$ is equivalent to $c < a_{3}$, and $a_{2} b_{3} S_{\text{y}}^{\text{L}} + a_{3} b_{2} S_{\text{o}}^{\text{R}} > a_{1} S_{\text{o}}^{\text{R}}(b_{2} S_{\text{o}}^{\text{R}} + b_{3} S_{\text{y}}^{\text{L}})$ is equivalent to $c > a_{1} S_{\text{o}}^{\text{R}}$. Therefore, by Proposition~\ref{prop:fast_comb_sad_rep}, there exists a unique fast combustion traveling wave.
+
+		\item\textbf{Resonant Case:}
+		      The resonant condition
+		      \begin{math}
+			      a_{2}b_{3}
+			      S_{\text{y}}^{\text{L}}+
+			      a_{3}
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}=
+			      a_{1}
+			      S_{\text{o}}^{\text{R}}
+			      \left(
+			      b_{2}
+			      S_{\text{o}}^{\text{R}}+
+			      b_{3}
+			      S_{\text{y}}^{\text{L}}
+			      \right)
+		      \end{math}
+		      is equivalent to
+		      $c=a_{1}S_{\text{o}}^{\text{R}}$, with $c\neq a_{3}$ by the
+		      additional hypothesis.
+		      The existence of the traveling wave is then equivalent to
+		      Proposition~\ref{prop:resonant_case}.
+	\end{enumerate}
+	In all cases, the wave connects FC:$\left(0,0\right)$ to
+	OC:$\left(S_{\text{o}}^{\text{R}},0\right)$, as both are equilibria
+	of the ODE system~\eqref{eq:system} and the horizontal component of
+	the vector field is strictly positive for
+	$S_{\text{o}}\in\left(0,S_{\text{o}}^{\text{R}}\right)$, ensuring
+	the propagation direction $\text{FC}\to\text{OC}$.
+\end{proof}

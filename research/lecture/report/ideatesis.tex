@@ -1,0 +1,554 @@
+% =============================================================================
+% ideatesis.tex
+% Propuesta de idea de tesis doctoral
+% Autor: Carlos Aznarán Laos
+% Fecha: 2026-06-27
+%
+% Tema central:
+%   Análisis numérico mediante volúmenes finitos de un sistema hiperbólico
+%   no lineal de combustión in situ en medios porosos con pérdidas de calor.
+%
+% Notas del proceso de concepción:
+%   - El sistema surge de un modelo físico real de recuperación mejorada
+%     de petróleo (EOR) mediante inyección de aire con combustión.
+%   - Las variables del modelo son temperatura (θ), fracción de oxígeno (S_y)
+%     y saturación del petróleo (S_o).
+%   - La tasa de reacción sigue la ley de Arrhenius (Φ).
+%   - El término en rojo (−βθ) modela las pérdidas de calor al reservorio.
+%   - Preguntas del asesor respondidas el 2026-06-27 (ver sección de notas).
+% =============================================================================
+
+\documentclass[
+    a4paper,
+    fontsize=11pt,
+    DIV=calc,
+    bibliography=totoc,
+]{scrartcl}
+
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[svgnames]{xcolor}
+\usepackage{diffcoeff}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[most]{tcolorbox}
+
+% ---- Colores corporativos ----
+\definecolor{azulTesis}{RGB}{0,70,127}
+\definecolor{rojoCalor}{RGB}{180,30,30}
+\definecolor{verdeNota}{RGB}{0,100,50}
+\definecolor{grisClaro}{RGB}{245,245,245}
+
+% ---- Comandos matemáticos ----
+\newcommand{\So}{S_{\text{o}}}
+\newcommand{\Sy}{S_{\text{y}}}
+\newcommand{\Sg}{S_{\text{g}}}
+\newcommand{\Tres}{T_{\text{res}}}
+\newcommand{\Tstar}{T^{\ast}}
+\newcommand{\tstar}{t^{\ast}}
+\newcommand{\xstar}{x^{\ast}}
+\newcommand{\Wr}{W_{\text{r}}}
+\newcommand{\Er}{E_{\text{r}}}
+\newcommand{\Qr}{Q_{\text{r}}}
+\newcommand{\UU}{\mathbf{U}}
+\newcommand{\FF}{\mathbf{F}}
+
+% ---- Metadatos del documento ----
+\title{%
+    \color{azulTesis}
+    \textbf{Propuesta de Idea de Tesis de Licenciatura}\\[0.5em]
+    \large Análisis numérico por volúmenes finitos de un sistema\\
+    hiperbólico no lineal de combustión in situ en medios porosos\\
+    con pérdidas de calor
+}
+\author{Carlos Aznarán Laos}
+\date{Versión preliminar --- \today}
+
+% =============================================================================
+\begin{document}
+% =============================================================================
+
+\maketitle
+\tableofcontents
+\clearpage
+
+% =============================================================================
+\section{Modelo físico real de referencia}
+% =============================================================================
+
+\subsection{Nombre del modelo y contexto físico}
+
+\begin{tcolorbox}[colback=azulTesis!5,colframe=azulTesis,
+    title=\textbf{Modelo físico propuesto},colupper=black]
+\textbf{Combustión in situ en medios porosos para la recuperación mejorada
+de petróleo (EOR)}\\[0.5em]
+Nombre en inglés: \emph{In-Situ Combustion (ISC) in Porous Media with Heat
+Losses}\\[0.3em]
+Aplicación: Recuperación térmica de petróleo liviano/mediano mediante
+inyección de aire.
+\end{tcolorbox}
+
+\medskip
+
+En este proceso, se inyecta aire a presión en un yacimiento petrolífero.
+El oxígeno del aire reacciona con el petróleo in situ a través de una reacción
+de oxidación de alta temperatura, generando un frente de combustión que avanza
+en la dirección de inyección, calentando y desplazando el petróleo hacia los
+pozos de producción~\cite{Nader2007,AKKUTLU2003229}.
+
+Las tres ecuaciones del modelo describen:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Balance de calor}: evolución de la temperatura $T$
+          (o adimensional $\theta$).
+    \item \textbf{Balance molar de oxígeno}: evolución de $Y$ (fracción de
+          oxígeno en el gas) y $\Sg$ (saturación del gas), agrupadas en
+          $\Sy = \Sg Y$.
+    \item \textbf{Balance molar del petróleo}: evolución de $\So$ (saturación
+          del petróleo).
+\end{enumerate}
+
+% =============================================================================
+\subsection{Artículo de referencia principal}
+% =============================================================================
+
+\begin{tcolorbox}[colback=verdeNota!5,colframe=verdeNota,
+    title=\textbf{Artículo principal (ya en tu bibliografía)},colupper=black]
+    \textbf{Autor(es):} Zavala, R. y Chapiro, G.\\
+    \textbf{Título:} \emph{Classification of the traveling wave solutions for
+    filtration combustion considering thermal losses}\\
+    \textbf{Revista:} Combustion and Flame, Vol. 219, pp. 416--424, 2020.\\
+    \textbf{DOI:} \texttt{10.1016/j.combustflame.2020.06.017}\\[0.5em]
+    \textbf{Relevancia:} Este artículo presenta exactamente el sistema
+    \eqref{eq:heat_balance}--\eqref{eq:oil_balance} con pérdidas de calor
+    ($\beta > 0$) y clasifica las soluciones tipo onda viajera.
+    Es el punto de partida natural para el análisis numérico por volúmenes
+    finitos del problema de Riemann.
+\end{tcolorbox}
+
+\medskip
+
+\noindent\textbf{Artículos complementarios relevantes:}
+\begin{itemize}
+    \item Chapiro, Marchesin y Schecter~\cite{chapiro2014combustion}:
+          análisis de ondas de combustión y soluciones de Riemann (sin pérdidas).
+    \item Akkutlu y Yortsos~\cite{AKKUTLU2003229}:
+          dinámica de frentes de combustión in situ.
+    \item De Assis et al.~\cite{traveling}:
+          ondas viajeras para combustión in situ (artículo del equipo).
+    \item Gargar et al.~\cite{gargar2020combustion}:
+          combustión en desplazamiento miscible, inyección de aire alta presión.
+\end{itemize}
+
+% =============================================================================
+\section{El modelo dimensional (ecuaciones físicas)}
+% =============================================================================
+
+Las ecuaciones dimensionales del modelo de combustión in situ en medios
+porosos son~\cite{traveling,zavala2020classification}:
+
+\begin{equation}
+    C_{\text{m}}\diffp{T}{t}+
+    \diffp*{[c_{\text{o}}\rho_{\text{o}}\So u_{\text{o}}
+    \left(T-\Tres\right)]}{x}=
+    \rho_{\text{o}}\Qr Y\Sg\So\Wr
+    \textcolor{rojoCalor}{-\alpha\left(T-\Tres\right)}.
+    \label{eq:heat_balance}
+\end{equation}
+
+\begin{equation}
+    \varphi
+    \diffp*{\left(Y\Sg\rho_{\text{g}}\right)}{t}+
+    \diffp*{\left(Y\Sg\rho_{g}u_{\text{g}}\right)}{x}=
+    -w\varphi
+    \rho_{\text{o}}Y\Sg\So\Wr.
+    \label{eq:oxygen_balance}
+\end{equation}
+
+\begin{equation}
+    \varphi
+    \diffp*{\left(\rho_{\text{o}}\So\right)}{t}+
+    \diffp*{\left(\rho_{\text{o}}\So u_{\text{o}}\right)}{x}=
+    -\varphi\rho_{\text{o}}Y\Sg\So\Wr.
+    \label{eq:oil_balance}
+\end{equation}
+
+\noindent La tasa de reacción de Arrhenius es:
+\begin{equation}
+    \Wr = k_{p}\exp\!\left(-\frac{\Er}{RT}\right).
+    \label{eq:arrhenius}
+\end{equation}
+
+\paragraph{Tabla de variables y parámetros físicos.}
+
+\begin{center}
+\begin{tabular}{cll}
+    \toprule
+    \textbf{Símbolo} & \textbf{Descripción} & \textbf{Unidades (SI)} \\
+    \midrule
+    $T$       & Temperatura del medio                          & K \\
+    $\Tres$   & Temperatura inicial del reservorio             & K \\
+    $\So$     & Saturación del petróleo                        & adim. \\
+    $\Sg$     & Saturación del gas (aire)                      & adim. \\
+    $Y$       & Fracción molar de oxígeno en el gas            & adim. \\
+    $\Sy=\Sg Y$ & Variable combinada oxígeno                   & adim. \\
+    $C_{\text{m}}$     & Capacidad calorífica de la matriz              & J/(m$^3$\,K) \\
+    $c_{\text{o}}$ & Calor específico molar del petróleo       & J/(mol\,K) \\
+    $\rho_{\text{o}}, \rho_{\text{g}}$ & Densidades petróleo/gas & kg/m$^3$ \\
+    $u_{\text{o}}, u_{\text{g}}$ & Velocidades petróleo/gas    & m/s \\
+    $\Qr$     & Entalpía de reacción del petróleo              & J/mol \\
+    $\varphi$ & Porosidad del medio                            & adim. \\
+    $w$       & Coeficiente estequiométrico O$_2$              & adim. \\
+    $k_p$     & Coeficiente pre-exponencial                    & 1/s \\
+    $\Er$     & Energía de activación                          & J/mol \\
+    $R$       & Constante universal de los gases               & J/(mol\,K) \\
+    $\alpha$  & Coeficiente de pérdida de calor                & W/(m$^3$\,K) \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+% =============================================================================
+\section{Adimensionalización y obtención del sistema hiperbólico}
+% =============================================================================
+
+\subsection{Variables adimensionales}
+
+Siguiendo~\cite{traveling,zavala2020classification}, se introducen las
+variables adimensionales:
+\begin{equation}\label{eq:dimensionless_vars}
+    \bar{t} = \frac{t}{\tstar},
+    \quad
+    \bar{x} = \frac{x}{\xstar},
+    \quad
+    \bar{\theta} = \frac{T - \Tres}{\Tstar},
+    \quad
+    \Tstar = \Tres,
+    \quad
+    \tstar = \frac{10^{8}}{k_{p}},
+    \quad
+    \xstar = \frac{\rho_g}{\rho^{\mathrm{res}}}\frac{u}{k_{p}},
+\end{equation}
+y la variable compuesta $\Sy = \Sg Y$, junto con la tasa de reacción
+adimensional $\Phi = \tstar \Wr$.
+
+\subsection{El sistema adimensional}
+
+Omitiendo las barras, el sistema queda:
+\begin{equation}
+    \label{eq:14}
+    \frac{\partial \theta}{\partial t} +
+    a_{1} \frac{\partial}{\partial x}(\So \theta)
+    = b_{1} \So \Sy \Phi
+    \textcolor{rojoCalor}{- \beta \theta},
+\end{equation}
+\begin{equation}
+    \label{eq:15}
+    \frac{\partial \Sy}{\partial t} +
+    a_{2} \frac{\partial \Sy}{\partial x}
+    = - b_{2} \So \Sy \Phi,
+\end{equation}
+\begin{equation}
+    \label{eq:16}
+    \frac{\partial \So}{\partial t} +
+    a_{3} \frac{\partial \So}{\partial x}
+    = - b_{3} \So \Sy \Phi,
+\end{equation}
+con los coeficientes adimensionales:
+\begin{equation}\label{eq:coeficientes}
+    a_{1} = \frac{\tstar u_{\text{o}} c_o \rho_{\text{o}}}{C_{\text{m}} \xstar}, \quad
+    a_{2} = \frac{\tstar u_{\text{g}}}{\varphi \xstar}, \quad
+    a_{3} = \frac{\tstar u_{\text{o}}}{\varphi \xstar}, \quad
+    b_{1} = \frac{\rho_{\text{o}} \Qr}{C_{\text{m}} \Tstar}, \quad
+    b_{2} = \frac{w \rho_{\text{o}}}{\rho_g}, \quad
+    b_{3} = 1,
+    \quad
+    \textcolor{rojoCalor}{\beta = \frac{\alpha \tstar}{C_{\text{m}}}}.
+\end{equation}
+
+\subsection{Forma vectorial hiperbólica}
+
+\begin{tcolorbox}[colback=azulTesis!8,colframe=azulTesis,
+    title=\textbf{Forma compacta del sistema hiperbólico},colupper=black]
+Definiendo el vector de estado $\UU = (\theta,\, \Sy,\, \So)^{\top}$,
+el sistema~\eqref{eq:14}--\eqref{eq:16} se escribe como:
+\begin{equation}\label{eq:vectorial}
+    \boxed{
+    \frac{\partial \UU}{\partial t} +
+    \mathbf{A}(\UU)\,\frac{\partial \UU}{\partial x}
+    = \FF(\UU)
+    }
+\end{equation}
+donde la matriz de advección y el vector fuente son:
+\begin{equation}\label{eq:matriz_A}
+    \mathbf{A}(\UU) =
+    \begin{pmatrix}
+        a_{1} \So & 0 & a_{1} \theta \\
+        0 & a_{2} & 0 \\
+        0 & 0 & a_{3}
+    \end{pmatrix},
+    \qquad
+    \FF(\UU) =
+    \begin{pmatrix}
+        b_{1} \So \Sy \Phi \textcolor{rojoCalor}{- \beta \theta} \\
+        -b_{2} \So \Sy \Phi \\
+        -b_{3} \So \Sy \Phi
+    \end{pmatrix}.
+\end{equation}
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=grisClaro,colframe=azulTesis,
+    title=\textbf{Observación importante (2026-06-27)},colupper=black]
+La ecuación de calor~\eqref{eq:heat_balance} tiene un término de advección
+$\partial_x(\So \theta)$ que \emph{no} es lineal, pues acopla $\So$ y $\theta$.
+Esto introduce la entrada no nula $a_{1}\theta$ en la posición $(1,3)$ de
+$\mathbf{A}(\UU)$.
+
+Sin embargo, en la región donde el frente de combustión ya quemó el petróleo
+($\So \approx 1$ constante, hipótesis estándar en el análisis de ondas
+viajeras), el sistema se \textbf{linealiza localmente} a una forma diagonal:
+\begin{equation}\label{eq:diagonal}
+    \frac{\partial \UU}{\partial t} +
+    \underbrace{\begin{pmatrix}
+        a_{1} & 0 & 0\\
+        0 & a_{2} & 0\\
+        0 & 0 & a_{3}
+    \end{pmatrix}}_{\displaystyle\mathbf{A}_{\text{diag}}}
+    \frac{\partial \UU}{\partial x}
+    = \FF(\UU).
+\end{equation}
+Esta es la forma diagonal $\UU_t + \mathbf{A}_{\text{diag}}\,\UU_x = \FF(\UU)$
+que se busca analizar numéricamente.
+\end{tcolorbox}
+
+\subsection{Valores propios y estructura hiperbólica}
+
+Los valores propios de $\mathbf{A}(\UU)$ son las velocidades de propagación
+de las ondas características:
+\begin{equation}\label{eq:eigenvalues}
+    \lambda_{1} = a_{1} \So, \qquad \lambda_{2} = a_{2}, \qquad \lambda_{3} = a_{3}.
+\end{equation}
+En la región de interés (frente de combustión) se tiene $a_{1}, a_{2}, a_{3} > 0$
+y $\So \in [0,1]$, por lo que el sistema es \textbf{hiperbólico}, con velocidades
+de onda positivas (propagación en la dirección de inyección).
+
+% =============================================================================
+\section{Propuesta de tesis: objetivo y contribución original}
+% =============================================================================
+
+\begin{tcolorbox}[colback=azulTesis!10,colframe=azulTesis,breakable,
+    title=\textbf{Título tentativo de tesis},colupper=black]
+\begin{center}
+\large\bfseries
+Esquemas de volúmenes finitos para el sistema hiperbólico de combustión\\
+in situ con pérdidas de calor: análisis de convergencia y problema de Riemann
+\end{center}
+\end{tcolorbox}
+
+\subsection{Objetivo general}
+
+Desarrollar, analizar e implementar esquemas numéricos de volúmenes finitos
+de alta resolución para el sistema hiperbólico no lineal
+\eqref{eq:14}--\eqref{eq:16}, con énfasis en:
+\begin{enumerate}[label=(\alph*)]
+    \item La captura numérica de frentes de combustión (discontinuidades
+          de tipo choque).
+    \item El efecto de las pérdidas de calor ($\beta > 0$) sobre la estabilidad
+          y la velocidad del frente.
+    \item La comparación con la solución analítica del problema de Riemann
+          obtenida en~\cite{zavala2020classification}.
+\end{enumerate}
+
+\subsection{Contribuciones específicas propuestas}
+
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+    \item \textbf{Esquemas de primer orden:}
+          Implementación del método de Godunov y Lax-Friedrichs para el
+          sistema~\eqref{eq:14}--\eqref{eq:16}. Análisis de la condición CFL
+          en función de $\beta$, $a_{1}, a_{2}, a_{3}$.
+
+    \item \textbf{Esquemas de alto orden:}
+          Extensión a esquemas MUSCL (limitadores de flujo: minmod, van Leer,
+          superbee) para resolver con alta resolución el frente de llama.
+          Estudio del balance entre precisión y disipación numérica.
+
+    \item \textbf{Análisis de convergencia:}
+          Verificación numérica de la tasa de convergencia en normas $L^1$, $L^2$
+          usando la solución de Riemann exacta de~\cite{zavala2020classification}
+          como referencia.
+
+    \item \textbf{Estudio del parámetro de pérdida de calor $\beta$:}
+          \begin{itemize}
+              \item $\beta = 0$: caso conservativo, sin pérdidas.
+              \item $\beta > 0$: sistema con término fuente disipativo.
+              \item Transición entre extinción y propagación del frente.
+          \end{itemize}
+
+    \item \textbf{Validación con datos experimentales:}
+          Comparación cualitativa con los experimentos de laboratorio
+          de~\cite{gargar2015recovery,sequera2010}.
+\end{enumerate}
+
+% =============================================================================
+\section{Notas del proceso de concepción (preguntas y respuestas)}
+% =============================================================================
+
+\begin{tcolorbox}[colback=verdeNota!5,colframe=verdeNota,
+    title=\textbf{P1: ¿Cuál es el área temática de la tesis?},colupper=black]
+\textbf{R:} \emph{Combustión / reacciones químicas con convección.}
+Específicamente, combustión in situ en medios porosos para la recuperación
+mejorada de petróleo (EOR).
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=verdeNota!5,colframe=verdeNota,
+    title=\textbf{P2: Interpretación física de las variables},colupper=black]
+\textbf{R:} $\theta = (T-\Tres)/\Tres$ es la \emph{temperatura adimensional}
+(exceso respecto al reservorio). $\Sy = \Sg Y$ es la \emph{concentración
+efectiva de oxígeno} (fracción de gas por fracción molar de O$_2$). $\So$
+es la \emph{saturación del petróleo} (fracción del poro ocupada por petróleo).
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=verdeNota!5,colframe=verdeNota,
+    title=\textbf{P3: ¿Se propone un artículo real con DOI?},colupper=black]
+\textbf{R:} Sí. El artículo principal es Zavala \& Chapiro (2020)
+(DOI: \texttt{10.1016/j.combustflame.2020.06.017}).
+El modelo físico completo está en los artículos del grupo de investigación:
+\cite{traveling,chapiro2014combustion,AKKUTLU2003229}.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=verdeNota!5,colframe=verdeNota,
+    title=\textbf{P4: ¿Cuál es el mecanismo de $\Phi$?},colupper=black]
+\textbf{R:} $\Phi$ es la \emph{tasa de reacción adimensional de Arrhenius}:
+\begin{equation}
+    \Phi = \tstar \Wr = 10^8 \exp\!\left(-\frac{\Er}{RT}\right)
+    = \exp\!\left(-\frac{\Er}{R\Tres(1+\theta)}\right) \cdot 10^8.
+\end{equation}
+Es una función fuertemente no lineal (exponencial) de $\theta$, lo que
+hace que el sistema sea \textbf{rígido} (stiff) cuando $\Er/R\Tres \gg 1$.
+\end{tcolorbox}
+
+% =============================================================================
+\section{Preguntas pendientes a resolver con el asesor}
+% =============================================================================
+
+\begin{tcolorbox}[colback=grisClaro,colframe=rojoCalor,
+    title=\textbf{Pendientes / Por decidir},colupper=black]
+\begin{enumerate}[label=\textbf{?\,\arabic*.}]
+    \item ¿El frente de combustión se estudia en 1D o se extiende a 2D
+          (dirección transversal al flujo)?
+    \item ¿Se consideran velocidades de fluido variables $u_{\text{o}}(x,t)$ y
+          $u_{\text{g}}(x,t)$, o se mantienen constantes
+          (hipótesis de~\cite{traveling})?
+    \item ¿Qué esquemas numéricos para sistemas hiperbólicos con término
+          fuente rígido se han revisado? (e.g., well-balanced schemes, IMEX)
+    \item ¿Cuál es el rango físico relevante del parámetro $\beta$?
+          (Necesario para calibrar los experimentos numéricos.)
+    \item ¿Se utilizará el código Python existente en el repositorio o se
+          desarrollará en C++/Julia/MATLAB?
+    \item ¿El análisis de ondas viajeras del grupo cubre \emph{todos} los
+          regímenes ($\beta$ pequeño, grande, crítico) o quedan casos abiertos?
+    \item ¿Se plantea un capítulo de aplicación a datos de campo (yacimientos
+          reales), o el trabajo es puramente teórico-numérico?
+\end{enumerate}
+\end{tcolorbox}
+
+% =============================================================================
+\section{Estructura tentativa de la tesis}
+% =============================================================================
+
+\begin{center}
+\begin{tabular}{>{\bfseries}cp{11cm}}
+    \toprule
+    Cap. & Contenido \\
+    \midrule
+    1 & Introducción: motivación física, EOR, combustión in situ,
+        revisión de la literatura. \\[4pt]
+    2 & Modelo matemático: ecuaciones dimensionales, adimensionalización,
+        forma hiperbólica, análisis de valores propios. \\[4pt]
+    3 & Problema de Riemann: solución analítica de~\cite{zavala2020classification},
+        estructuras de onda (choques, rarefacciones, ondas de combustión). \\[4pt]
+    4 & Métodos numéricos: volúmenes finitos de primer orden (Godunov,
+        Lax-Friedrichs). Condición CFL. Análisis de estabilidad (von Neumann). \\[4pt]
+    5 & Esquemas de alta resolución: MUSCL, ENO/WENO. Limitadores de flujo. \\[4pt]
+    6 & Resultados numéricos: convergencia, comparación con solución exacta,
+        efecto del parámetro $\beta$. \\[4pt]
+    7 & Conclusiones y trabajo futuro. \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+% =============================================================================
+\section*{Referencias}
+% =============================================================================
+
+\begin{thebibliography}{99}
+
+\bibitem{zavala2020classification}
+    Zavala, R. y Chapiro, G.
+    \emph{Classification of the traveling wave solutions for filtration
+    combustion considering thermal losses.}
+    Combustion and Flame, \textbf{219}, 416--424, 2020.
+    \href{https://doi.org/10.1016/j.combustflame.2020.06.017}%
+    {DOI: 10.1016/j.combustflame.2020.06.017}
+
+\bibitem{traveling}
+    De Assis, T., Dos Santos, M., Cárdenas, J., Fritis, G., Ramírez, A.
+    y Chapiro, G.
+    \emph{Traveling waves for in-situ combustion in porous media.}
+    Revista Mundi Engenharia, Tecnologia e Gestão, \textbf{5}, 01--14, 2020.
+    \href{https://doi.org/10.21575/25254782rmetg2020vol5n61289}%
+    {DOI: 10.21575/25254782rmetg2020vol5n61289}
+
+\bibitem{chapiro2014combustion}
+    Chapiro, G., Marchesin, D. y Schecter, S.
+    \emph{Combustion waves and Riemann solutions in light porous foam.}
+    Journal of Hyperbolic Differential Equations, \textbf{11}, 295--328, 2014.
+    \href{https://doi.org/10.1142/S021989161450009X}%
+    {DOI: 10.1142/S021989161450009X}
+
+\bibitem{AKKUTLU2003229}
+    Akkutlu, I. y Yortsos, Y.
+    \emph{The dynamics of in-situ combustion fronts in porous media.}
+    Combustion and Flame, \textbf{134}, 229--247, 2003.
+    \href{https://doi.org/10.1016/S0010-2180(03)00095-6}%
+    {DOI: 10.1016/S0010-2180(03)00095-6}
+
+\bibitem{gargar2020combustion}
+    Gargar, N., Bruining, J., Kokubun, M., Marchesin, D. y Mailybaev, A.
+    \emph{Combustion in miscible displacement for high-pressure air injection.}
+    Computational Geosciences, \textbf{24}, 1663--1672, 2020.
+    \href{https://doi.org/10.1007/s10596-020-09977-y}%
+    {DOI: 10.1007/s10596-020-09977-y}
+
+\bibitem{Nader2007}
+    Nader, M., Aprameya, A. y Koorosh, A.
+    \emph{In situ combustion in enhanced oil recovery (EOR): A review.}
+    Chemical Engineering Communications, \textbf{194}, 995--1021, 2007.
+    \href{https://doi.org/10.1080/00986440701242808}%
+    {DOI: 10.1080/00986440701242808}
+
+\bibitem{gargar2015recovery}
+    Gargar, N., Mailybaev, A., Marchesin, D. y Bruining, H.
+    \emph{Recovery of light oil by air injection at medium temperature:
+    Experiments.}
+    Journal of Petroleum Science and Engineering, \textbf{133}, 29--39, 2015.
+    \href{https://doi.org/10.1016/j.petrol.2015.05.017}%
+    {DOI: 10.1016/j.petrol.2015.05.017}
+
+\bibitem{sequera2010}
+    Sequera, B., Moore, R., Mehta, S. y Ursenbach, M.
+    \emph{Numerical Simulation of In-Situ Combustion Experiments Operated
+    Under Low Temperature Conditions.}
+    Journal of Canadian Petroleum Technology, \textbf{49}, 55--64, 2010.
+    \href{https://doi.org/10.2118/132486-PA}{DOI: 10.2118/132486-PA}
+
+\end{thebibliography}
+
+\end{document}
+% =============================================================================

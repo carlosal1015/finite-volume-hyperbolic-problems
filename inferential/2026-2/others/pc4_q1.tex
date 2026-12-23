@@ -1,0 +1,72 @@
+\question[5]
+
+Para verificar si un tipo de bacterias se distribuye al azar en un cultivo o presenta preferencias zonales, se divide la placa en $576$ cuadrículas de igual área y se cuenta el número de bacterias por cuadrícula:
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{lccccc}
+		\hline
+		\textbf{Número de bacterias por área ($k$)} & $0$ & $1$ & $2$ & $3$ & $\ge 4$ \\
+		\hline
+		\textbf{Frecuencia observada ($O_k$)}       & 229 & 211 & 93  & 35  & 8       \\
+		\hline
+	\end{tabular}
+\end{table}
+
+¿Se ajustan los datos a una distribución de Poisson con intensidad $\lambda = 1$? Utilice un nivel de significación $\alpha = \qty{5}{\percent}$.
+
+\noindent\textit{Sugerencia:} Verifique la condición de Cochran ($E_k \ge 5$) para las $5$ clases y justifique los grados de libertad considerando que $\lambda = 1$ está fijado a priori.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{pc4_assets/pc4_q1_poisson.pdf}
+	\end{center}
+
+	Sea $X$ el número de bacterias por cuadrícula unitaria. Se plantea el contraste de hipótesis de bondad de ajuste:
+	\[
+		H_0\colon X \sim \operatorname{Poisson}(\lambda = 1)\text{ vs. }
+		H_1\colon X \not\sim \operatorname{Poisson}(\lambda = 1).
+	\]
+	Bajo la validez de $H_0$, la función de masa de probabilidad es
+	$\mathbb{P}(X = k) = \frac{e^{-1}}{k!}$.
+	Con un tamaño muestral de $n = 576$ cuadrículas y $k = 5$ clases
+	disjuntas, las probabilidades teóricas $p_i$ y las frecuencias esperadas $E_i=n p_i$ son
+	\begin{align*}
+		p_0 & = \mathbb{P}(X = 0) = e^{-1} \approx 0.367879 \implies E_0 = 576 \times 0.367879 = 211.899.                \\
+		p_1 & = \mathbb{P}(X = 1) = e^{-1} \approx 0.367879 \implies E_1 = 576 \times 0.367879 = 211.899.                \\
+		p_2 & = \mathbb{P}(X = 2) = \frac{e^{-1}}{2} \approx 0.183940 \implies E_2 = 576 \times 0.183940 = 105.949.      \\
+		p_3 & = \mathbb{P}(X = 3) = \frac{e^{-1}}{6} \approx 0.061313 \implies E_3 = 576 \times 0.061313 = 35.316.       \\
+		p_4 & = \mathbb{P}(X \ge 4) = 1 - \sum_{j=0}^3 p_j \approx 0.018988 \implies E_4 = 576 \times 0.018988 = 10.937.
+	\end{align*}
+	Puesto que $E_i \ge 10.937 > 5$ para toda clase, se satisface con holgura la condición de Cochran.
+
+	El estadístico de prueba chi-cuadrado de Pearson se evalúa directamente según
+	\[
+		X^2 = \sum_{i=1}^5 \frac{(O_i - E_i)^2}{E_i}.
+	\]
+	\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+		\begin{tabular}{cccccc}
+			\hline
+			\textbf{Clase} ($i$) & \textbf{Observado} ($O_i$) & \textbf{Probabilidad} ($p_i$) & \textbf{Esperado} ($E_i$) & $(O_i - E_i)$ & $\frac{(O_i - E_i)^2}{E_i}$ \\ \hline
+			$0$                  & 229                        & 0.367879                      & 211.899                   & $+17.101$     & 1.3801                      \\
+			$1$                  & 211                        & 0.367879                      & 211.899                   & $-0.899$      & 0.0038                      \\
+			$2$                  & 93                         & 0.183940                      & 105.949                   & $-12.949$     & 1.5826                      \\
+			$3$                  & 35                         & 0.061313                      & 35.316                    & $-0.316$      & 0.0028                      \\
+			$\ge 4$              & 8                          & 0.018988                      & 10.937                    & $-2.937$      & 0.7888                      \\ \hline
+			\textbf{Total}       & 576                        & 1.000000                      & 576.000                   & 0.000         & \textbf{3.7583}             \\ \hline
+		\end{tabular}
+	\end{center}
+
+	Como el parámetro $\lambda = 1$ fue especificado enteramente en la hipótesis nula y no estimado mediante la muestra, los grados de libertad son:
+	\[
+		\mathrm{gl} = k - 1 = 5 - 1 = 4.
+	\]
+	Para un nivel de significación $\alpha = 0.05$, el valor crítico tabulado es $\chi^2_{0.95; 4} = 9.4877$. Dado que:
+	\[
+		X^2_{\text{obs}} = 3.7583 < 9.4877 \quad (p\text{-valor} = 0.4397),
+	\]
+	no se rechaza $H_0$. No existe evidencia suficiente para descartar la hipótesis de Poisson con intensidad $\lambda = 1$, concluyéndose que las bacterias se distribuyen sobre el cultivo de manera espacialmente aleatoria y homogénea.
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{pc4_assets/pc4_q1.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{pc4_assets/pc4_q1.txt}
+\end{solution}

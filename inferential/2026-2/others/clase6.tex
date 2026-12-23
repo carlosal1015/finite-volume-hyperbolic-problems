@@ -1,0 +1,386 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'pdf', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+\input{preambleclases}
+
+\title{Estadística Inferencial~CM 2H2 A}
+\subtitle{Aplicaciones de la Distribución $\chi^{2}$: Bondad de Ajuste y Tablas de Contingencia\\[.5\baselineskip]\small\url{https://fidel-jara.github.io/CM2H2.github.io}}
+\author{Prof.~Fidel Jara Huanca}
+\institute{Facultad de Ciencias, Universidad Nacional de Ingeniería}
+\date{Lunes, 16 de noviembre de 2026}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}[label=toc]\transblindsvertical
+	\frametitle{\contentsname}
+	\begin{columns}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={1-3}]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={4-5}]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Contraste de Bondad de Ajuste de Pearson}
+
+\begin{frame}
+	\frametitle{Fundamento del Contraste Multinomial}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Marco Probabilístico}
+				Sea una población clasificada en $k$ categorías disjuntas $A_1, \dotsc, A_k$.
+				Consideramos una muestra aleatoria de tamaño $n$ con frecuencias observadas $(O_1, \dotsc, O_k)$, donde $\sum_{i=1}^k O_i = n$.
+
+				El vector aleatorio sigue una distribución multinomial:
+				\begin{equation*}
+					(O_1, \dotsc, O_k) \sim \mathcal{M}(n; p_1, \dotsc, p_k).
+				\end{equation*}
+				Se desea contrastar la adecuación a un modelo teórico:
+				\begin{equation*}
+					H_0: p_i = p_i(\boldsymbol{\theta}) \quad \text{vs} \quad H_1: \exists i, \; p_i \neq p_i(\boldsymbol{\theta}).
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Estadístico de Pearson}
+				Definiendo las frecuencias esperadas $E_i = n p_i(\boldsymbol{\theta})$:
+				\begin{equation*}
+					X^2 = \sum_{i=1}^k \frac{(O_i - E_i)^2}{E_i} = \sum_{i=1}^k \frac{O_i^2}{E_i} - n.
+				\end{equation*}
+				Bajo $H_0$, cuando $n \to \infty$, el estadístico converge en distribución:
+				\begin{equation*}
+					X^2 \xrightarrow{d} \chi^2_{k - p - 1},
+				\end{equation*}
+				donde $p$ es la cantidad de parámetros estimados mediante máxima verosimilitud a partir de los datos agrupados.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Comportamiento Asintótico y Condiciones de Regularidad}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Estructura de los Grados de Libertad}
+				La dimensión del espacio de parámetros bajo el modelo multinomial irrestricto es $k - 1$ por la ligadura:
+				\begin{equation*}
+					\sum_{i=1}^k O_i = n \iff \sum_{i=1}^k p_i = 1.
+				\end{equation*}
+				Al estimar $p$ parámetros independientes $\boldsymbol{\theta} = (\theta_1, \dotsc, \theta_p)$ que determinan las probabilidades teóricas, la variedad admisible reduce su dimensión, resultando en:
+				\begin{equation*}
+					\nu = (k - 1) - p = k - p - 1.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{alertblock}{Condición de Cochran}
+				Para que la aproximación $\chi^2$ sea válida:
+				\begin{itemize}
+					\item $E_i \ge 5$ para al menos el 80\% de las clases.
+					\item Ninguna celda debe presentar $E_i < 1$.
+				\end{itemize}
+				En caso contrario, se deben fusionar modalidades adyacentes hasta satisfacer este requisito.
+			\end{alertblock}
+			\begin{block}{Región de Rechazo (Nivel $\alpha$)}
+				\begin{equation*}
+					\mathcal{R} = \left\{ X^2 \ge \chi^2_{\alpha, \, k - p - 1} \right\}.
+				\end{equation*}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Densidades y Región Crítica en Bondad de Ajuste}
+	\begin{center}
+		\includegraphics[width=0.92\textwidth]{fig_chi2_rechazo.pdf}
+	\end{center}
+	\begin{block}{Lectura Geométrica del Rechazo}
+		Cuando el desajuste entre las observaciones $O_i$ y el modelo esperado $E_i$ es sustancial, la suma ponderada de discrepancias desplaza a $X^2$ hacia la cola superior de la distribución $\chi^2_\nu$, superando el cuantil crítico $\chi^2_{\alpha, \nu}$.
+	\end{block}
+\end{frame}
+
+\section{Tablas de Contingencia: Homogeneidad e Independencia}
+
+\begin{frame}
+	\frametitle{Estructura Bidimensional $r \times c$}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Matriz de Frecuencias Observadas}
+				Sean dos variables cualitativas $X$ con modalidades $\{x_1, \dotsc, x_r\}$ e $Y$ con modalidades $\{y_1, \dotsc, y_c\}$. En una muestra de tamaño $n$:
+				\begin{center}
+					\small
+					\begin{tabular}{c|ccc|c}
+						$X \backslash Y$ & $y_1$         & $\dotsc$ & $y_c$         & Total        \\ \hline
+						$x_1$            & $n_{11}$      & $\dotsc$ & $n_{1c}$      & $n_{1\cdot}$ \\
+						$\vdots$         & $\vdots$      & $\ddots$ & $\vdots$      & $\vdots$     \\
+						$x_r$            & $n_{r1}$      & $\dotsc$ & $n_{rc}$      & $n_{r\cdot}$ \\ \hline
+						Total            & $n_{\cdot 1}$ & $\dotsc$ & $n_{\cdot c}$ & $n$
+					\end{tabular}
+				\end{center}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Dos Contrastes Formales Distintos}
+				\begin{itemize}
+					\item \textbf{Independencia:} Se extrae una única muestra global de tamaño $n$ para analizar si la ley conjunta factoriza:
+					      \begin{equation*}
+						      H_0: \mathbb{P}(X = x_i, Y = y_j) = p_{i\cdot} p_{\cdot j}.
+					      \end{equation*}
+					\item \textbf{Homogeneidad:} Se fijan los tamaños muestrales de $r$ subpoblaciones independientes $(n_{1\cdot}, \dotsc, n_{r\cdot})$ para contrastar si comparten la misma distribución sobre $Y$:
+					      \begin{equation*}
+						      H_0: \mathbf{p}^{(1)} = \mathbf{p}^{(2)} = \dotsc = \mathbf{p}^{(r)}.
+					      \end{equation*}
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Estadístico de Prueba y Equivalencia Matemática}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Frecuencias Esperadas Bajo $H_0$}
+				Bajo la hipótesis nula, el estimador insesgado de la frecuencia esperada en la celda $(i,j)$ es:
+				\begin{equation*}
+					e_{ij} = n \cdot \left(\frac{n_{i\cdot}}{n}\right)\left(\frac{n_{\cdot j}}{n}\right) = \frac{n_{i\cdot} n_{\cdot j}}{n}.
+				\end{equation*}
+				El estadístico de contraste de Pearson es:
+				\begin{equation*}
+					X^2 = \sum_{i=1}^r \sum_{j=1}^c \frac{(n_{ij} - e_{ij})^2}{e_{ij}} = \sum_{i=1}^r \sum_{j=1}^c \frac{n_{ij}^2}{e_{ij}} - n.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Distribución Asintótica}
+				Tanto para independencia como para homogeneidad:
+				\begin{equation*}
+					X^2 \xrightarrow{d} \chi^2_{(r-1)(c-1)}.
+				\end{equation*}
+				\textbf{Justificación de los grados de libertad:}
+				\begin{align*}
+					\nu & = \text{celdas libres} - \text{parámetros estimados} \\
+					    & = (rc - 1) - \left[(r - 1) + (c - 1)\right]          \\
+					    & = rc - r - c + 1 = (r - 1)(c - 1).
+				\end{align*}
+				Región de rechazo: $\mathcal{R} = \{ X^2 \ge \chi^2_{\alpha, \, (r-1)(c-1)} \}$.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Tablas de Contingencia $2 \times 2$}
+
+\begin{frame}
+	\frametitle{\secname : Yates y Medidas de Asociación}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Formulación Algebraica Directa}
+				Considerando la notación estándar:
+				\begin{center}
+					\begin{tabular}{c|cc|c}
+						      & $Y_1$ & $Y_2$ & Total \\ \hline
+						$X_1$ & $a$   & $b$   & $a+b$ \\
+						$X_2$ & $c$   & $d$   & $c+d$ \\ \hline
+						Total & $a+c$ & $b+d$ & $n$
+					\end{tabular}
+				\end{center}
+				El estadístico clásico de Pearson se simplifica exactamente a:
+				\begin{equation*}
+					X^2 = \frac{n(ad - bc)^2}{(a+b)(c+d)(a+c)(b+d)}.
+				\end{equation*}
+				Presenta $\nu = (2-1)(2-1) = 1$ grado de libertad.
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Corrección de Continuidad de Yates}
+				Al aproximar una suma de probabilidades discretas mediante una densidad continua con 1 grado de libertad, la corrección reduce el sesgo sistemático:
+				\begin{equation*}
+					X^2_{\text{Yates}} = \frac{n\left(|ad - bc| - \frac{n}{2}\right)^2}{(a+b)(c+d)(a+c)(b+d)}.
+				\end{equation*}
+				Se recomienda su empleo cuando el tamaño muestral es moderado ($n < 40$) y las frecuencias esperadas son cercanas a 5.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Medidas de Intensidad de Asociación}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Coeficiente $\phi$ y $Q$ de Yule}
+				Para cuantificar el grado de asociación en variables dicotómicas:
+				\begin{itemize}
+					\item \textbf{Coeficiente $\phi$ de Pearson:}
+					      \begin{equation*}
+						      \phi = \frac{ad - bc}{\sqrt{(a+b)(c+d)(a+c)(b+d)}}.
+					      \end{equation*}
+					      Cumple $-1 \le \phi \le 1$ y $X^2 = n \phi^2$.
+					\item \textbf{Coeficiente $Q$ de Yule:}
+					      \begin{equation*}
+						      Q = \frac{ad - bc}{ad + bc} = \frac{\alpha - 1}{\alpha + 1},
+					      \end{equation*}
+					      donde $\alpha = \frac{ad}{bc}$ es la razón de posibilidades (\emph{odds ratio}).
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Coeficiente de Contingencia de Pearson}
+				Para tablas generales $r \times c$:
+				\begin{equation*}
+					C = \sqrt{\frac{X^2}{X^2 + n}}.
+				\end{equation*}
+				Propiedades:
+				\begin{itemize}
+					\item $0 \le C < 1$.
+					\item En independencia estricta, $X^2 = 0 \implies C = 0$.
+					\item El valor máximo alcanzable en una tabla simétrica $k \times k$ es $C_{\max} = \sqrt{\frac{k-1}{k}} < 1$.
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Muestras Pequeñas y Diseños Especiales}
+
+\begin{frame}
+	\frametitle{Test Exacto de Fisher (Muestras Pequeñas)}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Distribución Condicional Hipergeométrica}
+				Cuando las frecuencias esperadas son menores que 5 y no se cumple la condición de Cochran en tablas $2 \times 2$, el test asintótico $\chi^2$ pierde validez.
+
+				Fijando los márgenes de la tabla $(a+b, c+d, a+c, b+d)$, bajo $H_0$ la variable aleatoria que cuenta los individuos en la primera celda sigue una distribución hipergeométrica:
+				\begin{equation*}
+					\mathbb{P}(X_{11} = a) = \frac{\binom{a+b}{a}\binom{c+d}{c}}{\binom{n}{a+c}} = \frac{(a+b)!\,(c+d)!\,(a+c)!\,(b+d)!}{n!\, a!\, b!\, c!\, d!}.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Cálculo del $p$-valor Exacto}
+				El $p$-valor exacto bilateral se obtiene sumando las probabilidades de todas las tablas admisibles cuya probabilidad bajo $H_0$ sea menor o igual a la probabilidad de la configuración empírica observada:
+				\begin{equation*}
+					p\text{-valor} = \sum_{T: \, \mathbb{P}(T) \le \mathbb{P}(T_{\text{obs}})} \mathbb{P}(T).
+				\end{equation*}
+				No depende de aproximaciones asintóticas y es válido para muestras arbitrariamente pequeñas.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Test de McNemar para Respuestas Pareadas}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Diseño Antes--Después}
+				En experimentos donde cada sujeto actúa como su propio control (datos dependientes):
+				\begin{center}
+					\begin{tabular}{c|cc|c}
+						Antes $\backslash$ Después & $+$   & $-$   & Total \\ \hline
+						$+$                        & $a$   & $b$   & $a+b$ \\
+						$-$                        & $c$   & $d$   & $c+d$ \\ \hline
+						Total                      & $a+c$ & $b+d$ & $n$
+					\end{tabular}
+				\end{center}
+				Las celdas $a$ y $d$ son concordantes. Las celdas $b$ y $c$ reflejan cambio de estado.
+				\begin{equation*}
+					H_0: \mathbb{P}(+ \to -) = \mathbb{P}(- \to +) \iff p_b = p_c.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Estadísticos de McNemar}
+				Condicionando al total de cambios observados $b + c$:
+				\begin{itemize}
+					\item \textbf{Forma clásica ($b+c \ge 20$):}
+					      \begin{equation*}
+						      X^2_{\text{McNemar}} = \frac{(b - c)^2}{b + c} \xrightarrow{d} \chi^2_1.
+					      \end{equation*}
+					\item \textbf{Con corrección de continuidad:}
+					      \begin{equation*}
+						      X^2_{\text{corregido}} = \frac{\left(|b - c| - 1\right)^2}{b + c} \sim \chi^2_1.
+					      \end{equation*}
+					\item \textbf{Muestras pequeñas ($b+c < 20$):} Se utiliza la prueba binomial exacta con $p = 1/2$.
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SECCIÓN 5: Test G de la Razón de Verosimilitud
+% ==============================================================================
+\section{Test G de la Razón de Verosimilitud}
+
+\begin{frame}
+	\frametitle{Test $G$ de la Razón de Verosimilitud}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Fundamento Teórico}
+				Bajo el principio del cociente de verosimilitudes $\Lambda = \frac{L(\widehat{\boldsymbol{\theta}}_0)}{L(\widehat{\boldsymbol{\theta}})}$, el estadístico logarítmico deviance es:
+				\begin{align*}
+					G & = -2 \ln \Lambda = 2 \sum_{i=1}^r \sum_{j=1}^c n_{ij} \ln\left(\frac{n_{ij}}{e_{ij}}\right) \\
+					  & = 2 \sum_{\text{celdas}} O \ln\left(\frac{O}{E}\right).
+				\end{align*}
+				Por el teorema de Wilks, bajo $H_0$:
+				\begin{equation*}
+					G \xrightarrow{d} \chi^2_{(r-1)(c-1)}.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Equivalencia Asintótica con Pearson}
+				Definiendo $\delta_{ij} = \frac{n_{ij} - e_{ij}}{e_{ij}}$ y utilizando la expansión en serie $\ln(1 + \delta) = \delta - \frac{\delta^2}{2} + \mathcal{O}(\delta^3)$:
+				\begin{align*}
+					G & = 2 \sum e_{ij}(1 + \delta_{ij}) \ln(1 + \delta_{ij})             \\
+					  & = \sum \frac{(n_{ij} - e_{ij})^2}{e_{ij}} + \mathcal{O}(n^{-1/2}) \\
+					  & = X^2 + \mathcal{O}(n^{-1/2}).
+				\end{align*}
+				Ambos estadísticos son asintóticamente equivalentes, pero $G$ posee aditividad en modelos log-lineales.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Referencias}
+	\begin{itemize}
+		\item Jara Huanca, Fidel. \emph{Notas de Clase: Aplicaciones de la Chi-cuadrado}. Facultad de Ciencias, Universidad Nacional de Ingeniería, 2026.
+		\item Agresti, Alan. \emph{Categorical Data Analysis}. Wiley-Interscience, 3ra edición, 2013.
+		\item Cochran, William G. \emph{The $\chi^2$ Test of Goodness of Fit}. The Annals of Mathematical Statistics, 23(3): 315--345, 1952.
+		\item Casella, George y Berger, Roger L. \emph{Statistical Inference}. Duxbury Press, 2da edición, 2002.
+	\end{itemize}
+\end{frame}
+
+\end{document}
+agy --conversation=ee5400f5-832f-4f0e-8b50-7307a94b399f

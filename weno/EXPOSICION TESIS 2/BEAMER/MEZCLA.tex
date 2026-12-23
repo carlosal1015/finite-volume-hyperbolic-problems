@@ -1,0 +1,546 @@
+% !TeX document-id = {4a66a092-a797-425f-b588-c0b0f6bcb4d3}
+% !TeX TXS-program:compile = txs:///lualatex | txs:///biber | txs:///lualatex | txs:///lualatex | txs:///view
+% arara: clean: { extensions: ['aux', 'bcf', 'blg', 'bbl', 'log', 'nav', 'out', 'pdf', 'run.xml', 'snm', 'toc'] }
+% arara: lualatex
+% arara: biber
+% arara: lualatex
+% arara: lualatex
+% arara: clean: { extensions: ['aux', 'bcf', 'blg', 'bbl', 'log', 'nav', 'out', 'run.xml', 'snm', 'toc'] }
+\documentclass[
+    9pt,
+    aspectratio=1610,
+    c,
+    spanish,
+    handout,
+    intlimits,
+    leqno,
+    professionalfonts,
+    spanish,
+    xcolor=svgnames,
+]{beamer}
+
+\usepackage[spanish]{babel}
+\usepackage{unicode-math}
+\usepackage{mathtools}
+\usepackage{animate}
+\usepackage{diffcoeff}
+\usepackage{tikz}
+\usepackage{siunitx}
+\usepackage[
+    citestyle=numeric,
+    style=numeric,
+    backend=biber,
+]{biblatex}
+\addbibresource{references.bib}
+
+\setbeamersize{text margin left=10pt,text margin right=10pt}
+\setbeamertemplate{background canvas}{%
+	\tikz[remember picture,overlay]\node[opacity=0.25, inner sep=0pt] at (current page.center) {\includegraphics[height=\paperheight,width=\paperwidth]{imagenes/imagen3}};%
+}
+\usefonttheme[onlymath]{serif}
+\setbeamercolor{structure}{fg=DarkBlue}
+\setbeamertemplate{footline}[frame number]{}
+\setbeamertemplate{frametitle}[default][center]
+\setbeamertemplate{headline}{}
+\setbeamercovered{transparent}
+\setbeamertemplate{enumerate item}[circle]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize subitem}[ball]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{theorems}[ams style]
+\addtobeamertemplate{theorem begin}{\normalfont}{}
+
+\DeclareMathAlphabet{\mathbb}{U}{msb}{m}{n}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+
+\let\oldforall\forall
+\renewcommand{\forall}{\oldforall \, }
+\let\oldexist\exists
+\renewcommand{\exists}{\oldexist \: }
+
+\removenolimits{\int\iint\iiint}
+
+\title{\huge\sffamily
+	Aplicación de los métodos ENO y WENO \\
+	en ecuaciones hiperbólicas unidimensionales
+}
+
+\subtitle{\color{DarkBlue}
+	Proyecto de Tesis I CM4D$2$-A
+}
+
+\author{
+	\textbf{Wilson Francisco Vergara Ccalla} \and \\[.5\baselineskip]
+	Asesor Prof. Fidel Jara Huanca
+}
+
+\institute{\normalsize
+	Universidad Nacional de Ingeniería \\
+	Escuela Profesional de Matemática \\
+	Facultad de Ciencias
+}
+
+\date{14 de julio de 2026}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}[label=toc]\transblindsvertical
+	\frametitle{\contentsname}
+
+	\begin{columns}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={1-3}]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={4-6}]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Motivación}
+
+ {
+  \setbeamertemplate{background canvas}{\includegraphics[height=\paperheight,width=\paperwidth]{imagenes/imagen3}}
+  \begin{frame}{\secname}
+	  \begin{tikzpicture}[remember picture, overlay]
+		  % Tu párrafo en una caja blanca translúcida
+		  \node[anchor=north, yshift=-2.2cm, text width=0.9\paperwidth, align=justify, fill=white, fill opacity=0.85, text opacity=1, draw=DarkBlue!20!white, line width=1.5pt, rounded corners=5pt, inner sep=5pt] at (current page.north) {\large
+			  \begin{itemize}
+				  \item
+				        Las leyes de conservación hiperbólicas constituye un
+				        modelo simplificado de las ecuaciones hidrodinámicas
+				        de aguas someras~(\cite{Davies1977}~\Citeauthor{Davies1977},~\citeyear{Davies1977}).
+				        \begin{equation*}
+					        \diffp{u}{t}+
+					        \diffp*{f\left(u\right)}{x}=
+					        0.
+				        \end{equation*}
+
+
+
+				  \item
+
+				        Los métodos de alto orden como ENO (esencialmente no oscilatorio) /
+				        WENO (ponderado esencialmente no oscilatorio) manejan simultáneamente
+				        regiones suaves y con discontinuidades emplea una discretización conservativa
+				        \begin{equation*}
+					        \left.
+					        \diffp*{f\left(u\right)}{x}
+					        \right|_{x=x_{i}}\approx
+					        \frac{\widehat{f}_{i+\frac{1}{2}}-\widehat{f}_{i-\frac{1}{2}}}{\Delta x}.
+				        \end{equation*}
+				        \vspace*{-1.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+				        \begin{center}
+					        \begin{tikzpicture}[scale=1.0, every node/.style={scale=0.8}]
+						        % Eje principal
+						        \draw[thick, ->] (0,0) -- (9.5,0) node[right] {$x$};
+						        % Interfaces de las celdas (x_{i\pm\frac{1}{2}})
+						        \foreach \x/\lbl in {1.5/{i-3/2}, 4.0/{i-\frac{1}{2}}, 6.5/{i+\frac{1}{2}}, 9.0/{i+3/2}} {
+						        \draw[thick, red!85!black] (\x, -0.15) -- (\x, 0.15);
+						        \node[below=3pt, red!85!black] at (\x, 0) {$x_{\lbl}$};
+						        }
+						        % Centros de las celdas (x_i)
+						        \foreach \x/\lbl in {2.75/{i-1}, 5.25/{i}, 7.75/{i+1}} {
+						        \fill[DarkBlue] (\x, 0) circle (2pt);
+						        \node[above=3pt, DarkBlue] at (\x, 0) {$x_{\lbl}$};
+						        }
+						        % Celdas (I_i) y su tamaño \Delta x
+						        \draw[lightgray, <->, >=stealth] (4.0, 0.45) -- (6.5, 0.45);
+						        \node[above, black!70!white] at (5.25, 0.45) {$\Delta x$};
+						        % Corchetes o indicaciones de las celdas
+						        \draw[lightgray, dashed] (4.0, 0) -- (4.0, 0.55);
+						        \draw[lightgray, dashed] (6.5, 0) -- (6.5, 0.55);
+						        % Nombre de la celda I_i
+						        \node[below=12pt, black!60!white] at (5.25, 0) {$I_i = [x_{i-\frac{1}{2}}, x_{i+\frac{1}{2}}]$};
+						        \node[below=12pt, black!60!white] at (2.75, 0) {$I_{i-1}$};
+						        \node[below=12pt, black!60!white] at (7.75, 0) {$I_{i+1}$};
+					        \end{tikzpicture}
+				        \end{center}
+			  \end{itemize}
+		  };
+	  \end{tikzpicture}
+  \end{frame}
+ }
+
+\section{Planteamiento del problema}
+
+\begin{frame}{\secname}
+	\begin{block}{Objeto de estudio}
+		Implementar y analizar los métodos ENO/WENO en las ecuaciones de advección lineal y Burgers no viscosa,
+		evaluando su estabilidad y captura de discontinuidades.
+	\end{block}
+
+	\begin{columns}
+		\begin{column}{.4\paperwidth}
+			\begin{exampleblock}{Advección lineal $\diffp{u}{t}+c\diffp{u}{x}=0$}
+				\begin{figure}[ht!]
+					\centering
+					\animategraphics[loop,controls,height=.63\paperheight]{5}{experimento5/frame_}{001}{021}
+				\end{figure}
+			\end{exampleblock}
+		\end{column}
+		\begin{column}{.4\paperwidth}
+			\begin{exampleblock}{Burgers no viscosa $\diffp{u}{t}+u\diffp{u}{x}=0$}
+				\begin{figure}[ht!]
+					\centering
+					\animategraphics[loop,controls,height=.63\paperheight]{5}{experimento5/frame_}{001}{021}
+				\end{figure}
+			\end{exampleblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Curvas características y tiempo de rompimiento}
+	\begin{columns}[t]
+		\begin{column}{0.48\textwidth}
+			\begin{exampleblock}{Advección lineal $\diffp{u}{t}+c\diffp{u}{x}=0$}
+				\begin{figure}[ht!]
+					\centering
+					\begin{tikzpicture}[scale=0.9]
+						% Ejes
+						\draw[thick, ->] (-0.2,0) -- (4,0) node[right] {$x$};
+						\draw[thick, ->] (0,-0.2) -- (0,3.5) node[above] {$t$};
+						% Curvas características paralelas
+						\foreach \xzero in {0.5, 1.0, 1.5, 2.0, 2.5, 3.0} {
+								\draw[thick, blue!70!black] (\xzero, 0) -- (\xzero + 0.8, 3.2);
+							}
+						\node[anchor=west, blue!70!black] at (1.2,2.5) {$x - ct = x_0$};
+					\end{tikzpicture}
+				\end{figure}
+				\begin{itemize}
+					\item Velocidad de propagación constante ($c$).
+					\item Características paralelas; no se cruzan.
+					\item La solución conserva su forma original para todo $t>0$.
+				\end{itemize}
+			\end{exampleblock}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\begin{exampleblock}{Burgers no viscosa $\diffp{u}{t}+u\diffp{u}{x}=0$}
+				\begin{figure}[ht!]
+					\centering
+					\begin{tikzpicture}[scale=0.9]
+						% Ejes
+						\draw[thick, ->] (-0.2,0) -- (4,0) node[right] {$x$};
+						\draw[thick, ->] (0,-0.2) -- (0,3.5) node[above] {$t$};
+						% Curvas características convergentes que se cruzan en (2,2)
+						\foreach \xzero in {0.5, 1.0, 1.5, 2.0, 2.5} {
+								\draw[thick, red!80!black] (\xzero, 0) -- ({3.0 - 0.5*\xzero}, 3.0);
+							}
+						% Punto de cruce / choque
+						\fill[black] (2.0, 2.0) circle (2pt) node[right=2pt] {$(x_b, t_b)$};
+						\draw[dashed, gray] (2.0, 2.0) -- (2.0, 0) node[below] {$x_b$};
+						\draw[dashed, gray] (2.0, 2.0) -- (0, 2.0) node[left] {$t_b$};
+					\end{tikzpicture}
+				\end{figure}
+				\begin{itemize}
+					\item Velocidad depende del estado local ($u$).
+					\item Características convergen si $u^{\prime}_{0}\left(x\right)<0$.
+					\item Choque formado en el tiempo de rompimiento:
+					      \[ t_{b}=-\frac{1}{\min u^{\prime}_{0}\left(x\right)}. \]
+				\end{itemize}
+			\end{exampleblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\begin{block}{Definición: Solución Débil}
+		Una función
+		\begin{math}
+			u\in L^{\infty}_{\text{loc}}
+			\left(\mathbb{R}\times\left[0,\infty\right)\right)
+		\end{math}
+		es una \textbf{solución débil} de la ley de conservación
+		$\diffp{u}{t}+\diffp*{f\left(u\right)}{x}=0$ con condición
+		inicial $u_{0}\left(x\right)$ si para toda función de prueba
+		$\varphi\in C^{1}_{0}\left(\mathbb{R}\times\left[0,\infty\right)\right)$
+		se cumple
+		\[
+			\int_{0}^{\infty}
+			\int_{-\infty}^{\infty}
+			\left[
+				u
+				\diffp{\varphi}{t}+
+				f\left(u\right)
+				\diffp{\varphi}{x}
+				\right]
+			\dl x\dl t+
+			\int_{-\infty}^{\infty}
+			u_{0}\left(x\right)
+			\varphi\left(x,0\right)\dl x=
+			0.
+		\]
+		Esta formulación integral permite admitir soluciones que
+		presentan discontinuidades físicas (como choques).
+	\end{block}
+
+	\begin{block}{Condición de Salto de Rankine-Hugoniot}
+		Si la solución $u$ es diferenciable por partes y presenta una
+		discontinuidad regular a lo largo de una curva
+		$x=\xi\left(t\right)$, entonces $u$ es una solución débil si y
+		solo si satisface clásicamente la EDP en las regiones suaves y
+		la  velocidad de propagación de la discontinuidad es
+		\begin{equation*}
+			s=
+			\xi^{\prime}\left(t\right)=
+			\frac{\left[f\left(u\right)\right]}{\left[u\right]}=
+			\frac{f\left(u_{\text{l}}\right)-f\left(u_{\text{r}}\right)}{u_{\text{l}}-u_{\text{r}}}
+		\end{equation*}
+	\end{block}
+
+	\begin{alertblock}{Velocidad del choque en Burgers (paso a paso)}
+		Partiendo de la relación de salto y factorizando por diferencia de cuadrados:
+		\begin{equation*}
+			s=
+			\frac{f(u_{\text{l}}) - f(u_{\text{r}})}{u_{\text{l}} - u_{\text{r}}}=
+			\frac{\frac{1}{2} u_{\text{l}}^2 - \frac{1}{2} u_{\text{r}}^2}{u_{\text{l}} - u_{\text{r}}}=
+			\frac{1}{2} \frac{(u_{\text{l}} - u_{\text{r}})(u_{\text{l}} + u_{\text{r}})}{u_{\text{l}} - u_{\text{r}}}=
+			\frac{1}{2}(u_{\text{l}} + u_{\text{r}}).
+		\end{equation*}
+	\end{alertblock}
+\end{frame}
+
+% TODO: Me resulta confuso la notación, podrías explicarlo mejor
+\begin{frame}{Reconstrucción del esquema ENO}
+	Para obtener $u_{i+\frac{1}{2}}$ en la interfaz a
+	partir de los promedios
+	\begin{math}\displaystyle
+		\overline{u}_{i}=
+		\frac{1}{\Delta x}
+		\int_{x_{i-\frac{1}{2}}}^{x_{i+\frac{1}{2}}}
+		u\left(x\right)\dl x
+	\end{math}.
+	Se define
+	\begin{math}\displaystyle
+		U\left(x\right)\coloneqq
+		\int_{x_{0}}^{x}
+		u\left(\xi\right)
+		\dl\xi.
+	\end{math}
+	Al interpolar $U\left(x\right)$ con un polinomio de grado $3$ y
+	derivar, se obtienen las reconstrucciones de tercer orden:
+	\begin{align*}
+		u_{i+\frac{1}{2}}^{\left(1\right)} & =
+		\frac{1}{3}
+		\overline{u}_{i-2}-
+		\frac{7}{6}
+		\overline{u}_{i-1}+
+		\frac{11}{6}
+		\overline{u}_{i}.                  &   &
+		\text{Stencil atrás $S_{1}=\left\{I_{i-2},I_{i-1},I_{i}\right\}$}.   \\
+		u_{i+\frac{1}{2}}^{\left(2\right)} & =
+		-\frac{1}{6}
+		\overline{u}_{i-1}+
+		\frac{5}{6}
+		\overline{u}_{i}+
+		\frac{1}{3}
+		\overline{u}_{i+1}.                &   &
+		\text{Stencil central $S_{2}=\left\{I_{i-1},I_{i},I_{i+1}\right\}$}. \\
+		u_{i+\frac{1}{2}}^{\left(3\right)} & =
+		\frac{1}{3}
+		\overline{u}_{i}+
+		\frac{5}{6}
+		\overline{u}_{i+1}-
+		\frac{1}{6}
+		\overline{u}_{i+2}.                &   &
+		\text{Stencil adelante $S_{3}=\left\{I_{i},I_{i+1},I_{i+2}\right\}$}.
+	\end{align*}
+
+	\begin{alertblock}{Integración temporal con TVD-RK3}
+		La discretización espacial la EDP en un sistema EDO de la forma
+		\begin{math}\displaystyle
+			\diff{u}{t}=
+			L\left(u\right)
+		\end{math},
+		donde
+		\begin{math}\displaystyle
+			L_{i}\left(u\right)=
+			-\frac{\widehat{f}_{i+\frac{1}{2}}-\widehat{f}_{i-\frac{1}{2}}}{\Delta x}
+		\end{math}.
+
+		El avance desde el paso de tiempo $n$ al $n+1$ se realiza en tres etapas
+		\begin{align*}
+			u^{\left(1\right)} & =
+			u^{n}+
+			\Delta t
+			L\left(u^{n}\right).   \\
+			u^{\left(2\right)} & =
+			\frac{3}{4}
+			u^{\left(n\right)}+
+			\frac{1}{4}
+			\left[
+				u^{\left(1\right)}+
+				\Delta t L
+				\left(u^{\left(1\right)}\right)
+			\right].               \\
+			u^{n+1}            & =
+			\frac{1}{3}
+			u^{n}+
+			\frac{2}{3}
+			\left[
+				u^{\left(2\right)}+
+				\Delta t
+				L\left(u^{\left(2\right)}\right)
+				\right].
+		\end{align*}
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}{Esquema WENO de Quinto Orden (WENO5)}
+	\begin{block}{Combinación Convexa de Stencils}
+		WENO reemplaza la selección rígida de ENO por una combinación convexa ponderada:
+		\[
+			u_{i+\frac{1}{2}}^{\text{WENO}} = \sum_{k=1}^3 \omega_k u_{i+\frac{1}{2}}^{(k)}, \quad \omega_k = \frac{\alpha_k}{\sum_{j=1}^3 \alpha_j}, \quad \alpha_k = \frac{\gamma_k}{(\epsilon + \beta_k)^2}
+		\]
+		donde los pesos óptimos (lineales) son $\gamma_1 = \frac{1}{10}$, $\gamma_2 = \frac{3}{5}$, $\gamma_3 = \frac{3}{10}$, y el parámetro de regularización es $\epsilon = 10^{-6}$.
+	\end{block}
+
+	\begin{block}{Indicadores de Suavidad $\beta_k$ (Jiang-Shu)}
+		Miden la fluctuación (derivadas) del polinomio en cada stencil:
+		\begin{align*}
+			\beta_1 & = \frac{13}{12}(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)^2 + \frac{1}{4}(\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i)^2 \\
+			\beta_2 & = \frac{13}{12}(\overline{u}_{i-1} - 2\overline{u}_i + \overline{u}_{i+1})^2 + \frac{1}{4}(\overline{u}_{i-1} - \overline{u}_{i+1})^2                    \\
+			\beta_3 & = \frac{13}{12}(\overline{u}_i - 2\overline{u}_{i+1} + \overline{u}_{i+2})^2 + \frac{1}{4}(3\overline{u}_i - 4\overline{u}_{i+1} + \overline{u}_{i+2})^2
+		\end{align*}
+		En regiones suaves $\beta_k \approx 0 \implies \omega_k \to \gamma_k$ (5.º orden). Cerca de un choque, $\beta_k \gg 0 \implies \omega_k \to 0$ para el stencil discontinuo.
+	\end{block}
+\end{frame}
+
+\begin{frame}{Marco Teórico IV: Flujo Numérico y Avance Temporal}
+	\begin{block}{Flujo de Lax-Friedrichs}
+		\[
+			\widehat{f}_{i+\frac{1}{2}} = \frac{1}{2}\left( f(u_{i+\frac{1}{2}}^-) + f(u_{i+\frac{1}{2}}^+) - \alpha (u_{i+\frac{1}{2}}^+ - u_{i+\frac{1}{2}}^-) \right)
+		\]
+		con $\alpha = \max |f'(u)|$ para garantizar estabilidad.
+	\end{block}
+
+	\begin{block}{Criterio CFL}
+		\[
+			\Delta t = \text{CFL} \frac{\Delta x}{\max |f'(u)|}
+		\]
+		En advección lineal: $\Delta t = \text{CFL} \frac{\Delta x}{|a|}$; en Burgers: $\Delta t = \text{CFL} \frac{\Delta x}{\max |u|}$.
+
+		\vspace{0.3cm}
+		\textbf{Integradores temporales}: TVD-RK3 (preferido) y RK4.
+	\end{block}
+
+	\begin{block}{Medidas de error}
+		\[
+			\|E\|_1 = h\sum |E_i|,\quad
+			\|E\|_2 = \left(h\sum |E_i|^2\right)^{\frac{1}{2}},\quad
+			\|E\|_\infty = \max_i |E_i|
+		\]
+		Orden empírico: $p = \frac{\log(\|E(h_1)\|/\|E(h_2)\|)}{\log(h_1/h_2)}$.
+	\end{block}
+\end{frame}
+
+
+% 7) Aplicación y Resultados
+\begin{frame}{Resultados I: Advección Lineal con WENO5 + TVD-RK3}
+	\begin{itemize}
+		\item Ecuación: $u_t + a u_x = 0$, $a=1$, dominio $[0,2\pi]$.
+		\item Condición inicial: pulso triangular periódico centrado en $x=\pi$.
+		\item Malla $N=200$, CFL $=0.8$, tiempo final $T=2\pi$.
+	\end{itemize}
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=0.7\textwidth]{imagenes/imagen1.png} % Reemplazar con la figura real
+		\caption{Solución numérica WENO5 + TVD-RK3 vs solución exacta para N=200.}
+	\end{figure}
+	La solución numérica reproduce correctamente el perfil transportado con error de fase reducido.
+\end{frame}
+
+
+
+
+
+% 9) Aplicación y Resultados
+\begin{frame}{Resultados III: Ecuación de Burgers - Régimen Suave}
+	\begin{block}{Problema}
+		\[
+			u_t + \left(\frac{u^2}{2}\right)_x = 0,\quad u_0(x) = \frac{1}{2} + \sin(x),\quad x\in[0,2\pi]
+		\]
+	\end{block}
+	\begin{columns}
+		\column{0.6\textwidth}
+		\begin{figure}[h]
+			\centering
+			\includegraphics[width=\textwidth]{imagenes/imagen1.png} % Reemplazar
+			\caption{Convergencia para Burgers en régimen suave (t=0.5).}
+		\end{figure}
+		\column{0.4\textwidth}
+		\begin{itemize}
+			\item Se verifica orden 5 en regiones suaves.
+			\item $\|E(h)\| = \mathcal{O}(h^5)$.
+			\item El error se reduce $\sim 32$ veces al duplicar $N$.
+		\end{itemize}
+	\end{columns}
+\end{frame}
+
+
+% 10) Aplicación y Resultados
+\begin{frame}{Resultados IV: Burgers - Captura del Choque}
+	\begin{block}{Tiempo final $t=1.5$ (post-choque)}
+		\begin{figure}[h]
+			\centering
+			\includegraphics[width=0.7\textwidth]{imagenes/imagen1.png} % Reemplazar
+			\caption{WENO5 + TVD-RK3 vs solución de referencia.}
+		\end{figure}
+	\end{block}
+	\begin{itemize}
+		\item El choque se captura en pocas celdas (\textbf{sin oscilaciones espurias}).
+		\item La difusión numérica es la esperable en esquemas de captura de choques.
+		\item Se usó CFL adaptativo con $\Delta t = \text{CFL} \frac{\Delta x}{\max |u|}$, CFL$=0.5$.
+	\end{itemize}
+\end{frame}
+
+
+% 11) Trabajos Futuros
+\begin{frame}{Trabajos Futuros}
+	\begin{enumerate}
+		\item \textbf{Sistemas de leyes de conservación}: extender a las ecuaciones de Euler para gases compresibles.
+		\item \textbf{Mallas no uniformes y dimensiones superiores}: implementar WENO en mallas estructuradas y no estructuradas en 2D/3D.
+		\item \textbf{Análisis de estabilidad}: estudio formal del acoplamiento WENO5 + TVD-RK3.
+		\item \textbf{Variantes modernas de WENO}: explorar esquemas en puntos críticos y cerca de discontinuidades.
+	\end{enumerate}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Referencias}
+
+	% \nocite{*}
+	\printbibliography[heading=none]
+\end{frame}
+
+% %\begin{frame}[allowframebreaks]{Bibliografía}
+% \begin{frame}[allowframebreaks]{Bibliografía}
+% 	% CAMBIO 1: Esto activa los números [1], [2], etc. en lugar de iconos
+% 	\setbeamertemplate{bibliography item}[text]
+
+% 	\begin{thebibliography}{99}
+% 		%\setbeamertemplate{bibliography item}[article]
+
+% 		\bibitem{Davies1977}
+% 		A.~M.~Davies,\emph{A numerical investigation of errors arising in applying the Galerkin method of the solution of nonlinear partial differential equations},Computer Methods in Applied Mechanics and Engineering, vol.~11, núm.~3, pp.~341--350,1977.
+
+% 		\bibitem{Harten1987}
+% 		A.~Harten, B.~Engquist, S.~Osher y S.~R.~Chakravarthy,\emph{Uniformly high order accurate essentially non oscillatory schemes, III},JCP, vol.~71, pp.~231--303, 1987.
+
+% 		\bibitem{LiuOsherChan1994}
+% 		X.~D.~Liu, S.~Osher y T.~Chan,\emph{Weighted essentially non-oscillatory schemes},JCP, vol.~115, pp.~200--212, 1994.
+
+% 		\bibitem{JiangShu1996}
+% 		G.-S.~Jiang y C.-W.~Shu,\emph{Efficient implementation of weighted ENO schemes},JCP, vol.~126, pp.~202--228, 1996.
+
+% 		\bibitem{ZhangShu2016}
+% 		Y.-T.~Zhang y C.-W.~Shu,\emph{ENO and WENO schemes},Handbook of Numerical Analysis, vol.~17, Elsevier, 2016.
+
+% 	\end{thebibliography}
+% \end{frame}
+
+
+\end{document}

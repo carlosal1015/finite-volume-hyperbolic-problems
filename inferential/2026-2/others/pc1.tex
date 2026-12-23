@@ -1,0 +1,54 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'nav', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'nav', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+\begin{center}
+    \sffamily\bfseries\Large
+    Estadística Inferencial~CM 2H2 A\\
+    Práctica Calificada N$^{\circ}$1
+\end{center}
+
+\begin{center}
+    \fbox{\fbox{\parbox{5.5in}
+            {\centering
+                Responda las preguntas justificando detalladamente cada paso.
+                Se evaluará el rigor matemático, la claridad en el desarrollo y la interpretación probabilística de los resultados.
+            }}}
+\end{center}
+\vspace{0.1in}
+\makebox[\textwidth]{Nombres y apellidos del alumno:\enspace\hrulefill}
+\vspace{0.2in}
+\providecommand{\name}{Fidel Jara Huanca / Joaquin Pérez}
+\makebox[\textwidth]{Nombres y apellidos del profesor:\enspace \name.\hfill}
+
+\begin{questions}
+    \input{pc1_q1}
+    \input{pc1_q2}
+    \input{pc1_q3}
+    \input{pc1_q4}
+\end{questions}
+\vfill
+\begin{flushright}\bfseries
+    Facultad de Ciencias\\[2mm]
+    Universidad Nacional de Ingeniería\\[2mm]
+    17 de septiembre de 2026
+\end{flushright}
+\end{document}
+%agy --conversation=3b8c7b0b-4b3b-4ecc-9bea-768f481b07f6

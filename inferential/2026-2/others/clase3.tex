@@ -1,0 +1,739 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'nav',
+% arara: --> 'out', 'pdf', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'nav',
+% arara: --> 'out', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+\input{preambleclases}
+
+\title{Estadística Inferencial~CM 2H2 A}
+\subtitle{Estimación Puntual\\[.5\baselineskip]\small\url{https://fidel-jara.github.io/CM2H2.github.io}}
+\author{Prof.~Fidel Jara Huanca}
+\institute{Facultad de Ciencias, Universidad Nacional de Ingeniería}
+\date{Lunes, 21 de septiembre de 2026}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}[label=toc]\transblindsvertical
+	\frametitle{\contentsname}
+	\begin{columns}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={1-2}]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={3-4}]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Introducción a la Estimación Puntual}
+
+\begin{frame}{Espacio parametral y Familias Paramétricas}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Espacio parametral]
+				Al conjunto de todos los posibles valores de un
+				parámetro $\theta$ de una distribución de probabilidad
+				se le llama \textbf{espacio parametral} y se denota
+				por $\Theta$.
+			\end{definition}
+
+			\begin{definition}[Familia Paramétrica]
+				Sea $X$ una variable aleatoria con función de densidad
+				o de probabilidad $f(x;\theta)$, donde $\theta \in \Theta$.
+				El conjunto
+				\begin{equation*}
+					\{f(x;\theta) : \theta \in \Theta\}
+				\end{equation*}
+				se denomina \textbf{familia paramétrica}.
+			\end{definition}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{examples}
+				\begin{itemize}
+					\item $\text{Ber}(p)$: $\Theta = (0,1)$
+
+					\item $\text{N}(\mu,\sigma^2)$: $\Theta = \mathbb{R}\times(0,\infty)$
+
+					\item $\text{Exp}(\theta)$: $\Theta = (0,\infty)$
+
+					\item $\text{Bin}(n,p)$: $\Theta = \{1,\dots\}\times(0,1)$
+				\end{itemize}
+			\end{examples}
+
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.4\paperwidth]{fig_familia_param.pdf}
+				\caption{Familias paramétricas seleccionadas: Bernoulli, Normal y Exponencial.}
+				\label{fig:familia-param}
+			\end{figure}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Estadísticas}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Estadística]
+				Una \textbf{estadística} es una función de una muestra
+				aleatoria $T = g(X_1, \dots, X_n)$ que \alert{no depende}
+				de parámetros desconocidos.
+			\end{definition}
+
+			\begin{definition}[Media Muestral]
+				\begin{equation*}
+					\overline{X} = \frac{1}{n}\sum_{i=1}^{n} X_i
+				\end{equation*}
+				Es la estadística más fundamental: $\mathbb{E}[\overline{X}] = \mu$.
+			\end{definition}
+
+			\begin{definition}[Varianza Muestral]
+				\begin{equation*}
+					S^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \overline{X})^2
+				\end{equation*}
+				La corrección $n-1$ garantiza insesgadez.
+			\end{definition}
+
+			\begin{definition}[Estadísticas de Orden]
+				La $k$-ésima \textbf{estadística de orden}:
+				\begin{equation*}
+					X_{(k)} = k\text{-ésimo mínimo de }\{X_1, \dots, X_n\}
+				\end{equation*}
+				con $X_{(1)} \leq X_{(2)} \leq \cdots \leq X_{(n)}$.
+			\end{definition}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Propiedad Reproductiva}
+				Sean $X_1, \dots, X_n$ i.i.d. con media $\mu$ y varianza $\sigma^2$.
+				Para $Y = \sum_{i=1}^{n} a_i X_i$ con constantes $a_i$:
+				\vspace*{-1.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+				\begin{align*}
+					\mathbb{E}[Y]         & = \sum_{i=1}^{n} a_i \mu        \\
+					\operatorname{Var}(Y) & = \sigma^2 \sum_{i=1}^{n} a_i^2
+				\end{align*}
+			\end{block}
+
+			\begin{proof}
+				Por linealidad de la esperanza:
+				\vspace*{-\baselineskip}\setlength\belowdisplayshortskip{0pt}
+				\begin{equation*}
+					\mathbb{E}[Y] = \sum_{i=1}^{n} a_i \mathbb{E}[X_i] = \mu \sum_{i=1}^{n} a_i
+				\end{equation*}
+				Por independencia:
+				\vspace*{-\baselineskip}\setlength\belowdisplayshortskip{0pt}
+				\begin{equation*}
+					\operatorname{Var}(Y) = \sum_{i=1}^{n} a_i^2 \operatorname{Var}(X_i) = \sigma^2 \sum_{i=1}^{n} a_i^2 \qedhere
+				\end{equation*}
+			\end{proof}
+
+			\begin{example}
+				Sea $Y = X_1 + X_3 + X_4 - X_6$ con $X_i \sim \mathcal{N}(20,25)$ i.i.d.
+				\begin{align*}
+					\mathbb{E}[Y] & = 40, \quad \operatorname{Var}(Y) = 100 \\
+					Y             & \sim \mathcal{N}(40,100)
+				\end{align*}
+			\end{example}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Muestra Aleatoria Simple]
+				Una \alert{muestra aleatoria simple} es una colección de
+				variables aleatorias $X_1, \dots, X_n$ que son
+				\textbf{independientes} e \textbf{idénticamente distribuidas}
+				(IID) según $f(x;\theta)$.
+			\end{definition}
+
+			\begin{equation*}
+				f(x_1, \dots, x_n; \theta) = \prod_{i=1}^{n} f(x_i; \theta)
+			\end{equation*}
+
+			\begin{alertblock}{Nota}
+				El muestreo sin reposición de población finita requiere
+				un factor de corrección $\sqrt{(N-n)/(N-1)}$.
+			\end{alertblock}
+
+			\begin{example}[Poisson($\theta$)]
+				$X_1, \dots, X_n \sim \text{Poi}(\theta)$ i.i.d.
+				$\hat{\theta}_{\text{MoM}} = \hat{\theta}_{\text{EMV}} = \overline{X}$
+			\end{example}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{theorem}[Linealidad de la Esperanza]
+				Sean $X_1, \dots, X_n$ variables aleatorias (no necesariamente
+				independientes). Entonces:
+				\begin{equation*}
+					\mathbb{E}\!\left[\sum_{i=1}^{n} X_i\right] = \sum_{i=1}^{n} \mathbb{E}[X_i]
+				\end{equation*}
+			\end{theorem}
+
+			\begin{proof}
+				Por la definición de esperanza y linealidad de la integral:
+				\begin{equation*}
+					\mathbb{E}\!\left[\sum_{i=1}^{n} X_i\right] = \sum_{i=1}^{n} \mathbb{E}[X_i] \qedhere
+				\end{equation*}
+			\end{proof}
+
+			\begin{example}[Normal($\mu,\sigma^2$)]
+				$X_1, \dots, X_n \sim \mathcal{N}(\mu,\sigma^2)$ i.i.d.
+				$\hat{\mu} = \overline{X}$, $\hat{\sigma}^2 = \frac{1}{n-1}\sum(X_i - \overline{X})^2$
+			\end{example}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% =====================================================================
+% SECCIÓN 2: MÉTODO DE MOMENTOS
+% =====================================================================
+\section{Método de Momentos}
+
+\begin{frame}{Fundamento del Método de Momentos}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Momento Poblacional]
+				El $k$-ésimo momento de una variable aleatoria $X$ es:
+				\begin{equation*}
+					\mu_k = \mathbb{E}[X^k]
+				\end{equation*}
+			\end{definition}
+
+			\begin{definition}[Momento Muestral]
+				\begin{align*}
+					m_1 & = \frac{1}{n}\sum_{i=1}^{n} X_i = \overline{X} \\
+					m_2 & = \frac{1}{n}\sum_{i=1}^{n} X_i^2
+				\end{align*}
+			\end{definition}
+
+			\begin{theorem}[Método de Momentos]
+				Dada una muestra aleatoria de $X$ con distribución
+				$f(x;\theta)$, el estimador por el método de momentos se obtiene
+				igualando los momentos poblacionales con los muestrales:
+				\begin{equation*}
+					\mu_k(\theta) = m_k, \quad k = 1, 2, \dots, p
+				\end{equation*}
+				donde $p$ es el número de parámetros a estimar.
+			\end{theorem}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Convergencia de Momentos Muestrales}
+				Para una muestra aleatoria IID $X_1, \dots, X_n$ con
+				$\mathbb{E}[X^k]$ finito, se tiene:
+				\begin{equation*}
+					m_k = \frac{1}{n}\sum_{i=1}^{n} X_i^k \xrightarrow{P} \mu_k = \mathbb{E}[X^k]
+				\end{equation*}
+			\end{block}
+
+			\begin{proof}
+				Por la Ley de los Grandes Números, para i.i.d. con esperanza
+				finita $\mu_k$:
+				\begin{equation*}
+					m_k = \frac{1}{n}\sum_{i=1}^{n} X_i^k \xrightarrow{P} \mathbb{E}[X^k] = \mu_k \qedhere
+				\end{equation*}
+			\end{proof}
+
+			Este método fue introducido por \textbf{Karl Pearson}
+			(1857--1936), estadístico inglés, a principios del siglo XX.
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Método de Momentos para una Distribución}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{example}[Bernoulli($p$)]
+				$X_i \sim \text{Ber}(p)$. Primer momento: $\mu_1 = p$.
+				\begin{equation*}
+					\hat{p}_{\text{MoM}} = \overline{X}
+				\end{equation*}
+				Si $\sum x_i = 6$, $n=20$: $\hat{p} = 0.30$.
+			\end{example}
+
+			\begin{example}[$f(x;\theta)=\frac{2x}{\theta^2}$]
+				Para $0 < x < \theta$. $\mathbb{E}[X] = \theta/(1+\theta)$.
+				\begin{equation*}
+					\hat{\theta}_{\text{MoM}} = \frac{\overline{X}}{1 - \overline{X}}
+				\end{equation*}
+			\end{example}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{example}[Normal($\mu,\sigma^2$)]
+				Ambos parámetros desconocidos. Sistema de dos ecuaciones:
+				\begin{align*}
+					\mu              & = m_1 = \overline{X}          \\
+					\sigma^2 + \mu^2 & = m_2 = \frac{1}{n}\sum X_i^2
+				\end{align*}
+				\begin{equation*}
+					\hat{\mu} = \overline{X}, \qquad
+					\hat{\sigma}^2 = \frac{1}{n}\sum_{i=1}^{n} X_i^2 - \overline{X}^2
+				\end{equation*}
+			\end{example}
+
+			\begin{example}[Uniforme($-\theta,\theta$)]
+				Primer momento nulo: $\mathbb{E}[X] = 0$. No produce estimador.
+				Se usa el segundo momento: $\mathbb{E}[X^2] = \theta^2/3$.
+				\begin{equation*}
+					\hat{\theta} = \sqrt{\frac{3}{n}\sum_{i=1}^{n} X_i^2}
+				\end{equation*}
+			\end{example}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Limitaciones del Método de Momentos}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{enumerate}
+				\item \textbf{Existencia de momentos.}
+				      El MoM requiere que los momentos poblacionales existan.
+				      Para la Cauchy, no existen y el método falla.
+
+				\item \textbf{Solución única.}
+				      El sistema puede no tener solución única.
+
+				\item \textbf{Espacio parametral.}
+				      El estimador puede no tomar valores en $\Theta$.
+				      Por ejemplo, para $\text{Bin}(k,p)$ con $k$ desconocido,
+				      puede dar $k$ no entero.
+
+				\item \textbf{No usa toda la información.}
+				      Solo usa momentos, ignorando la forma completa de la distribución.
+			\end{enumerate}
+
+			\begin{block}{Observación}
+				El Método de Momentos no produce necesariamente los mismos estimadores
+				que el método de máxima verosimilitud.
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{table}
+				\centering
+				\renewcommand{\arraystretch}{1.4}
+				\caption{Estimadores MoM para distribuciones seleccionadas.}
+				\begin{tabular}{@{}lll@{}}
+					\toprule
+					\textbf{Distribución}    & \textbf{Parámetro(s)} & \textbf{Estimador MoM}         \\
+					\midrule
+					$\text{Ber}(p)$          & $p$                   & $\overline{X}$                 \\
+					$\text{Poi}(\lambda)$    & $\lambda$             & $\overline{X}$                 \\
+					$\text{Exp}(\theta)$     & $\theta$              & $\overline{X}$                 \\
+					$\text{N}(\mu,\sigma^2)$ & $\mu,\sigma^2$        & $\overline{X},\; S_n^2$        \\
+					$\text{Unif}(a,b)$       & $a,b$                 & $\overline{X}\pm\sqrt{3}\,S_n$ \\
+					\bottomrule
+				\end{tabular}
+			\end{table}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% =====================================================================
+% SECCIÓN 3: MÉTODO DE MÁXIMA VEROSIMILITUD
+% =====================================================================
+\section{Método de Máxima Verosimilitud}
+
+\begin{frame}{Definición y Principio}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Función de Verosimilitud]
+				Dada una muestra con valores observados $x_1, \dots, x_n$:
+				\begin{equation*}
+					L(\theta) = \prod_{i=1}^{n} f(x_i; \theta), \quad \theta \in \Theta
+				\end{equation*}
+				La \textbf{log-verosimilitud}:
+				\begin{equation*}
+					\ell(\theta) = \ln L(\theta) = \sum_{i=1}^{n} \ln f(x_i; \theta)
+				\end{equation*}
+			\end{definition}
+
+			\begin{definition}[Estimador EMV]
+				$\hat{\theta}_{\text{EMV}} = \arg\max_{\theta \in \Theta} \ell(\theta)$
+			\end{definition}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.9\textwidth]{fig_verosimilitud.pdf}
+				\caption{Función de verosimilitud $L(\theta)$ (izquierda) y
+					log-verosimilitud $\ell(\theta)$ (derecha) para $\text{Exp}(\theta)$.
+					El máximo se alcanza en $\hat{\theta}_{\text{EMV}} = 1/\overline{X}$.}
+				\label{fig:verosimilitud}
+			\end{figure}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{EMV para Distribuciones Comunes}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{example}[Exponencial($\theta$)]
+				$X_i \sim \text{Exp}(\theta)$.
+				\begin{align*}
+					\ell(\theta)              & = n\ln\theta - \theta\sum x_i     \\
+					\frac{d\ell}{d\theta}     & = \frac{n}{\theta} - \sum x_i = 0 \\
+					\hat{\theta}_{\text{EMV}} & = \frac{1}{\overline{X}}
+				\end{align*}
+			\end{example}
+
+			\begin{example}[Geométrica($p$)]
+				$X_i \sim \text{Geo}(p)$.
+				\begin{equation*}
+					\hat{p}_{\text{EMV}} = \frac{1}{1 + \overline{X}}
+				\end{equation*}
+			\end{example}
+
+			\begin{example}[Normal($\mu,\sigma^2$)]
+				Ambos parámetros desconocidos.
+				$\hat{\mu}_{\text{EMV}} = \overline{X}$, \;
+				$\hat{\sigma}^2_{\text{EMV}} = \frac{1}{n}\sum(X_i - \overline{X})^2$
+			\end{example}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{lemma}[Monotonía del Logaritmo]
+				Si $g: (0,\infty) \to \mathbb{R}$ es continua y estrictamente
+				creciente, entonces $L(\theta)$ y $\ell(\theta) = \ln L(\theta)$
+				alcanzan su máximo en el mismo punto $\theta^*$.
+			\end{lemma}
+
+			\begin{proof}
+				Como $g$ es estrictamente creciente:
+				\begin{equation*}
+					L(\theta_1) < L(\theta_2) \iff g(L(\theta_1)) < g(L(\theta_2))
+				\end{equation*}
+				Es decir, $\ell(\theta_1) < \ell(\theta_2)$.
+				Por lo tanto, $\theta^*$ maximiza $L$ si y solo si maximiza $\ell$. \qedhere
+			\end{proof}
+
+			\begin{alertblock}{Nota sobre el sesgo}
+				Para Normal, $\hat{\sigma}^2_{\text{EMV}} = \frac{1}{n}\sum(X_i-\overline{X})^2$
+				es \textbf{sesgado} (usa $n$, no $n-1$), pero es consistente.
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Casos Especiales y Dificultades}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{example}[ Uniforme$(0,\theta)$]
+				$L(\theta) = \theta^{-n}\cdot\chi_{0\leq x_{(n)} \leq \theta}$.
+				\begin{equation*}
+					\hat{\theta}_{\text{EMV}} = X_{(n)} = \max\{X_1, \dots, X_n\}
+				\end{equation*}
+			\end{example}
+
+			\begin{example}[Uniforme$(\theta,\theta+1)$]
+				$L(\theta) = 1$ para $\theta \in (x_{(n)}-1, x_{(1)})$.
+				\begin{center}\textbf{Infinitos EMV} --- no es único.\end{center}
+			\end{example}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{theorem}[Principio de Invarianza]
+				Si $\hat{\theta}$ es EMV de $\theta$ y $g$ es una función
+				biyectiva, entonces $g(\hat{\theta})$ es EMV de $g(\theta)$.
+			\end{theorem}
+
+			\begin{proof}
+				Sea $\hat{\theta}$ maximizador de $L(\theta)$.
+				Para $g$ biyectiva, $\theta = g^{-1}(\phi)$.
+				\begin{equation*}
+					L(g^{-1}(\phi)) = L(\theta(\phi))
+				\end{equation*}
+				Como $g$ es biyectiva, la transformación es uno-a-uno.
+				$\phi^* = g(\hat{\theta})$ maximiza $L(g^{-1}(\phi))$. \qedhere
+			\end{proof}
+
+			\begin{block}{Observaciones Generales}
+				\begin{enumerate}
+					\item El EMV garantiza $\hat{\theta} \in \Theta$
+					\item El método de derivadas no siempre produce fórmulas cerradas
+					\item El EMV puede no existir o no ser único
+				\end{enumerate}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% =====================================================================
+% SECCIÓN 4: PROPIEDAD DE LOS ESTIMADORES
+% =====================================================================
+\section{Propiedades de los Estimadores}
+
+\begin{frame}{Insesgadez}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Estimador Insesgado]
+				$\hat{\theta}$ es \alert{insesgado} de $\theta$ si:
+				\begin{equation*}
+					\mathbb{E}[\hat{\theta}] = \theta
+				\end{equation*}
+			\end{definition}
+
+			\begin{definition}[Error de Muestreo]
+				$\text{Error} = \hat{\theta} - \theta$.
+				Para un insesgado, $\mathbb{E}[\text{Error}] = 0$.
+			\end{definition}
+
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.9\textwidth]{fig_insesgadez.pdf}
+				\caption{Sesgo de la varianza muestral con $n$ y $n-1$ en el denominador.
+					La corrección $n-1$ elimina el sesgo.}
+				\label{fig:sesgo}
+			\end{figure}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{theorem}[Insesgadez de $\overline{X}$]
+				Para cualquier distribución con media $\mu$:
+				\begin{equation*}
+					\mathbb{E}[\overline{X}] = \mu
+				\end{equation*}
+			\end{theorem}
+
+			\begin{proof}
+				Por linealidad de la esperanza y la definición de media muestral:
+				\begin{equation*}
+					\mathbb{E}[\overline{X}] = \mathbb{E}\!\left[\frac{1}{n}\sum_{i=1}^{n} X_i\right]
+					= \frac{1}{n}\sum_{i=1}^{n} \mathbb{E}[X_i] = \frac{1}{n}\cdot n\mu = \mu \qedhere
+				\end{equation*}
+			\end{proof}
+
+			\begin{theorem}[Insesgadez de $S^2$]
+				Para $\sigma^2$ poblacional desconocido:
+				\begin{equation*}
+					\mathbb{E}[S^2] = \sigma^2
+				\end{equation*}
+				donde $S^2 = \frac{1}{n-1}\sum(X_i - \overline{X})^2$.
+			\end{theorem}
+
+			\begin{proof}
+				Usando la identidad $\sum(X_i-\mu)^2 = \sum(X_i-\overline{X})^2 + n(\overline{X}-\mu)^2$:
+				\begin{equation*}
+					\mathbb{E}\!\left[\sum(X_i-\overline{X})^2\right] = n\sigma^2 - n\cdot\frac{\sigma^2}{n} = (n-1)\sigma^2 \qedhere
+				\end{equation*}
+			\end{proof}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Eficiencia y Desigualdad de Cramér-Rao}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Varianza Mínima]
+				Un estimador insesgado $\hat{\theta}$ tiene \textbf{varianza mínima}
+				entre todos los insesgados si $\operatorname{Var}(\hat{\theta}) \leq \operatorname{Var}(\tilde{\theta})$.
+			\end{definition}
+
+			\begin{theorem}[Cramér-Rao]
+				Para cualquier estimador insesgado $\hat{\theta}$:
+				\begin{equation*}
+					\operatorname{Var}(\hat{\theta}) \geq \frac{1}{I(\theta)}
+				\end{equation*}
+				donde $I(\theta) = -\mathbb{E}\!\left[\frac{\partial^2 \ln f(X;\theta)}{\partial \theta^2}\right]$.
+			\end{theorem}
+
+			\begin{proof}[Demostración del Cramér-Rao]
+				Partimos de la identidad $\mathbb{E}[\hat{\theta}] = \theta$ y derivamos
+				respecto a $\theta$. Usando la regla de Leibniz y la definición de
+				información de Fisher, se obtiene la desigualdad mediante la
+				desigualdad de Cauchy-Schwarz aplicada a las funciones
+				$\frac{\partial \ln f}{\partial \theta}$ y $\hat{\theta} - \theta$. \qedhere
+			\end{proof}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.9\textwidth]{fig_cramer_rao.pdf}
+				\caption{Desigualdad de Cramér-Rao. Izquierda: $\operatorname{Var}(\bar{X})$
+					alcanza el límite $1/I(\mu)$. Derecha: Eficiencia comparativa.}
+				\label{fig:cramer-rao}
+			\end{figure}
+
+			\begin{example}[Eficiencia]
+				Para $\text{N}(\mu,\sigma^2)$ con $\sigma^2$ conocida:
+				\begin{align*}
+					I(\mu)                           & = n/\sigma^2            \\
+					\operatorname{Var}(\overline{X}) & = \sigma^2/n = 1/I(\mu)
+				\end{align*}
+				$\Longrightarrow$ $\overline{X}$ es \textbf{eficiente}.
+			\end{example}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Consistencia y Suficiencia}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Estimador Consistente]
+				$\hat{\theta}_n$ es \alert{consistente} para $\theta$ si:
+				\begin{equation*}
+					\hat{\theta}_n \xrightarrow{P} \theta \quad \text{cuando } n \to \infty
+				\end{equation*}
+			\end{definition}
+
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.9\textwidth]{fig_eficiencia.pdf}
+				\caption{Izquierda: $\operatorname{Var}(\bar{X})$ disminuye con $n$.
+					Derecha: MSE $\to 0$ garantiza consistencia.}
+				\label{fig:eficiencia}
+			\end{figure}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Estadística Suficiente]
+				$T(X_1,\dots,X_n)$ es \alert{suficiente} para $\theta$ si la
+				distribución condicional de la muestra dado $T$ no depende de $\theta$.
+			\end{definition}
+
+			\begin{theorem}[Factorización de Neyman-Fisher]
+				$T$ es suficiente para $\theta$ si y solo si
+				\begin{equation*}
+					f(x_1,\dots,x_n;\theta) = g(T(x);\theta)\cdot h(x)
+				\end{equation*}
+			\end{theorem}
+
+			\begin{proof}
+				Si $f = g(T;\theta)\cdot h(x)$, entonces la distribución condicional
+				\begin{equation*}
+					f(x_1,\dots,x_n | T=t;\theta) = \frac{g(t;\theta)\cdot h(x)}{f_T(t;\theta)}
+				\end{equation*}
+				no depende de $\theta$. Recíprocamente, si la distribución
+				condicional no depende de $\theta$, se puede factorizar como se indica. \qedhere
+			\end{proof}
+
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.9\textwidth]{fig_suficiencia.pdf}
+				\caption{Ilustración de la factorización de Neyman-Fisher.}
+				\label{fig:suficiencia}
+			\end{figure}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% =====================================================================
+% SECCIÓN DE EJERCICIOS RESUELTOS
+% =====================================================================
+\section{Ejercicios Resueltos}
+
+\begin{frame}{\secname}
+	\begin{example}[MoM y EMV para Exponencial]
+		$n=5$ observaciones de $\text{Exp}(\theta)$:
+		$x_1=2.1, x_2=3.5, x_3=1.8, x_4=4.2, x_5=2.9$.
+	\end{example}
+
+	\begin{solution}
+		\begin{itemize}
+			\item
+
+			      \textbf{MoM:} $\hat{\theta} = \overline{X} = 2.9000$
+
+			\item
+
+			      \textbf{EMV:} $\hat{\theta} = 1/\overline{X} = 0.3448$
+		\end{itemize}
+	\end{solution}
+	% \begin{columns}[T]
+	% 	\begin{column}{0.48\textwidth}
+	% 	\end{column}
+	% 	\begin{column}{0.48\textwidth}
+	% 	\end{column}
+	% \end{columns}
+\end{frame}
+
+\begin{frame}{\secname}
+	\begin{example}[Insesgadez con \texttt{scipy}]
+		Demostrar que $\mathbb{E}[S^2] = \sigma^2$.
+	\end{example}
+
+	\begin{solution}
+
+	\end{solution}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\textbf{Demostración:} $\mathbb{E}[S^2] = \sigma^2$
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\textbf{Verificación:}
+			\texttt{np.var(samples, ddof=1).mean() $\approx$ $\sigma^2$}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{\secname}
+	\begin{example}[EMV para Bernoulli]
+		$n=200$, $k=45$ éxitos. Hallar $\hat{p}_{\text{EMV}}$.
+	\end{example}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			$\hat{p}_{\text{EMV}} = 0.225$
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			$\operatorname{Var}(\hat{p}) = 0.000872$
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{\secname}
+	\begin{example}[Comparación MoM vs EMV]
+		Para $\text{Exp}(\theta)$ con $\theta=3$, comparar estimadores.
+	\end{example}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\textbf{Simulación:}
+			\begin{verbatim}
+np.random.seed(42)
+samples = np.random.exponential(3, (5000, 50))
+x_bars = samples.mean(axis=1)
+mom = x_bars           # E[θ_hat] ≈ 3
+mle = 1.0 / x_bars     # E[θ_hat] ≈ 3
+			\end{verbatim}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\includegraphics[width=0.95\textwidth]{fig_mom_vs_emv.pdf}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{\secname}
+	\begin{example}[Verificación con \texttt{scipy}]
+		Verificar el Teorema de Cramér-Rao para $\overline{X}$ en $\text{N}(\mu,\sigma^2)$.
+	\end{example}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\textbf{Resultado:}
+			$\operatorname{Var}(\bar{X}) = 1/I(\mu) = \sigma^2/n$ ✓
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\includegraphics[width=0.95\textwidth]{fig_comparacion.pdf}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\end{document}
+opencode -s ses_f3a65b45effepe69El5OlXFH3t

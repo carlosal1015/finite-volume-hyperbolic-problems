@@ -1,0 +1,1 @@
+params = {'lam': 0.5, 'p': 2.0}  # p=2: doble sensibilidad al bulbo

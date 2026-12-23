@@ -1,0 +1,48 @@
+\question
+
+Sea $X_{1},X_{2}$ una m.a.s. de una v.a. $X\sim\mathrm{Ber}(p)$, y sea $T = X_{1}+X_{2}$. Pruebe para cada caso que $E(\hat{\theta}) = \theta$, donde $\hat{\theta}$ es un estimador para $\theta$:
+
+\begin{parts}
+	\part[2]
+	Si $\theta = c-p$ y $\hat{\theta} = c-\dfrac{T}{2}$ (con $c$ una constante).
+
+	\part[2]
+	Si $\theta = (1-p)^{2}$ y $\hat{\theta} = \begin{cases} 1 & \text{si } T = 0, \\ 0 & \text{si no.} \end{cases}$
+
+	\part[1]
+	Si $\theta = (1-3p)^{2}$ y $\hat{\theta} = (-2)^{T}$.
+\end{parts}
+
+\begin{solution}
+	Como $X_{1},X_{2}$ son una m.a.s. de $\mathrm{Ber}(p)$, la variable $T = X_{1}+X_{2}$ sigue una distribución binomial $T\sim\mathrm{Bin}(2,p)$, con
+	\begin{equation*}
+		\mathbb{P}(T=t) = \binom{2}{t}p^{t}(1-p)^{2-t},
+		\qquad t = 0,1,2,
+		\qquad
+		\mathbb{E}(T) = 2p.
+	\end{equation*}
+	\begin{parts}
+		\part Por linealidad de la esperanza,
+		\begin{equation*}
+			\mathbb{E}(\hat{\theta}) = \mathbb{E}\left(c-\frac{T}{2}\right) = c-\frac{\mathbb{E}(T)}{2} = c-\frac{2p}{2} = c-p = \theta.
+		\end{equation*}
+
+		\part $\hat{\theta} = \mathbb{1}_{\{T=0\}}$ es una variable de Bernoulli, de modo que su esperanza es la probabilidad del evento:
+		\begin{equation*}
+			\mathbb{E}(\hat{\theta}) = 1\cdot\mathbb{P}(T=0)+0\cdot\mathbb{P}(T\neq 0) = \mathbb{P}(T=0) = \binom{2}{0}p^{0}(1-p)^{2} = (1-p)^{2} = \theta.
+		\end{equation*}
+
+		\part Calculamos la esperanza directamente de la ley de $T$:
+		\begin{align*}
+			\mathbb{E}(\hat{\theta}) = \mathbb{E}\left[(-2)^{T}\right]
+			 & = \sum_{t=0}^{2}(-2)^{t}\binom{2}{t}p^{t}(1-p)^{2-t} \\
+			 & = \binom{2}{0}(1-p)^{2}+\binom{2}{1}(-2)p(1-p)+\binom{2}{2}(-2)^{2}p^{2} \\
+			 & = (1-p)^{2}-4p(1-p)+4p^{2} = \left[(1-p)-2p\right]^{2} = (1-3p)^{2} = \theta,
+		\end{align*}
+		donde en la última igualdad se reconoce el binomio de Newton $\left[(1-p)+(-2)p\right]^{2}$; equivalentemente, se usa la función generadora de momentos de la binomial $M_{T}(s) = [(1-p)+sp]^{2}$ evaluada en $s=-2$.
+	\end{parts}
+
+	\paragraph{Verificación en Python}
+	\inputminted[fontsize=\small,frame=single]{python}{pc2_q2.py}
+	\inputminted[fontsize=\small,frame=single]{text}{pc2_q2.txt}
+\end{solution}

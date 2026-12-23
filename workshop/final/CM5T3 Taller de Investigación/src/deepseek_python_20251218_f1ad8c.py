@@ -1,0 +1,1 @@
+params = {'lam': 0.7, 'p': 1.2}  # 70% bulbo, 30% interacción, p=1.2

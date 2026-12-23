@@ -1,0 +1,650 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+
+\noindent\parbox[c]{.18\textwidth}{\includegraphics[width=2.8cm]{logouni}}\hfill
+\parbox[c]{1\textwidth}{\raggedright%
+	{\large\textbf{Universidad Nacional de Ingeniería} \par\smallskip}
+	{\large\textbf{Facultad de Ciencias} \par\smallskip}
+	{\large\textbf{Escuela Profesional de Matemática}\hfil\qquad\qquad\qquad\textbf{Ciclo 2026-II}}
+}
+
+\begin{center}\bfseries\large
+	Práctica Dirigida N$^{\circ}$6 de Estadística Inferencial (CM 2H2) \\
+	\normalsize Aplicaciones de la Distribución $\chi^2$: Bondad de Ajuste, Tablas de Contingencia y Diseños Especiales
+\end{center}
+
+\vspace{-0.5cm}
+
+\hrulefill
+\vspace{-2.5mm}
+
+\noindent\rule{\linewidth}{0.8mm}
+
+\vspace{0.2cm}
+
+\begin{questions}
+
+	% =========================================================================
+	% BLOQUE 1: CONTRASTES DE BONDAD DE AJUSTE (PEARSON)
+	% =========================================================================
+
+	\question % Ejercicio 1: Prensa manual de imprimir
+	Para comprobar si los operarios encontraban dificultades con una prensa manual de imprimir, se realizó una prueba a cuatro operarios registrando el número de atascos sufridos al introducir el mismo número de pliegos, obteniéndose la siguiente distribución:
+	\begin{center}
+		\begin{tabular}{lccccc}
+			\hline
+			Operario                & A & B & C & D  & Total \\ \hline
+			Número de obstrucciones & 6 & 7 & 9 & 18 & 40    \\ \hline
+		\end{tabular}
+	\end{center}
+	Con un nivel de significación $\alpha = 0.05$, ¿existe evidencia muestral de diferencias en el desempeño entre los operarios?
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento de hipótesis:}
+			Bajo la hipótesis nula, el número esperado de atascos es homogéneo entre los cuatro operarios:
+			\[
+				H_0: p_1 = p_2 = p_3 = p_4 = \frac{1}{4} \quad \text{vs.} \quad H_1: \exists i \in \{1,2,3,4\} \text{ tal que } p_i \neq \frac{1}{4}.
+			\]
+
+			\part \textbf{Frecuencias esperadas y estadístico de prueba:}
+			Con un total de $n = 40$ eventos observados y $k = 4$ categorías, la frecuencia esperada bajo $H_0$ para cada operario es:
+			\[
+				E_i = n p_i = 40 \times \frac{1}{4} = 10, \quad \forall i=1,2,3,4.
+			\]
+			Puesto que $E_i = 10 \ge 5$, se satisface la condición de regularidad asintótica. El estadístico de Pearson es:
+			\[
+				X^2 = \sum_{i=1}^4 \frac{(O_i - E_i)^2}{E_i} = \frac{(6-10)^2}{10} + \frac{(7-10)^2}{10} + \frac{(9-10)^2}{10} + \frac{(18-10)^2}{10} = 9.0.
+			\]
+
+			\part \textbf{Regla de decisión:}
+			Bajo $H_0$, $X^2 \sim \chi^2_{k-1} = \chi^2_3$. Para $\alpha = 0.05$, el valor crítico tabulado es $\chi^2_{0.05, 3} = 7.815$.
+			Como $X^2_{\text{obs}} = 9.0 > 7.815$ (con $p\text{-valor} = 0.0293$), se rechaza $H_0$. Se concluye que existen diferencias estadísticamente significativas en la tasa de atascos entre operarios al nivel del 5\%.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p1.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p1.txt}
+	\end{solution}
+
+	\question % Ejercicio 2: Partículas alfa (Poisson con parámetro estimado)
+	En un laboratorio de física nuclear se registró el número de partículas $\alpha$ emitidas por una fuente radiactiva en intervalos temporales de idéntica duración:
+	\begin{center}
+		\begin{tabular}{lcccccc}
+			\hline
+			Número de partículas ($k$) & 0   & 1   & 2   & 3  & 4  & 5 \\ \hline
+			Número de períodos ($n_k$) & 120 & 200 & 140 & 20 & 10 & 2 \\ \hline
+		\end{tabular}
+	\end{center}
+	Contrastar a un nivel de significación $\alpha = 0.05$ si los datos empíricos son compatibles con un modelo de Poisson $\mathcal{P}(\lambda)$.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Estimación del parámetro:}
+			El tamaño de la muestra es $n = \sum n_k = 120 + 200 + 140 + 20 + 10 + 2 = 492$.
+			La estimación máximo-verosímil de $\lambda$ es la media muestral:
+			\[
+				\widehat{\lambda} = \frac{\sum k n_k}{n} = \frac{0(120) + 1(200) + 2(140) + 3(20) + 4(10) + 5(2)}{492} = \frac{590}{492} \approx 1.1992 \approx 1.2.
+			\]
+
+			\part \textbf{Probabilidades teóricas y reagrupamiento:} \\
+			Evaluando la función de cuantía $\mathbb{P}(X = k) = \frac{\mathrm{e}^{-1.2}(1.2)^k}{k!}$:
+			\begin{align*}
+				p_0 & = 0.3012 \implies E_0 = 492(0.3012) = 148.19,   \\
+				p_1 & = 0.3614 \implies E_1 = 492(0.3614) = 177.81,   \\
+				p_2 & = 0.2169 \implies E_2 = 492(0.2169) = 106.72,   \\
+				p_3 & = 0.0867 \implies E_3 = 492(0.0867) = 42.66,    \\
+				p_4 & = 0.0260 \implies E_4 = 492(0.0260) = 12.79,    \\
+				p_5 & = 0.0062 \implies E_5 = 492(0.0062) = 3.05 < 5.
+			\end{align*}
+			Dado que $E_5 < 5$, agrupamos las clases $k \ge 4$:
+			\[
+				O_{\ge 4} = 10 + 2 = 12, \qquad E_{\ge 4} = 12.79 + 3.05 = 15.84.
+			\]
+
+			\part \textbf{Estadístico y conclusión:}
+			Con $k' = 5$ clases efectivas y habiendo estimado $p = 1$ parámetro, los grados de libertad son $\nu = k' - p - 1 = 5 - 1 - 1 = 3$.
+			\[
+				X^2 = \frac{(120 - 148.2)^2}{148.2} + \frac{(200 - 177.8)^2}{177.8} + \frac{(140 - 106.7)^2}{106.7} + \frac{(20 - 42.7)^2}{42.7} + \frac{(12 - 15.8)^2}{15.8} \approx 31.51.
+			\]
+			Dado que $\chi^2_{0.05, 3} = 7.815$ y $X^2_{\text{obs}} = 31.51 > 7.815$, se rechaza $H_0$. Los datos no se ajustan a un modelo de Poisson al 5\% de significación.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p2.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p2.txt}
+	\end{solution}
+
+	\question % Ejercicio 3: Urgencias en un hospital (Normal con parámetros estimados)
+	Durante una muestra aleatoria simple de 350 días en un hospital metropolitano, se registró el número de urgencias diarias atendidas:
+	\begin{center}
+		\begin{tabular}{lccccccc}
+			\hline
+			Intervalo de urgencias  & $[0, 5)$ & $[5, 10)$ & $[10, 15)$ & $[15, 20)$ & $[20, 25)$ & $[25, 30)$ & Total \\ \hline
+			Marca de clase ($x_i$)  & 2.5      & 7.5       & 12.5       & 17.5       & 22.5       & 27.5       & ---   \\
+			Días observados ($n_i$) & 20       & 65        & 100        & 95         & 60         & 10         & 350   \\ \hline
+		\end{tabular}
+	\end{center}
+	Contrastar al nivel $\alpha = 0.05$ si la distribución del número diario de urgencias se ajusta a una ley normal $\mathcal{N}(\mu, \sigma^2)$.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Estimación puntual sobre datos agrupados:}
+			Calculando sobre las marcas de clase:
+			\[
+				\sum n_i x_i = 5075 \implies \widehat{\mu} = \overline{x} = \frac{5075}{350} = 14.5,
+			\]
+			\[
+				\sum n_i x_i^2 = 86437.5 \implies \widehat{\sigma}^2 = \frac{86437.5}{350} - (14.5)^2 = 246.964 - 210.25 = 36.714 \implies \widehat{\sigma} \approx 6.06.
+			\]
+
+			\part \textbf{Probabilidades por tipificación:}
+			Para cada intervalo $[a_i, b_i)$, $p_i = \mathbb{P}\left(\frac{a_i - 14.5}{6.06} \le Z \le \frac{b_i - 14.5}{6.06}\right)$:
+			\begin{align*}
+				[0, 5):   & \quad p_1 = 0.0498 \implies E_1 = 350(0.0498) = 17.43,  \\
+				[5, 10):  & \quad p_2 = 0.1714 \implies E_2 = 350(0.1714) = 59.99,  \\
+				[10, 15): & \quad p_3 = 0.3023 \implies E_3 = 350(0.3023) = 105.81, \\
+				[15, 20): & \quad p_4 = 0.2867 \implies E_4 = 350(0.2867) = 100.35, \\
+				[20, 25): & \quad p_5 = 0.1396 \implies E_5 = 350(0.1396) = 48.86,  \\
+				[25, 30): & \quad p_6 = 0.0366 \implies E_6 = 350(0.0366) = 12.81.
+			\end{align*}
+			Todas las frecuencias esperadas son holgadamente mayores que 5.
+
+			\part \textbf{Grados de libertad y conclusión:}
+			Al estimar dos parámetros poblacionales ($p=2$), los grados de libertad son $\nu = k - p - 1 = 6 - 2 - 1 = 3$.
+			El estadístico de Pearson obtenido es $X^2_{\text{obs}} \approx 4.57$.
+			Para $\alpha = 0.05$, el valor crítico es $\chi^2_{0.05, 3} = 7.815$.
+			Como $X^2_{\text{obs}} = 4.57 < 7.815$, no se rechaza la hipótesis nula. El modelo normal resulta compatible con las observaciones al 5\% de significación.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p3.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p3.txt}
+	\end{solution}
+
+	% =========================================================================
+	% BLOQUE 2: TABLAS DE CONTINGENCIA (HOMOGENEIDAD E INDEPENDENCIA)
+	% =========================================================================
+
+	\question % Ejercicio 4: Encuesta del Alcalde (Homogeneidad 2x3)
+	Para conocer la opinión sobre la gestión del alcalde en una ciudad, se encuestó a 404 personas clasificadas según género y postura:
+	\begin{center}
+		\begin{tabular}{lcccc}
+			\hline
+			Género  & Desacuerdo & De acuerdo & No contesta & Total \\ \hline
+			Mujeres & 84         & 78         & 37          & 199   \\
+			Hombres & 118        & 62         & 25          & 205   \\ \hline
+			Total   & 202        & 140        & 62          & 404   \\ \hline
+		\end{tabular}
+	\end{center}
+	A un nivel de significación del 5\%, contrastar si la opinión es homogénea entre ambos géneros.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Hipótesis y frecuencias esperadas:}
+			$H_0$: Las distribuciones de opinión son idénticas en mujeres y varones ($p_{1j} = p_{2j}$).
+			Frecuencias esperadas $e_{ij} = \frac{n_{i\cdot} n_{\cdot j}}{n}$:
+			\begin{align*}
+				e_{11} & = \frac{199 \times 202}{404} = 99.50,  & e_{12} & = \frac{199 \times 140}{404} = 68.96, & e_{13} & = \frac{199 \times 62}{404} = 30.54, \\
+				e_{21} & = \frac{205 \times 202}{404} = 102.50, & e_{22} & = \frac{205 \times 140}{404} = 71.04, & e_{23} & = \frac{205 \times 62}{404} = 31.46.
+			\end{align*}
+
+			\part \textbf{Estadístico observado:}
+			\[
+				X^2 = \sum_{i,j} \frac{n_{ij}^2}{e_{ij}} - n = 413.76 - 404 = 9.76.
+			\]
+			Grados de libertad: $\nu = (2 - 1)(3 - 1) = 2$.
+			Valor crítico: $\chi^2_{0.05, 2} = 5.991$.
+			Como $X^2_{\text{obs}} = 9.76 > 5.991$ ($p\text{-valor} = 0.0076$), se rechaza $H_0$. La opinión sobre el alcalde difiere significativamente según el género.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p4.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p4.txt}
+	\end{solution}
+
+	\question % Ejercicio 5: Escolares, hábitos alimenticios y CI (2x4)
+	Un total de 950 escolares fueron clasificados según su condición nutricional y su coeficiente intelectual:
+	\begin{center}
+		\begin{tabular}{lccccc}
+			\hline
+			Condición Nutricional & $<80$ & $80 - 90$ & $90 - 99$ & $\ge 100$ & Total \\ \hline
+			Nutrición adecuada    & 245   & 228       & 177       & 219       & 869   \\
+			Nutrición deficiente  & 31    & 27        & 13        & 10        & 81    \\ \hline
+			Total                 & 276   & 255       & 190       & 229       & 950   \\ \hline
+		\end{tabular}
+	\end{center}
+	Con un nivel de significación $\alpha = 0.10$, contrastar si existe asociación entre el estado nutricional y el coeficiente intelectual.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Hipótesis y frecuencias esperadas:}
+			$H_0$: El estado nutricional y el coeficiente intelectual son independientes.
+			Para la fila de nutrición deficiente ($n_{2\cdot} = 81$):
+			\begin{align*}
+				e_{21} & = \frac{81 \times 276}{950} = 23.53, & e_{22} & = \frac{81 \times 255}{950} = 21.74, \\
+				e_{23} & = \frac{81 \times 190}{950} = 16.20, & e_{24} & = \frac{81 \times 229}{950} = 19.53.
+			\end{align*}
+			Todas las celdas verifican $e_{ij} \ge 5$.
+
+			\part \textbf{Estadístico de contraste:}
+			Calculando el estadístico global de Pearson:
+			\[
+				X^2_{\text{obs}} \approx 9.75.
+			\]
+			Grados de libertad: $\nu = (2 - 1)(4 - 1) = 3$.
+			Valor crítico al 10\%: $\chi^2_{0.10, 3} = 6.251$.
+			Como $X^2_{\text{obs}} = 9.75 > 6.251$ ($p\text{-valor} = 0.0208$), se rechaza la hipótesis de independencia al nivel del 10\% (y también al 5\%). Existe asociación significativa entre nutrición y CI.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p5.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p5.txt}
+	\end{solution}
+
+	\question % Ejercicio 6: Empaquetado de tomates (3x4)
+	Se evaluaron tres métodos de empaquetado de tomates durante cuatro meses, contabilizando los kilogramos deteriorados por cada mil transportados:
+	\begin{center}
+		\begin{tabular}{lccccc}
+			\hline
+			Método & Mes 1 & Mes 2 & Mes 3 & Mes 4 & Total \\ \hline
+			A      & 6     & 8     & 8     & 9     & 31    \\
+			B      & 10    & 12    & 8     & 14    & 44    \\
+			C      & 10    & 12    & 14    & 16    & 52    \\ \hline
+			Total  & 26    & 32    & 30    & 39    & 127   \\ \hline
+		\end{tabular}
+	\end{center}
+	Contrastar al nivel $\alpha = 0.05$ si los tres métodos presentan una eficacia equivalente.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Planteamiento:}
+			$H_0$: Las proporciones de pérdidas a lo largo de los meses son homogéneas entre los métodos A, B y C.
+			Las frecuencias esperadas marginales son $e_{ij} = \frac{n_{i\cdot} n_{\cdot j}}{127}$. Por ejemplo, para el método A:
+			\begin{align*}
+				e_{11} & = \frac{31 \times 26}{127} \approx 6.35, & e_{12} & = \frac{31 \times 32}{127} \approx 7.81, \\
+				e_{13} & = \frac{31 \times 30}{127} \approx 7.32, & e_{14} & = \frac{31 \times 39}{127} \approx 9.52.
+			\end{align*}
+
+			\part \textbf{Estadístico y decisión:}
+			\[
+				X^2 = \sum_{i=1}^3 \sum_{j=1}^4 \frac{n_{ij}^2}{e_{ij}} - 127 = 128.24 - 127 = 1.24.
+			\]
+			Grados de libertad: $\nu = (3 - 1)(4 - 1) = 6$.
+			Valor crítico: $\chi^2_{0.05, 6} = 12.592$.
+			Como $X^2_{\text{obs}} = 1.24 < 12.592$, no se rechaza $H_0$. No se evidencian diferencias significativas entre los métodos de empaquetado.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p6.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p6.txt}
+	\end{solution}
+
+	\question % Ejercicio 7: Satisfacción laboral en tres países (3x4)
+	Una corporación multinacional analiza el grado de satisfacción de sus empleados en tres filiales europeas:
+	\begin{center}
+		\begin{tabular}{lccccc}
+			\hline
+			País    & Muy satisfecho & Satisfecho & Insatisfecho & Muy insatisfecho & Total \\ \hline
+			España  & 200            & 300        & 300          & 100              & 900   \\
+			Francia & 300            & 400        & 350          & 150              & 1200  \\
+			Italia  & 350            & 300        & 250          & 150              & 1050  \\ \hline
+			Total   & 850            & 1000       & 900          & 400              & 3150  \\ \hline
+		\end{tabular}
+	\end{center}
+	Contrastar a un nivel $\alpha = 0.05$ si la distribución del nivel de satisfacción laboral es homogénea en los tres países.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Hipótesis y cálculo:}
+			$H_0: \mathbf{p}_{\text{España}} = \mathbf{p}_{\text{Francia}} = \mathbf{p}_{\text{Italia}}$.
+			El estadístico observado sobre la muestra de $n = 3150$ trabajadores es:
+			\[
+				X^2_{\text{obs}} = \sum_{i=1}^3 \sum_{j=1}^4 \frac{(n_{ij} - e_{ij})^2}{e_{ij}} \approx 49.53.
+			\]
+			Grados de libertad: $\nu = (3 - 1)(4 - 1) = 6$.
+			Valor crítico: $\chi^2_{0.05, 6} = 12.592$.
+			Dado que $X^2_{\text{obs}} = 49.53 > 12.592$ ($p\text{-valor} = 5.7 \times 10^{-9}$), se rechaza $H_0$. Existen diferencias sustanciales en el clima de satisfacción laboral entre filiales.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p7.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p7.txt}
+	\end{solution}
+
+	\question % Ejercicio 8: Accidentes anuales y edad del conductor (3x5)
+	Una aseguradora recopila información sobre la siniestralidad de sus asegurados en función del rango etario:
+	\begin{center}
+		\begin{tabular}{lcccccc}
+			\hline
+			Edad del conductor & 0  & 1  & 2  & 3  & $\ge 4$ & Total \\ \hline
+			$\le 25$ años      & 10 & 10 & 20 & 40 & 70      & 150   \\
+			$26 - 35$ años     & 20 & 10 & 15 & 20 & 30      & 95    \\
+			$> 35$ años        & 60 & 50 & 30 & 10 & 5       & 155   \\ \hline
+			Total              & 90 & 70 & 65 & 70 & 105     & 400   \\ \hline
+		\end{tabular}
+	\end{center}
+	Contrastar al nivel $\alpha = 0.05$ si el número anual de accidentes es independiente de la edad del conductor.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Cálculo del estadístico de independencia:}
+			$H_0$: La siniestralidad anual es independiente del grupo de edad.
+			Frecuencias esperadas $e_{ij} = \frac{n_{i\cdot} n_{\cdot j}}{400}$.
+			El cálculo del estadístico arroja:
+			\[
+				X^2_{\text{obs}} = \sum_{i=1}^3 \sum_{j=1}^5 \frac{(n_{ij} - e_{ij})^2}{e_{ij}} \approx 143.46.
+			\]
+			Grados de libertad: $\nu = (3 - 1)(5 - 1) = 8$.
+			Valor crítico: $\chi^2_{0.05, 8} = 15.507$.
+			Como $X^2_{\text{obs}} = 143.46 \gg 15.507$, se rechaza $H_0$ de forma contundente. La edad del conductor influye decisivamente en la probabilidad de sufrir siniestros.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p8.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p8.txt}
+	\end{solution}
+
+	% =========================================================================
+	% BLOQUE 3: MEDIDAS DE ASOCIACIÓN Y TABLAS 2x2
+	% =========================================================================
+
+	\question % Ejercicio 9: Color de ojos y pelo en ciudades A y B
+	Se registraron observaciones sobre el color de ojos y pelo en muestras de habitantes de dos ciudades, A y B:
+	\begin{center}
+		\begin{tabular}{lcc|cc}
+			\hline
+			                       & \multicolumn{2}{c|}{\textbf{Ciudad A}} & \multicolumn{2}{c}{\textbf{Ciudad B}}                    \\ \cline{2-5}
+			Ojos $\backslash$ Pelo & Rubio                                  & No rubio                              & Rubio & No rubio \\ \hline
+			Azul                   & 47                                     & 23                                    & 54    & 30       \\
+			No azul                & 31                                     & 93                                    & 42    & 80       \\ \hline
+			Total                  & 78                                     & 116                                   & 96    & 110      \\ \hline
+		\end{tabular}
+	\end{center}
+	\begin{parts}
+		\part Calcular los coeficientes de contingencia de Pearson para ambas ciudades.
+		\part Determinar en cuál de las dos urbes existe un mayor grado de asociación entre ambos caracteres fenotípicos.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Para la Ciudad A ($n_A = 194$):
+			\[
+				X^2_A = \frac{194(47 \times 93 - 23 \times 31)^2}{70 \times 124 \times 78 \times 116} = \frac{194(4371 - 713)^2}{70 \times 124 \times 78 \times 116} \approx 33.05.
+			\]
+			Coeficiente de contingencia:
+			\[
+				C_A = \sqrt{\frac{X^2_A}{X^2_A + n_A}} = \sqrt{\frac{33.05}{33.05 + 194}} = \sqrt{\frac{33.05}{227.05}} \approx 0.3815.
+			\]
+
+			\part Para la Ciudad B ($n_B = 206$):
+			\[
+				X^2_B = \frac{206(54 \times 80 - 30 \times 42)^2}{84 \times 122 \times 96 \times 110} = \frac{206(4320 - 1260)^2}{84 \times 122 \times 96 \times 110} \approx 17.82.
+			\]
+			Coeficiente de contingencia:
+			\[
+				C_B = \sqrt{\frac{X^2_B}{X^2_B + n_B}} = \sqrt{\frac{17.82}{17.82 + 206}} = \sqrt{\frac{17.82}{223.82}} \approx 0.2822.
+			\]
+			Dado que $C_A \approx 0.382 > C_B \approx 0.282$, la dependencia entre el color de ojos y pelo es más pronunciada en la Ciudad A.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p9.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p9.txt}
+	\end{solution}
+
+	\question % Ejercicio 10: Diagnóstico de asociación en hábitos de vida
+	En un estudio sobre hábitos de vida y salud se definieron las variables:
+	\begin{itemize}
+		\item $X_1$: Estado general de salud (4 categorías: muy bueno, bueno, regular, malo).
+		\item $X_2$: Sexo (2 categorías: mujer, hombre).
+		\item $X_3$: Nivel de actividad física diaria (3 categorías: intenso, moderado, ninguno).
+	\end{itemize}
+	Los contrastes de independencia por pares arrojaron los siguientes estadísticos de Pearson:
+	\[
+		\text{a) } X^2(X_1, X_2) = 8.0, \qquad \text{b) } X^2(X_2, X_3) = 4.5, \qquad \text{c) } X^2(X_1, X_3) = 6.1.
+	\]
+	A un nivel de significación $\alpha = 0.05$, formular un diagnóstico estadístico sobre la dependencia en cada pareja.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Salud ($X_1$) y Sexo ($X_2$):}
+			Grados de libertad: $\nu = (4 - 1)(2 - 1) = 3$.
+			Valor crítico: $\chi^2_{0.05, 3} = 7.815$.
+			Como $X^2 = 8.0 > 7.815$ ($p\text{-valor} = 0.0460 < 0.05$), se rechaza la independencia. El estado de salud percibido depende del sexo.
+
+			\part \textbf{Sexo ($X_2$) y Ejercicio ($X_3$):}
+			Grados de libertad: $\nu = (2 - 1)(3 - 1) = 2$.
+			Valor crítico: $\chi^2_{0.05, 2} = 5.991$.
+			Como $X^2 = 4.5 < 5.991$ ($p\text{-valor} = 0.1054 > 0.05$), no se rechaza la independencia. No hay evidencia de relación entre sexo y nivel de actividad física.
+
+			\part \textbf{Salud ($X_1$) y Ejercicio ($X_3$):}
+			Grados de libertad: $\nu = (4 - 1)(3 - 1) = 6$.
+			Valor crítico: $\chi^2_{0.05, 6} = 12.592$.
+			Como $X^2 = 6.1 < 12.592$ ($p\text{-valor} = 0.4121$), no se rechaza la independencia con los datos facilitados.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p10.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p10.txt}
+	\end{solution}
+
+	\question % Ejercicio 11: Salud y Peso en Adultos Mayores (Tabla 2x2)
+	En una evaluación geriátrica de 34 personas de la tercera edad, se clasificó su condición de peso corporal y su autopercepción de salud:
+	\begin{center}
+		\begin{tabular}{lccc}
+			\hline
+			Estado de Salud & Peso normal & Sobrepeso & Total \\ \hline
+			Bueno           & 12          & 8         & 20    \\
+			Malo            & 4           & 10        & 14    \\ \hline
+			Total           & 16          & 18        & 34    \\ \hline
+		\end{tabular}
+	\end{center}
+	Con $\alpha = 0.05$, determinar si existe una asociación estadísticamente significativa entre el peso corporal y el estado de salud en adultos mayores.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Verificación de condiciones y frecuencias esperadas:}
+			\begin{align*}
+				e_{11} & = \frac{20 \times 16}{34} \approx 9.41, & e_{12} & = \frac{20 \times 18}{34} \approx 10.59, \\
+				e_{21} & = \frac{14 \times 16}{34} \approx 6.59, & e_{22} & = \frac{14 \times 18}{34} \approx 7.41.
+			\end{align*}
+			Pese a que la celda observada $n_{21} = 4 < 5$, el criterio asintótico de Cochran se fundamenta en las frecuencias teóricas $e_{ij}$, las cuales superan 5 en el 100\% de las celdas.
+
+			\part \textbf{Estadístico de prueba:}
+			\[
+				X^2 = \frac{34(12 \times 10 - 8 \times 4)^2}{20 \times 14 \times 16 \times 18} = \frac{34(120 - 32)^2}{80640} = \frac{34 \times 7744}{80640} \approx 3.265.
+			\]
+			Con $\nu = 1$ grado de libertad, $\chi^2_{0.05, 1} = 3.841$.
+			Como $X^2_{\text{obs}} = 3.265 < 3.841$ ($p\text{-valor} = 0.0708$), no se rechaza la hipótesis nula al 5\% de significación. No se puede aseverar dependencia con el tamaño muestral disponible.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p11.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p11.txt}
+	\end{solution}
+
+	\question % Ejercicio 12: Vacunación en animales de laboratorio
+	Se realizó un bioensayo para evaluar la inmunización conferida por una vacuna frente a un patógeno experimental:
+	\begin{center}
+		\begin{tabular}{lccc}
+			\hline
+			Condición   & Enfermo & No enfermo & Total \\ \hline
+			Vacunado    & 9       & 42         & 51    \\
+			No vacunado & 18      & 28         & 46    \\ \hline
+			Total       & 27      & 70         & 97    \\ \hline
+		\end{tabular}
+	\end{center}
+	Contrastar al nivel $\alpha = 0.05$ si la vacuna influye en la tasa de infección:
+	\begin{parts}
+		\part Mediante el estadístico ordinario de Pearson.
+		\part Aplicando la corrección de continuidad de Yates.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Estadístico clásico:}
+			\[
+				X^2 = \frac{97(9 \times 28 - 42 \times 18)^2}{51 \times 46 \times 27 \times 70} = \frac{97(252 - 756)^2}{4434220} = \frac{97(-504)^2}{4434220} \approx 5.557.
+			\]
+			Para $\alpha = 0.05$, $\chi^2_{0.05, 1} = 3.841$. Como $5.557 > 3.841$, se rechaza la hipótesis de independencia.
+
+			\part \textbf{Con corrección de continuidad de Yates:}
+			\[
+				X^2_{\text{Yates}} = \frac{n\left(|ad - bc| - \frac{n}{2}\right)^2}{(a+b)(c+d)(a+c)(b+d)} = \frac{97\left(504 - 48.5\right)^2}{4434220} = \frac{97(455.5)^2}{4434220} \approx 4.539.
+			\]
+			Puesto que $X^2_{\text{Yates}} = 4.539 > 3.841$ ($p\text{-valor} = 0.0331$), se ratifica la decisión: la vacunación protege de manera estadísticamente significativa frente a la enfermedad.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p12.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p12.txt}
+	\end{solution}
+
+	% =========================================================================
+	% BLOQUE 4: DISEÑOS ESPECIALES (MCNEMAR, TEST G Y FISHER)
+	% =========================================================================
+
+	\question % Ejercicio 13: Debate televisivo e intención de voto (McNemar)
+	Para evaluar el impacto de un debate electoral televisado en la intención de voto, se encuestó a un panel de 240 ciudadanos antes y después de la emisión:
+	\begin{center}
+		\begin{tabular}{lccc}
+			\hline
+			Antes $\backslash$ Después & Candidato A & Candidato B & Total \\ \hline
+			Candidato A                & 46          & 50          & 96    \\
+			Candidato B                & 85          & 59          & 144   \\ \hline
+			Total                      & 131         & 109         & 240   \\ \hline
+		\end{tabular}
+	\end{center}
+	Contrastar a un nivel $\alpha = 0.05$ si el debate indujo un cambio significativo en las preferencias electorales.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Estructura del diseño pareado:}
+			Tratándose de mediciones dependientes sobre los mismos individuos, las celdas de interés son las discordantes:
+			\begin{itemize}
+				\item $b = 50$: individuos que apoyaban al candidato A y migraron hacia B.
+				\item $c = 85$: individuos que apoyaban al candidato B y migraron hacia A.
+			\end{itemize}
+			La hipótesis nula de simetría en las transiciones es $H_0: p_b = p_c$.
+
+			\part \textbf{Estadístico de McNemar:}
+			Como $b + c = 50 + 85 = 135 \ge 20$:
+			\[
+				X^2_{\text{McNemar}} = \frac{(b - c)^2}{b + c} = \frac{(50 - 85)^2}{135} = \frac{(-35)^2}{135} = \frac{1225}{135} \approx 9.074.
+			\]
+			Aplicando la corrección de continuidad de Yates para datos pareados:
+			\[
+				X^2_{\text{corregido}} = \frac{\left(|b - c| - 1\right)^2}{b + c} = \frac{(35 - 1)^2}{135} = \frac{1156}{135} \approx 8.563.
+			\]
+			Dado que $\chi^2_{0.05, 1} = 3.841$ y $X^2_{\text{corregido}} = 8.563 > 3.841$ ($p\text{-valor} = 0.0034$), se rechaza $H_0$. El debate tuvo una repercusión neta estadísticamente significativa en favor del Candidato A.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p13.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p13.txt}
+	\end{solution}
+
+	\question % Ejercicio 14: Universidades y grupos socioeconómicos (Test G)
+	Se analiza la procedencia socioeconómica de los estudiantes en universidades estatales y privadas:
+	\begin{center}
+		\begin{tabular}{lccccc}
+			\hline
+			Tipo de Universidad & Alto & Medio alto & Medio bajo & Bajo & Total \\ \hline
+			Estatal             & 13   & 17         & 4          & 3    & 37    \\
+			Privada             & 38   & 19         & 2          & 2    & 61    \\ \hline
+			Total               & 51   & 36         & 6          & 5    & 98    \\ \hline
+		\end{tabular}
+	\end{center}
+	A un nivel de significación $\alpha = 0.05$:
+	\begin{parts}
+		\part Contrastar la independencia mediante el **Test $G$ de razón de verosimilitud**.
+		\part Determinar el coeficiente de contingencia.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Frecuencias esperadas y estadístico $G$:}
+			Bajo $H_0$, $e_{ij} = \frac{n_{i\cdot} n_{\cdot j}}{98}$:
+			\begin{align*}
+				\text{Fila Estatal:} & \quad e_{11} = 19.26, \quad e_{12} = 13.59, \quad e_{13} = 2.27, \quad e_{14} = 1.89, \\
+				\text{Fila Privada:} & \quad e_{21} = 31.74, \quad e_{22} = 22.41, \quad e_{23} = 3.73, \quad e_{24} = 3.11.
+			\end{align*}
+			El estadístico $G$ de razón de verosimilitudes es:
+			\[
+				G = 2 \sum_{i=1}^2 \sum_{j=1}^4 n_{ij} \ln\left(\frac{n_{ij}}{e_{ij}}\right) \approx 7.854.
+			\]
+			Grados de libertad: $\nu = (2 - 1)(4 - 1) = 3$.
+			Valor crítico: $\chi^2_{0.05, 3} = 7.815$.
+			Como $G_{\text{obs}} = 7.854 > 7.815$ ($p\text{-valor} = 0.0491$), se rechaza la hipótesis de independencia al 5\%. La matrícula universitaria depende del estrato socioeconómico.
+
+			\part \textbf{Coeficiente de contingencia:}
+			A partir de la deviance $G$ (o equivalentemente de $X^2 \approx 7.42$):
+			\[
+				C \approx \sqrt{\frac{7.854}{7.854 + 98}} \approx 0.272.
+			\]
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p14.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p14.txt}
+	\end{solution}
+
+	\question % Ejercicio 15: Prevalencia de obesidad según sexo (Test Exacto de Fisher)
+	En un estudio clínico sobre 14 pacientes se clasificó el sexo y la presencia de obesidad:
+	\begin{center}
+		\begin{tabular}{lccc}
+			\hline
+			Sexo    & Obeso (Sí) & No obeso (No) & Total \\ \hline
+			Mujeres & 1          & 4             & 5     \\
+			Hombres & 7          & 2             & 9     \\ \hline
+			Total   & 8          & 6             & 14    \\ \hline
+		\end{tabular}
+	\end{center}
+	Con un nivel de significación $\alpha = 0.05$, determinar mediante el **Test Exacto de Fisher** si la prevalencia de obesidad varía entre géneros.
+
+	\begin{solution}
+		\begin{parts}
+			\part \textbf{Justificación del test exacto:}
+			Calculando las frecuencias esperadas teóricas:
+			\[
+				e_{11} = \frac{5 \times 8}{14} = 2.86 < 5, \qquad e_{12} = \frac{5 \times 6}{14} = 2.14 < 5.
+			\]
+			Al incumplirse severamente la condición de Cochran en una muestra reducida ($n=14$), el test asintótico $\chi^2$ no es admisible.
+
+			\part \textbf{Distribución hipergeométrica condicionada:}
+			Con totales marginales fijos $(5, 9, 8, 6)$, la variable aleatoria $A$ (mujeres obesas) puede tomar valores $a \in \{0, 1, 2, 3, 4, 5\}$ con función de masa:
+			\[
+				\mathbb{P}(A = a) = \frac{\binom{5}{a}\binom{9}{8-a}}{\binom{14}{8}}.
+			\]
+			El total de configuraciones es $\binom{14}{8} = 3003$. Calculando las probabilidades:
+			\begin{align*}
+				\mathbb{P}(A = 0) & = \frac{\binom{5}{0}\binom{9}{8}}{3003} = \frac{1 \times 9}{3003} = \frac{9}{3003} \approx 0.0030,                                           \\
+				\mathbb{P}(A = 1) & = \frac{\binom{5}{1}\binom{9}{7}}{3003} = \frac{5 \times 36}{3003} = \frac{180}{3003} \approx 0.0599 \quad (\text{configuración observada}), \\
+				\mathbb{P}(A = 2) & = \frac{\binom{5}{2}\binom{9}{6}}{3003} = \frac{10 \times 84}{3003} = \frac{840}{3003} \approx 0.2797,                                       \\
+				\mathbb{P}(A = 3) & = \frac{\binom{5}{3}\binom{9}{5}}{3003} = \frac{10 \times 126}{3003} = \frac{1260}{3003} \approx 0.4196,                                     \\
+				\mathbb{P}(A = 4) & = \frac{\binom{5}{4}\binom{9}{4}}{3003} = \frac{5 \times 126}{3003} = \frac{630}{3003} \approx 0.2098,                                       \\
+				\mathbb{P}(A = 5) & = \frac{\binom{5}{5}\binom{9}{3}}{3003} = \frac{1 \times 84}{3003} = \frac{84}{3003} \approx 0.0280.
+			\end{align*}
+
+			\part \textbf{Cálculo del $p$-valor exacto bilateral:}
+			Identificamos las tablas con probabilidad menor o igual a la observada ($\mathbb{P}_{\text{obs}} \approx 0.0599$):
+			Estas corresponden a $a = 0$ ($0.0030$), $a = 1$ ($0.0599$) y en la cola opuesta $a = 5$ ($0.0280$).
+			\[
+				p\text{-valor} = \mathbb{P}(A=0) + \mathbb{P}(A=1) + \mathbb{P}(A=5) = \frac{9 + 180 + 84}{3003} = \frac{273}{3003} = \frac{1}{11} \approx 0.0909.
+			\]
+			Como $p\text{-valor} = 0.0909 > 0.05$, no se rechaza la hipótesis nula al 5\% de significación. No se puede concluir que exista una diferencia significativa en la prevalencia de obesidad entre ambos sexos con el tamaño muestral analizado.
+		\end{parts}
+	
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd6_assets/p15.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd6_assets/p15.txt}
+	\end{solution}
+
+\end{questions}
+
+\end{document}

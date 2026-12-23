@@ -1,0 +1,346 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'blg', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'blg', 'log', 'out']
+% arara: --> }
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[helvet]{sfmath}
+%\usepackage{luximono}
+\usepackage[none]{hyphenat}
+\usepackage{geometry}
+\geometry{margin={2.5cm,3cm}}
+\usepackage{graphicx}
+\usepackage[texcoord]{eso-pic}
+\AddToShipoutPictureBG{\setlength{\unitlength}{1mm}\put(20,-10){\makebox(0,0)[tl]{\includegraphics[width=2.2cm]{uni}}}}
+\usepackage{xcolor,fancyhdr}
+\renewcommand{\headrulewidth}{3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{brown}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\headheight}{32.30983pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyheadoffset[L]{-2cm}
+\fancyhead[L]{\fontsize{18}{22}\selectfont\bfseries UNIVERSIDAD NACIONAL DE INGENIERÍA}
+\fancyfoot[R]{\thepage}
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\Large\bfseries}{\llap{\makebox[1cm]{\hfill\thesection\hspace{0.2em}}}}{0em}{}
+\renewcommand{\thesection}{\Roman{section}.}
+\renewcommand{\thesubsection}{\Alph{subsection}.}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{\baselineskip}
+\linespread{1.25}\sloppy
+\usepackage{array}
+\usepackage[inline]{enumitem}
+\usepackage{url}
+\usepackage{amssymb,amsmath}
+\usepackage{hyperref}
+\newcommand{\MVAt}{{\usefont{U}{mvs}{m}{n}\symbol{`@}}}
+\begin{document}
+\vspace*{-1.5cm}
+\hspace*{2cm}\textbf{\large Facultad de Ciencias}\vspace{-02ex}\\
+\begin{center}
+	\bfseries\LARGE SÍLABO
+\end{center}
+\vspace{-04ex}
+\section{INFORMACIÓN GENERAL}\vspace{-03ex}
+
+\begin{tabular}{@{}>{\bfseries}l@{\quad:\quad}l}
+	CURSO                  & Estadística Inferencial                                          \\
+	CÓDIGO                 & CM2H2                                                            \\
+	CICLO                  & 4                                                                \\
+	CRÉDITOS               & 3                                                                \\
+	HORAS POR SEMANA       & 4 (2h Teoría - 2h Práctica y/o Laboratorio)                      \\
+	PRERREQUISITOS         & CM1H2 (Cálculo de Probabilidades)                                \\
+	CONDICIÓN              & Obligatorio                                                      \\
+	DEPARTAMENTO ACADÉMICO & Matemática                                                       \\
+	PROFESOR               & Fidel Jara Huanca                                                \\
+	CORREO ELECTRÓNICO     & \href{mailto:fjarah@uni.edu.pe}{\texttt{fjarah\MVAt uni.edu.pe}} \\
+	PÁGINA WEB             & \url{https://CM2H2.github.io}
+\end{tabular}
+\vspace{-03ex}
+\section{SUMILLA DEL CURSO}\vspace{-04ex}
+
+El curso está concebido para estudiantes que hayan cursado Cálculo de
+Probabilidades, de modo que puedan desarrollar las distribuciones de
+muestreo y la estadística inferencial, las cuales sirven para mejorar
+la comprensión de la estimación puntual y por intervalos, la
+metodología de la prueba de hipótesis en el contexto paramétrico, las
+pruebas de bondad de ajuste, la correlación y la regresión lineal y
+múltiple en el ámbito probabilístico.
+En esta asignatura se adopta un enfoque moderno de la estadística
+inferencial, de manera que los participantes utilicen los métodos y
+procedimientos desarrollados en áreas como minería de datos, ciencia
+de datos o modelamiento estadístico, empleando para ello un asistente
+matemático.\\
+{\bf Objetivos}\\
+Al finalizar el curso, el estudiante será capaz de comprender,
+formular y analizar las distintas variantes de la estimación por
+intervalos con diversos parámetros, demostrando su capacidad de
+análisis al ejecutar diversas pruebas estadísticas.
+
+En el curso se tratarán los siguientes contenidos:
+\begin{enumerate}[leftmargin=*]\vspace{-03ex}
+	\item
+
+	      Distribuciones muestrales.
+	      Distribución de la media, proporción y varianza.
+	      Diferencia de medias y proporciones.
+	      Razón de varianzas.
+
+	\item
+
+	      Estimación de parámetros.
+	      Estimación puntual.
+	      Estimador insesgado y eficiente.
+	      Métodos de momentos, máxima verosimilitud y mínimos
+	      cuadrados.
+
+	\item
+
+	      Estimación por intervalos.
+	      Intervalo de confianza para la media, varianza, proporción y
+	      razón de varianzas.
+
+	\item
+
+	      Prueba de hipótesis.
+	      Hipótesis nula y alternativa.
+	      Errores de tipo I y II.
+	      Nivel de significación.
+	      Región crítica y valor $p$.
+	      Pruebas para medias, proporciones y varianzas.
+
+	\item
+
+	      Prueba de Chi-cuadrado $\chi^{2}$.
+	      Bondad de ajuste.
+	      Tablas de contingencia.
+	      Pruebas de independencia y homogeneidad.
+
+	\item
+
+	      Análisis de varianza (ANOVA).
+	      Modelo de un factor.
+	      Comparaciones múltiples.
+
+	\item
+
+	      Regresión lineal simple y múltiple.
+\end{enumerate}
+
+\section{COMPETENCIAS}\vspace{-04ex}
+Al final del curso, el estudiante estará en capacidad de:
+\begin{enumerate}[leftmargin=*]
+	\item
+
+	      {\bf Comprender} los conocimientos básicos de la inferencia
+	      estadística, desde la perspectiva del muestreo y el análisis
+	      exploratorio de datos.
+
+	\item
+
+	      {\bf Analizar}, comprender y evaluar las distintas variantes
+	      de la estimación por intervalos para diversos parámetros.
+
+	\item
+
+	      {\bf Demostrar} su capacidad de análisis ejecutando diversas
+	      pruebas estadísticas que permitan aceptar o rechazar
+	      afirmaciones sobre una población, basándose en la evidencia
+	      de una muestra.
+
+	\item
+
+	      {\bf Evaluar} otras técnicas, incluyendo el ANOVA, que
+	      permite analizar la importancia de uno o más factores al
+	      comparar las medias de la variable de respuesta en sus
+	      diferentes niveles.
+
+	\item
+
+	      {\bf Modelar} mediante regresiones lineales simples y
+	      múltiples, ajustando los datos dentro de un marco
+	      probabilístico.
+\end{enumerate}
+\vspace{-04ex}
+\section{UNIDADES DE APRENDIZAJE}\vspace{-04ex}
+\begin{description}[leftmargin=1em]
+	\item[Distribuciones muestrales] (10 horas)
+	      \begin{itemize}[leftmargin=1.5em]
+		      \item
+
+		            Distribuciones muestrales.
+		            Distribución de la media.
+		            Distribución de la proporción.
+		            Distribución de la varianza.
+		            Distribución de la media con varianza poblacional
+		            desconocida.
+		            Distribución de las diferencias de medias con
+		            varianzas poblacionales conocidas y desconocidas.
+		            Distribución de la diferencia de proporciones.
+		            Distribución de la razón de varianzas.
+	      \end{itemize}
+
+	\item[Estimación de parámetros] (10 horas)
+	      \begin{itemize}[leftmargin=1.5em]
+		      \item
+
+		            Estimación puntual de parámetros.
+		            Estimador insesgado.
+		            Estimador eficiente.
+		            Método de los momentos.
+		            Método de máxima verosimilitud.
+		            Método de mínimos cuadrados.
+		            Estimación de parámetros por intervalos.
+	      \end{itemize}
+
+	\item[Intervalos de confianza] (04 horas)
+	      \begin{itemize}[leftmargin=1.5em]
+		      \item
+
+		            Intervalo de confianza para la media (varianza
+		            conocida y desconocida).
+		            Intervalo de confianza para la varianza.
+		            Intervalo de confianza para la razón de varianzas.
+	      \end{itemize}
+
+	\item[Prueba de hipótesis] (10 horas)
+	      \begin{itemize}[leftmargin=1.5em]
+		      \item
+
+		            Prueba de hipótesis.
+		            Hipótesis nula y alternativa.
+		            Prueba de hipótesis estadística.
+		            Errores de tipo I, II y nivel de significación.
+		            Región crítica.
+		            Valor $p$.
+		            Procedimiento de la prueba de hipótesis.
+		            Pruebas de hipótesis acerca de una media con varianza
+		            poblacional conocida y desconocida.
+		            La probabilidad $p$ de la prueba.
+		            Prueba acerca de una varianza.
+		            Prueba acerca de la razón de dos varianzas.
+		            Prueba de hipótesis acerca de proporciones.
+		            Prueba de dos medias con varianzas conocidas.
+	      \end{itemize}
+
+	\item[Prueba de bondad de ajuste] (10 horas)
+	      \begin{itemize}[leftmargin=1.5em]
+		      \item
+
+		            La prueba de Chi-cuadrado $\chi^{2}$.
+		            Prueba de bondad de ajuste.
+		            Ajuste a una distribución uniforme, binomial, Poisson y normal.
+		            Tablas de contingencia.
+		            Pruebas Chi-cuadrado $\chi^{2}$.
+		            Prueba de independencia.
+		            Prueba de homogeneidad de muestras.
+		            Análisis de varianza (ANOVA).
+		            Modelo de un factor completamente aleatorizado.
+		            Comparación múltiple posterior: método DMS
+		            Comparación múltiple posterior: método de Scheffé.
+	      \end{itemize}
+
+	\item[Regresión lineal] (12 horas)
+	      \begin{itemize}[leftmargin=1.5em]
+		      \item
+
+		            Correlación.
+		            Prueba de Pearson.
+		            Prueba de Spearman.
+		            Regresión lineal.
+		            Análisis de varianza en regresión lineal.
+		            Intervalo de proyección.
+		            Prueba de hipótesis para validar el modelo.
+		            Coeficiente de determinación.
+		            Regresión lineal múltiple.
+		            Prueba de hipótesis parcial del modelo.
+		            Prueba de hipótesis global del modelo.
+		            Introducción a la multicolinealidad.
+		            Selección de variables.
+	      \end{itemize}
+\end{description}
+
+\vspace{-04ex}
+\section{METODOLOGÍA}\vspace{-04ex}
+Clases presenciales con desarrollo teórico riguroso, complementado
+con sesiones de práctica donde se resolverán problemas y se
+implementarán simulaciones computacionales en el contexto de la
+estadística inferencial.
+Se fomentará la participación activa y la presentación de proyectos
+de fin de curso.
+Tutoría académica permanente semanal fuera del horario de clase.
+
+\vspace{-04ex}
+\section{SISTEMA DE EVALUACIÓN}\vspace{-04ex}
+\begin{tabular}{@{}l@{\quad:\quad}l}
+	Sistema de evaluación                            & G            \\
+	Cantidad de prácticas y laboratorios calificados & Cinco ($05$)
+\end{tabular}
+\\
+
+El promedio final ($\mathbf{PF}$) se calcula:
+\begin{equation*}
+	\mathbf{PF}=
+	\frac{
+		\left(
+		\mathbf{EP}+
+		\mathbf{EF}+
+		\mathbf{PP}
+		\right)
+	}{3},
+\end{equation*}
+donde:\par
+\begin{tabular}{@{}>{\bfseries}l@{\quad:\quad}l}
+	$\mathbf{EP}$ & examen parcial                           \\
+	$\mathbf{EF}$ & examen final                             \\
+	$\mathbf{PP}$ & promedio de las cuatro mejores prácticas
+\end{tabular}
+
+\section{BIBLIOGRAFÍA}\vspace{-11ex}
+\renewcommand{\refname}{}
+\begin{thebibliography}{9}
+	\bibitem{Wackerly}
+	Wackerly, D., Mendenhall, W., \& Scheaffer, R. L. (2008).
+	\textit{Mathematical Statistics with Applications}. 7th Edition, Cengage Learning.
+
+	\bibitem{Casella}
+	Casella, G., \& Berger, R. L. (2002).
+	\textit{Statistical Inference}. 2nd Edition, Duxbury Press.
+
+	\bibitem{Kaganovskiy}
+	Kaganovskiy, L. (2025).
+	\textit{Applied Statistics with Python. Volume I: Introductory Statistics and Regression}. Routledge.
+
+	\bibitem{Miranda1}
+	Miranda Villagómez, F. (2019).
+	\textit{Cálculo de Probabilidades con gráficos en R}. Universidad Nacional Agraria La Molina.
+
+	\bibitem{Miranda2}
+	Miranda Villagómez, F. (2020).
+	\textit{Un curso de Inferencia Estadística}. Universidad Nacional Agraria La Molina.
+
+	\bibitem{Ismay}
+	Ismay, C., \& Kim, A. Y. (2019).
+	\textit{Statistical Inference via Data Science: A Modern Dive into R and the Tidyverse}. CRC Press.
+
+	\bibitem{Rincon}
+	Rincón, L. (2019).
+	\textit{Una introducción a la estadística inferencial}. Universidad Nacional Autónoma de México, Facultad de Ciencias.
+
+	\bibitem{Cordova}
+	Córdova Zamora, M. (2006).
+	\textit{Estadística: Inferencial Aplicaciones}. 2da Edición, Distribuidora, Imprenta, Editorial, Librería Moshera S.R.L.
+\end{thebibliography}
+\end{document}

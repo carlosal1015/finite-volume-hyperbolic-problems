@@ -1,0 +1,60 @@
+\begin{frame}
+	\frametitle{Formulación para dos poblaciones}
+
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Población 1: Células gliales ($v$)}
+				\begin{align*}
+					\diffp{v}{t}+
+					\diffp{J_v}{x} & =
+					0.                 \\
+					J_{v}          & =
+					v\cdot v_{g}\left(x\right)
+				\end{align*}
+			\end{block}
+
+			\begin{block}{Velocidad glial}
+				\begin{equation*}
+					v_{g}\left(x\right)=
+					\chi_{g}
+					\diff{B}{x}
+				\end{equation*}
+				donde $B\left(x\right)$ es señal del bulbo.
+			\end{block}
+		\end{column}
+
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Población 2: Neuroblastos ($u$)}
+				\begin{align*}
+					\diffp{u}{t}+\diffp{J_u}{x} & =
+					0                               \\
+					J_{u}                       & =
+					u\cdot
+					v_{n}\left(x,v,u\right)
+				\end{align*}
+			\end{block}
+
+			\begin{block}{Velocidad de neuroblastos}
+				\begin{equation*}
+					v_{n}=
+					\underbrace{\chi_{n1}\diffp{B}{x}}_{\text{Atracción al bulbo}}+
+					\underbrace{\chi_{n2}f\left(v,u\right)}_{\text{Interacción con glías}}.
+				\end{equation*}
+			\end{block}
+		\end{column}
+	\end{columns}
+
+	\begin{alertblock}{Forma funcional de la interacción}
+		¿Cómo modelar $f\left(v,u\right)$?
+		Opciones:
+		\begin{description}
+			\item[Gradiente]
+
+			      $f=\diff{v}{x}$ (matemáticamente complicado).
+
+			\item[Diferencia]
+
+			      $f=v-u$ (simplificación biológicamente plausible).
+		\end{description}
+	\end{alertblock}
+\end{frame}

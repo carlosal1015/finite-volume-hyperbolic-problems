@@ -1,0 +1,33 @@
+\question
+
+Sea $X$ la variable aleatoria del tiempo (en horas) hasta el fallo de
+un componente electrónico, con función de densidad de probabilidad
+\begin{equation*}
+	f\left(x\right)=
+	c\exp\left(-2x\right)
+	\mathbf{1}_{\{\left[0,\infty\right)\}}\left(x\right).
+\end{equation*}
+
+\begin{parts}
+	\part[2]
+
+	Determine el valor de $c\in\mathbb{R}$.
+
+	\part[3]
+
+	Calcule la esperanza matemática $\mathbb{E}\left[X\right]$.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part Para que $f(x)$ sea función de densidad, debe cumplirse $\int_{-\infty}^{\infty} f(x)\,dx = 1$:
+		\begin{equation*}
+			\int_{0}^{\infty} c e^{-2x}\,dx = c\left[-\frac{1}{2}e^{-2x}\right]_{0}^{\infty} = \frac{c}{2} = 1 \implies c = 2.
+		\end{equation*}
+
+		\part Como $X \sim \operatorname{Exp}(\lambda = 2)$, o integrando por partes:
+		\begin{equation*}
+			\mathbb{E}\left[X\right] = \int_{0}^{\infty} 2x e^{-2x}\,dx = \left[-x e^{-2x}\right]_{0}^{\infty} + \int_{0}^{\infty} e^{-2x}\,dx = 0 + \left[-\frac{1}{2}e^{-2x}\right]_{0}^{\infty} = \frac{1}{2}\text{ horas}.
+		\end{equation*}
+	\end{parts}
+\end{solution}

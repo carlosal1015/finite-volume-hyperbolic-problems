@@ -1,0 +1,42 @@
+\question
+
+Una imprenta produce tarjetas de visita con una proporción habitual de \qty{5.0}{\percent} de unidades defectuosas. Se toma un pedido de $n=400$ tarjetas:
+
+\begin{parts}
+	\part[2\half]
+	¿Cuál es la probabilidad de recibir más del \qty{6.0}{\percent} de tarjetas defectuosas?
+
+	\part[2\half]
+	¿Cuál es la probabilidad de recibir menos del \qty{3.0}{\percent} de tarjetas defectuosas?
+\end{parts}
+
+\textit{Sugerencia}:
+Si $Z\sim\mathcal{N}(0,1)$, la función de distribución acumulada satisface $\Phi(\num{0.92}) \approx \num{0.8205}$ y $\Phi(\num{1.83}) \approx \num{0.9668}$.
+
+\begin{solution}
+	Sea $\widehat{P}$ la proporción muestral de tarjetas defectuosas. Dado que $n = 400 \geq 30$, $np = 400(\num{0.05}) = 20 \geq 5$ y $n(1-p) = 400(\num{0.95}) = 380 \geq 5$, por el Teorema del Límite Central la distribución muestral de $\widehat{P}$ se aproxima a una distribución normal:
+	\begin{equation*}
+		\widehat{P} \sim \mathcal{N}\left(p, \sqrt{\frac{p(1-p)}{n}}\right).
+	\end{equation*}
+	Para $p = \num{0.05}$ y $n = 400$, la desviación estándar muestral de la proporción es $\sigma_{\widehat{P}} = \sqrt{\frac{\num{0.05}\times\num{0.95}}{400}} = \sqrt{\frac{\num{0.0475}}{400}} \approx \num{0.0109}$. Por lo tanto, $\widehat{P} \sim \mathcal{N}(\num{0.05}, \num{0.0109}^2)$.
+
+	\begin{parts}
+		\part Para $\mathbb{P}\bigl[\widehat{P} > \num{0.06}\bigr]$:
+		\begin{align*}
+			\mathbb{P}\bigl[\widehat{P} > \num{0.06}\bigr]
+			 & = \mathbb{P}\left[Z > \frac{\num{0.06} - \num{0.05}}{\num{0.0109}}\right] = \mathbb{P}(Z > \num{0.9174}) \\
+			 & = 1 - \Phi(\num{0.9174}) \approx 1 - \num{0.8205} = \num{0.1795}.
+		\end{align*}
+
+		\part Para $\mathbb{P}\bigl[\widehat{P} < \num{0.03}\bigr]$:
+		\begin{align*}
+			\mathbb{P}\bigl[\widehat{P} < \num{0.03}\bigr]
+			 & = \mathbb{P}\left[Z < \frac{\num{0.03} - \num{0.05}}{\num{0.0109}}\right] = \mathbb{P}(Z < -\num{1.8349}) \\
+			 & = \Phi(-\num{1.8349}) = 1 - \Phi(\num{1.8349}) \approx 1 - \num{0.9668} = \num{0.0332}.
+		\end{align*}
+	\end{parts}
+
+	\paragraph{Verificación en Python}
+	\inputminted[fontsize=\small,frame=single]{python}{pc1_q4.py}
+	\inputminted[fontsize=\small,frame=single]{text}{pc1_q4.txt}
+\end{solution}

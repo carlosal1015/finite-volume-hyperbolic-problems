@@ -1,0 +1,388 @@
+\chapter{Planteamiento del Modelo}\label{cha:modelo}
+
+El fenómeno físico de interés en este estudio es la propagación de
+ondas acústicas.
+Si bien nuestro enfoque principal son las ondas lineales, estas son
+en realidad una simplificación de un fenómeno más general descrito
+por las ecuaciones de Euler para la dinámica de gases.
+En este capítulo, partiremos del modelo no lineal para derivar
+formalmente el sistema de acústica lineal que servirá como nuestro
+modelo de prueba.
+
+\section{De las Ecuaciones de Euler a la Acústica Lineal}
+
+La propagación de ondas en un fluido compresible se describe por las
+\textbf{ecuaciones de Euler}, que representan la conservación de la
+masa y el momento.
+En una dimensión, estas son
+\begin{align}
+	\diffp{\rho}{t}+
+	\diffp{\left(\rho u\right)}{x}       & =
+	0. \label{eq:euler_mass}                 \\
+	\diffp{\left(\rho u\right)}{t}+
+	\diffp{\left(\rho u^{2}+p\right)}{x} & =
+	0. \label{eq:euler_momentum}
+\end{align}
+Donde $\rho\left(x,t\right)$ es la densidad del fluido,
+$u\left(x,t\right)$ su velocidad y $p\left(x,t\right)$ la presión.
+Para cerrar el sistema, se necesita una \textbf{ecuación de estado}
+que relacione la presión con la densidad, $p=P\left(\rho\right)$.
+
+Las ondas acústicas son perturbaciones de pequeña amplitud que se
+propagan en un medio que se encuentra en un estado de reposo.
+Para obtener el modelo lineal, consideramos perturbaciones alrededor
+de un estado de equilibrio constante
+\begin{align*}
+	\rho\left(x,t\right) & =
+	\rho_{0}+
+	\widetilde{\rho}\left(x,t\right). \\
+	u\left(x,t\right)    & =0+
+	\widetilde{u}\left(x,t\right).    \\
+	p\left(x,t\right)    & =
+	p_{0}+
+	\widetilde{p}\left(x,t\right).
+\end{align*}
+Donde $\rho_0$ y $p_0=P(\rho_0)$ son la densidad y presión de
+equilibrio, y las tildes denotan las pequeñas perturbaciones.
+La velocidad de equilibrio es cero.
+
+Sustituimos estas expresiones en las ecuaciones de Euler y
+despreciamos los términos de segundo orden (productos de
+perturbaciones), asumiendo que son muy pequeños.
+De la ecuación de masa~\eqref{eq:euler_mass}:
+\begin{equation*}
+	\diffp{\left(\rho_{0}+\widetilde{\rho}\right)}{t}+
+	\diffp{\left[\left(\rho_{0}+\widetilde{\rho}\right)\widetilde{u}\right]}{x}=
+	\diffp{\widetilde{\rho}}{t}+
+	\diffp{\left(\rho_{0}\widetilde{u}+\widetilde{\rho}\widetilde{u}\right)}{x}\approx
+	\diffp{\widetilde{\rho}}{t}+
+	\rho_{0}
+	\diffp{\widetilde{u}}{x}=
+	0.
+\end{equation*}
+De la ecuación de momento~\eqref{eq:euler_momentum}:
+\begin{equation*}
+	\diffp{\left[\left(\rho_{0}+\widetilde{\rho}\right)\widetilde{u}\right]}{t}+
+	\diffp{\left[\left(\rho_{0}+\widetilde{\rho}\right)\widetilde{u}^2+p_{0}+\widetilde{p}\right]}{x}\approx
+	\diffp{\left(\rho_{0}\widetilde{u}\right)}{t}+
+	\diffp{\widetilde{p}}{x}=
+	\rho_{0}\diffp{\widetilde{u}}{t}+
+	\diffp{\widetilde{p}}{x}=
+	0.
+\end{equation*}
+La perturbación de presión $\tilde{p}$ se relaciona con la de
+densidad $\tilde{\rho}$ mediante una expansión de Taylor de la
+ecuación de estado:
+\begin{math}
+	\widetilde{p}\approx
+	P^{\prime}\left(\rho_{0}\right)
+	\widetilde{\rho}
+\end{math}.
+Definiendo la \textbf{velocidad del sonido al cuadrado} como
+$c^{2}=P^{\prime}\left(\rho_{0}\right)$, tenemos
+$\widetilde{p}=c^{2}\widetilde{\rho}$.
+Renombrando las perturbaciones $\widetilde{p}$ a $p$ y
+$\widetilde{u}$ a $u$ para simplicidad, y definiendo el
+\textbf{módulo de compresibilidad volumétrica} $K=\rho_{0}c^{2}$, el
+sistema linealizado es
+\begin{align}
+	\diffp{p}{t}+
+	K\diffp{u}{x} & =
+	0. \label{eq:massconservation} \\
+	\diffp{u}{t}+
+	\frac{1}{\rho_{0}}
+	\diffp{p}{x}  & =
+	0. \label{eq:momentumconservation}
+\end{align}
+Estas son las \textbf{ecuaciones de la acústica lineal 1D}.
+Describen cómo las perturbaciones de presión $p\left(x,t\right)$ y
+velocidad $u\left(x,t\right)$ se propagan en el medio.
+Es importante señalar que la densidad $\rho_{0}$ en la
+ecuación~\eqref{eq:momentumconservation} del sistema linealizado es
+la densidad de equilibrio constante, y no la densidad dependiente de
+$\left(x,t\right)$ del modelo no lineal.
+Asimismo, la variable $p$ representa ahora la
+\textbf{perturbación de presión} respecto al estado de equilibrio
+$p_{0}$, de modo que un valor negativo $p<0$ indica una zona de
+\textbf{rarefacción} (descompresión) donde la presión absoluta total
+$p_{0}+p$ sigue siendo positiva bajo la hipótesis de pequeñas
+perturbaciones.
+
+\subsection{Adimensionalización del Sistema Acústico}
+
+Siguiendo un enfoque clásico de dinámica de fluidos computacional, es
+conveniente expresar las
+ecuaciones~\eqref{eq:massconservation}-\eqref{eq:momentumconservation}
+en forma adimensional introduciendo una longitud característica $L$,
+la velocidad del sonido $c=\sqrt{\frac{K}{\rho_{0}}}$, y las
+variables escaladas:
+\begin{align*}
+	\hat{x} & =\frac{x}{L}.             \\
+	\hat{t} & =\frac{ct}{L}.            \\
+	\hat{u} & =\frac{u}{c}.             \\
+	\hat{p} & =\frac{p}{\rho_{0}c^{2}}.
+\end{align*}
+Sustituyendo estas definiciones en~\eqref{eq:massconservation}
+y~\eqref{eq:momentumconservation}, se obtiene el sistema adimensional
+de ondas acústicas lineales:
+\begin{align*}
+	\diffp{\hat{p}}{\hat{t}}+
+	\diffp{\hat{u}}{\hat{x}} & =
+	0.                           \\
+	\diffp{\hat{u}}{\hat{t}}+
+	\diffp{\hat{p}}{\hat{x}} & =
+	0.
+\end{align*}
+En el cual las velocidades características normalizadas son
+$\hat{\lambda}_{1,2}=\pm 1$ y la impedancia adimensional es
+$\hat{Z}=1$.
+
+\section{Forma de Sistema Hiperbólico}
+
+Este sistema de ecuaciones~\eqref{eq:massconservation}
+y~\eqref{eq:momentumconservation} se puede expresar de forma compacta
+en forma vectorial, característica de las leyes de conservación
+hiperbólicas:
+\begin{equation}\label{eq:acoustics_pde_vectorial}
+	\diffp{q}{t}+
+	A\diffp{q}{x}=
+	0.
+\end{equation}
+Donde
+\begin{math}
+	q\left(x,t\right)=
+	\begin{pmatrix}
+		p\left(x,t\right) \\
+		u\left(x,t\right)
+	\end{pmatrix}
+\end{math}
+es el vector de estados y
+\begin{math}
+	A=
+	\begin{pmatrix}
+		0                & K \\
+		\frac{1}{\rho_0} & 0
+	\end{pmatrix}
+\end{math}
+es la matriz jacobiana del sistema.
+La naturaleza hiperbólica del sistema se confirma al analizar los
+autovalores de la matriz $A$.
+Estos autovalores representan las velocidades de propagación de las
+ondas características.
+Al resolver
+\begin{math}
+	\det\left(A-\lambda I\right)=
+	\lambda^{2}-\frac{K}{\rho_{0}}=
+	0
+\end{math},
+obtenemos
+\begin{math}
+	\lambda_{1,2}=
+	\pm\sqrt{\frac{K}{\rho_{0}}}
+\end{math}.
+Estos dos autovalores reales y distintos, $\lambda_{1}=-c$ y
+$\lambda_{2}=c$, corresponden a dos velocidades de onda, donde
+$c=\sqrt{\frac{K}{\rho_{0}}}$ es la \textbf{velocidad del sonido} en
+el medio.
+Los autovectores correspondientes, $r_{1}$ y $r_{2}$, definen la
+estructura de estas ondas
+\begin{align*}
+	r_{1} & =
+	\begin{pmatrix}
+		-Z \\
+		1
+	\end{pmatrix}\quad
+	(\text{onda hacia la izquierda}). \\
+	r_{2} & =
+	\begin{pmatrix}
+		Z \\
+		1
+	\end{pmatrix}\quad
+	(\text{onda hacia la derecha})
+\end{align*}
+donde $Z=\rho_{0}c$ es la \textbf{impedancia acústica} del medio, que
+mide la oposición a la propagación de las ondas sonoras.
+\begin{figure}[ht!]
+	\centering
+	\includegraphics[width=.45\paperwidth]{acousticlines}
+	\caption{Estructura de la solución del problema de Riemann para las
+		ecuaciones de acústica 1D en el plano $x-t$.
+		La discontinuidad inicial en $x=0$ entre los estados $q_{l}$ y
+		$q_{r}$ se resuelve en un estado intermedio constante $q_{\ast}$
+		(región amarilla), separado por dos ondas características que se
+		propagan con velocidades $\lambda_{1}$ y $\lambda_{2}$.}
+\end{figure}
+
+Cualquier perturbación inicial en el medio, representada por un salto
+en el vector de estados $q$, puede descomponerse de forma única en
+una superposición lineal de estos dos autovectores.
+Cada componente de esta descomposición viajará a la velocidad de onda
+correspondiente, una hacia la izquierda y otra hacia la derecha.
+Este principio de descomposición de ondas es la base del solucionador
+de Riemann utilizado en \texttt{CLAWPACK}~\cite{Clawpack2025}.
+
+\section{Condiciones Iniciales y de Frontera}
+
+Para que el sistema de ecuaciones diferenciales parciales de la
+acústica lineal tenga una solución única, es necesario especificar
+condiciones iniciales y de frontera.
+
+\subsection{Condiciones Iniciales}
+
+En el contexto de la simulación 1D, la condición inicial del problema
+de Riemann se define en el archivo \texttt{qinit.f}.
+En el instante $t=0$, se establece
+
+\begin{itemize}
+	\item
+
+	      La velocidad $u\left(x,0\right)$ es nula en todo el dominio:
+	      $u\left(x,0\right)=0$.
+
+	\item
+
+	      La presión $p\left(x,0\right)$ se configura como un pulso
+	      sinusoidal localizado en el intervalo
+	      $x\in\left(0.2,0.4\right)$, con un valor de
+	      $p\left(x,0\right)=0$ fuera de este.
+	      Esto representa una perturbación inicial de presión que se
+	      propagará a través del medio.
+\end{itemize}
+
+\subsection{Condiciones de Frontera}
+
+Las condiciones de frontera, que gobiernan el comportamiento del
+sistema en los límites del dominio computacional, se configuran en el
+archivo `setrun.py`.
+Para la simulación 1D:
+\begin{itemize}
+	\item
+
+	      En el límite izquierdo ($x_{\text{lower}}=0$):
+	      Se aplica una condición de \textbf{pared sólida} (``wall''),
+	      lo que implica que la velocidad del fluido perpendicular a la
+	      frontera es cero ($u\left(0,t\right)=0$).
+	      Esto simula un reflector perfecto.
+
+	\item
+
+	      En el límite derecho ($x_{\text{upper}}=1.5$):
+	      Se utiliza una condición de \textbf{extrapolación}
+	      (``extrap''), que permite que las ondas salgan del dominio
+	      sin producir reflejos significativos, comportándose como una
+	      frontera no reflectante o de salida.
+\end{itemize}
+
+\section{Acústica 2D con Simetría Radial}
+
+Las ecuaciones de la acústica lineal se pueden extender a dos
+dimensiones espaciales.
+En coordenadas cartesianas $\left(x,y\right)$, el estado del medio se
+describe por la presión $p\left(x,y,t\right)$ y las dos componentes
+de la velocidad $u\left(x,y,t\right)$ y $v\left(x,y,t\right)$.
+Las ecuaciones son
+\begin{align}
+	\diffp{p}{t}+
+	K\left(
+	\diffp{u}{x}+
+	\diffp{v}{y}
+	\right)      & =
+	0. \label{eq:acoustics2d_mass} \\
+	\diffp{u}{t}+
+	\frac{1}{\rho}
+	\diffp{p}{x} & =
+	0.\label{eq:acoustics2d_mom_x} \\
+	\diffp{v}{t}+
+	\frac{1}{\rho}
+	\diffp{p}{y} & =
+	0. \label{eq:acoustics2d_mom_y}
+\end{align}
+Cuando el problema presenta simetría radial, es conveniente trabajar
+en coordenadas polares $\left(r,\theta\right)$.
+Si asumimos que la solución es radialmente simétrica, la velocidad
+solo tiene componente radial,
+$U\left(r,t\right)$, y no hay dependencia en el ángulo $\theta$.
+Las componentes cartesianas de la velocidad se relacionan con la
+velocidad radial mediante $u=U\frac{x}{r}$ y
+$v=U\frac{y}{r}$, donde $r=\sqrt{x^2+y^2}$.
+
+La divergencia de la velocidad
+$\nabla\cdot\vec{u}=\diffp{u}{x}+\diffp{v}{y}$ en coordenadas polares
+para un campo radialmente simétrico es $\diffp{U}{r}+\frac{U}{r}$.
+Sustituyendo en~\eqref{eq:acoustics2d_mass}
+\begin{equation*}
+	\diffp{p}{t}+
+	K
+	\left(\diffp{U}{r}+\frac{U}{r}\right)=
+	0.
+\end{equation*}
+Por otro lado, el gradiente de la presión $\nabla p$ tiene solo
+componente radial $\diffp{p}{r}$.
+Las ecuaciones de momento~\eqref{eq:acoustics2d_mom_x}
+y~\eqref{eq:acoustics2d_mom_y} se combinan en una única ecuación para
+la velocidad radial
+\begin{equation*}
+	\diffp{U}{t}+
+	\frac{1}{\rho}
+	\diffp{p}{r}=
+	0.
+\end{equation*}
+El sistema de ecuaciones para la acústica 2D con simetría radial se
+reduce a
+\begin{align}
+	\diffp{p}{t}+
+	K\diffp{U}{r}              & =
+	-\frac{KU}{r} \label{eq:acoustics_radial_mass} \\
+	\diffp{U}{t}+
+	\frac{1}{\rho}\diffp{p}{r} & =
+	0 \label{eq:acoustics_radial_mom}
+\end{align}
+Este sistema es similar al sistema 1D
+(ecuaciones~\ref{eq:massconservation}
+y~\ref{eq:momentumconservation}),
+pero con un \textbf{término fuente geométrico} en el lado derecho de
+la ecuación de conservación de la masa.
+En forma de sistema, se escribe como:
+\begin{equation}\label{eq:acoustics_radial_vectorial}
+	\diffp{q}{t}+
+	A\diffp{q}{r}=
+	\Psi\left(q, r\right)
+\end{equation}
+donde
+\begin{math}
+	q=
+	\begin{pmatrix}
+		p \\
+		U
+	\end{pmatrix}
+\end{math},
+$A$ es la misma matriz Jacobiana que en el caso 1D, y $\Psi$ es el
+vector de términos fuente
+\begin{equation*}
+	A=
+	\begin{pmatrix}
+		0                  & K \\
+		\frac{1}{\rho_{0}} & 0
+	\end{pmatrix},\quad
+	\Psi\left(q, r\right)=
+	\begin{pmatrix}
+		-\frac{KU}{r} \\
+		0
+	\end{pmatrix}.
+\end{equation*}
+Este término fuente, $\Psi\left(q, r\right)$, surge directamente de
+la curvatura del sistema de coordenadas polares y es fundamental para
+comprender la propagación de ondas acústicas en dos dimensiones con
+simetría radial.
+Físicamente, es responsable de la \textbf{atenuación geométrica} de
+las ondas.
+A medida que una onda cilíndrica se propaga radialmente hacia afuera
+desde una fuente puntual, su energía se distribuye sobre una
+circunferencia cada vez mayor ($2\pi r$).
+Para conservar la energía total de la onda (en un medio sin
+disipación), la amplitud de la onda debe disminuir a medida que el
+radio $r$ aumenta.
+Este efecto de disminución de la amplitud, proporcional a
+$\frac{1}{\sqrt{r}}$ para la amplitud o $\frac{1}{r}$ para la
+intensidad, es lo que captura el término fuente, atenuando la onda a
+medida que se aleja del centro.

@@ -1,0 +1,92 @@
+\question
+
+Un estudio minero evaluó si el tipo de trabajo se asocia con la gravedad de la silicosis. En una muestra aleatoria de $300$ trabajadores se obtuvieron los siguientes resultados:
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{lcccc}
+		\hline
+		\textbf{Tipo de Trabajo} & \textbf{Grado I} & \textbf{Grado II} & \textbf{Grado III} & \textbf{Total} \\ \hline
+		Oficina                  & 42               & 24                & 30                 & 96             \\
+		Terreno                  & 54               & 78                & 72                 & 204            \\ \hline
+		\textbf{Total}           & 96               & 102               & 102                & \textbf{300}   \\ \hline
+	\end{tabular}
+\end{table}
+
+\begin{parts}
+	\part[3]
+
+	Pruebe al nivel de significación $\alpha = \qty{5}{\percent}$ si el tipo de trabajo y el grado de silicosis son estadísticamente independientes.
+
+	\noindent\textit{Sugerencia:} Formule las hipótesis en términos de probabilidades conjuntas y marginales ($H_0\colon p_{ij} = p_{i\cdot} p_{\cdot j}$) y determine los grados de libertad de la tabla.
+
+	\part[2]
+
+	Cuantifique la intensidad de la asociación mediante el coeficiente $V$ de Cramér y el coeficiente de contingencia ajustado $C_{\text{adj}}$.
+\end{parts}
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{pc4_assets/pc4_q2_silicosis.pdf}
+	\end{center}
+
+	\begin{parts}
+		\part
+
+		Sean $X \in \{1=\text{Oficina}, 2=\text{Terreno}\}$ e
+		$Y \in \{1=\text{Grado I}, 2=\text{Grado II}, 3=\text{Grado III}\}$.
+		Se contrastan las hipótesis de independencia estocástica:
+		\[
+			H_0\colon p_{ij} = p_{i\cdot} p_{\cdot j}, \quad
+			\forall\, i \in \{1, 2\}, \; j \in \{1, 2, 3\},
+		\]
+		frente a la hipótesis alternativa:
+		\begin{align*}
+			H_1\colon & \exists\, (i, j) \text{ tal que } p_{ij} \neq p_{i\cdot} p_{\cdot j} \\
+			          & (\text{existe asociación estadística entre ambas variables}).
+		\end{align*}
+
+		Bajo $H_0$, las frecuencias esperadas se calculan por máxima verosimilitud como $E_{ij} = \frac{R_i C_j}{n}$:
+		\begin{align*}
+			E_{11} & = \frac{96 \times 96}{300} = 30.72.  & E_{12} & = \frac{96 \times 102}{300} = 32.64.  & E_{13} & = \frac{96 \times 102}{300} = 32.64.  \\
+			E_{21} & = \frac{204 \times 96}{300} = 65.28. & E_{22} & = \frac{204 \times 102}{300} = 69.36. & E_{23} & = \frac{204 \times 102}{300} = 69.36.
+		\end{align*}
+		Como $E_{ij} \ge 30.72 > 5$, el contraste asintótico es plenamente válido.
+
+		El estadístico de prueba chi-cuadrado de Pearson resulta:
+		\begin{align*}
+			X^2 & = \sum_{i=1}^2 \sum_{j=1}^3 \frac{(O_{ij} - E_{ij})^2}{E_{ij}}.                                                            \\
+			    & = \frac{(42 - 30.72)^2}{30.72} + \frac{(24 - 32.64)^2}{32.64} + \frac{(30 - 32.64)^2}{32.64}+ \frac{(54 - 65.28)^2}{65.28} \\
+			    & + \frac{(78 - 69.36)^2}{69.36} + \frac{(72 - 69.36)^2}{69.36}.                                                             \\
+			    & = 4.1425 + 2.2871 + 0.2135 + 1.9494 + 1.0763 + 0.1005 = 9.7683.
+		\end{align*}
+
+		Los grados de libertad para una tabla $2 \times 3$ son $\mathrm{gl} = (r - 1)(c - 1) = (2 - 1)(3 - 1) = 2$. Con $\alpha = 0.05$, el valor crítico es $\chi^2_{0.95; 2} = 5.9915$.
+		Puesto que
+		\[
+			X^2_{\text{obs}} = 9.7683 > 5.9915 \quad (p\text{-valor} = 0.00757),
+		\]
+		se rechaza $H_0$. Existe asociación estadísticamente significativa entre el tipo de trabajo y el grado de silicosis diagnosticado.
+
+		\part
+
+		Para cuantificar la intensidad de la asociación independientemente del tamaño muestral $n = 300$:
+
+		El coeficiente $V$ de Cramér es
+		\[
+			V = \sqrt{\frac{X^2}{n \min(r-1, c-1)}} = \sqrt{\frac{9.7683}{300 \times 1}} = \sqrt{0.032561} = 0.1804.
+		\]
+		El coeficiente de contingencia $C$ de Pearson y valor ajustado es
+		\[
+			C = \sqrt{\frac{X^2}{X^2 + n}} = \sqrt{\frac{9.7683}{309.7683}} = 0.1776.
+		\]
+		Dado que $C_{\max} = \sqrt{1/2} \approx 0.7071$, su versión normalizada al intervalo $[0, 1]$ es:
+		\[
+			C_{\text{adj}} = \frac{C}{C_{\max}} = \frac{0.1776}{0.7071} = 0.2511.
+		\]
+		El valor $V = 0.1804$ ($C_{\text{adj}} = 0.2511$) evidencia una asociación de magnitud baja a moderada. El personal de oficina concentra predominantemente el Grado I ($43.75\%$ observado vs. $32.0\%$ esperado), mientras que en terreno hay mayor prevalencia de Grados II y III ($38.24\%$ y $35.29\%$), confirmando que el entorno de terreno constituye un factor ocupacional de riesgo por exposición a sílice libre.
+	\end{parts}
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{pc4_assets/pc4_q2.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{pc4_assets/pc4_q2.txt}
+\end{solution}

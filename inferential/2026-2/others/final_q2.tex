@@ -1,0 +1,57 @@
+\question
+
+Para calibrar un micrómetro de precisión se midieron $8$ piezas patrón debidamente certificadas:
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{lcccccccc}
+		\hline
+		\textbf{Pieza Patrón (\unit{\milli\metre})} & 0.003 & 0.100 & 0.200 & 0.300 & 0.400 & 0.500 & 0.600 & 0.700 \\
+		\textbf{Lectura (\unit{\milli\metre})}      & 0.002 & 0.090 & 0.198 & 0.297 & 0.403 & 0.498 & 0.602 & 0.698 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Bajo el supuesto de normalidad en las discrepancias y con un nivel de significación $\alpha = \qty{1}{\percent}$, determine si el instrumento presenta sesgo sistemático de medición.
+
+\noindent\textit{Sugerencia:} Aplique la prueba bilateral $H_0\colon \mu_d = 0$ frente a $H_1\colon \mu_d \neq 0$ sobre las diferencias pareadas $D_i = \text{Lectura}_i - \text{Patrón}_i$ con $7$ grados de libertad.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{final_assets/final_q2_micrometro.pdf}
+	\end{center}
+
+	Al tratarse de observaciones emparejadas sobre las mismas piezas
+	patrón ($n = 8$), se define la variable aleatoria de diferencias
+	individuales
+	\[
+		D_i = \text{Lectura}_i - \text{Patrón}_i, \quad i \in \{1, \dots, 8\}.
+	\]
+	Los valores empíricos obtenidos (en \unit{\milli\metre}) son
+	\[
+		d = (-0.001, -0.010, -0.002, -0.003, +0.003, -0.002, +0.002, -0.002).
+	\]
+	La media y la cuasivarianza muestral de las diferencias resultan:
+	\begin{align*}
+		\bar{d} & = \frac{1}{8}\sum_{i=1}^8 d_i = \frac{-0.015}{8} = -0.001875\,\unit{\milli\metre}, \\
+		s_d     & = \sqrt{\frac{1}{7}\sum_{i=1}^8 (d_i - \bar{d})^2} \approx 0.003907\,\unit{\milli\metre}.
+	\end{align*}
+
+	Se plantea el contraste bilateral de exactitud (ausencia de sesgo o error sistemático)
+	\[
+		H_0\colon \mu_d = 0 \quad \text{vs.} \quad H_1\colon \mu_d \neq 0.
+	\]
+	Bajo el supuesto de normalidad $D_i \overset{\text{iid}}{\sim} \mathcal{N}(\mu_d, \sigma_d^2)$, el estadístico $t$ de Student pareado es
+	\[
+		t_{\text{obs}} = \frac{\bar{d} - 0}{s_d / \sqrt{n}} = \frac{-0.001875}{0.003907 / \sqrt{8}} = \frac{-0.001875}{0.001381} = -1.3572.
+	\]
+
+	Para $\alpha = 0.01$ y $\mathrm{gl} = 8 - 1 = 7$, el valor crítico bilateral es $t_{0.995; 7} = 3.4995$. Dado que:
+	\[
+		|t_{\text{obs}}| = 1.3572 < 3.4995 \quad (p\text{-valor} = 2 \times \mathbb{P}(t_7 \le -1.3572) = 0.2168),
+	\]
+	no se rechaza la hipótesis nula $H_0$. No existe evidencia estadística suficiente para afirmar que el micrómetro presente un error sistemático de medición al nivel del \qty{1}{\percent}.
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{final_assets/final_q2.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{final_assets/final_q2.txt}
+\end{solution}

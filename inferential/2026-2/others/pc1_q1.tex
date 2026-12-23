@@ -1,0 +1,62 @@
+\question
+
+Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de una población con distribución normal $\mathcal{N}\left(\mu,\sigma^{2}\right)$. Se define la media muestral como
+\begin{equation*}
+	\overline{X} \coloneqq \frac{1}{n} \sum_{i=1}^{n} X_{i}.
+\end{equation*}
+
+\begin{parts}
+	\part[1]
+	Demuestre que la distribución muestral de la media es
+	\begin{math}
+		\overline{X}\sim\mathcal{N}\left(\mu,\frac{\sigma^2}{n}\right)
+	\end{math}.
+
+	\part
+	El diámetro de barras de acero producidas industrialmente sigue una distribución $\mathcal{N}(\qty{50}{\mm}, \qty{4}{\mm\squared})$. Para una muestra aleatoria de $n=16$ barras:
+	\begin{subparts}
+		\subpart[2]
+		Calcule la probabilidad $\mathbb{P}(\num{49.0} \leq \overline{X} \leq \num{51.5})$. Exprese su resultado en función de $\Phi(z)$, la función de distribución acumulada de la distribución normal estándar $\mathcal{N}(0,1)$.
+
+		\subpart[2]
+		Determine el tamaño de muestra $n$ mínimo necesario para que $\mathbb{P}\bigl[\left|\overline{X}-\mu\right|<\num{0.5}\bigr]\geq \num{0.95}$.
+	\end{subparts}
+\end{parts}
+
+\textit{Sugerencia}:
+\begin{itemize}
+	\item Si $Z\sim\mathcal{N}\left(0,1\right)$, entonces $\mathbb{P}\bigl[\left|Z\right|<z_{1-\frac{\alpha}{2}}\bigr]=1-\alpha$. Para un nivel de confianza del \qty{95}{\percent}, $z_{\num{0.975}}=\num{1.96}$.
+	\item La función generadora de momentos de $X_i \sim \mathcal{N}(\mu, \sigma^2)$ es $M_{X_i}(t) = \exp\left(\mu t+\frac{\sigma^{2}t^{2}}{2}\right)$.
+\end{itemize}
+
+\begin{solution}
+	\begin{parts}
+		\part La FGM de $\overline{X} = \frac{1}{n}\sum_{i=1}^n X_i$ se calcula como
+		\begin{align*}
+			M_{\overline{X}}(t) & = \mathbb{E}\left[\exp\left(\frac{t}{n}\sum_{i=1}^n X_i\right)\right] = \prod_{i=1}^n M_{X_i}\left(\frac{t}{n}\right) \\
+			                    & = \left[\exp\left(\mu \frac{t}{n} + \frac{\sigma^2 t^2}{2n^2}\right)\right]^n = \exp\left(\mu t + \frac{\sigma^2 t^2}{2n}\right),
+		\end{align*}
+		la cual coincide con la FGM de una variable normal con media $\mu$ y varianza $\sigma^2/n$. Por unicidad de la FGM, $\overline{X} \sim \mathcal{N}\left(\mu, \frac{\sigma^2}{n}\right)$.
+
+		\part Con $\mu = \num{50}$, $\sigma^2 = \num{4}$ y $n = 16$, se tiene $\overline{X} \sim \mathcal{N}\left(\num{50}, \frac{4}{16}\right) = \mathcal{N}(\num{50}, \num{0.25})$, de modo que $\sigma_{\overline{X}} = \num{0.5}$.
+		\begin{subparts}
+			\subpart Estandarizando mediante $Z = \frac{\overline{X} - \num{50}}{\num{0.5}} \sim \mathcal{N}(0,1)$:
+			\begin{align*}
+				\mathbb{P}(\num{49.0} \leq \overline{X} \leq \num{51.5})
+				 & = \mathbb{P}\left(\frac{\num{49.0} - \num{50}}{\num{0.5}} \leq Z \leq \frac{\num{51.5} - \num{50}}{\num{0.5}}\right) \\
+				 & = \mathbb{P}(-\num{2.0} \leq Z \leq \num{3.0}) = \Phi(\num{3}) - \Phi(-\num{2}) = \Phi(\num{3}) + \Phi(\num{2}) - \num{1} \\
+				 & \approx \num{0.99865} + \num{0.97725} - \num{1} = \num{0.9759}.
+			\end{align*}
+
+			\subpart Como $Z = \frac{\overline{X} - \mu}{\sigma/\sqrt{n}} = \frac{\overline{X} - \mu}{2/\sqrt{n}}$, se requiere $\mathbb{P}\left(|Z| < \frac{\num{0.5}\sqrt{n}}{\num{2}}\right) \geq \num{0.95}$. Puesto que $z_{\num{0.975}} = \num{1.96}$:
+			\begin{equation*}
+				\frac{\sqrt{n}}{\num{4}} \geq \num{1.96} \implies \sqrt{n} \geq \num{7.84} \implies n \geq \num{61.46}.
+			\end{equation*}
+			Por tanto, el tamaño muestral mínimo es $n = \num{62}$.
+		\end{subparts}
+	\end{parts}
+
+	\paragraph{Verificación en Python}
+	\inputminted[fontsize=\small,frame=single]{python}{pc1_q1.py}
+	\inputminted[fontsize=\small,frame=single]{text}{pc1_q1.txt}
+\end{solution}

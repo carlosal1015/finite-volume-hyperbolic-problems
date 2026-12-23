@@ -1,0 +1,109 @@
+\question
+
+Quince ciclistas de ruta se asignaron al azar a tres regímenes de entrenamiento ($5$ ciclistas por método):
+
+\begin{itemize}
+	\item \textbf{Método I:} Fondos aeróbicos a ritmo constante.
+	\item \textbf{Método II:} Series cortas de alta intensidad anaeróbica.
+	\item \textbf{Método III:} Trabajo muscular en gimnasio con pesas y alta cadencia de pedaleo.
+\end{itemize}
+
+Tras un mes, se cronometró el tiempo (en minutos) en una contrarreloj individual de \qty{9}{\kilo\metre}:
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{cccc}
+		\hline
+		\textbf{Ciclista}                   & \textbf{Método I} & \textbf{Método II} & \textbf{Método III} \\ \hline
+		1                                   & 15                & 14                 & 13                  \\
+		2                                   & 16                & 13                 & 12                  \\
+		3                                   & 14                & 15                 & 11                  \\
+		4                                   & 15                & 16                 & 14                  \\
+		5                                   & 17                & 14                 & 11                  \\ \hline
+		\textbf{Media} ($\bar{y}_{i\cdot}$) & 15.40             & 14.40              & 12.20               \\ \hline
+	\end{tabular}
+\end{table}
+
+Al nivel de significación $\alpha = \qty{5}{\percent}$:
+
+\begin{parts}
+	\part[3]
+
+	¿Son equivalentes los tiempos medios de los tres métodos? Justifique mediante la tabla ANOVA.
+
+	\noindent\textit{Sugerencia:} Formule el modelo lineal de efectos fijos y efectúe la descomposición ortogonal de sumas de cuadrados ($SS_{\text{Total}} = SS_{\text{Trat}} + SS_{\text{Error}}$).
+
+	\part[2]
+
+	¿Existe algún método superior a los demás? Identifíquelo rigurosamente mediante la prueba de Tukey (HSD).
+
+	\noindent\textit{Sugerencia:} Aplique el procedimiento de Diferencia Significativa Honesta de Tukey controlando el FWER al \qty{5}{\percent}, recordando que un menor tiempo medio define mayor rendimiento deportivo.
+\end{parts}
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{pc4_assets/pc4_q4_anova.pdf}
+	\end{center}
+
+	\begin{parts}
+		\part
+
+		Se postula el modelo lineal aditivo de efectos fijos:
+		\[
+			Y_{ij} = \mu + \tau_i + \varepsilon_{ij}, \quad i \in \{1, 2, 3\}, \; j \in \{1, \dots, 5\}, \quad \varepsilon_{ij} \overset{\text{iid}}{\sim} \mathcal{N}(0, \sigma^2), \quad \sum_{i=1}^3 \tau_i = 0.
+		\]
+		Se contrasta la igualdad de efectos de los tratamientos:
+		\[
+			H_0\colon \tau_1 = \tau_2 = \tau_3 = 0 \quad \text{vs.} \quad H_1\colon \exists\, i \text{ tal que } \tau_i \neq 0.
+		\]
+		Las medias muestrales y la gran media global ($N = 15$) son:
+		\[
+			\bar{y}_{1\cdot} = 15.40, \quad \bar{y}_{2\cdot} = 14.40, \quad \bar{y}_{3\cdot} = 12.20, \quad \bar{y}_{\cdot\cdot} = \frac{77 + 72 + 61}{15} = 14.00.
+		\]
+
+		La partición de la variabilidad muestral total conduce a:
+		\begin{align*}
+			SS_{\text{Trat}}  & = 5 \left[ (15.40 - 14.00)^2 + (14.40 - 14.00)^2 + (12.20 - 14.00)^2 \right] = 5 \times 5.36 = 26.800, \\
+			SS_{\text{Error}} & = \sum_{i=1}^3 \sum_{j=1}^5 (y_{ij} - \bar{y}_{i\cdot})^2 = 5.200 + 6.000 + 6.000 = 17.200,            \\
+			SS_{\text{Total}} & = SS_{\text{Trat}} + SS_{\text{Error}} = 26.800 + 17.200 = 44.000.
+		\end{align*}
+		Los cuadrados medios son $MS_{\text{Trat}} = \frac{26.800}{2} = 13.400$ y $MS_{\text{Error}} = \frac{17.200}{12} \approx 1.4333$.
+		El estadístico $F$ experimental es:
+		\[
+			F_{\text{obs}} = \frac{MS_{\text{Trat}}}{MS_{\text{Error}}} = \frac{13.400}{1.4333} = 9.3488.
+		\]
+
+		\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+			\begin{tabular}{lccccc}
+				\hline
+				\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor} \\ \hline
+				Entre Métodos (Tratamientos) & 26.800                     & 2           & 13.400                  & 9.3488                   & 0.00357            \\
+				Intra Métodos (Error)        & 17.200                     & 12          & 1.4333                  &                          &                    \\ \hline
+				\textbf{Total}               & 44.000                     & 14          &                         &                          &                    \\ \hline
+			\end{tabular}
+		\end{center}
+
+		Para $\alpha = 0.05$, el cuantil crítico es $\mathcal{F}_{0.95; 2, 12} = 3.8853$. Dado que:
+		\[
+			F_{\text{obs}} = 9.3488 > 3.8853 \quad (p\text{-valor} = 0.00357 < 0.05),
+		\]
+		se rechaza $H_0$. No puede considerarse que los tres regímenes produzcan resultados cronometrados equivalentes.
+
+		\part
+
+		Para comparar los métodos par a par controlando el FWER al nivel nominal $\alpha = 0.05$, se calcula el umbral de Tukey HSD con $q_{0.05; 3, 12} \approx 3.7729$:
+		\[
+			\text{HSD} = q_{0.05; 3, 12} \sqrt{\frac{MS_{\text{Error}}}{n}} = 3.7729 \times \sqrt{\frac{1.4333}{5}} = 3.7729 \times 0.5354 = 2.0201 \text{ minutos.}
+		\]
+		Contrastando las diferencias absolutas entre medias:
+		\begin{enumerate}
+			\item $|\bar{y}_{1\cdot} - \bar{y}_{2\cdot}| = |15.40 - 14.40| = 1.00 < 2.0201$ ($p\text{-adj} = 0.4111$, no significativa).
+			\item $|\bar{y}_{1\cdot} - \bar{y}_{3\cdot}| = |15.40 - 12.20| = 3.20 > 2.0201$ ($p\text{-adj} = 0.0031$, significativa).
+			\item $|\bar{y}_{2\cdot} - \bar{y}_{3\cdot}| = |14.40 - 12.20| = 2.20 > 2.0201$ ($p\text{-adj} = 0.0328$, significativa).
+		\end{enumerate}
+		En pruebas cronometradas, un menor tiempo indica mejor desempeño deportivo. Al registrar la menor media ($\bar{y}_{3\cdot} = 12.20$ min) y superar el margen HSD frente a los Métodos I y II, el \textbf{Método III} (entrenamiento en gimnasio con pesas y alta cadencia) es \textbf{estrictamente superior} a los demás.
+	\end{parts}
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{pc4_assets/pc4_q4.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{pc4_assets/pc4_q4.txt}
+\end{solution}

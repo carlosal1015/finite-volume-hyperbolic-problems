@@ -1,0 +1,60 @@
+\question
+
+El INEI reportó que el \qty{58.4}{\percent} de los hogares peruanos
+tenía acceso a internet en el primer trimestre de 2024.
+En una encuesta posterior de $n=400$ hogares se desea contrastar
+$H_0\colon p=0.584$ frente a $H_1\colon p=0.624$, donde $p$
+representa la proporción de hogares con acceso a internet.
+Sea $X$ el número de hogares con ese acceso y considere la regla de
+rechazo $X\geq250$.
+
+\noindent\textit{Fuente}: INEI,
+\emph{El 58.4\% de los hogares del país tiene acceso a internet},
+26 de junio de 2024,
+\url{https://www.gob.pe/institucion/inei/noticias/1133448-el-58-4-de-los-hogares-del-pais-tiene-acceso-a-internet}.
+
+\begin{parts}
+	\part[3]
+
+	Calcule el nivel de significación $\alpha$.
+
+	\part[2]
+
+	Calcule e interprete la potencia en $p=0.624$.
+\end{parts}
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=.82\textwidth]{pc3_assets/pc3_q1_binomial.pdf}
+	\end{center}
+
+	Si la proporción es $p$, entonces
+	$X\sim\operatorname{Bin}(400,p)$.
+
+	\begin{parts}
+		\part
+		Bajo $H_0$,
+		\[
+			\alpha
+			=\mathbb P_{0.584}(X\geq250)
+			=\sum_{k=250}^{400}\binom{400}{k}
+			(0.584)^k(0.416)^{400-k}
+			\approx0.052820.
+		\]
+		Así, el nivel real de la regla es aproximadamente
+		\qty{5.28}{\percent}.
+
+		\part
+		En $p=0.624$, la potencia es
+		\[
+			\pi(0.624)
+			=\mathbb P_{0.624}(X\geq250)
+			=\sum_{k=250}^{400}\binom{400}{k}
+			(0.624)^k(0.376)^{400-k}
+			\approx0.505821.
+		\]
+		Si realmente $p=0.624$, la prueba rechaza $H_0$ con probabilidad
+		aproximada de \qty{50.58}{\percent}. El error tipo II es
+		aproximadamente \qty{49.42}{\percent}.
+	\end{parts}
+\end{solution}

@@ -1,0 +1,61 @@
+\question
+
+La duración en horas de ciertas baterías alcalinas sigue una distribución Normal $\mathcal{N}(\mu, \sigma^2 = 3600)$ ($\sigma = \qty{60}{\hour}$). Con una muestra aleatoria y fijando un nivel de confianza del \qty{95}{\percent}, se obtuvo para la media $\mu$ el intervalo $(372.6, 392.2)\,\unit{\hour}$.
+
+\begin{parts}
+	\part[2]
+	Calcule la media muestral $\bar{x}$ y el tamaño de muestra $n$.
+
+	\part[3]
+	¿Cuál sería el margen de error si se seleccionara una muestra de $n = 225$ baterías al \qty{86.9}{\percent} de confianza?
+\end{parts}
+
+\noindent\textit{Sugerencia:} En una distribución Normal con varianza conocida, el intervalo es simétrico $\bar{x} \pm E$ con margen de error $E = z_{1 - \alpha/2} \frac{\sigma}{\sqrt{n}}$.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{sustitutorio_assets/sustitutorio_q2_pilas.pdf}
+	\end{center}
+
+	\begin{parts}
+		\part
+		Sea $X \sim \mathcal{N}(\mu, \sigma^2 = 3600)$ con $\sigma = \sqrt{3600} = \qty{60}{\hour}$. El intervalo de confianza bilateral para $\mu$ con varianza conocida tiene la estructura:
+		\[
+			\operatorname{IC}_{1-\alpha}(\mu) = \left[ \bar{x} - z_{1 - \alpha/2}\frac{\sigma}{\sqrt{n}}, \; \bar{x} + z_{1 - \alpha/2}\frac{\sigma}{\sqrt{n}} \right] = [L_1, L_2] = [372.6, 392.2].
+		\]
+		Por simetría, la media muestral coincide con el centro del intervalo:
+		\[
+			\bar{x} = \frac{L_1 + L_2}{2} = \frac{372.6 + 392.2}{2} = \frac{764.8}{2} = \qty{382.40}{\hour}.
+		\]
+		La semiamplitud o margen de error del intervalo es:
+		\[
+			E = \frac{L_2 - L_1}{2} = \frac{392.2 - 372.6}{2} = \frac{19.6}{2} = \qty{9.80}{\hour}.
+		\]
+		Para un nivel de confianza del \qty{95}{\percent} ($1 - \alpha = 0.95 \implies \alpha/2 = 0.025$), el cuantil normal estándar es $z_{0.975} = 1.960$. Igualando el margen de error:
+		\[
+			E = z_{0.975} \frac{\sigma}{\sqrt{n}} \implies 9.80 = 1.96 \times \frac{60}{\sqrt{n}} \implies \sqrt{n} = \frac{1.96 \times 60}{9.80} = \frac{117.6}{9.80} = 12.
+		\]
+		Elevando al cuadrado, se deduce que el tamaño muestral empleado fue:
+		\[
+			n = 12^2 = 144\text{ pilas.}
+		\]
+
+		\part
+		Si se modifica el diseño experimental empleando un tamaño muestral de $n = 225$ pilas y un nivel de confianza del \qty{86.9}{\percent}:
+		\[
+			1 - \alpha = 0.869 \implies \alpha = 0.131 \implies \frac{\alpha}{2} = 0.0655 \implies 1 - \frac{\alpha}{2} = 0.9345.
+		\]
+		Consultando la función de distribución de la normal estándar, el valor crítico es:
+		\[
+			z_{0.9345} = \Phi^{-1}(0.9345) \approx 1.5102.
+		\]
+		El nuevo margen de error de estimación resulta:
+		\[
+			E = z_{0.9345} \frac{\sigma}{\sqrt{n}} = 1.5102 \times \frac{60}{\sqrt{225}} = 1.5102 \times \frac{60}{15} = 1.5102 \times 4 = \qty{6.0408}{\hour}.
+		\]
+		Por consiguiente, el error máximo admisible de estimación se reduce a aproximadamente \qty{6.04}{\hour}.
+	\end{parts}
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{sustitutorio_assets/sustitutorio_q2.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{sustitutorio_assets/sustitutorio_q2.txt}
+\end{solution}

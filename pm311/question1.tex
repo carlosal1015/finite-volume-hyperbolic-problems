@@ -1,0 +1,236 @@
+\question
+
+Una refinería de petróleo procesa la producción combinada de tres
+pozos de extracción definiendo sus volúmenes diarios de producción
+como $x_{1}$, $x_{2}$, $x_{3}$ expresados en barriles por día
+(b.p.d.).
+El proceso físico y sus especificaciones técnicas de calidad y
+volumen se representan a continuación:
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[
+			scale=0.9, transform shape, >=stealth,
+			pipeouter/.style={line width=6pt, color=gray!60!black, cap=round, join=round},
+			pipeinner/.style={line width=4pt, color=gray!25, cap=round, join=round},
+			pipeflow/.style={->, >=latex, thin, color=blue!80!black, dashed}
+		]
+		% --- CAPA DE SUBSUELO ---
+		\fill[brown!30!gray!20] (-1.2, -3.4) rectangle (12.2, -2.5);
+		\draw[thick, color=brown!60!black] (-1.2, -2.5) -- (12.2, -2.5);
+
+		% Pozos bajo tierra
+		\foreach \i/\x/\y in {1/0.55/2.2, 2/0.55/0.0, 3/0.55/-2.2} {
+				\draw[ultra thick, color=black!70, dashed] (\x, \y-0.45) -- (\x, -3.1);
+				\fill[black!80] (\x, -3.1) circle (3pt);
+			}
+
+		% --- DIBUJO DE CABEZALES DE POZO (Pumpjacks) ---
+		\foreach \i/\y in {1/2.2, 2/0.0, 3/-2.2} {
+				\draw[thick, color=black!85] (-0.35,\y-0.45) -- (0,\y+0.25) -- (0.35,\y-0.45) -- cycle;
+				\draw[thick, color=black!85] (-0.6,\y+0.25) -- (0.55,\y+0.35);
+				\draw[thick, color=black!85] (-0.5,\y+0.25) -- (-0.5,\y-0.25);
+				\fill[black!80] (0.55,\y+0.35) circle (2.5pt);
+				\draw[thick, color=black!85] (0.55,\y+0.35) -- (0.55,\y-0.45);
+				\draw[fill=gray!60, thick] (-0.8,\y-0.45) rectangle (0.8,\y-0.52);
+
+				\coordinate (well\i) at (0.55, \y-0.45);
+
+				\node[anchor=east, font=\sffamily\scriptsize, align=right] at (-0.9, \y+0.1) {
+					\textbf{Pozo} $P_{\i}$ ($V = x_{\i}$ b.p.d.)\\
+					\ifnum\i=1 Azufre: $0.5\%$ $\mid$ Diésel: $50\%$\fi
+					\ifnum\i=2 Azufre: $1.5\%$ $\mid$ Diésel: $30\%$\fi
+					\ifnum\i=3 Azufre: $2.5\%$ $\mid$ Diésel: $20\%$\fi
+				};
+			}
+
+		% --- TUBERÍAS SUBTERRÁNEAS PARALELAS Y ORDENADAS SIN CRUCES ---
+		% Pozo 1 (profundidad -3.1) -> x_1 b.p.d.
+		\draw[pipeouter] (well1) -- (0.55, -3.1) -- (3.6, -3.1) -- (3.6, -1.2);
+		\draw[pipeinner] (well1) -- (0.55, -3.1) -- (3.6, -3.1) -- (3.6, -1.2);
+		\draw[pipeflow] (well1) -- (0.55, -3.1) -- (3.6, -3.1) -- (3.6, -1.1) node[pos=0.42, above, font=\sffamily\scriptsize, color=blue!90!black] {}; % $x_1$ b.p.d.
+
+		% Pozo 2 (profundidad -2.9) -> x_2 b.p.d.
+		\draw[pipeouter] (well2) -- (0.55, -2.9) -- (4.2, -2.9) -- (4.2, -1.2);
+		\draw[pipeinner] (well2) -- (0.55, -2.9) -- (4.2, -2.9) -- (4.2, -1.2);
+		\draw[pipeflow] (well2) -- (0.55, -2.9) -- (4.2, -2.9) -- (4.2, -1.1) node[pos=0.47, above, font=\sffamily\scriptsize, color=blue!90!black] {}; % $x_2$ b.p.d.
+
+		% Pozo 3 (profundidad -2.7) -> x_3 b.p.d.
+		\draw[pipeouter] (well3) -- (0.55, -2.7) -- (4.8, -2.7) -- (4.8, -1.2);
+		\draw[pipeinner] (well3) -- (0.55, -2.7) -- (4.8, -2.7) -- (4.8, -1.2);
+		\draw[pipeflow] (well3) -- (0.55, -2.7) -- (4.8, -2.7) -- (4.8, -1.1) node[pos=0.55, above, font=\sffamily\scriptsize, color=blue!90!black] {}; % $x_3$ b.p.d.
+
+		% --- TANQUE MEZCLADOR INDUSTRIAL CON AGITADOR ---
+		\coordinate (mix_center) at (4.2, 0);
+
+		% ETIQUETA DEL MEZCLADOR ELEVADA MÁS ARRIBA (y = 2.9)
+		\node[draw=blue!80!black, fill=white, rounded corners=2pt, inner sep=3pt, font=\sffamily\scriptsize, align=center] at (4.2, 2.9) {
+			\textbf{Mezclador de Crudo}\\[1pt]
+			Volumen total procesado: $10\,000$ b.p.d.\\[1pt]
+			Azufre total disuelto: $150$ b.p.d. ($1.5\%$ prom.)
+		};
+
+		% Cuerpo cilíndrico del mezclador (con tapas abombadas 3D)
+		\draw[thick, fill=blue!10!gray!20] (3.3,-1.2) rectangle (5.1,1.2);
+		\draw[thick, fill=gray!30] (4.2,1.2) ellipse (0.9cm and 0.25cm);
+		\draw[thick, fill=gray!40] (4.2,-1.2) ellipse (0.9cm and 0.25cm);
+
+		% Motor y eje agitador
+		\draw[thick, fill=gray!80] (3.95, 1.45) rectangle (4.45, 1.85);
+		\node[above, font=\tiny\sffamily] at (4.2, 1.85) {Motor Agitador};
+		\draw[ultra thick, color=black!80] (4.2, 1.45) -- (4.2, -0.7);
+		\draw[ultra thick, color=black!90] (3.6,-0.3) -- (4.8,-0.3);
+		\draw[ultra thick, color=black!90] (3.7,-0.7) -- (4.7,-0.7);
+
+		% --- COLUMNA DE DESTILACIÓN ATMOSFÉRICA ---
+		% Cuerpo cilíndrico alto de la torre
+		\draw[thick, fill=red!10!gray!20] (8.5,-2.2) rectangle (9.9,2.2);
+		\draw[thick, fill=gray!30] (9.2,2.2) ellipse (0.7cm and 0.2cm);
+		\draw[thick, fill=gray!40] (9.2,-2.2) ellipse (0.7cm and 0.2cm);
+
+		% Etiqueta de la torre de destilación arriba (y = 2.9)
+		\node[draw=red!80!black, fill=white, rounded corners=2pt, inner sep=3pt, font=\sffamily\scriptsize, align=center] at (9.2, 2.9) {
+			\textbf{Torre de Destilación}
+		};
+
+		% Platos internos de la torre
+		\foreach \h in {-1.6, -1.0, -0.4, 0.2, 0.8, 1.4} {
+				\draw[dashed, color=gray!80, semithick] (8.55, \h) -- (9.85, \h);
+			}
+
+		% Salida de diésel (corte lateral)
+		\draw[line width=5pt, color=gray!70!black] (9.9, 0.2) -- (11.4, 0.2);
+		\draw[line width=3pt, color=gray!25] (9.9, 0.2) -- (11.4, 0.2);
+		\draw[->, >=latex, thick, color=black!80, dashed] (9.9, 0.2) -- (11.3, 0.2) node[right, font=\sffamily\scriptsize, align=left] {\textbf{Corte de Diésel}\\[1pt]$3\,300$ b.p.d. producidos};
+
+		% Gases / Nafta (bajan ordenadamente al subsuelo con offset a la derecha x=11.2)
+		\draw[line width=4pt, color=gray!60!black] (9.9, 1.8) -- (11.2, 1.8) -- (11.2, -2.7);
+		\draw[line width=2.5pt, color=gray!20] (9.9, 1.8) -- (11.2, 1.8) -- (11.2, -2.7);
+		\draw[->, >=latex, thick, color=gray!70!black, dashed] (9.9, 1.8) -- (11.2, 1.8) -- (11.2, -2.6) node[below, font=\sffamily\tiny, align=center] {Gases / Nafta};
+
+		% Residuos pesados (subterráneo x=10.4)
+		\draw[line width=4pt, color=gray!70!black] (9.9, -1.8) -- (10.4, -1.8) -- (10.4, -2.9);
+		\draw[line width=2.5pt, color=gray!25] (9.9, -1.8) -- (10.4, -1.8) -- (10.4, -2.9);
+		\draw[->, >=latex, thick, color=black!90, dashed] (9.9, -1.8) -- (10.4, -1.8) -- (10.4, -2.8) node[below, font=\sffamily\tiny] {Residuos};
+
+		% Tubería Mezclador -> Torre de Destilación
+		\draw[line width=7pt, color=gray!60!black] (5.1, -0.5) -- (8.5, -0.5);
+		\draw[line width=4.5pt, color=gray!25] (5.1, -0.5) -- (8.5, -0.5);
+		\draw[->, >=latex, thin, color=black, dashed] (5.1, -0.5) -- (8.4, -0.5) node[midway, above=3pt, font=\sffamily\footnotesize] {Crudo mezclado};
+	\end{tikzpicture}
+	\caption{Diagrama de flujo del proceso de refinación con especificaciones operativas y de calidad.}
+\end{figure}
+
+\begin{parts}
+	\part[1]
+
+	Plantear el sistema de ecuaciones lineales.
+
+	\part[2]
+
+	Resolver el sistema utilizando el método de eliminación de
+	Gauss-Jordan.
+
+	\part[2]
+
+	Interpretar la solución obtenida en el contexto de la operación
+	petrolera.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part
+
+		Sean $x_{1}$, $x_{2}$, $x_{3}$ los volúmenes diarios de
+		producción (en b.p.d), de los pozos, respectivamente.
+		Las ecuaciones del volumen total diario de producción, del
+		balance de azufre ($1.5\%\times10000$) y del balance de diésel.
+		\begin{equation*}
+			\systeme[x_{1} x_{2} x_{3}]{
+				x_{1}+x_{2}+x_{3}=10000,
+				0.005x_{1}+0.015x_{2}+0.025x_{3}=150,
+				0.5x_{1}+0.3x_{2}+0.2x_{3}=3300
+			}
+		\end{equation*}
+		Escalonado por $1000$ y $10$:
+		\begin{equation*}
+			\systeme[x_{1} x_{2} x_{3}]{
+				x_{1}+x_{2}+x_{3}=10000,
+				x_{1}+3x_{2}+5x_{3}=30000,
+				5x_{1}+3x_{2}+2x_{3}=33000
+			}
+		\end{equation*}
+		es decir, $Ax=b$ con
+		\begin{equation*}
+			A=
+			\begin{bNiceArray}{ccc}
+				1&1&1\\
+				1&3&5\\
+				5&3&2
+			\end{bNiceArray}\qquad
+			b=
+			\begin{bNiceArray}{c}
+				10000\\
+				30000\\
+				33000
+			\end{bNiceArray}.
+		\end{equation*}
+
+		\part
+
+		\begin{align*}
+			 & \systeme[x_{1}x_{2}x_{3}]{
+				x_{1}+x_{2}+x_{3}=10000@L_{1},
+				x_{1}+3x_{2}+5x_{3}=30000@L_{2},
+				5x_{1}+3x_{2}+2x_{3}=33000@L_{3}
+			}                             \\
+			 & \systeme[x_{1}x_{2}x_{3}]{
+				x_{1}+x_{2}+x_{3}=10000@L_{1},
+				2x_{2}+4x_{3}=20000@L_{2}\gets L_{2}-L_{1},
+				-2x_{2}-3x_{3}=-17000@L_{3}\gets L_{3}-5L_{1}
+			}                             \\
+			 & \systeme[x_{1}x_{2}x_{3}]{
+				x_{1}+x_{2}+x_{3}=10000@L_{1},
+				2x_{2}+4x_{3}=20000@L_{2},
+				x_{3}=3000@L_{3}\gets L_{3}+L_{2}
+			}                             \\
+			 & \systeme[x_{1}x_{2}x_{3}]{
+				x_{1}+x_{2}=7000@L_{1}\gets L_{1}-L_{3},
+				2x_{2}=8000@L_{2}\gets L_{2}-4L_{3},
+				x_{3}=3000@L_{3}
+			}                             \\
+			 & \systeme[x_{1}x_{2}x_{3}]{
+				x_{1}=3000@L_{1}\gets L_{1}-\tfrac12L_{2},
+				x_{2}=4000@L_{2}\gets \tfrac12L_{2},
+				x_{3}=3000@L_{3}
+			}
+		\end{align*}
+		La matriz aumentada correspondiente:
+		\begin{equation*}
+			\begin{bNiceArray}{ccc|c}
+				1&1&1&10000\\
+				1&3&5&30000\\
+				5&3&2&33000
+			\end{bNiceArray}\sim
+			\begin{bNiceArray}{ccc|c}
+				1&1&1&10000\\
+				0&2&4&20000\\
+				0&0&1&3000
+			\end{bNiceArray}\sim
+			\begin{bNiceArray}{ccc|c}
+				1&0&0&3000\\
+				0&1&0&4000\\
+				0&0&1&3000
+			\end{bNiceArray}.
+		\end{equation*}
+		% Comprobación: $0.005(3000)+0.015(4000)+0.025(3000)=150$, $0.5(3000)+0.3(4000)+0.2(3000)=3300$.
+
+		\part
+
+		$30\%$ de $P_{1}$, $40\%$ de $P_{2}$ y $30\%$ de $P_{3}$ cumplen
+		simultáneamente volumen, azufre $1.5\%$ y diésel $3300$ b.p.d.
+		Solución única y admisible $x_{1}>0$, $x_{2}>0$ y $x_{3}>0$;
+		$P_{2}$ aporta el mayor caudal compensando el bajo diésel de
+		$P_{3}$ y el bajo azufre de $P_{1}$.
+	\end{parts}
+\end{solution}

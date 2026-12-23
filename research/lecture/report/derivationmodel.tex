@@ -1,0 +1,237 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+\title{Derivación del Modelo de Combustión In Situ (In-Situ Combustion) en Medios Porosos}
+\author{}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+El modelo que describe el balance de calor, balance de oxígeno y balance de petróleo en un medio poroso durante procesos térmicos (como la combustión in situ para recuperación mejorada de petróleo - EOR) es mucho más complejo que el modelo clásico de \textbf{Buckley-Leverett}.
+
+El modelo de Buckley-Leverett describe un flujo isotérmico, inmiscible y de dos fases (generalmente agua y petróleo) sin reacciones químicas ni transferencia de calor. Por el contrario, la combustión in situ involucra flujo multifásico (gas, petróleo, agua), transferencia de calor (balance de energía no isotérmico), cambios de fase (vaporización/condensación) y reacciones químicas fuertemente exotérmicas (oxidación del petróleo o coque). Si bien las ecuaciones de flujo se basan en la Ley de Darcy (como en Buckley-Leverett), la termodinámica y la química lo convierten en un sistema fuertemente acoplado y no lineal.
+
+A continuación, se presenta la derivación de las ecuaciones fundamentales de gobierno asumiendo un modelo unidimensional o tridimensional generalizado.
+
+\section{Física del Problema y Ecuaciones de Balance}
+
+El medio poroso está caracterizado por una porosidad $\phi$ y una permeabilidad absoluta $k$. Las fases presentes suelen ser gas ($g$), petróleo ($o$) y agua ($w$).
+
+\subsection{Ecuación de Flujo (Ley de Darcy)}
+Para cualquier fase $j \in \{g, o, w\}$, la velocidad superficial o de Darcy $\vec{v}_j$ está dada por:
+\begin{equation}
+    \vec{v}_j = -\frac{k k_{rj}}{\mu_j} \nabla \Phi_j
+\end{equation}
+donde $k_{rj}$ es la permeabilidad relativa, $\mu_j$ es la viscosidad dinámica, y $\Phi_j = P_j - \rho_j g Z$ es el potencial de flujo de la fase $j$.
+
+\subsection{Balance Molar de Oxígeno ($O_2$)}
+El oxígeno se transporta principalmente en la fase gaseosa. Considerando la acumulación, la convección (advección) por flujo de fluidos, la difusión/dispersión y el consumo por la reacción de combustión, la ecuación se formula como:
+
+\begin{equation}
+    \frac{\partial}{\partial t} \left( \phi S_g \rho_g y_{O_2} \right) + \nabla \cdot \left( \rho_g y_{O_2} \vec{v}_g - \phi S_g \rho_g D_{g,O_2} \nabla y_{O_2} \right) = - R_{O_2}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $S_g$: Saturación de la fase gas.
+    \item $\rho_g$: Densidad molar de la fase gas.
+    \item $y_{O_2}$: Fracción molar de oxígeno en la fase gas.
+    \item $D_{g,O_2}$: Coeficiente de difusión/dispersión del oxígeno en el gas.
+    \item $R_{O_2}$: Tasa de consumo molar de oxígeno por reacciones de combustión.
+\end{itemize}
+
+\subsection{Balance Molar de Petróleo / Combustible (Fuel)}
+El petróleo fluye en el medio poroso, pero durante la combustión, sus fracciones más pesadas a menudo se depositan como coque sólido (fuel) que luego se quema. Si consideramos el balance molar para el componente de petróleo líquido en general:
+
+\begin{equation}
+    \frac{\partial}{\partial t} \left( \phi S_o \rho_{\text{o}} x_o \right) + \nabla \cdot \left( \rho_{\text{o}} x_o \vec{v}_o \right) = - R_{o} + Q_{o,iny/prod}
+\end{equation}
+Si asumimos que el combustible que realmente se oxida se encuentra inmóvil como coque (sólido) en los poros, el balance para este combustible sólido depositado sería:
+\begin{equation}
+    \frac{\partial}{\partial t} \left( (1-\phi) \rho_s C_f \right) = R_{dep} - R_{comb}
+\end{equation}
+donde $C_f$ es la concentración de combustible, $R_{dep}$ es la tasa de deposición (craqueo térmico) y $R_{comb}$ es la tasa de consumo por combustión.
+
+\subsection{Balance de Energía (Calor)}
+Asumiendo equilibrio térmico local entre la matriz rocosa y los fluidos (la roca y los fluidos en un mismo volumen de control tienen la misma temperatura $T$), la ecuación de conservación de energía es:
+
+\begin{equation}
+    \frac{\partial}{\partial t} \left[ (1-\phi)\rho_r C_{pr} T + \phi \sum_{j} S_j \rho_j U_j \right] + \nabla \cdot \left( \sum_{j} \rho_j H_j \vec{v}_j \right) = \nabla \cdot (\lambda_{eff} \nabla T) + Q_{rxn} - Q_{loss}
+\end{equation}
+Donde:
+\begin{itemize}
+    \item $\rho_r, C_{pr}$: Densidad y capacidad calorífica de la roca.
+    \item $U_j, H_j$: Energía interna y entalpía de la fase $j$.
+    \item $\lambda_{eff}$: Conductividad térmica efectiva del medio poroso saturado.
+    \item $Q_{rxn}$: Tasa de generación de calor por reacciones químicas ($Q_{rxn} = \Delta H_c \cdot R_{comb}$).
+    \item $Q_{loss}$: Calor perdido hacia las formaciones adyacentes (típicamente modelado mediante un modelo analítico 1D de conducción como el modelo de Vinsome-Westerveld).
+\end{itemize}
+
+\section{Referencias y Literatura Actualizada}
+
+Para fundamentar matemáticamente este tipo de modelos avanzados (mucho más allá de Buckley-Leverett), se recomienda consultar las siguientes referencias provenientes de bases de datos científicas reconocidas (como OnePetro de la SPE, ScienceDirect de Elsevier, etc.):
+
+\begin{enumerate}
+    \item \textbf{Zhu, Z., et al. (2021).} "Mathematical modeling of in-situ combustion in porous media: A review." \textit{Fuel}, Elsevier. Un excelente punto de partida para entender el estado del arte de las ecuaciones de gobierno y esquemas cinéticos para in-situ combustion.
+    \item \textbf{Akkutlu, I. Y., \& Yortsos, Y. C. (2003).} "The dynamics of in-situ combustion fronts in porous media." \textit{Combustion and Flame}, 134(3), 229-247. Fundamental para entender el análisis matemático y propagación del frente usando modelos asintóticos.
+    \item \textbf{Kristensen, M. R., Gerritsen, M. G., Thomsen, P. G., Michelsen, M. L., \& Stenby, E. H. (2008).} "An equation-of-state compositional in-situ combustion model." \textit{SPE Journal}, 13(02), 196-204. (Paper SPE-93281). Detalla el acoplamiento de balances de masa composicionales y energía.
+    \item \textbf{Gutiérrez, D., et al. (2012).} "Numerical Simulation of In-Situ Combustion..." \textit{Journal of Petroleum Science and Engineering}. Proporciona el sistema completo de PDEs que se integran en simuladores comerciales como STARS (CMG).
+\end{enumerate}
+
+El modelo Buckley-Leverett es únicamente un paso preliminar en mecánica de fluidos de yacimientos, mientras que el modelo de Combustión In Situ pertenece al área de \textbf{Transporte Reactivo y Flujo Térmico en Medios Porosos}.
+
+\section{Sistema de EDPs y Matriz Jacobiana (Diagonalización)}
+
+Para transformar las ecuaciones de balance (masa y energía) en un sistema de Ecuaciones en Derivadas Parciales (EDP) hiperbólico del cual podamos extraer una matriz jacobiana y diagonalizarla (encontrar sus autovalores), es necesario simplificar el modelo eliminando los términos disipativos. Esto permite utilizar la teoría matemática de leyes de conservación y el \textbf{Método de las Características (MOC)} para estudiar la propagación de ondas (choques y rarefacciones).
+
+\subsection{Supuestos Considerados}
+Para llevar el modelo complejo a un sistema hiperbólico cuasilineal 1D matemáticamente tratable, se adoptan típicamente los siguientes supuestos:
+\begin{enumerate}
+    \item \textbf{Flujo unidimensional (1D):} Despreciamos los efectos de gravedad y la heterogeneidad 3D.
+    \item \textbf{Incompresibilidad:} Fluidos y matriz rocosa incompresibles (las densidades molares $\rho_i$ son constantes). La porosidad $\phi$ es constante a lo largo del dominio.
+    \item \textbf{Desprecio de efectos disipativos (Límite Hiperbólico):} Se ignoran los términos de segundo orden: la conducción térmica ($\lambda_{eff} = 0$), la difusión/dispersión molecular ($D=0$) y las fuerzas capilares ($P_c = 0$).
+    \item \textbf{Equilibrio Termodinámico Local:} No hay resistencia a la transferencia de calor o masa entre las fases en el mismo punto.
+    \item \textbf{Frente de reacción modelado como discontinuidad:} En lugar de términos fuente $R_i$ continuos, la zona de combustión es tan delgada que se asume como una superficie matemática (un choque). Fuera de esta superficie, el flujo es inerte ($R_i=0$). Las reacciones se resuelven aplicando las condiciones de salto de Rankine-Hugoniot sobre el frente.
+    \item \textbf{Sistema adiabático:} Se asume pérdida de calor nula a los estratos confinados ($Q_{loss} = 0$) para aislar la onda térmica interna.
+\end{enumerate}
+
+\subsection{Formulación del Sistema Cuasilineal}
+Bajo los supuestos anteriores (en las zonas inertes), las ecuaciones se reducen a un sistema general de leyes de conservación puramente advectivo:
+\begin{equation}
+    \frac{\partial U}{\partial t} + \frac{\partial F(U)}{\partial x} = 0
+\end{equation}
+Donde $U$ es un vector de dimensión $n$ que contiene las variables de estado conservadas (ej., saturaciones, concentraciones, temperatura local), y $F(U)$ es el vector de flujos advectivos en función del estado.
+
+Aplicando la regla de la cadena al vector de flujos, el sistema se transforma a su forma cuasilineal:
+\begin{equation}
+    \frac{\partial U}{\partial t} + A(U) \frac{\partial U}{\partial x} = 0
+\end{equation}
+Aquí, $A(U) = \frac{\partial F}{\partial U}$ es la \textbf{Matriz Jacobiana} ($n \times n$).
+
+\subsection{Diagonalización y Escenarios Físicos (Análisis de Ondas)}
+Si el sistema es hiperbólico, la matriz Jacobiana $A(U)$ es diagonalizable. Posee $n$ autovalores reales $\lambda_{1} < \lambda_{2} < \dots < \lambda_n$ (las velocidades a las que viaja la información o las "ondas") y un conjunto de autovectores independientes. Se puede descomponer como:
+\begin{equation}
+    A = R \Lambda R^{-1}
+\end{equation}
+Donde $\Lambda$ es la \textbf{matriz diagonal} que contiene los autovalores $\lambda_k$ en su diagonal, y $R$ es la matriz de autovectores derechos. Los distintos escenarios del proceso dictan el tamaño de la matriz y el significado físico de cada onda en $\Lambda$:
+
+\subsubsection{Escenario 1: Flujo Multifásico Isotérmico (El caso Buckley-Leverett)}
+Si no hay inyección térmica (la temperatura es constante), el vector de estado para flujo agua-petróleo es un escalar, $U = [S_w]$. El Jacobiano es $1 \times 1$: $A = f_w'(S_w)$. La "matriz diagonal" es simplemente un autovalor, que representa la velocidad de propagación del frente de saturación.
+Si hay un trazador o un componente químico isotérmico, la matriz $A$ pasa a ser $2 \times 2$, surgiendo dos velocidades de onda: una relacionada con los fluidos totales (onda de saturación) y otra relacionada con el soluto (onda de concentración).
+
+\subsubsection{Escenario 2: Desplazamiento Térmico Inerte (Inyección de Agua Caliente o Vapor)}
+Al incorporar el balance de energía sin reacciones, introducimos la temperatura $T$. Si el vector de estado es $U = [S_g, T]^T$, la matriz Jacobiana $A$ es de al menos $2 \times 2$. Al obtener la matriz diagonal $\Lambda$, identificamos dos velocidades de onda principales:
+\begin{itemize}
+    \item \textbf{Onda Fluida ($\lambda_f$):} Relacionada con los cambios de saturación, se propaga rápidamente debido al transporte convectivo impulsado por diferencias de presión.
+    \item \textbf{Onda Térmica ($\lambda_T$):} Representa el avance del frente de calor. Es significativamente \textit{más lenta} que la onda fluida porque la alta capacidad calorífica de la roca absorbe gran parte del calor, retrasando su propagación.
+\end{itemize}
+
+\subsubsection{Escenario 3: Combustión In Situ (El caso reactivo completo)}
+Cuando se añade el oxígeno, los componentes del petróleo (ligero/pesado y coque) y la reacción exotérmica, el sistema se analiza por piezas. A un lado y otro del frente de combustión, el flujo se trata como en el \textit{Escenario 2}. Sin embargo, en el punto de combustión, la matriz diagonalizada del flujo continuo es reemplazada por el análisis del choque del frente de combustión.
+
+La velocidad del frente de combustión ($v_{comb}$) surge resolviendo las ecuaciones algebraicas de \textbf{Rankine-Hugoniot} a través de la discontinuidad, acoplando simultáneamente los balances de oxígeno, coque y energía (calor de reacción generado). El éxito de la combustión in situ se garantiza si la matemática demuestra que el frente de oxígeno suministrado es capaz de alcanzar y mantenerse "sincronizado" térmicamente con el frente de avance de temperatura.
+
+\section{Análisis de Diagonalización en los Tres Escenarios}
+
+Para analizar si un sistema de EDPs de la forma $\frac{\partial U}{\partial t} + A(U)\frac{\partial U}{\partial x} = 0$ puede escribirse con una matriz $A(U)$ diagonal en variables físicas, debemos examinar el acoplamiento físico entre las variables de estado $U$. Un sistema es **diagonal en variables físicas** si la matriz $A(U)$ es una matriz diagonal, lo cual implica que las ecuaciones de transporte están completamente desacopladas en sus derivadas espaciales.
+
+\subsection{Escenario 1: Flujo Multifásico Isotérmico (Buckley-Leverett y Trazadores)}
+
+Consideremos dos casos bajo este escenario:
+
+\subsubsection{Caso A: Flujo bifásico clásico (Agua-Petróleo)}
+El vector de estado contiene únicamente la saturación de agua, $U = [S_w]^T$.
+La ecuación es:
+\begin{equation}
+    \frac{\partial S_w}{\partial t} + \frac{\partial f_w(S_w)}{\partial x} = 0 \implies \frac{\partial S_w}{\partial t} + f_w'(S_w) \frac{\partial S_w}{\partial x} = 0
+\end{equation}
+La matriz Jacobiana $A(U)$ es de tamaño $1 \times 1$:
+\begin{equation}
+    A(U) = \begin{pmatrix} f_w'(S_w) \end{pmatrix}
+\end{equation}
+Al ser de dimensión 1, es **trivialmente diagonal**.
+
+\subsubsection{Caso B: Flujo bifásico con trazador ideal en fase acuosa}
+Definimos el estado mediante las variables físicas no conservativas $U = [S_w, C]^T$, donde $C$ es la concentración molar del trazador en el agua. Asumimos que el trazador no altera la viscosidad ni densidad del agua.
+Las ecuaciones de conservación son:
+\begin{align}
+    \frac{\partial S_w}{\partial t} + \frac{\partial f_w(S_w)}{\partial x} &= 0 \\
+    \frac{\partial (S_w C)}{\partial t} + \frac{\partial (f_w(S_w) C)}{\partial x} &= 0
+\end{align}
+Desarrollando la ecuación del trazador y sustituyendo el balance de agua, obtenemos:
+\begin{equation}
+    \frac{\partial C}{\partial t} + \frac{f_w(S_w)}{S_w} \frac{\partial C}{\partial x} = 0
+\end{equation}
+Expresando el sistema en la forma cuasilineal para $U = [S_w, C]^T$:
+\begin{equation}
+    \frac{\partial}{\partial t} \begin{pmatrix} S_w \\ C \end{pmatrix} + \begin{pmatrix} f_w'(S_w) & 0 \\ 0 & \frac{f_w(S_w)}{S_w} \end{pmatrix} \frac{\partial}{\partial x} \begin{pmatrix} S_w \\ C \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+\end{equation}
+En este caso, la matriz Jacobiana $A(U)$ **es perfectamente diagonal** en las variables físicas seleccionadas. Esto ocurre porque el trazador es pasivo (unidireccionalmente acoplado): el flujo de agua afecta al trazador, pero el trazador no afecta al flujo de agua.
+
+\textit{Nota:} Si el soluto fuese un polímero que aumenta la viscosidad del agua, entonces $f_w = f_w(S_w, C)$. El término superior derecho del Jacobiano sería $\frac{\partial f_w}{\partial C} \neq 0$, destruyendo la forma diagonal de $A(U)$.
+
+\subsection{Escenario 2: Desplazamiento Térmico Inerte (Inyección de Vapor/Agua Caliente)}
+
+Aquí el estado es $U = [S_w, T]^T$. Las propiedades del fluido (viscosidades) dependen fuertemente de la temperatura, de modo que $f_w = f_w(S_w, T)$.
+Las ecuaciones simplificadas de balance de agua y energía (asumiendo capacidades caloríficas constantes y despreciando calor de roca en términos de fluidos para simplificar la exposición) son:
+\begin{align}
+    \frac{\partial S_w}{\partial t} + \frac{\partial f_w(S_w, T)}{\partial x} &= 0 \\
+    \frac{\partial (M(S_w) T)}{\partial t} + \frac{\partial (H(S_w, T) T)}{\partial x} &= 0
+\end{align}
+donde $M(S_w)$ representa la capacidad calorífica volumétrica total del medio y $H(S_w, T)$ representa el flujo entálpico.
+Al expandir estas derivadas, la ecuación de energía no puede simplificarse para eliminar las derivadas espaciales de saturación $\frac{\partial S_w}{\partial x}$, debido a que el transporte de calor está íntimamente ligado a qué fase se está moviendo.
+El sistema cuasilineal resultante es:
+\begin{equation}
+    \frac{\partial}{\partial t} \begin{pmatrix} S_w \\ T \end{pmatrix} + \begin{pmatrix} \frac{\partial f_w}{\partial S_w} & \frac{\partial f_w}{\partial T} \\ A_{21}(S_w, T) & A_{22}(S_w, T) \end{pmatrix} \frac{\partial}{\partial x} \begin{pmatrix} S_w \\ T \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}
+\end{equation}
+Donde los términos cruzados son distintos de cero:
+\begin{itemize}
+    \item $\frac{\partial f_w}{\partial T} \neq 0$: porque la temperatura altera las viscosidades de las fases.
+    \item $A_{21}(S_w, T) \neq 0$: porque un gradiente de saturación cambia la proporción de agua y petróleo que fluye, alterando el flujo convectivo de calor.
+\end{itemize}
+Por lo tanto, en el Escenario 2, **la matriz $A(U)$ no es diagonal** en las variables físicas. Sin embargo, dado que el sistema es hiperbólico, **es diagonalizable** matemáticamente mediante un cambio a variables características (invariantes de Riemann) $W = [\psi_1, \psi_2]^T$, logrando un sistema diagonal de la forma $W_t + \Lambda W_x = 0$.
+
+\subsection{Escenario 3: Combustión In Situ (Flujo Térmico y Reactivo)}
+
+En la combustión in situ, tenemos variables adicionales como la concentración de oxígeno en el gas $y_{O_2}$ y la concentración de coque depositado $C_c$. El vector de estado mínimo es $U = [S_g, T, y_{O_2}, C_c]^T$.
+
+Las ecuaciones en las zonas inertes (fuera del frente) sufren de los mismos acoplamientos del Escenario 2 (viscosidades que dependen de la temperatura, flujos que transportan calor).
+En la zona de combustión activa, el sistema presenta un fuerte acoplamiento a través de los términos fuente de reacción (cinética química de Arrhenius):
+\begin{equation}
+    R_{comb} = k_0 \exp\left(-\frac{E_a}{R T}\right) y_{O_2}^a C_c^b
+\end{equation}
+Este término acopla la temperatura $T$, la concentración de oxígeno y el coque de manera no lineal.
+Por ende:
+\begin{enumerate}
+    \item **$A(U)$ no es diagonal** debido a la dependencia de las propiedades físicas con la temperatura y la composición del gas.
+    \item **La presencia de términos fuente no lineales** de reacción ($S(U) \neq 0$) rompe la estructura homogénea. Aunque logremos diagonalizar la parte advectiva mediante variables características ($W_t + \Lambda W_x = R^{-1} S$), las ecuaciones seguirán acopladas a través de los términos de reacción del miembro derecho.
+\end{enumerate}
+
+\subsection{Resumen de Viabilidad de Diagonalización}
+
+\begin{table}[h!]
+\centering
+\begin{tabular}{|l|c|c|p{6cm}|}
+\hline
+\textbf{Escenario} & \textbf{$A(U)$ Diagonal?} & \textbf{¿Diagonalizable?} & \textbf{Condición / Comentarios} \\ \hline
+1. Bifásico puro & Sí ($1 \times 1$) & Sí & Trivivamente diagonal en $S_w$. \\ \hline
+1. Con trazador ideal & Sí ($2 \times 2$) & Sí & Diagonal usando variables no conservativas $[S_w, C]^T$. \\ \hline
+2. Térmico Inerte & No & Sí & Se requiere cambio a variables características (Invariantes de Riemann). \\ \hline
+3. Combustión In Situ & No & Sí (solo la advección) & El término de reacción acopla las ecuaciones incluso tras diagonalizar la parte advectiva. \\ \hline
+\end{tabular}
+\caption{Comparativa de la estructura de acoplamiento del Jacobiano en los tres escenarios.}
+\label{tab:resumen_diag}
+\end{table}
+
+\end{document}
+

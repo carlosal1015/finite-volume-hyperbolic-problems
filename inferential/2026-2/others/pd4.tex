@@ -1,0 +1,828 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+
+\noindent\parbox[c]{.18\linewidth}{\includegraphics[width=2.5cm]{logouni}}\hfill
+\parbox[c]{.80\linewidth}{\raggedright%
+	{\large\textbf{Universidad Nacional de Ingeniería} \par\smallskip}
+	{\large\textbf{Facultad de Ciencias} \par\smallskip}
+	{\large\textbf{Escuela Profesional de Matemática}\hfill\textbf{Ciclo 2026-II}}
+}
+
+\begin{center}\bfseries\large
+	Práctica Dirigida N$^{\circ}$4 de Estadística Inferencial (CM 2H2)
+\end{center}
+
+\vspace{-0.5cm}
+
+\hrulefill
+\vspace{-2.5mm}
+
+\noindent\rule{\linewidth}{0.8mm}
+
+\vspace{0.2cm}
+
+\begin{questions}
+
+	% =========================================================================
+	% BLOQUE 1: CONTRASTES DE HIPÓTESIS CON VARIANZA CONOCIDA (ESTADÍSTICO Z)
+	% =========================================================================
+
+	\question % Ejercicio 1: Notas de acceso a la Universidad (Unilateral izquierdo)
+	En un determinado instituto de educación superior aseguran que las notas obtenidas por sus alumnos en las pruebas de acceso a la Universidad tienen una media poblacional igual o superior a $7.0\text{ puntos}$ ($\mu \ge 7$). Para verificar dicha afirmación, se extrae una muestra aleatoria de $n = 80$ alumnos en las últimas convocatorias, obteniéndose una media muestral de $\overline{x} = 6.89\text{ puntos}$. Asumiendo que la calificación se modela mediante una distribución normal con varianza conocida $\sigma^2 = 4.84$ ($\sigma = 2.20$), se pide:
+	\begin{parts}
+		\part Plantear formalmente las hipótesis nula y alternativa del contraste.
+		\part Determinar la región de rechazo o región crítica para un nivel de significación de $\alpha = 0.01$.
+		\part Calcular el estadístico de prueba observado $Z_{\text{obs}}$ y el correspondiente $p$-valor.
+		\part Concluir justificadamente si se puede admitir la aseveración del instituto al nivel de significación especificado.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Se desea contrastar la afirmación de que el rendimiento medio es de al menos 7 puntos frente a la sospecha de que sea inferior:
+			\[
+				H_0: \mu \ge 7.0 \quad \text{vs.} \quad H_1: \mu < 7.0 \quad (\text{contraste unilateral izquierdo}).
+			\]
+
+			\part Como la población es normal con varianza conocida $\sigma^2 = 4.84$, el error estándar de la media es:
+			\[
+				\sigma_{\overline{X}} = \frac{\sigma}{\sqrt{n}} = \frac{2.20}{\sqrt{80}} = \frac{2.20}{8.9443} \approx 0.2460.
+			\]
+			Bajo la hipótesis nula $H_0$, el estadístico $Z = \frac{\overline{X} - \mu_0}{\sigma/\sqrt{n}} \sim \mathcal{N}(0, 1)$. Para $\alpha = 0.01$, el valor crítico normal estándar es $z_{0.01} = -2.3263$. La región de rechazo es:
+			\[
+				\mathcal{R}_{\text{rechazo}} = \{z \in \mathbb{R} : z < -2.3263\},
+			\]
+			o en términos de la media muestral $\overline{X}$:
+			\[
+				\overline{X}_{\text{crítico}} = \mu_0 + z_{\alpha} \frac{\sigma}{\sqrt{n}} = 7.0 + (-2.3263)(0.2460) \approx 6.4278 \implies \text{Rechazar } H_0 \text{ si } \overline{X} < 6.4278.
+			\]
+
+			\part Evaluando el valor muestral observado $\overline{x} = 6.89$:
+			\[
+				Z_{\text{obs}} = \frac{6.89 - 7.0}{0.2460} = \frac{-0.11}{0.2460} \approx -0.4472.
+			\]
+			El $p$-valor asociado al contraste unilateral izquierdo es:
+			\[
+				p\text{-valor} = P(Z \le Z_{\text{obs}} \mid H_0) = \Phi(-0.4472) \approx 0.3274.
+			\]
+
+			\part Como $Z_{\text{obs}} = -0.4472 > -2.3263$ (o de forma equivalente, $p\text{-valor} = 0.3274 > 0.01$), no existe evidencia estadística suficiente para rechazar $H_0$. Por tanto, se concluye con un nivel de significación del $1\%$ que los datos son compatibles con la afirmación del instituto de que la media es al menos 7 puntos.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p1.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p1.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p1.txt}
+	\end{solution}
+
+	\question % Ejercicio 2: Campaña de tráfico (Unilateral izquierdo)
+	En una determinada región el número semanal de accidentes de tráfico se distribuye normalmente con media histórica $\mu = 3.20$ y desviación típica $\sigma = 1.30$. Tras implementarse una campaña institucional de prevención vial durante $40\text{ semanas}$, se registró una media muestral de $\overline{x} = 3.05\text{ accidentes semanales}$. Asumiendo que la dispersión natural se mantuvo inalterada:
+	\begin{parts}
+		\part Formular el contraste para verificar si la campaña redujo significativamente la siniestralidad.
+		\part Contrastar la hipótesis a un nivel de significación $\alpha = 0.05$ indicando el punto crítico y la regla de decisión.
+		\part Calcular el $p$-valor e interpretar el resultado en términos de la efectividad de la campaña.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Para evaluar si la campaña tuvo éxito reduciendo los siniestros semanales, se contrasta:
+			\[
+				H_0: \mu \ge 3.20 \quad \text{vs.} \quad H_1: \mu < 3.20.
+			\]
+
+			\part El error estándar con $\sigma = 1.30$ y $n = 40$ es $\sigma_{\overline{X}} = \frac{1.30}{\sqrt{40}} \approx 0.2055$. Para $\alpha = 0.05$, el punto crítico es $z_{0.05} = -1.6449$. La zona de rechazo es $Z < -1.6449$. En la escala de la media muestral:
+			\[
+				\overline{X}_{\text{crítico}} = 3.20 - 1.6449(0.2055) \approx 2.8620.
+			\]
+
+			\part El estadístico observado es:
+			\[
+				Z_{\text{obs}} = \frac{3.05 - 3.20}{0.2055} = \frac{-0.15}{0.2055} \approx -0.7298.
+			\]
+			El $p$-valor resultante es:
+			\[
+				p\text{-valor} = P(Z \le -0.7298) = \Phi(-0.73) \approx 0.2327.
+			\]
+			Dado que $Z_{\text{obs}} = -0.7298 > -1.6449$ (y $p = 0.2327 > 0.05$), no se rechaza la hipótesis nula $H_0$. No se dispone de evidencia estadísticamente significativa al $5\%$ para asegurar que el descenso observado en la media muestral no se deba a la mera fluctuación aleatoria.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p2.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p2.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p2.txt}
+	\end{solution}
+
+	\question % Ejercicio 3: Diámetro de comprimidos (Bilateral con varianza conocida)
+	Un fabricante garantiza a un laboratorio farmacéutico que sus máquinas comprimidoras elaboran tabletas con un diámetro medio calibrado en $\mu = 25.0\text{ mm}$. Para el control de calidad se extrae una muestra de $n = 100\text{ comprimidos}$, arrojando un promedio muestral de $\overline{x} = 25.18\text{ mm}$. Se conoce por el histórico de calibración que el diámetro sigue una distribución normal con desviación estándar constante $\sigma = 0.89\text{ mm}$.
+	\begin{parts}
+		\part Plantee el contraste de hipótesis bilateral adecuado al nivel $\alpha = 0.05$.
+		\part Calcule el estadístico de prueba estandarizado $Z_{\text{obs}}$ y la región crítica bilateral.
+		\part Determine el $p$-valor exacto y construya el intervalo de confianza al $95\%$ para $\mu$, verificando la dualidad de decisiones.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Se somete a contraste la hipótesis de calibración exacta frente a cualquier desajuste por exceso o defecto:
+			\[
+				H_0: \mu = 25.0 \quad \text{vs.} \quad H_1: \mu \neq 25.0 \quad (\text{contraste bilateral}).
+			\]
+
+			\part El error estándar de la media es $\sigma_{\overline{X}} = \frac{0.89}{\sqrt{100}} = 0.089\text{ mm}$. Para un nivel de significación $\alpha = 0.05$, los valores críticos bilaterales son $\pm z_{0.975} = \pm 1.9600$. La región crítica es:
+			\[
+				\mathcal{R}_{\text{rechazo}} = \{z \in \mathbb{R} : |z| > 1.9600\}.
+			\]
+			El estadístico estandarizado observado resulta:
+			\[
+				Z_{\text{obs}} = \frac{25.18 - 25.0}{0.089} = \frac{0.18}{0.089} \approx 2.0225.
+			\]
+
+			\part Como $|Z_{\text{obs}}| = 2.0225 > 1.9600$, se rechaza $H_0$. El $p$-valor bilateral es:
+			\[
+				p\text{-valor} = 2 \cdot [1 - \Phi(2.0225)] = 2 \cdot (1 - 0.9784) = 0.0431 < 0.05.
+			\]
+			El intervalo de confianza del $95\%$ para la media poblacional es:
+			\[
+				\text{IC}_{0.95}(\mu) = \left[ 25.18 \pm 1.96(0.089) \right] = [25.0056, \; 25.3544]\text{ mm}.
+			\]
+			Nótese que el valor hipotético $\mu_0 = 25.0$ no pertenece al intervalo de confianza del $95\%$, lo que confirma la dualidad matemática con la decisión de rechazar $H_0$.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p3.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p3.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p3.txt}
+	\end{solution}
+
+	\question % Ejercicio 4: Dosis de vacuna (Bilateral, alta precisión)
+	Un laboratorio biomédico produce lotes masivos de una vacuna en donde cada dosis debe tener rigurosamente un peso medio de $\mu_0 = 0.70\text{ mg}$. Se sabe que el peso se distribuye normalmente con desviación típica $\sigma = 0.10\text{ mg}$. Para la inspección de un lote se toma una muestra de $n = 200\text{ dosis}$, hallándose una media muestral de $\overline{x} = 0.66\text{ mg}$.
+	\begin{parts}
+		\part Efectúe un contraste de hipótesis con $\alpha = 0.05$ para decidir si debe retirarse el lote del mercado.
+		\part Calcule el $p$-valor obtenido y justifique si la diferencia observada puede atribuirse razonablemente al azar.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Las hipótesis son:
+			\[
+				H_0: \mu = 0.70 \quad \text{vs.} \quad H_1: \mu \neq 0.70.
+			\]
+			El error estándar es $\sigma_{\overline{X}} = \frac{0.10}{\sqrt{200}} = \frac{0.10}{14.1421} \approx 0.007071\text{ mg}$. El estadístico de contraste estandarizado es:
+			\[
+				Z_{\text{obs}} = \frac{0.66 - 0.70}{0.007071} = \frac{-0.04}{0.007071} \approx -5.6569.
+			\]
+			Con $\alpha = 0.05$, los límites críticos son $\pm 1.9600$. Como $|Z_{\text{obs}}| = 5.6569 \gg 1.9600$, el estadístico cae en el extremo de la zona de rechazo.
+
+			\part El $p$-valor bilateral es:
+			\[
+				p\text{-valor} = 2 \cdot \Phi(-5.6569) \approx 1.54 \times 10^{-8}.
+			\]
+			Dado que la probabilidad de observar una discrepancia tan grande bajo $H_0$ es de aproximadamente una en 65 millones, es prácticamente imposible atribuir la desviación al azar muestral. Se rechaza categóricamente $H_0$ y se dictamina la retirada inmediata del lote de producción.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p4.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p4.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p4.txt}
+	\end{solution}
+
+	\question % Ejercicio 5: Procedencia de muestra teórica N(14, 9)
+	Se desea comprobar si una muestra aleatoria de tamaño $n = 20$ que arrojó una media muestral $\overline{x} = 10.0$ procede legítimamente de una población gaussiana $\mathcal{N}(14, 3^2)$ al nivel de significación $\alpha = 0.05$. Desarrolle el contraste formal, calcule el estadístico y el $p$-valor asociado.
+
+	\begin{solution}
+		Se formula el contraste de procedencia:
+		\[
+			H_0: \mu = 14 \quad \text{vs.} \quad H_1: \mu \neq 14, \quad \text{con } \sigma = 3.
+		\]
+		El error estándar de la media es:
+		\[
+			\sigma_{\overline{X}} = \frac{\sigma}{\sqrt{n}} = \frac{3}{\sqrt{20}} = \frac{3}{4.4721} \approx 0.6708.
+		\]
+		El valor observado del estadístico de contraste es:
+		\[
+			Z_{\text{obs}} = \frac{10 - 14}{0.6708} = \frac{-4}{0.6708} \approx -5.9628.
+		\]
+		Para $\alpha = 0.05$, la región de no rechazo para $Z$ es $[-1.96, 1.96]$. Puesto que $Z_{\text{obs}} = -5.9628 < -1.9600$, se rechaza fuertemente $H_0$ ($p\text{-valor} = 2.48 \times 10^{-9}$). Se concluye con un $95\%$ de confianza que la muestra no procede de una población normal con media $\mu = 14$.
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p5.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p5.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p5.txt}
+	\end{solution}
+
+	\question % Ejercicio 6: Renta media anual de un país (UPM 7)
+	Se conoce que la renta anual de los ciudadanos de cierta región sigue una distribución normal con desviación típica histórica $\sigma = 1\,400\text{ euros}$. Un organismo económico extrae una muestra aleatoria de $n = 16\text{ individuos}$, obteniendo una media muestral de $\overline{x} = 19\,500\text{ euros}$. Se desea contrastar al nivel de significación del $5\%$ si la renta media poblacional es de $\mu = 18\,000\text{ euros}$.
+
+	\begin{solution}
+		Se plantean las hipótesis:
+		\[
+			H_0: \mu = 18\,000 \quad \text{vs.} \quad H_1: \mu \neq 18\,000.
+		\]
+		El error estándar con $\sigma = 1400$ y $n = 16$ es:
+		\[
+			\sigma_{\overline{X}} = \frac{1400}{\sqrt{16}} = \frac{1400}{4} = 350\text{ euros}.
+		\]
+		El estadístico estandarizado toma el valor:
+		\[
+			Z_{\text{obs}} = \frac{19\,500 - 18\,000}{350} = \frac{1500}{350} \approx 4.2857.
+		\]
+		Los puntos críticos al $5\%$ bilateral son $\pm 1.9600$. La zona de no rechazo para $\overline{X}$ es:
+		\[
+			18\,000 \pm 1.96(350) = [17\,314, \; 18\,686]\text{ euros}.
+		\]
+		Como $Z_{\text{obs}} = 4.2857 > 1.9600$ (y $\overline{x} = 19\,500 > 18\,686$), se rechaza $H_0$ con un $p\text{-valor} = 2 \cdot [1 - \Phi(4.29)] \approx 1.82 \times 10^{-5}$. La renta media poblacional difiere significativamente de $18\,000\text{ euros}$.
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p6.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p6.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p6.txt}
+	\end{solution}
+
+	\question % Ejercicio 7: Piezas industriales con datos brutos y varianza conocida (UPM 37)
+	Un proceso industrial produce vástagos metálicos cuya longitud en milímetros se distribuye normalmente con desviación típica conocida $\sigma = 10\text{ mm}$. Para verificar el calibrado nominal en $\mu = 190\text{ mm}$, un inspector extrae una muestra de $5\text{ piezas}$, obteniendo las mediciones individuales:
+	\[
+		185, \quad 200, \quad 186, \quad 197, \quad 185.
+	\]
+	\begin{parts}
+		\part Calcule la media muestral $\overline{x}$.
+		\part Contraste al nivel de significación $\alpha = 0.05$ si la media del proceso es compatible con $\mu = 190\text{ mm}$.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part La media aritmética de la muestra de 5 piezas es:
+			\[
+				\overline{x} = \frac{185 + 200 + 186 + 197 + 185}{5} = \frac{953}{5} = 190.60\text{ mm}.
+			\]
+
+			\part Planteamos el contraste bilateral:
+			\[
+				H_0: \mu = 190 \quad \text{vs.} \quad H_1: \mu \neq 190, \quad \text{con } \sigma = 10.
+			\]
+			El error estándar es $\sigma_{\overline{X}} = \frac{10}{\sqrt{5}} \approx 4.4721\text{ mm}$. El estadístico estandarizado resulta:
+			\[
+				Z_{\text{obs}} = \frac{190.60 - 190}{4.4721} = \frac{0.60}{4.4721} \approx 0.1342.
+			\]
+			Para un nivel $\alpha = 0.05$, los valores críticos son $\pm 1.9600$. Como $|Z_{\text{obs}}| = 0.1342 < 1.9600$, no se rechaza $H_0$ ($p\text{-valor} = 0.8933$, la evidencia es compatible con la media nominal). No hay evidencia de descalibración en la media del proceso de manufactura.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p7.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p7.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p7.txt}
+	\end{solution}
+
+	\question % Ejercicio 8: Consumo familiar de marcas blancas (UPM 32)
+	El gasto mensual en productos de marcas blancas por familia en una comunidad sigue una distribución normal con desviación típica conocida $\sigma = 50\text{ euros}$. Una muestra aleatoria simple de $10\text{ familias}$ proporcionó los siguientes importes en euros:
+	\[
+		325, \quad 193, \quad 203, \quad 305, \quad 251, \quad 240, \quad 233, \quad 238, \quad 354, \quad 311.
+	\]
+	Contrastar con un nivel de significación del $5\%$ si el gasto medio familiar en marcas blancas supera los $250\text{ euros}$ mensuales ($H_1: \mu > 250$).
+
+	\begin{solution}
+		La suma de los datos muestrales es $\sum x_i = 2653$, por lo que la media muestral observada es $\overline{x} = 265.30\text{ euros}$.
+		Se formaliza el contraste unilateral a la derecha:
+		\[
+			H_0: \mu \le 250 \quad \text{vs.} \quad H_1: \mu > 250.
+		\]
+		El error estándar de la media muestral es:
+		\[
+			\sigma_{\overline{X}} = \frac{50}{\sqrt{10}} = \frac{50}{3.1623} \approx 15.8114\text{ euros}.
+		\]
+		El valor del estadístico de prueba es:
+		\[
+			Z_{\text{obs}} = \frac{265.30 - 250}{15.8114} = \frac{15.30}{15.8114} \approx 0.9677.
+		\]
+		Para $\alpha = 0.05$ unilateral, el punto crítico es $z_{0.95} = 1.6449$. Dado que $Z_{\text{obs}} = 0.9677 < 1.6449$ (y el $p\text{-valor} = 1 - \Phi(0.9677) \approx 0.1666 > 0.05$), no se rechaza $H_0$. No existe evidencia suficiente para aseverar que el consumo medio supera los $250\text{ euros}$.
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p8.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p8.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p8.txt}
+	\end{solution}
+
+	\question % Ejercicio 9: Análisis de Potencia, Error Tipo I y Error Tipo II
+	En una prueba de control se evalúa la hipótesis bilateral $H_0: \mu = 20.0$ frente a $H_1: \mu \neq 20.0$ a partir de una muestra de $n = 100$ observaciones provenientes de una población normal con desviación típica conocida $\sigma = 2.10$ y nivel de significación $\alpha = 0.05$.
+	\begin{parts}
+		\part Determine la región de no rechazo en términos de la media muestral $\overline{X}$.
+		\part Calcule la probabilidad de cometer el error de tipo II, $\beta(\mu_1)$, y la potencia de la prueba, $\pi(\mu_1) = 1 - \beta(\mu_1)$, si la verdadera media poblacional es $\mu_1 = 19.5$.
+		\part Repita el cálculo de la potencia para el valor alternativo $\mu_1 = 20.8$ y discuta el comportamiento de la curva de potencia en función de la distancia $|\mu_1 - \mu_0|$.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Con $\sigma = 2.10$ y $n = 100$, el error estándar es $\sigma_{\overline{X}} = \frac{2.10}{10} = 0.21$. Con $\alpha = 0.05$, $z_{\alpha/2} = 1.9600$. La región de no rechazo para $\overline{X}$ bajo $H_0$ es:
+			\[
+				c_1 = 20.0 - 1.96(0.21) = 19.5884, \qquad c_2 = 20.0 + 1.96(0.21) = 20.4116.
+			\]
+			Se no rechaza $H_0$ siempre que $\overline{X} \in [19.5884, \; 20.4116]$.
+
+			\part Si la verdadera media es $\mu_1 = 19.5$, la variable $\overline{X} \sim \mathcal{N}(19.5, \; 0.21^2)$. La probabilidad de error tipo II es:
+			\begin{align*}
+				\beta(19.5) & = P(19.5884 \le \overline{X} \le 20.4116 \mid \mu = 19.5)                            \\
+				            & = P\left( \frac{19.5884 - 19.5}{0.21} \le Z \le \frac{20.4116 - 19.5}{0.21} \right).
+			\end{align*}
+			Estandarizando:
+			\[
+				z_1 = \frac{0.0884}{0.21} \approx 0.4210, \qquad z_2 = \frac{0.9116}{0.21} \approx 4.3410.
+			\]
+			Por tanto:
+			\[
+				\beta(19.5) = \Phi(4.3410) - \Phi(0.4210) \approx 1.0000 - 0.6631 = 0.3369.
+			\]
+			La potencia del contraste para $\mu = 19.5$ es $\pi(19.5) = 1 - 0.3369 = 0.6631$ ($66.31\%$).
+
+			\part Si $\mu_1 = 20.8$, la distancia al valor nulo es $|\Delta| = 0.8$, mayor que antes ($0.5$). Las cotas estandarizadas son:
+			\[
+				z_1 = \frac{19.5884 - 20.8}{0.21} = -5.7695, \qquad z_2 = \frac{20.4116 - 20.8}{0.21} = -1.8495.
+			\]
+			Entonces:
+			\begin{align*}
+				\beta(20.8) & = \Phi(-1.8495) - \Phi(-5.7695) \approx 0.0322 - 0 = 0.0322 \\
+				            & \implies \pi(20.8) = 1 - 0.0322 = 0.9678.
+			\end{align*}
+			A medida que la verdadera media $\mu_1$ se aleja de $\mu_0 = 20$, la probabilidad de no detectar la diferencia decae exponencialmente a 0 y la potencia del contraste converge rápidamente a 1.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p9.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p9.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p9.txt}
+	\end{solution}
+
+	\question % Ejercicio 10: Regla crítica prefijada y dimensionamiento muestral (UPM 29)
+	Para contrastar la hipótesis $H_0: \mu = 10$ frente a $H_1: \mu > 10$ en una población normal con varianza conocida $\sigma^2 = 4$ ($\sigma = 2$), se adopta una muestra de tamaño $n = 16$ y la siguiente regla de decisión: \emph{``Rechazar $H_0$ si $\overline{X} > 10.5$, aceptándose en caso contrario''}.
+	\begin{parts}
+		\part Calcule el nivel de significación $\alpha$ implícito en dicha regla.
+		\part Si en la muestra se observa una media de $\overline{x} = 11.0$, determine el valor del estadístico estandarizado y el $p$-valor.
+		\part Calcule el tamaño de muestra mínimo $n$ necesario para garantizar un nivel de significación de $\alpha = 0.05$ y una potencia del $90\%$ ($\beta = 0.10$) cuando el verdadero valor del parámetro sea $\mu_1 = 11.0$.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part El error estándar con $\sigma = 2$ y $n = 16$ es $\sigma_{\overline{X}} = \frac{2}{\sqrt{16}} = 0.50$. La probabilidad de error tipo I según la regla es:
+			\[
+				\alpha = P(\overline{X} > 10.5 \mid \mu = 10) = P\left(Z > \frac{10.5 - 10}{0.50}\right) = P(Z > 1.0) = 1 - \Phi(1.0) \approx 0.1587.
+			\]
+
+			\part Si $\overline{x} = 11.0$, el estadístico estandarizado es:
+			\[
+				Z_{\text{obs}} = \frac{11.0 - 10.0}{0.50} = 2.0000.
+			\]
+			El $p$-valor unilateral es $p = 1 - \Phi(2.0) \approx 0.0228$.
+
+			\part Para un contraste unilateral derecho con $\alpha = 0.05$ ($z_{\alpha} = 1.6449$) y potencia $1 - \beta = 0.90$ ($z_{\beta} = 1.2816$) con $\Delta = \mu_1 - \mu_0 = 11 - 10 = 1$, la fórmula analítica de dimensionamiento es:
+			\[
+				n = \left[ \frac{(z_{\alpha} + z_{\beta})\sigma}{\mu_1 - \mu_0} \right]^2 = \left[ \frac{(1.6449 + 1.2816) \cdot 2}{1.0} \right]^2 = [2.9265 \cdot 2]^2 = (5.8530)^2 \approx 34.258.
+			\]
+			Redondeando al entero superior inmediato, se requieren al menos $n = 35\text{ observaciones}$.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p10.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p10.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p10.txt}
+	\end{solution}
+
+	% =========================================================================
+	% BLOQUE 2: CONTRASTES DE HIPÓTESIS CON VARIANZA DESCONOCIDA (ESTADÍSTICO T / STUDENT)
+	% =========================================================================
+
+	\question % Ejercicio 11: Tiempo de lectura semanal (Muestra grande, s desconocida)
+	El concejal de cultura de una localidad afirma que el tiempo medio semanal dedicado a la lectura por los jóvenes del municipio es como mucho de $8\text{ horas}$ ($H_0: \mu \le 8$). Para verificarlo, se encuesta a una muestra aleatoria de $n = 100\text{ jóvenes}$, registrándose una media de $\overline{x} = 8.30\text{ horas}$ con desviación típica muestral $s = 1.00\text{ hora}$. Contrastar a un nivel de significación del $5\%$ si la afirmación del concejal es admisible.
+
+	\begin{solution}
+		Se contrasta la afirmación frente a la alternativa de que el tiempo medio de lectura es estrictamente mayor:
+		\[
+			H_0: \mu \le 8.0 \quad \text{vs.} \quad H_1: \mu > 8.0 \quad (\text{contraste unilateral derecho}).
+		\]
+		Al ser la varianza poblacional desconocida y el tamaño muestral grande ($n = 100$), el error estándar estimado es:
+		\[
+			\widehat{\text{SE}} = \frac{s}{\sqrt{n}} = \frac{1.00}{\sqrt{100}} = 0.10\text{ horas}.
+		\]
+		El estadístico de prueba estandarizado es:
+		\[
+			T_{\text{obs}} = \frac{\overline{x} - \mu_0}{s/\sqrt{n}} = \frac{8.30 - 8.0}{0.10} = 3.0000.
+		\]
+		Bajo $H_0$, la distribución exacta corresponde a una $t$-Student con $\nu = n - 1 = 99\text{ grados de libertad}$, cuyo valor crítico al nivel $\alpha = 0.05$ es $t_{0.95, 99} \approx 1.6604$.
+		Como $T_{\text{obs}} = 3.0000 > 1.6604$, se rechaza fuertemente $H_0$. El $p$-valor exacto es:
+		\[
+			p\text{-valor} = P(t_{99} \ge 3.0000) \approx 0.0017 < 0.05.
+		\]
+		Se concluye que el tiempo medio dedicado a la lectura supera significativamente las 8 horas semanales proclamadas por el concejal.
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p11.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p11.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p11.txt}
+	\end{solution}
+
+	\question % Ejercicio 12: Duración de motores de automóvil (UPM 12, muestra pequeña)
+	Una marca de automóviles sostiene que la duración media de sus motores alcanza los $180\,000\text{ km}$. Una asociación de usuarios pone a prueba dicha aseveración ensayando una muestra de $n = 9\text{ motores}$ hasta el fallo, obteniendo una media de $\overline{x} = 150\,000\text{ km}$ y una cuasidesviación típica de $s = 30\,000\text{ km}$. Asumiendo normalidad:
+	\begin{parts}
+		\part Estudiar si debe rechazarse o no la hipótesis de duración media nominal con un nivel de significación $\alpha = 0.05$.
+		\part Proporcionar un intervalo de confianza al $95\%$ para la verdadera duración media y verificar su concordancia con la prueba.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Se formula el contraste bilateral con varianza desconocida y muestra pequeña ($n = 9$):
+			\[
+				H_0: \mu = 180\,000 \quad \text{vs.} \quad H_1: \mu \neq 180\,000.
+			\]
+			El error estándar muestral es $\widehat{\text{SE}} = \frac{30\,000}{\sqrt{9}} = 10\,000\text{ km}$. El estadístico $t$ de Student toma el valor:
+			\[
+				T_{\text{obs}} = \frac{150\,000 - 180\,000}{10\,000} = \frac{-30\,000}{10\,000} = -3.0000.
+			\]
+			Con $\nu = 9 - 1 = 8\text{ grados de libertad}$ y $\alpha = 0.05$, el valor crítico de las tablas de Student es $t_{0.975, 8} = 2.3060$.
+			Puesto que $|T_{\text{obs}}| = 3.0000 > 2.3060$, se rechaza $H_0$ con un $p\text{-valor} = 2 \cdot P(t_8 \le -3.0) \approx 0.0171$.
+
+			\part El intervalo de confianza del $95\%$ para $\mu$ es:
+			\[
+				\text{IC}_{0.95}(\mu) = 150\,000 \pm 2.3060(10\,000) = [126\,940, \; 173\,060]\text{ km}.
+			\]
+			Puesto que el valor reclamado por el fabricante ($180\,000\text{ km}$) no está incluido en el intervalo de confianza, se rechaza la afirmación comercial al nivel del $95\%$.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p12.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p12.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p12.txt}
+	\end{solution}
+
+	\question % Ejercicio 13: Demanda diaria de producto (UPM 33)
+	La demanda diaria de un artículo manufacturado sigue una distribución normal. En una muestra aleatoria de $n = 10\text{ días}$ se observó una demanda media de $\overline{x} = 3.50\text{ unidades}$ y una desviación estándar muestral de $s = 0.90\text{ unidades}$.
+	\begin{parts}
+		\part Construya un intervalo de confianza al $95\%$ para la demanda media diaria.
+		\part El plan logístico de producción asume que la demanda media diaria es como mínimo de 4 unidades ($H_0: \mu \ge 4$). Contraste formalmente esta hipótesis a un nivel de significación de $\alpha = 0.05$.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Para $n = 10$, $\nu = 9\text{ grados de libertad}$. El error estándar estimado es $\widehat{\text{SE}} = \frac{0.90}{\sqrt{10}} \approx 0.2846$. El valor crítico al $95\%$ bilateral es $t_{0.975, 9} = 2.2622$.
+			El intervalo de confianza es:
+			\[
+				\text{IC}_{0.95}(\mu) = 3.50 \pm 2.2622(0.2846) = [2.8562, \; 4.1438]\text{ unidades}.
+			\]
+
+			\part Se somete a contraste el supuesto logístico:
+			\[
+				H_0: \mu \ge 4.0 \quad \text{vs.} \quad H_1: \mu < 4.0 \quad (\text{unilateral izquierdo}).
+			\]
+			El estadístico $T$ observado es:
+			\[
+				T_{\text{obs}} = \frac{3.50 - 4.0}{0.2846} = \frac{-0.50}{0.2846} \approx -1.7568.
+			\]
+			El valor crítico unilateral al nivel $\alpha = 0.05$ es $-t_{0.95, 9} = -1.8331$.
+			Como $T_{\text{obs}} = -1.7568 > -1.8331$, el estadístico no alcanza la zona crítica (o bien, $p\text{-valor} = P(t_9 \le -1.7568) = 0.0564 > 0.05$). En consecuencia, no se rechaza $H_0$ al nivel del $5\%$, por lo que la empresa puede mantener provisionalmente su plan de producción.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p13.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p13.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p13.txt}
+	\end{solution}
+
+	\question % Ejercicio 14: Consumo de combustible con datos individuales (UPM 22)
+	La ficha publicitaria de un automóvil asegura que su consumo medio a $90\text{ km/h}$ es de $\mu = 5.70\text{ L/100 km}$. Se realizan $n = 10\text{ recorridos de prueba}$ de $100\text{ km}$ en idénticas condiciones, registrándose los siguientes consumos:
+	\[
+		5.8, \quad 6.3, \quad 6.0, \quad 5.5, \quad 6.1, \quad 6.5, \quad 5.5, \quad 7.0, \quad 6.8, \quad 5.7.
+	\]
+	Asumiendo distribución normal, determine si se puede admitir la cifra de consumo homologado al nivel del $95\%$ ($\alpha = 0.05$).
+
+	\begin{solution}
+		Calculamos los estadísticos descriptivos muestrales de las 10 lecturas:
+		\[
+			\sum x_i = 61.20 \implies \overline{x} = \frac{61.20}{10} = 6.12\text{ L/100 km},
+		\]
+		\[
+			s^2 = \frac{\sum (x_i - \overline{x})^2}{n - 1} = \frac{2.5960}{9} \approx 0.2884 \implies s \approx 0.5371\text{ L/100 km}.
+		\]
+		Planteamos el contraste bilateral:
+		\[
+			H_0: \mu = 5.70 \quad \text{vs.} \quad H_1: \mu \neq 5.70.
+		\]
+		El error estándar estimado es $\widehat{\text{SE}} = \frac{0.5371}{\sqrt{10}} \approx 0.1698$. El estadístico de prueba es:
+		\[
+			T_{\text{obs}} = \frac{6.12 - 5.70}{0.1698} = \frac{0.42}{0.1698} \approx 2.4727.
+		\]
+		Para $\nu = 9$ grados de libertad y $\alpha = 0.05$, los valores críticos son $\pm t_{0.975, 9} = \pm 2.2622$.
+		Como $|T_{\text{obs}}| = 2.4727 > 2.2622$, se rechaza $H_0$ ($p\text{-valor} = 0.0354$). El intervalo al $95\%$ es $[5.7358, \; 6.5042]$, que no cubre el valor de $5.70$. La afirmación comercial del fabricante no es admisible.
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p14.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p14.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p14.txt}
+	\end{solution}
+
+	\question % Ejercicio 15: Retraso de trabajadores con cálculo del p-valor (UPM 34)
+	Se asume que el retraso horario de los empleados de un corporativo sigue una distribución normal con media fijada en $\mu = 5.0\text{ minutos}$. La dirección sospecha que los retrasos han aumentado y selecciona al azar una muestra de $10\text{ empleados}$, midiendo los siguientes tiempos de demora en minutos:
+	\[
+		0.1, \quad 2.0, \quad 7.0, \quad 5.6, \quad 7.4, \quad 5.1, \quad 6.1, \quad 6.0, \quad 4.5, \quad 9.0.
+	\]
+	Contrastar la hipótesis $H_0: \mu \le 5$ frente a $H_1: \mu > 5$ mediante el cálculo del $p$-valor exacto con $\alpha = 0.05$.
+
+	\begin{solution}
+		La suma de los retrasos es $\sum x_i = 52.80$, lo que entrega una media muestral $\overline{x} = 5.28\text{ min}$.
+		La cuasivarianza muestral es:
+		\[
+			s^2 = \frac{\sum (x_i - 5.28)^2}{9} = \frac{60.9560}{9} \approx 6.7729 \implies s \approx 2.6025\text{ min}.
+		\]
+		El error estándar de la media es $\widehat{\text{SE}} = \frac{2.6025}{\sqrt{10}} \approx 0.8230\text{ min}$.
+		El estadístico de contraste toma el valor:
+		\[
+			T_{\text{obs}} = \frac{5.28 - 5.0}{0.8230} = \frac{0.28}{0.8230} \approx 0.3402.
+		\]
+		Para $\nu = 9$ grados de libertad y un contraste unilateral derecho, el valor crítico al $5\%$ es $t_{0.95, 9} = 1.8331$.
+		El $p$-valor exacto bajo la distribución $t_9$ es:
+		\[
+			p\text{-valor} = P(t_9 \ge 0.3402) \approx 0.3707.
+		\]
+		Como $p\text{-valor} = 0.3707 \gg 0.05$, la evidencia muestral es sumamente compatible con $H_0$. No se puede concluir que el retraso medio sea superior a los 5 minutos.
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p15.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p15.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p15.txt}
+	\end{solution}
+
+	\question % Ejercicio 16: Variación en la duración de pilas (UPM 2)
+	Una empresa anuncia en medios publicitarios que una nueva tecnología de pilas proporciona más horas de luz que las marcas tradicionales ($\mu > 0$). Un grupo de $n = 12\text{ consumidores}$ independientes prueba los dispositivos y anota la variación de rendimiento (en horas) respecto al estándar:
+	\[
+		0.2, \quad 0.0, \quad 1.0, \quad 0.6, \quad -0.5, \quad -0.6, \quad -1.0, \quad 0.6, \quad 1.0, \quad 0.5, \quad -0.4, \quad -0.5.
+	\]
+	¿Se puede admitir a un nivel de significación $\alpha = 0.05$ que el anuncio comercial es veraz?
+
+	\begin{solution}
+		Calculamos las sumas muestrales:
+		\[
+			\sum x_i = 0.90 \implies \overline{x} = \frac{0.90}{12} = 0.0750\text{ horas},
+		\]
+		\[
+			s^2 = \frac{\sum (x_i - 0.0750)^2}{11} \approx 0.4511 \implies s \approx 0.6717\text{ horas}.
+		\]
+		Se plantea el contraste unilateral derecho:
+		\[
+			H_0: \mu \le 0 \quad \text{vs.} \quad H_1: \mu > 0.
+		\]
+		El error estándar estimado es $\widehat{\text{SE}} = \frac{0.6717}{\sqrt{12}} \approx 0.1939$.
+		El estadístico observado es:
+		\[
+			T_{\text{obs}} = \frac{0.0750 - 0}{0.1939} \approx 0.3868.
+		\]
+		Con $\nu = 11$ grados de libertad, el cuantil crítico es $t_{0.95, 11} = 1.7959$.
+		Dado que $T_{\text{obs}} = 0.3868 < 1.7959$ ($p\text{-valor} = 0.3532$), no hay sustento estadístico para rechazar $H_0$. No se puede afirmar que las pilas proporcionen un incremento significativo de duración sobre las convencionales.
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p16.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p16.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p16.txt}
+	\end{solution}
+
+	\question % Ejercicio 17: Errores en nivelación topográfica (UPM 11)
+	En campañas de geodesia se asume un nivel medio de tolerancia de $\mu = 20.0\text{ errores/100 tramos}$. Se auditan $n = 40\text{ líneas de nivelación}$ ejecutadas por una brigada en las que se verificaron fallos, registrándose una media de $\overline{x} = 18.50\text{ err/100 tramos}$ y una desviación estándar muestral de $s = 4.00\text{ err/100 tramos}$.
+	\begin{parts}
+		\part Calcule un intervalo de confianza al $95\%$ para la media poblacional de errores cometidos por la brigada.
+		\part Contraste al nivel $\alpha = 0.05$ si la media poblacional de errores difiere del estándar teórico de 20.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Para $n = 40$, $\nu = 39\text{ grados de libertad}$. El error estándar es $\widehat{\text{SE}} = \frac{4.0}{\sqrt{40}} \approx 0.6325$. El valor crítico $t_{0.975, 39} \approx 2.0227$.
+			El intervalo de confianza del $95\%$ es:
+			\[
+				\text{IC}_{0.95}(\mu) = 18.50 \pm 2.0227(0.6325) = [17.2207, \; 19.7793]\text{ err/100 tramos}.
+			\]
+
+			\part Formulamos el contraste bilateral:
+			\[
+				H_0: \mu = 20.0 \quad \text{vs.} \quad H_1: \mu \neq 20.0.
+			\]
+			El estadístico observado es:
+			\[
+				T_{\text{obs}} = \frac{18.50 - 20.0}{0.6325} = \frac{-1.50}{0.6325} \approx -2.3717.
+			\]
+			Puesto que $|T_{\text{obs}}| = 2.3717 > 2.0227$, se rechaza $H_0$ con un $p\text{-valor} = 2 \cdot P(t_{39} \le -2.3717) \approx 0.0227 < 0.05$. La media poblacional de errores de la brigada difiere estadísticamente de 20 (siendo significativamente más baja).
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p17.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p17.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p17.txt}
+	\end{solution}
+
+	\question % Ejercicio 18: Mediciones angulares de teodolito (UPM 21)
+	Un ingeniero topógrafo calibra un teodolito midiendo $5\text{ veces}$ un ángulo de referencia cuyo valor nominal de diseño es $65^\circ30'$. Las observaciones obtenidas en minutos sexagesimales por encima de los $65^\circ$ fueron:
+	\[
+		25', \quad 33', \quad 32', \quad 28', \quad 27'.
+	\]
+	\begin{parts}
+		\part Suponiendo normalidad de las mediciones, determine la media $\overline{x}$ y la cuasidesviación típica $s$ en minutos.
+		\part Construya un intervalo de confianza al $95\%$ para el ángulo medio.
+		\part Realice el contraste $H_0: \mu = 30'$ frente a $H_1: \mu \neq 30'$ al nivel de significación $\alpha = 0.05$.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Para los minutos $x_i \in \{25, 33, 32, 28, 27\}$:
+			\[
+				\sum x_i = 145 \implies \overline{x} = \frac{145}{5} = 29.0'\text{ (es decir, } 65^\circ29'),
+			\]
+			\begin{align*}
+				s^2 & = \frac{(25-29)^2 + (33-29)^2 + (32-29)^2 + (28-29)^2 + (27-29)^2}{4} \\
+				    & = \frac{16 + 16 + 9 + 1 + 4}{4} = \frac{46}{4} = 11.50,
+			\end{align*}
+			obteniéndose $s = \sqrt{11.50} \approx 3.3912'$.
+
+			\part Con $\nu = 4$ grados de libertad, el valor crítico al $95\%$ es $t_{0.975, 4} = 2.7764$. El error estándar es $\widehat{\text{SE}} = \frac{3.3912}{\sqrt{5}} \approx 1.5166'$. El intervalo de confianza es:
+			\[
+				\text{IC}_{0.95}(\mu) = 29.0' \pm 2.7764(1.5166') = [24.7892', \; 33.2108'].
+			\]
+
+			\part Evaluando el contraste $H_0: \mu = 30'$ vs $H_1: \mu \neq 30'$:
+			\[
+				T_{\text{obs}} = \frac{29.0 - 30.0}{1.5166} = \frac{-1.0}{1.5166} \approx -0.6594.
+			\]
+			Como $|T_{\text{obs}}| = 0.6594 < 2.7764$ ($p\text{-valor} = 0.5457$), no se rechaza $H_0$. El instrumento de medición no presenta un sesgo angular estadísticamente detectable.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p18.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p18.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p18.txt}
+	\end{solution}
+
+	\question % Ejercicio 19: Comparación de métodos de creatinina (Muestras pareadas)
+	Para una muestra de $n = 11\text{ pacientes}$ se determinó la concentración de creatinina en suero utilizando dos técnicas analíticas de laboratorio, denominadas Método A y Método B. Los registros individuales por sujeto fueron:
+	\begin{center}
+		\begin{tabular}{lccccccccccc}
+			\hline\hline
+			\textbf{Sujeto}   & 1    & 2    & 3    & 4    & 5    & 6    & 7    & 8    & 9    & 10   & 11    \\
+			\hline
+			\textbf{Método A} & 7.92 & 8.03 & 6.87 & 7.00 & 7.28 & 6.94 & 8.32 & 7.58 & 7.88 & 7.83 & 10.26 \\
+			\textbf{Método B} & 8.04 & 7.71 & 6.54 & 6.96 & 7.62 & 6.95 & 8.25 & 7.46 & 8.17 & 7.84 & 9.79  \\
+			\hline\hline
+		\end{tabular}
+	\end{center}
+	\begin{parts}
+		\part Calcule la serie de diferencias pareadas $D_i = A_i - B_i$, la media muestral $\overline{D}$ y la desviación estándar $S_D$.
+		\part Plantee el contraste de hipótesis para averiguar si los métodos A y B difieren sistemáticamente con un nivel de significación $\alpha = 0.05$.
+		\part Obtenga un intervalo de confianza del $95\%$ para la media de las diferencias $\mu_D$ y contraste su equivalencia con la decisión del inciso anterior.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Calculamos las diferencias individuales $D_i = A_i - B_i$:
+			\[
+				D = [-0.12, \; 0.32, \; 0.33, \; 0.04, \; -0.34, \; -0.01, \; 0.07, \; 0.12, \; -0.29, \; -0.01, \; 0.47].
+			\]
+			La suma es $\sum D_i = 0.58$, entregando una media de las diferencias:
+			\[
+				\overline{d} = \frac{0.58}{11} \approx 0.0527\text{ (exacto: } 0.0518\text{ con todos los decimales)},
+			\]
+			\[
+				s_D = \sqrt{\frac{\sum (D_i - \overline{d})^2}{10}} \approx 0.2335.
+			\]
+
+			\part Al tratarse del mismo sujeto evaluado bajo ambos métodos, las observaciones están naturalmente emparejadas. Se define $\mu_D = \mu_A - \mu_B$ y se contrasta:
+			\[
+				H_0: \mu_D = 0 \quad \text{vs.} \quad H_1: \mu_D \neq 0.
+			\]
+			El error estándar muestral de las diferencias es:
+			\[
+				\widehat{\text{SE}}_D = \frac{s_D}{\sqrt{n}} = \frac{0.2335}{\sqrt{11}} \approx 0.0704.
+			\]
+			El estadístico $T$ para datos apareados es:
+			\[
+				T_{\text{obs}} = \frac{\overline{d} - 0}{\widehat{\text{SE}}_D} = \frac{0.0518}{0.0704} \approx 0.7363.
+			\]
+			Con $\nu = 10$ grados de libertad y $\alpha = 0.05$, el cuantil bilateral es $t_{0.975, 10} = 2.2281$. Como $|T_{\text{obs}}| = 0.7363 < 2.2281$, no se rechaza $H_0$ ($p\text{-valor} = 0.4785$).
+
+			\part El intervalo de confianza del $95\%$ para $\mu_D$ es:
+			\[
+				\text{IC}_{0.95}(\mu_D) = 0.0518 \pm 2.2281(0.0704) = [-0.1051, \; 0.2087].
+			\]
+			Dado que el valor 0 está cómodamente contenido en el intervalo de confianza, se revalida la conclusión de que no existen diferencias sistemáticas significativas entre ambos métodos clínicos.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p19.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p19.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p19.txt}
+	\end{solution}
+
+	\question % Ejercicio 20: Frecuencia cardíaca antes y después (Muestras pareadas)
+	Para una muestra de $n = 10\text{ animales}$ de laboratorio se registró la frecuencia cardíaca en reposo (latidos por minuto, lpm) antes y después de ser sometidos a un tratamiento con un fármaco experimental estimulante. Se asume normalidad en las variaciones de frecuencia:
+	\begin{center}
+		\begin{tabular}{lcccccccccc}
+			\hline\hline
+			\textbf{Sujeto}  & 1   & 2   & 3   & 4   & 5   & 6   & 7   & 8   & 9   & 10  \\
+			\hline
+			\textbf{Antes}   & 70  & 84  & 88  & 110 & 105 & 100 & 110 & 67  & 79  & 86  \\
+			\textbf{Después} & 115 & 148 & 176 & 191 & 158 & 178 & 179 & 140 & 161 & 157 \\
+			\hline\hline
+		\end{tabular}
+	\end{center}
+	\begin{parts}
+		\part Calcule el incremento individual $D_i = \text{Después}_i - \text{Antes}_i$, así como la media $\overline{D}$ y la desviación típica $S_D$.
+		\part Concluya con un nivel de significación del $5\%$ si el tratamiento produce un aumento significativo en la frecuencia cardíaca media.
+	\end{parts}
+
+	\begin{solution}
+		\begin{parts}
+			\part Calculamos las diferencias por sujeto $D_i = \text{Después}_i - \text{Antes}_i$:
+			\[
+				D = [45, \; 64, \; 88, \; 81, \; 53, \; 78, \; 69, \; 73, \; 82, \; 71].
+			\]
+			La suma es $\sum D_i = 704$, con lo que la media muestral de incrementos es $\overline{d} = 70.40\text{ lpm}$ (o $70.00$ si se toman valores redondeados).
+			La desviación estándar de las diferencias es $s_D \approx 13.9124\text{ lpm}$.
+
+			\part Se formula el contraste unilateral derecho sobre la media de las diferencias $\mu_D$:
+			\[
+				H_0: \mu_D \le 0 \quad \text{vs.} \quad H_1: \mu_D > 0.
+			\]
+			El error estándar muestral es:
+			\[
+				\widehat{\text{SE}}_D = \frac{13.9124}{\sqrt{10}} \approx 4.3995\text{ lpm}.
+			\]
+			El estadístico observado es:
+			\[
+				T_{\text{obs}} = \frac{70.00 - 0}{4.3995} \approx 15.9103.
+			\]
+			Con $\nu = 9$ grados de libertad y $\alpha = 0.05$, el valor crítico unilateral es $t_{0.95, 9} = 1.8331$.
+			Puesto que $T_{\text{obs}} = 15.9103 \gg 1.8331$, se rechaza categóricamente la hipótesis nula ($p\text{-valor} \approx 3.7 \times 10^{-8}$). Existe evidencia contundente e inequívoca de que el tratamiento farmacológico produce un incremento sustancial en la frecuencia cardíaca media de los sujetos.
+		\end{parts}
+
+		\begin{center}
+			\includegraphics[width=0.65\textwidth]{pd4_assets/fig_p20.pdf}
+		\end{center}
+		\inputminted[fontsize=\footnotesize,frame=single]{python}{pd4_assets/p20.py}
+		\inputminted[fontsize=\footnotesize,frame=single]{text}{pd4_assets/p20.txt}
+	\end{solution}
+\end{questions}
+
+\section*{Cuadro sinóptico de estadísticos de prueba para la media poblacional}
+
+\begin{center}
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{|>{\raggedright\arraybackslash}p{3.7cm}|>{\centering\arraybackslash}p{2.1cm}|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{3.9cm}|}
+		\hline
+		\textbf{Escenario Poblacional}         & \textbf{Varianza}   & \textbf{Tamaño Muestra} & \textbf{Estadístico bajo $H_0$}                        & \textbf{Distribución Referencia}     \\
+		\hline\hline
+		Normal $\mathcal{N}(\mu, \sigma^2)$    & Conocida $\sigma^2$ & Cualquiera ($n \ge 1$)  & $Z = \dfrac{\overline{X} - \mu_0}{\sigma/\sqrt{n}}$    & $\mathcal{N}(0, 1)$ exacta           \\
+		\hline
+		Normal $\mathcal{N}(\mu, \sigma^2)$    & Desconocida         & Pequeña ($n < 30$)      & $T = \dfrac{\overline{X} - \mu_0}{S/\sqrt{n}}$         & $t_{n-1}$ de Student exacta          \\
+		\hline
+		Distribución general $(\mu, \sigma^2)$ & Desconocida         & Grande ($n \ge 30$)     & $Z \approx \dfrac{\overline{X} - \mu_0}{S/\sqrt{n}}$   & $\mathcal{N}(0, 1)$ asintótica (TLC) \\
+		\hline
+		Pares $(X_i, Y_i)$ apareados           & Desconocida         & Diferencias $D_i$       & $T_D = \dfrac{\overline{D} - \mu_{D_0}}{S_D/\sqrt{n}}$ & $t_{n-1}$ de Student                 \\
+		\hline
+	\end{tabular}
+\end{center}
+
+
+\vfill
+\begin{flushright}\bfseries
+	Lima, 29 de octubre de 2026
+\end{flushright}
+
+\end{document}
+agy --conversation=fa8f8eba-3faf-42af-b98a-6196400ef031

@@ -1,0 +1,58 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+\printanswers
+
+\begin{document}
+
+\begin{center}
+	\sffamily\bfseries\Large
+	Métodos Numéricos~PM 311\\
+	Tarea N$^{\circ}$4
+\end{center}
+
+\begin{center}
+	\fbox{\fbox{\parbox{5.5in}
+			{\centering
+				Responda las preguntas en los espacios provistos en las hojas
+				de preguntas.
+				Los argumentos, el rigor matemático y la claridad de las
+				respuestas se considerarán en la puntuación final.
+			}}}
+\end{center}
+\vspace{0.1in}
+\makebox[\textwidth]{Nombres y apellidos del alumno:\enspace\hrulefill}
+\providecommand{\name}{Fidel Jara Huanca}
+\makebox[\textwidth]{Nombres y apellidos del profesor:\enspace \name.\hfill}
+
+
+\begin{questions}
+	\input{p1h4}
+	\input{p2h4}
+	\input{p3h4}
+	\input{p4h4}
+	\input{p5h4}
+\end{questions}
+
+\end{document}

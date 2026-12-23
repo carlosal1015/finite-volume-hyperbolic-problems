@@ -1,0 +1,212 @@
+\question
+
+La siguiente tabla refleja la demanda de potencia eléctrica
+$P\left(t\right)$ (MW) registrada cada dos horas a lo largo de un
+ciclo diario de $24$ horas ($t\in\left[0,24\right]$ h).
+
+\begin{table}
+	\centering
+	\begin{tabular}{cccccccccccccc}
+		\hline
+		Hora $t$ (h)      & \num{0}     & \num{2}    & \num{4}    & \num{6}    & \num{8}    & \num{10}   & \num{12}   & \num{14}   & \num{16}   & \num{18}   & \num{20}   & \num{22}   & \num{24}   \\ \hline
+		Potencia $P$ (MW) & \num{31.25} & \num{28.0} & \num{26.0} & \num{26.0} & \num{34.0} & \num{37.5} & \num{38.0} & \num{35.5} & \num{34.5} & \num{38.5} & \num{39.5} & \num{36.5} & \num{33.0} \\ \hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[scale=1.0, >=latex]
+		\draw[->, thick, color=black!70] (-0.3, 0) -- (12.8, 0) node[right] {\small $t$ (h)};
+		\draw[->, thick, color=black!70] (0, -0.2) -- (0, 4.3) node[above] {\small $P$ (MW)};
+
+		\fill[orange!15] (0, 0) -- (0, 2.25) -- (1, 1.60) -- (2, 1.20) -- (3, 1.20) -- (4, 2.80)
+		-- (5, 3.50) -- (6, 3.60) -- (7, 3.10) -- (8, 2.90) -- (9, 3.70) -- (10, 3.90)
+		-- (11, 3.30) -- (12, 2.60) -- (12, 0) -- cycle;
+
+		\foreach \x/\y in {
+				0/2.25, 1/1.60, 2/1.20, 3/1.20, 4/2.80, 5/3.50,
+				6/3.60, 7/3.10, 8/2.90, 9/3.70, 10/3.90, 11/3.30, 12/2.60
+			} {
+				\draw[gray!40, dotted] (\x, 0) -- (\x, \y);
+				\filldraw[fill=orange!70, draw=orange!90!black] (\x, \y) circle (1.8pt);
+			}
+
+		\draw[orange!85!black, thick] (0, 2.25) -- (1, 1.60) -- (2, 1.20) -- (3, 1.20) -- (4, 2.80)
+		-- (5, 3.50) -- (6, 3.60) -- (7, 3.10) -- (8, 2.90) -- (9, 3.70) -- (10, 3.90)
+		-- (11, 3.30) -- (12, 2.60);
+
+		\draw[red!80!black, line width=1.4pt] (5, 3.50) to[out=10, in=170] (6, 3.60) to[out=-10, in=160] (7, 3.10);
+		\filldraw[fill=red!90, draw=black, thick] (6.5, 3.41) circle (2.5pt);
+		\node[above=2pt, red!85!black] at (6.5, 3.45) {\scriptsize $P(13) \approx \qty{37.13}{\mega\watt}$};
+		\draw[dashed, red!70, thin] (6.5, 0) -- (6.5, 3.41);
+		\node[below, red!85!black] at (6.5, 0) {\scriptsize $t=13$};
+
+		\node[below] at (0, 0) {\scriptsize $0$};
+		\node[below] at (6, 0) {\scriptsize $12$};
+		\node[below] at (12, 0) {\scriptsize $24$};
+		\node[left] at (0, 1.20) {\scriptsize $26$};
+		\node[left] at (0, 3.60) {\scriptsize $38$};
+		% \node[fill=white, draw=orange!60, rounded corners, inner sep=2.5pt] at (3, 2.2)
+		% {\scriptsize $E_{\text{total}} = \int_0^{24} P(t)\,\dl t$};
+	\end{tikzpicture}
+\end{figure}
+
+\begin{parts}
+	\part
+
+	Mediante un polinomio interpolador de Lagrange de segundo grado
+	$P_{2}\left(t\right)$, estime la potencia demandada a las $13$
+	horas y acote el error absoluto.
+
+	\begin{subparts}
+		\subpart[1]
+
+		Seleccione los tres nodos óptimos justificando por qué
+		centrar el punto reduce el producto nodal de error.
+
+		\subpart[\half]
+
+		Calcule el valor interpolado $P\left(t=13\right)$ en MW.
+
+		\subpart[\half]
+
+		Si en dicho tramo
+		\begin{math}
+			\left|P^{\prime\prime\prime}\left(\xi\right)\right|\leq
+			0.15\text{MW}\cdot\text{h}^{-3}
+		\end{math},
+		determine la cota máxima del error de interpolación.
+	\end{subparts}
+
+	\part[1]
+
+	Calcule el consumo total de energía eléctrica
+	\begin{math}
+		E_{\text{total}}=
+		\int_{0}^{24}
+		P\left(t\right)\dl t
+	\end{math}
+	(en MWh) empleando el método compuesto con menor orden de error de
+	truncamiento aplicable a toda la tabla.
+
+	\part[1]
+
+	Analice la factibilidad de calcular $E_{\text{total}}$ mediante la
+	regla de Simpson $\frac{3}{8}$ compuesta.
+	Verifique la divisibilidad del número de subintervalos y determine
+	el valor numérico correspondiente.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part
+		\begin{subparts}
+			\subpart
+
+			Para interpolar en $t=13$h con 3 nodos, se seleccionan
+			los nodos centrados contiguos para minimizar el producto
+			del error
+			\begin{math}
+				\left|
+				\left(t-t_{0}\right)
+				\left(t-t_{1}\right)
+				\left(t-t_{2}\right)
+				\right|
+			\end{math}:
+			\begin{align*}
+				t_{0} & = 10\text{h}\quad(37.5\text{MW}). \\
+				t_{1} & = 12\text{h}\quad(38.0\text{MW}). \\
+				t_{2} & = 14\text{h}\quad(35.5\text{MW}).
+			\end{align*}
+
+			\subpart
+
+			Polinomios base de Lagrange evaluados en $t=13$:
+			\begin{align*}
+				L_{0}\left(13\right) & =
+				-\frac{1}{8}=
+				-0.125.                  \\
+				L_{1}\left(13\right) & =
+				\frac{3}{4}=
+				0.750.                   \\
+				L_{2}\left(13\right) & =
+				\frac{3}{8}=
+				0.375.                   \\
+				P_{2}\left(13\right) & =
+				\left(-0.125\right)\left(37.5\right)+
+				\left(0.750\right)\left(38.0\right)+
+				\left(0.375\right)\left(35.5\right)=
+				% -4.6875+28.5+13.3125=
+				\qty{37.1250}{\mega\watt}.
+			\end{align*}
+
+			\subpart
+
+			La cota máxima del error es
+			\begin{equation*}
+				\left|E\left(13\right)\right|\leq
+				\frac{0.15}{3!}
+				\left|
+				\left(13-10\right)
+				\left(13-12\right)
+				\left(13-14\right)
+				\right|=
+				\frac{0.15\times 3}{6}=
+				\qty{0.0750}{\mega\watt}.
+			\end{equation*}
+			Por tanto,
+			\begin{math}
+				P\left(13\right)\in
+				\left[37.0500,37.2000\right]\text{MW}
+			\end{math}.
+		\end{subparts}
+
+		\part
+
+		Con $N=13$ puntos, el número de subintervalos es $n=12$ con paso $h=2$h.
+		Al ser $n=12$ par, la regla de Simpson $\frac{1}{3}$ compuesta
+		($\mathcal{O}\left(h^{4}\right)$) es aplicable directamente:
+		\begin{description}
+			\item[Extremos]
+
+			      $P_{0}+P_{12}=31.25+33.0=64.25\text{MW}$.
+
+			\item[Impares]
+
+			      ($t=2,6,10,14,18,22$):
+			      $\sum P_{\text{impar}}=202.0\text{MW}$.
+
+			\item[Pares interiores]
+
+			      ($t = 4, 8, 12, 16, 20$):
+			      $\sum P_{\text{par}}=172.0\text{MW}$.
+		\end{description}
+
+		\begin{equation*}
+			E_{\text{total}}=
+			\frac{2}{3}
+			\left[64.25+4\left(202.0\right)+2\left(172.0\right)\right]=
+			\frac{2}{3}\left(1216.25\right)=
+			\qty{810.8333}{\mega\watt\hour}.
+		\end{equation*}
+
+		\part
+
+		Como $n=12$ es múltiplo de $3$ ($\frac{12}{3}=4$ bloques),
+		Simpson $\frac{3}{8}$ compuesta es aplicable a toda la tabla sin
+		requerir cuadraturas auxiliares:
+		\begin{align*}
+			\sum_{k=3,6,9}P_{k}  & =
+			26.0+38.0+38.5=102.5\text{MW}. \\
+			\sum_{k\neq 3m}P_{k} & =
+			374.0-102.5=271.5\text{MW}.    \\
+			I_{\frac{3}{8}}      & =
+			\frac{3(2)}{8}
+			\left[64.25+3(271.5)+2(102.5)\right]=
+			0.75(1083.75)=
+			\qty{812.8125}{\mega\watt\hour}.
+		\end{align*}
+		La discrepancia relativa frente a Simpson $\frac{1}{3}$ es de
+		apenas $0.24\%$.
+	\end{parts}
+\end{solution}

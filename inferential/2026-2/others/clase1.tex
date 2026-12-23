@@ -1,0 +1,916 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'pdf', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+\input{preambleclases}
+
+\title{Estadística Inferencial~CM 2H2 A}
+\subtitle{Muestreo aleatorio, estadísticos y estimadores muestrales\\[.5\baselineskip]\small\url{https://fidel-jara.github.io/CM2H2.github.io}}
+\author{Prof.~Fidel Jara Huanca}
+\institute{Facultad de Ciencias, Universidad Nacional de Ingeniería}
+\date{Lunes, 31 de agosto de 2026}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}[label=toc]\transblindsvertical
+	\frametitle{\contentsname}
+
+	\begin{columns}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={1-2}]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={3-4}]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Muestreo aleatorio}
+
+\begin{frame}
+	\frametitle{\secname}
+	\framesubtitle{Métodos de muestreo probabilístico}
+
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}
+				\begin{description}
+					\item[Población]
+
+					      Totalidad de personas u objetos con
+					      \alert{características medibles}.
+
+					\item[Parámetros]
+
+					      Medidas descriptivas de la población:
+					      \alert{media} $\mu$,
+					      \alert{varianza} $\sigma^{2}$,
+					      \alert{proporción} $p$.
+
+					\item[Variables de interés]
+
+					      Cada elemento se asocia con una
+					      \alert{variable aleatoria} $X$ cuya distribución
+					      $f\left(x\right)$ define la
+					      población.
+				\end{description}
+			\end{definition}
+
+			\begin{definition}[Muestra aleatoria simple]
+				Un conjunto $X_{1},\dotsc,X_{n}$ de $n$ variables aleatorias
+				forma una \alert{muestra aleatoria simple (M.A.S.)} si y solo
+				si
+				\begin{enumerate}
+					\item
+
+					      $X_{1},\dotsc,X_{n}$ son independientes.
+
+					\item
+
+					      $X_{1},\dotsc,X_{n}$ son idénticamente distribuidas
+					      según $f\left(x\right)$.
+				\end{enumerate}
+				\begin{equation*}
+					f\left(x_{1},\dotsc,x_{n}\right)=
+					\prod_{i=1}^{n}
+					f\left(x_{i}\right).
+				\end{equation*}
+			\end{definition}
+		\end{column}
+		\pause
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Muestreo Estratificado}
+				La población de tamaño $N$ se divide en $L$ estratos
+				homogéneos ($N_{1},\dotsc,N_{L}$).
+				Se extrae una muestra aleatoria de tamaño $n_{h}$ en cada
+				estrato:
+				\begin{equation*}
+					n=
+					\sum_{h=1}^{L}n_{h}.
+				\end{equation*}
+			\end{block}
+			\begin{block}{Muestreo Sistemático}
+				Se selecciona un elemento de inicio al azar entre los
+				primeros $k=\frac{N}{n}$ elementos y luego cada $k$-ésimo
+				término.
+			\end{block}
+
+			\begin{block}{Muestreo por Conglomerados}
+				La población se divide de forma natural en subgrupos
+				heterogéneos (por ejemplo, zonas geográficas).
+				Se selecciona una muestra de conglomerados y se investigan
+				todos o parte de sus elementos.
+			\end{block}
+
+			\begin{block}{Con versus sin reemplazo}
+				Si $N$ es finita y el muestreo es sin reemplazo,
+				las variables $X_{i}$ no son estrictamente independientes,
+				requiriendo factores de corrección.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Estadísticos y estimadores muestrales}
+
+\begin{frame}
+	\frametitle{\secname}
+
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Estadístico]
+				Cualquier función de las variables observadas en la muestra
+				$T=g\left(X_{1},\dotsc,X_{n}\right)$ que no contenga
+				parámetros desconocidos.
+			\end{definition}
+
+			\begin{definition}[Media muestral $\overline{X}$]
+				% TODO: Escribe un texto descriptivo.
+				\begin{align*}
+					\overline{X}                        & =
+					\frac{1}{n}
+					\sum_{i=1}^{n}
+					X_{i}.                                  \\
+					\mathbb{E}\left(\overline{X}\right) & =
+					\mu.
+				\end{align*}
+			\end{definition}
+
+			\begin{definition}
+				% TODO: Escribe un texto descriptivo.
+				\begin{description}
+					\item[Varianza muestral]
+
+					      \begin{equation*}
+						      S^{2}=
+						      \frac{1}{n}
+						      \sum_{i=1}^{n}
+							      {\left(X_{i}-\overline{X}\right)}^{2}.
+					      \end{equation*}
+
+					\item[Cuasivarianza (insesgada)]
+
+					      \begin{equation*}
+						      S_{n-1}^{2}=
+						      \frac{1}{n-1}
+						      \sum_{i=1}^{n}
+							      {\left(X_{i}-\overline{X}\right)}^{2}=
+						      \frac{n}{n-1}
+						      S^{2}.
+					      \end{equation*}
+				\end{description}
+			\end{definition}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{theorem}[Insesgadez de la Cuasivarianza]
+				\begin{equation*}
+					S_{n-1}^{2}=
+					\frac{n}{n-1}S^{2}\implies
+					\mathbb{E}\left(S_{n-1}^{2}\right)=
+					\sigma^{2}.
+				\end{equation*}
+			\end{theorem}
+
+			\begin{proof}
+				\begin{align*}
+					\shortintertext{Como}
+					\sum_{i=1}^{n}
+					{\left(X_{i}-\mu\right)}^{2} & =
+					\sum_{i=1}^{n}
+						{\left(X_{i}-\overline{X}\right)}^{2}+
+					n{\left(\overline{X}-\mu\right)}^{2}.
+					\shortintertext{Tomando esperanza}
+					n\sigma^{2}                  & =
+					\mathbb{E}
+					\left(n S^{2}\right)+
+					n\operatorname{Var}
+					\left(\overline{X}\right)=
+					n\mathbb{E}
+					\left(S^{2}\right)+
+					\sigma^{2}.
+					\shortintertext{Entonces,}
+					\mathbb{E}
+					\left(S^{2}\right)           & =
+					\frac{n-1}{n}
+					\sigma^{2}.
+					\shortintertext{
+						\begin{math}
+							\therefore
+							\mathbb{E}\left(S_{n-1}^{2}\right)=
+							\sigma^{2}
+						\end{math}.
+					}
+				\end{align*}
+			\end{proof}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Distribuciones muestrales de una única muestra}
+
+\begin{frame}
+	\frametitle{\secname}
+
+	\begin{columns}[c]
+		\begin{column}{0.52\paperwidth}
+			\begin{theorem}[Teorema del Límite Central]
+				Sea $X_{1},\dotsc,X_{n}$ una M.A.S. de una población con
+				media $\mu$ y varianza $\sigma^{2}$.
+				\begin{columns}
+					\begin{column}{0.2\paperwidth}
+						\begin{itemize}
+							\item
+
+							      \begin{math}
+								      \mathbb{E}
+								      \left(\overline{X}\right)=
+								      \mu
+							      \end{math}.
+						\end{itemize}
+					\end{column}
+					\begin{column}{0.2\paperwidth}
+						\begin{itemize}
+							\item
+
+							      \begin{math}
+								      \operatorname{Var}
+								      \left(\overline{X}\right)=
+								      \frac{\sigma^{2}}{n}
+							      \end{math}.
+						\end{itemize}
+					\end{column}
+				\end{columns}
+				Para $n\geq 30$ (o cualquier $n\in\mathbb{N}$ si la
+				población es normal):
+				\begin{equation*}
+					Z=
+					\dfrac{\overline{X}-\mu}{\dfrac{\sigma}{\sqrt{n}}}
+					\xrightarrow{\text{distribución}}
+					\mathcal{N}\left(0,1\right).
+				\end{equation*}
+			\end{theorem}
+
+			\begin{proof}
+				Estandarizando
+				$Y_{i}=\frac{X_{i}-\mu}{\sigma}$ con
+				$\mathbb{E}\left[Y_{i}\right]=0$,
+				$\operatorname{Var}\left(Y_{i}\right)=1$,
+				la función generadora de momentos de
+				$Z=\frac{1}{\sqrt{n}}\sum_{i=1}^{n}Y_{i}$ cumple:
+				\begin{equation*}
+					M_{Z}\left(t\right)=
+						{\left[M_{Y}\left(\frac{t}{\sqrt{n}}\right)\right]}^{n}=
+						{
+							\left[
+								1+\frac{t^{2}}{2n}+o\left(\frac{t^{2}}{n}\right)
+								\right]
+						}^{n}
+					\xrightarrow{n\to\infty}
+					e^{\frac{t^{2}}{2}},
+				\end{equation*}
+				que es la funcion generadora de momentos de la distribución
+				normal estándar $\mathcal{N}\left(0,1\right)$.
+			\end{proof}
+		\end{column}
+		\begin{column}{0.45\paperwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=.45\paperwidth]{clt_plot.pdf}
+				\caption{Disminución del error estándar
+					$\dfrac{\sigma}{\sqrt{n}}$ conforme crece $n$.}
+			\end{figure}
+
+			\begin{alertblock}{Condiciones de aplicación}
+				\begin{enumerate}
+					\item
+
+					      La aproximación
+					      \begin{math}
+						      \overline{X}\sim
+						      \mathcal{N}
+						      \left(\mu,\frac{\sigma^{2}}{n}\right)
+					      \end{math}
+					      es buena \alert{si $n\geq 30$}, sin importar si la
+					      población es discreta o continua.
+
+					\item
+
+					      Si la M.A.S. proviene de una población normal
+					      $\mathcal{N}\left(\mu,\sigma^{2}\right)$, la
+					      distribución de $\overline{X}$ es
+					      exactamente
+					      \begin{math}
+						      \mathcal{N}
+						      \Big(\mu,\dfrac{\sigma^{2}}{n}\Big)
+					      \end{math}
+					      para cualquier $n\geq 2$.
+				\end{enumerate}
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Notas Importantes sobre el TLC}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Propiedad Reproductiva}
+				Sea $X_{1},\dotsc,X_{6}$ una M.A.S. de
+				$\mathcal{N}\left(20,25\right)$.
+				Para $Y=X_{1}+X_{3}+X_{4}-X_{6}$:
+				\begin{align*}
+					\mathbb{E}\left(Y\right)         & =
+					20+20+20-20 = 40.                    \\
+					\operatorname{Var}\left(Y\right) & =
+					25+25+25+25 = 100.
+				\end{align*}
+				$Y\sim\mathcal{N}\left(40,100\right)$, luego
+				\begin{equation*}
+					\mathbb{P}\left[Y>52\right]=
+					\mathbb{P}\left[Z>\frac{52-40}{10}\right]=
+					0.1151.
+				\end{equation*}
+			\end{block}
+
+			\begin{example}
+				Número de automóviles por familia con distribución discreta:
+				\begin{table}
+					\centering
+					\begin{tabular}{cccccc}
+						\hline
+						$x$               & $0$            & $1$            & $2$            & $3$            & $4$            \\
+						\hline
+						$f\left(x\right)$ & $\frac{4}{12}$ & $\frac{4}{12}$ & $\frac{2}{12}$ & $\frac{1}{12}$ & $\frac{1}{12}$ \\
+						\hline
+					\end{tabular}
+				\end{table}
+			\end{example}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{solution}
+				\begin{description}
+					\item[Parámetros poblacionales]
+					      \begin{align*}
+						      \mu_{X}        & =
+						      0\cdot\frac{4}{12}+
+						      1\cdot\frac{4}{12}+
+						      2\cdot\frac{2}{12}+
+						      3\cdot\frac{1}{12}+
+						      4\cdot\frac{1}{12}=
+						      1.25.              \\
+						      \sigma^{2}_{X} & =
+						      \mathbb{E}\left(X^{2}\right)-
+						      \mu^{2}_{X}=
+						      3.08-
+						      1.5625=
+						      1.52.
+					      \end{align*}
+
+					\item[TLC con $n=49$ familias]
+
+
+					      \begin{equation*}
+						      \sigma_{\overline{X}}=
+						      \sqrt{\frac{1.52}{49}}=
+						      0.176,\quad
+						      Z=
+						      \frac{\overline{X}-1.25}{0.176}.
+					      \end{equation*}
+					      \begin{equation*}
+						      \mathbb{P}\left[1\leq\overline{X}\leq 2\right]\cong
+						      \mathbb{P}\left[-1.42\leq Z\leq 4.26\right]=
+						      0.9222.
+					      \end{equation*}
+				\end{description}
+			\end{solution}
+
+			\begin{alertblock}{Observación}
+				Población \emph{discreta}, pero con $n=49\geq 30$ la
+				distribución de $\overline{X}$ es aproximadamente normal.
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	% \frametitle{Construyendo la distribución muestral de $\overline{X}$}
+
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{example}
+				En una fábrica con $N=5$ operarios — años de servicio:
+				$3$, $4$, $7$, $9$, $12$.
+				Parámetros poblacionales:
+				$\mu=7$, $\sigma^{2}=10.8$.
+			\end{example}
+
+			\begin{solution}
+				\begin{description}
+					\item[Sin reposición ($n=2$)]
+
+					      $C_{2}^{5}=10$ muestras no ordenadas
+					      (o $20$ ordenadas).
+					      $\mu_{\overline{X}}=7$,
+					      \begin{equation*}
+						      \sigma_{\overline{X}}^{2}=
+						      \frac{\sigma^{2}}{n}\cdot
+						      \frac{N-n}{N-1}=
+						      \frac{10.8}{2}\cdot
+						      \frac{3}{4}=4.05.
+					      \end{equation*}
+
+					\item[Con reposición ($n=2$)]
+
+					      $5^{2}=25$ muestras posibles:
+					      $\mu_{\overline{X}}=7$,
+					      $\sigma_{\overline{X}}^{2}=\frac{10.8}{2}=5.4$.
+
+					\item[Para $n=36$ con reposición]
+
+					      Como el muestreo es con reposición
+					      (o aproximación TLC):
+					      \begin{align*}
+						      \sigma_{\overline{X}} & =
+						      \frac{\sigma}{\sqrt{n}}=
+						      \sqrt{\frac{10.8}{36}}=
+						      \sqrt{0.3}\approx 0.55.   \\
+						      Z                     & =
+						      \frac{\overline{X}-\mu}{\sigma_{\overline{X}}}=
+						      \frac{\overline{X}-7}{0.55}.
+					      \end{align*}
+					      Estandarizando el intervalo:
+					      \begin{align*}
+						      \mathbb{P}
+						      \left[5\leq\overline{X}\leq 8\right] & =
+						      \mathbb{P}
+						      \left[
+							      \frac{5-7}{0.55}\leq Z\leq\frac{8-7}{0.55}
+						      \right]                                  \\
+						                                           & =
+						      \mathbb{P}
+						      \left[-3.64\leq Z\leq 1.82\right]=
+						      0.9655.
+					      \end{align*}
+				\end{description}
+			\end{solution}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}[Factor de Corrección (FCPF)]
+				\begin{equation*}
+					\text{FCPF}=
+					\sqrt{\frac{N-n}{N-1}}.
+				\end{equation*}
+				Se aplica en muestreo sin reposición cuando
+				$\dfrac{n}{N}>0.05$.
+			\end{definition}
+
+			\begin{example}
+				Un auditor selecciona $n=100$ cuentas de $N=500$ con
+				$\sigma=\$145$.
+				Hallar
+				\begin{math}
+					\mathbb{P}
+					\left[\left|\overline{X}-\mu\right|>\$26\right]
+				\end{math}.
+			\end{example}
+
+			\begin{solution}
+				\begin{description}
+					\item[Error estándar con FCPF]
+					      Como $\frac{n}{N}=\frac{100}{500}=0.20>0.05$:
+					      \begin{equation*}
+						      \sigma_{\overline{X}}=
+						      \frac{145}{\sqrt{100}}
+						      \sqrt{\frac{500-100}{500-1}}
+						      \approx 12.982.
+					      \end{equation*}
+
+					\item[Cálculo de probabilidad]
+					      \begin{align*}
+						      \mathbb{P}
+						      \left[\left|\overline{X}-\mu\right|>26\right] & =
+						      \mathbb{P}
+						      \left[\left|Z\right|>\frac{26}{12.982}\right]     \\
+						                                                    & =
+						      \mathbb{P}
+						      \left[\left|Z\right|>2.00\right]=
+						      0.0456.
+					      \end{align*}
+				\end{description}
+			\end{solution}
+
+			\begin{alertblock}{Observación}
+				Sin FCPF ($\sigma_{\overline{X}}=14.5$), se sobreestima la
+				variabilidad de $\overline{X}$, obteniendo
+				$\mathbb{P}=0.073$, lo cual es \textbf{incorrecto} al ignorar
+				que extraer el $20\%$ de la población finita reduce la
+				incertidumbre.
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Distribución Muestral de la Proporción ($\overline{P}$)}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{theorem}[Distribución de $\overline{P}$]
+				Sea $X_{1},\dotsc,X_{n}$ una M.A.S. Bernoulli con parámetro
+				$p$ (porcentaje de éxitos en la población) y sea
+				\begin{equation*}
+					\overline{P}=
+					\frac{X_{1}+\cdots+X_{n}}{n}=\frac{X}{n}
+				\end{equation*}
+				la proporción de éxitos en la muestra, siendo
+				$X=X_{1}+\cdots+X_{n}$ una variable binomial $B\left(n,p\right)$, entonces
+				\begin{itemize}
+					\item
+
+					      \begin{math}
+						      \mu_{\overline{P}}=
+						      \mathbb{E}\left[\overline{P}\right]=
+						      \mathbb{E}\left[\frac{X}{n}\right]=
+						      \frac{1}{n}\mathbb{E}\left[X\right]=
+						      \frac{1}{n}\left(np\right)=
+						      p
+					      \end{math}.
+
+					\item
+
+					      \begin{math}
+						      \sigma_{\overline{P}}^{2}=
+						      \operatorname{Var}\left(\overline{P}\right)=
+						      \operatorname{Var}\left(\frac{X}{n}\right)=
+						      \dfrac{1}{n^2}\left[np\left(1-p\right)\right]=
+						      \dfrac{p\left(1-p\right)}{n}
+					      \end{math}.
+				\end{itemize}
+
+				Para $np\geq 5$ y $n\left(1-p\right)\geq 5$:
+				\begin{equation*}
+					Z=
+					\frac{\overline{P}-p}{
+						\sqrt{\frac{p\left(1-p\right)}{n}}
+					}\sim
+					\mathcal{N}\left(0,1\right).
+				\end{equation*}
+			\end{theorem}
+
+			\begin{proof}
+				Como $\overline{P}=\frac{1}{n}\sum_{i=1}^{n}X_{i}$ con
+				$X_{i}\sim\operatorname{Bernoulli}(p)$ independientes
+				($\mathbb{E}\left[X_{i}\right]=p$,
+				$\operatorname{Var}\left(X_{i}\right)=p\left(1-p\right)$),
+				por linealidad $\mathbb{E}\left[\overline{P}\right]=p$ y
+				\begin{math}
+					\operatorname{Var}
+					\left(\overline{P}\right)=
+					\frac{p\left(1-p\right)}{n}
+				\end{math}.
+				Por el TLC (aproximación de De Moivre-Laplace), al
+				estandarizar $\overline{P}$ se obtiene
+				$Z\xrightarrow{d}\mathcal{N}\left(0,1\right)$.
+			\end{proof}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Error Estándar de $\overline{P}$}
+				\begin{equation*}
+					\sigma_{\overline{P}}=
+					\sqrt{\frac{p\left(1-p\right)}{n}}.
+				\end{equation*}
+			\end{block}
+			\begin{block}{Población Finita sin Reemplazo}
+				\begin{equation*}
+					\sigma_{\overline{P}}=
+					\sqrt{\frac{p\left(1-p\right)}{n}}\cdot
+					\sqrt{\frac{N-n}{N-1}}.
+				\end{equation*}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Distribución Muestral de la Varianza ($S^{2}$)}
+
+	\begin{columns}[c]
+		\begin{column}{0.50\paperwidth}
+			\begin{theorem}[Distribución Chi-Cuadrado de $S^{2}$]
+				Si $X_{1},\dotsc,X_{n}$ es una M.A.S. de
+				$\mathcal{N}\left(\mu,\sigma^{2}\right)$ y
+				\begin{equation*}
+					S^{2}=
+					\frac{1}{n}
+					\sum_{i=1}^{n}
+					{\left(X_{i}-\overline{X}\right)}^2
+				\end{equation*}
+				es la varianza muestral, entonces
+				\begin{enumerate}
+					\item
+
+					      \begin{math}
+						      \mathbb{E}\left(S^{2}\right)=
+						      \dfrac{n-1}{n}\sigma^{2}
+					      \end{math}.
+
+					\item
+
+					      La variable aleatoria:
+					      \begin{equation*}
+						      \chi^{2}=
+						      \frac{\left(n-1\right)S_{n-1}^{2}}{\sigma^{2}}=
+						      \frac{nS^{2}}{\sigma^{2}}\sim
+						      \chi^{2}_{n-1}.
+					      \end{equation*}
+				\end{enumerate}
+			\end{theorem}
+
+			\begin{block}{Propiedades de la $\chi^{2}$}
+				\begin{itemize}
+					\item
+
+					      Asimétrica positiva para valores pequeños de
+					      $\nu=n-1$.
+
+					\item
+
+					      $\mathbb{E}\left(\chi^{2}\right)=\nu$ y
+					      $\operatorname{Var}\left(\chi^{2}\right)=2\nu$.
+
+					\item
+
+					      A mayor grado de libertad ($\nu\to\infty$), por el
+					      TLC la distribución se vuelve simétrica y se aproxima
+					      a la normal.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.45\paperwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=.44\paperwidth]{chi2_plot.pdf}
+				\caption{Distribución $\chi^{2}_{\nu}$: convergencia a la
+					forma acampanada conforme crece $\nu$.}
+			\end{figure}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}{Distribución $t$-Student ($\sigma^{2}$ Desconocida)}
+	\begin{columns}[c]
+		\begin{column}{0.50\paperwidth}
+			\begin{theorem}[Distribución $t$]
+				Si $X_{1},\dotsc,X_{n}$ es una M.A.S. de
+				$\mathcal{N}\left(\mu,\sigma^{2}\right)$,
+				donde la varianza poblaciones $\sigma^{2}$ es desconocida,
+				entonces la variable aleatoria
+				\begin{equation*}
+					T=
+					\frac{\overline{X}-\mu}{\frac{\widehat{S}}{\sqrt{n}}}\sim
+					t_{n-1}
+				\end{equation*}
+				donde $T=\dfrac{Z}{\sqrt{\frac{V}{n-1}}}$, con
+				\begin{math}
+					Z=
+					\frac{\overline{X}-\mu}{\frac{\sigma}{\sqrt{n}}}\sim
+					\mathcal{N}\left(0,1\right)
+				\end{math}
+				y
+				\begin{math}
+					V=
+					\frac{\left(n-1\right)\widehat{S}^2}{\sigma^2}\sim
+					\chi^{2}\left(n-1\right)
+				\end{math}
+				son independientes.
+			\end{theorem}
+
+			\begin{block}{Características de la $t$-Student}
+				\begin{itemize}
+					\item
+
+					      Simétrica alrededor de cero y con forma acampanada.
+
+					\item
+
+					      Colas más pesadas que $\mathcal{N}\left(0,1\right)$
+					      debido a la variabilidad de $S_{n-1}$.
+
+					\item
+
+					      Cuando $\nu=n-1\to\infty$,
+					      \begin{math}
+						      t_{n-1}\xrightarrow{d}
+						      \mathcal{N}\left(0,1\right)
+					      \end{math}.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.45\paperwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=.44\paperwidth]{t_plot.pdf}
+				\caption{Distribución $t_{\nu}$-Student comparada con la
+					normal estándar $\mathcal{N}\left(0,1\right)$.}
+			\end{figure}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Ejercicios resueltos}
+
+\begin{frame}
+	\begin{example}
+		Máquina de refrescos con $\sigma=0.5$ oz.
+
+		\begin{enumerate}
+			\item
+
+			      Hallar $\mu$ para que solo se derrame el $3\%$ de los
+			      vasos de $10$ oz.
+
+			\item
+
+			      Para $n=100$, hallar
+			      $\mathbb{P}\left[\overline{X}>10.06\right]$.
+
+			\item
+
+			      Hallar $n$ tal que
+			      \begin{math}
+				      \mathbb{P}
+				      \left[\overline{X}_{n}<8.9375\right]=
+				      0.025
+			      \end{math}.
+		\end{enumerate}
+	\end{example}
+
+	\begin{solution}
+		\begin{enumerate}
+			\item
+
+			      $\mathbb{P}\left[X>10\right]=0.03$, $Z_{0.03}=1.88$:
+			      \begin{equation*}
+				      \frac{10-\mu}{0.5}=
+				      1.88\implies
+				      \mu=
+				      9.06\text{ oz}.
+			      \end{equation*}
+
+			      $\mathbb{P}\left[\overline{X}_{n}<8.9375\right]=0.025$:
+			      \begin{equation*}
+				      \frac{-0.1225}{0.5}\sqrt{n}=
+				      -1.96\implies
+				      \sqrt{n}=8\implies
+				      n=64.
+			      \end{equation*}
+
+			\item
+
+			      $\sigma_{\overline{X}}=\frac{0.5}{\sqrt{100}}=0.05$:
+			      \begin{equation*}
+				      Z=
+				      \frac{10.06-9.06}{0.05}=
+				      20.00.
+			      \end{equation*}
+			      \begin{equation*}
+				      \mathbb{P}\left[\overline{X}>10.06\right]=
+				      \mathbb{P}\left[Z>20\right]\approx
+				      0.000.
+			      \end{equation*}
+
+			\item
+
+			      La parte~(3) ilustra cómo \alert{despejar $n$} usando la
+			      estandarización inversa.
+		\end{enumerate}
+	\end{solution}
+\end{frame}
+
+\begin{frame}
+	\begin{example}
+		De una población $\mathcal{N}\left(100,4\right)$ se toma una
+		muestra de $n=15$.
+		Calcular $\mathbb{P}\left[1.2428<S^{2}<7.7708\right]$.
+	\end{example}
+
+	\begin{solution}
+		La variable $\dfrac{15S^2}{4}\sim\chi^{2}_{14}$.
+		\begin{align*}
+			\mathbb{P}
+			\left[1.2428<S^{2}<7.7708\right] & =
+			\mathbb{P}
+			\left[
+				\frac{15\left(1.2428\right)}{4}<
+				\chi^{2}_{14}<
+				\frac{15\left(7.7708\right)}{4}
+			\right].                             \\
+			                                 & =
+			\mathbb{P}
+			\left[4.66<\chi^{2}_{14}<29.14\right].
+		\end{align*}
+
+		\textbf{Tabla $\chi^2_{14}$:}
+		\begin{itemize}
+			\item
+
+			      $\mathbb{P}\left[\chi^{2}_{14}>29.14\right]=0.01$.
+
+			\item
+
+			      $\mathbb{P}\left(\chi^{2}_{14}>4.66\right)=0.99$.
+		\end{itemize}
+		\begin{equation*}
+			\mathbb{P}=
+			0.99-0.01=
+			0.98.
+		\end{equation*}
+	\end{solution}
+
+	\begin{alertblock}{Observación}
+		Siempre usar la \alert{cuasivarianza}
+		$S_{n-1}^{2}=\frac{n}{n-1}S^{2}$ al aplicar tablas $\chi^{2}$.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\begin{example}
+		$\overline{X}$ y $\widehat{S}^2$ son la media y varianza de una
+		M.A.S. de $n=9$ de $\mathcal{N}\left(90,\sigma^{2}\right)$,
+		con $\sigma^2$ desconocida.
+		Calcular
+		\begin{math}
+			\mathbb{P}
+			\left[
+				90-1.1183\widehat{S}\leq
+				\overline{X}\leq
+				90+1.1183\widehat{S}
+				\right]
+		\end{math}.
+	\end{example}
+
+	\begin{solution}
+		La variable
+		\begin{math}
+			T=
+			\dfrac{\overline{X}-90}{\frac{\widehat{S}}{\sqrt{9}}}=
+			\dfrac{3\left(\overline{X}-90\right)}{\widehat{S}}\sim
+			t\left(8\right)
+		\end{math}.
+		\begin{equation*}
+			\mathbb{P}
+			\left[
+				-1.1183\leq
+				\frac{\overline{X}-90}{\widehat{S}}\leq
+				1.1183
+				\right]=
+			\mathbb{P}
+			\left[
+				-3.355\leq
+				T\leq
+				3.355
+				\right].
+		\end{equation*}
+		\begin{equation*}
+			=\mathbb{P}
+			\left[
+				-3.355\leq
+				t\left(8\right)\leq
+				3.355
+				\right]=
+			0.995-0.005=
+			0.99.
+		\end{equation*}
+	\end{solution}
+
+	\begin{alertblock}{Observación}
+		Los percentiles de la distribución \alert{$t$-Student} con 8 g.l.
+		se consultan en tabla.
+	\end{alertblock}
+\end{frame}
+\end{document}
+% Walpole, Myers \& Myers. \textit{Probability \& Statistics for Engineers and Scientists}. Capítulo~8

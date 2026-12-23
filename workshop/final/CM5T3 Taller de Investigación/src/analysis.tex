@@ -1,0 +1,296 @@
+\chapter{Análisis y Desarrollo del Modelo Numérico}\label{cha:analisis}
+
+La resolución de las ecuaciones de la acústica lineal, y de las leyes
+de conservación hiperbólicas en general, se realiza en este trabajo
+mediante el método de volúmenes finitos, tal como se implementa en el
+software \texttt{CLAWPACK}.
+Este capítulo describe los fundamentos teóricos de dicho método.
+
+\section{Método de Volúmenes Finitos}
+
+El método de volúmenes finitos se basa en la forma integral de la ley
+de conservación.
+El dominio espacial se divide en un conjunto de celdas o
+``volúmenes'' de control,
+\begin{math}
+	\mathcal{C}_{i}=\left[x_{i-\frac{1}{2}},x_{i+\frac{1}{2}}\right]
+\end{math}
+de tamaño $\Delta x_{i}$.
+En lugar de aproximar la solución en puntos, el método busca
+aproximar el promedio de la solución en cada celda
+\begin{equation}
+	Q_{i}\left(t\right)\approx
+	\frac{1}{\Delta x_{i}}
+	\int_{x_{i-\frac{1}{2}}}^{x_{i+\frac{1}{2}}}
+	q\left(x,t\right)\dl x.
+\end{equation}
+Al integrar la Ecuación \ref{eq:acoustics_pde_vectorial} sobre la
+celda $\mathcal{C}_{i}$ y aplicar el teorema de la divergencia,
+obtenemos una ecuación diferencial ordinaria para la evolución del
+promedio celular:
+\begin{equation}
+	\diff*{Q_{i}\left(t\right)}{t}=
+	-\frac{1}{\Delta x_{i}}
+	\left[
+		F_{\text{exacto}}\left(q\left(x_{i+\frac{1}{2}},t\right)\right)-
+		F_{\text{exacto}}\left(q\left(x_{i-\frac{1}{2}},t\right)\right)
+		\right]
+\end{equation}
+donde $F_{\text{exacto}}\left(q\right)=Aq$ es el
+\textbf{flujo exacto} de la cantidad conservada según la ecuación
+diferencial.
+El núcleo del método de volúmenes finitos radica en cómo aproximar
+este flujo exacto en las interfaces de las celdas,
+$F_{i\pm\frac{1}{2}}$, mediante un \textbf{flujo numérico} que se
+obtiene de la solución del problema de Riemann.
+
+\section{El Método de Godunov y los Problemas de Riemann}
+
+El método de Godunov es un esquema de primer orden que proporciona
+una base robusta para métodos más avanzados.
+La idea central es que, en cada paso de tiempo, la solución se
+aproxima como constante por tramos en cada celda, con valor
+$Q_{i}^{n}$.
+Esto crea discontinuidades en las interfaces $x_{i-\frac{1}{2}}$.
+Cada una de estas discontinuidades es un
+\textbf{problema de Riemann}.
+
+Para el sistema de acústica lineal, el solucionador de Riemann se
+simplifica considerablemente, ya que el problema es lineal, lo que
+permite el uso de un solucionador de Riemann linealizado.
+Este solucionador descompone la discontinuidad en ondas
+características (autovectores) que se propagan a sus velocidades
+correspondientes (autovalores).
+
+La solución al problema de Riemann en la interfaz $x_{i-\frac{1}{2}}$
+(entre los estados $Q_{i-1}^{n}$ y $Q_{i}^{n}$) es auto-semejante y
+consiste en un conjunto de ondas que se propagan desde la interfaz.
+Para el sistema de acústica lineal, estas son dos ondas que viajan a
+velocidades $\pm c$. Estas ondas $W^{p}$ (que corresponden a los
+autovectores $r_{1}$ y $r_{2}$ del sistema) representan
+perturbaciones acopladas de presión y velocidad.
+Específicamente, para la onda que viaja hacia la izquierda
+(asociada a $r_{1}$), una perturbación de velocidad $\Delta u$ está
+acompañada por una perturbación de presión $\Delta p=-Z\Delta u$,
+donde $Z$ es la impedancia acústica.
+De manera similar, para la onda que viaja hacia la derecha
+(asociada a $r_{2}$), se tiene $\Delta p=Z\Delta u$.
+Esta relación fundamental entre las perturbaciones de presión y
+velocidad dentro de cada onda característica es clave para entender
+su propagación.
+
+El flujo numérico $F_{i-\frac{1}{2}}$ se define como el flujo
+numérico en la posición de la interfaz, que es constante en el tiempo
+\begin{equation}
+	\forall t>t^{n}:
+	F_{i-\frac{1}{2}}=
+	F\left(q\left(x_{i-\frac{1}{2}},t\right)\right).
+\end{equation}
+Un \textbf{solucionador de Riemann} es una rutina que calcula este
+flujo (o las fluctuaciones de onda asociadas) a partir de los estados
+a izquierda y derecha.
+
+La fórmula de actualización de primer orden (conocida como método de
+Godunov) es
+\begin{equation}
+	Q_{i}^{n+1}=
+	Q_{i}^{n}-
+	\frac{\Delta t}{\Delta x}
+	\left(F_{i+\frac{1}{2}}-F_{i-\frac{1}{2}}\right).
+\end{equation}
+Esta es la configuración utilizada, por ejemplo, en la simulación 1D
+de acústica con término fuente (`1drad`).
+
+Una formulación equivalente y muy utilizada en \texttt{CLAWPACK},
+basada en la descomposición del problema de Riemann en
+\textbf{fluctuaciones}, es:
+\begin{equation}
+	Q_i^{n+1}=
+	Q_{i}^{n}-
+	\frac{\Delta t}{\Delta x}
+	\left(
+	\mathcal{A}^{+}\Delta Q_{i-\frac{1}{2}}+
+	\mathcal{A}^{-}\Delta Q_{i+\frac{1}{2}}
+	\right).
+\end{equation}
+Donde $\mathcal{A}^{+}\Delta Q_{i-\frac{1}{2}}$ representa la
+fluctuación que se propaga hacia la derecha desde la interfaz
+izquierda $x_{i-\frac{1}{2}}$ hacia la celda $i$, y
+$\mathcal{A}^{-}\Delta Q_{i+\frac{1}{2}}$ representa la fluctuación
+que se propaga hacia la izquierda desde la interfaz derecha
+$x_{i+\frac{1}{2}}$ hacia la celda $i$.
+Estas fluctuaciones se calculan a partir de la solución de los
+problemas de Riemann en las interfaces.
+
+\section{Métodos de Alta Resolución y Limitadores de Onda}
+
+Si bien el método de Godunov es robusto, su precisión de primer orden
+introduce una difusión numérica considerable, que ensancha los
+frentes de onda agudos.
+Para lograr una mayor precisión (típicamente de segundo orden) sin
+introducir oscilaciones espurias, \texttt{CLAWPACK} emplea métodos de
+alta resolución basados en el
+\textbf{algoritmo de propagación de ondas}
+(wave-propagation algorithm) propuesto en~\cite{LeVeque1997}.
+Este algoritmo generaliza el método de Godunov para incluir
+correcciones de segundo orden, extendiéndose naturalmente a problemas
+multidimensionales como los que se encuentran en simulaciones 2D.
+
+La fórmula de actualización de alta resolución se puede expresar
+como
+\begin{equation}
+	Q_i^{n+1}=
+	Q_{i}^{n}-
+	\frac{\Delta t}{\Delta x}
+	\left(
+	\mathcal{A}^{+}
+	\Delta Q_{i-\frac{1}{2}}+
+	\mathcal{A}^{-}
+	\Delta Q_{i+\frac{1}{2}}
+	\right)-
+	\frac{\Delta t}{\Delta x}
+	\left(
+	F^{c}_{i+\frac{1}{2}}-
+	F^{c}_{i-\frac{1}{2}}
+	\right)\label{eq:high_res_update}
+\end{equation}
+donde el primer término es la actualización de Godunov de primer
+orden usando las fluctuaciones (como se introdujo en la sección
+anterior).
+Los términos $F^{c}_{i\pm\frac{1}{2}}$ son los
+\textbf{flujos correctores de alta resolución}.
+Estos flujos se construyen a partir de las ondas
+$\mathcal{W}^{p}_{i-\frac{1}{2}}$ que surgen de la solución del
+problema de Riemann en cada interfaz, y de la aplicación de
+\textbf{limitadores de onda}.
+
+\texttt{CLAWPACK} implementa estos \textbf{limitadores de onda} para
+modificar la magnitud de las ondas $\mathcal{W}^{p}_{i-\frac{1}{2}}$
+si la solución presenta discontinuidades.
+Cada onda es comparada con una onda vecina de la misma familia (por
+ejemplo, $\mathcal{W}^{p}_{i-\frac{3}{2}}$ o
+$\mathcal{W}^{p}_{i+\frac{1}{2}}$, dependiendo de la dirección de la
+onda).
+Un \textbf{limitador de pendientes} (o de flujo) $\phi$ se aplica
+para reducir la magnitud de la onda si la solución no es suave en esa
+región.
+Esto asegura que el método sea no oscilatorio (a menudo, Total
+Variation Diminishing - TVD), manteniendo los frentes de onda agudos
+sin generar oscilaciones artificiales.
+
+El método de Lax-Wendroff, mencionado por su capacidad de generar
+oscilaciones espurias sin limitadores, es un ejemplo clásico de un
+esquema de segundo orden.
+El algoritmo de propagación de ondas de LeVeque puede considerarse
+una extensión de los principios de Lax-Wendroff al utilizar un
+enfoque basado en ondas y limitadores para controlar la dispersión
+numérica.
+
+\section{Tratamiento de Términos Fuente: Método Fraccional}
+
+Cuando el sistema hiperbólico incluye un término fuente, como en el
+caso de la acústica con simetría radial
+(ver Capítulo~\ref{cha:resultados}), la ecuación toma la forma
+\begin{equation}
+	\diffp{q}{t}+
+	A
+	\diffp{q}{x}=
+	\psi\left(q,x\right).
+\end{equation}
+\texttt{CLAWPACK} maneja estos problemas utilizando un método de
+\textbf{paso fraccionario} (o \textit{operator splitting}).
+La idea es desacoplar la ecuación en dos subproblemas más simples
+para un paso de tiempo $\Delta t$:
+\begin{description}
+	\item[Paso Homogéneo:]
+
+	      Se resuelve la ley de conservación sin el término fuente.
+	      \begin{equation*}
+		      \frac{\partial q}{\partial t}+
+		      A \frac{\partial q}{\partial x}=
+		      0.
+	      \end{equation*}
+
+	\item[Paso de Fuente:]
+
+	      Se resuelve la Ecuación Diferencial Ordinaria (EDO) que
+	      describe el efecto del término fuente.
+	      \begin{equation*}
+		      \diff{q}{t}=
+		      \psi\left(q,x\right).
+	      \end{equation*}
+\end{description}
+
+En la implementación de \texttt{CLAWPACK}, se avanza la solución
+primero resolviendo el paso homogéneo utilizando el
+\textbf{método de volúmenes finitos de alta resolución}
+basado en el algoritmo de propagación de ondas (wave-propagation algorithm)
+para obtener un estado intermedio $Q^{\ast}$.
+Este paso se encarga de la parte de advección o propagación de ondas.
+
+Luego, este estado intermedio se actualiza resolviendo el subproblema
+de la fuente sobre el mismo paso de tiempo $\Delta t$.
+Para el \textbf{splitting de Godunov} (división de primer orden),
+como se configura en el archivo `setrun.py` para las simulaciones
+1D con término fuente, este segundo paso se resuelve típicamente con el
+\textbf{método de Euler hacia adelante} (Forward Euler) para la EDO,
+implementado en el archivo `src1.f`:
+\begin{equation}
+	Q^{n+1}=Q^{\ast}+
+	\Delta t\cdot
+	\psi\left(Q^{\ast}, x\right).
+\end{equation}
+Cabe destacar que el ejemplo 2D con simetría radial
+(`acoustics\_2d\_radial`) no incluye términos fuente explícitos en su
+configuración.
+
+Esta técnica de paso fraccionario permite combinar la robustez y
+precisión del solucionador hiperbólico para la parte homogénea con la
+flexibilidad de los solucionadores de EDO estándar para los términos fuente.
+
+\section{Propiedades Matemáticas de los Métodos Numéricos}
+
+La fiabilidad y la precisión de los métodos numéricos para resolver ecuaciones diferenciales parciales se basan en un conjunto de propiedades matemáticas fundamentales: la consistencia, la estabilidad y la convergencia.
+
+\subsection{Consistencia}
+Un esquema numérico es \textbf{consistente} si, a medida que los tamaños de paso temporal ($\Delta t$) y espacial ($\Delta x$) tienden a cero, el esquema se aproxima a la ecuación diferencial parcial original. En otras palabras, el error de truncamiento local del esquema debe tender a cero. Los métodos de Godunov y sus extensiones de alta resolución en \texttt{CLAWPACK} están diseñados para ser consistentes con las leyes de conservación subyacentes.
+
+\subsection{Condición de Courant-Friedrichs-Lewy (CFL)}
+Para los esquemas explícitos, como los utilizados en este trabajo, la \textbf{condición CFL} es una condición necesaria para la estabilidad y, por ende, para la convergencia. Establece que el dominio de dependencia numérico debe incluir el dominio de dependencia físico. Físicamente, esto significa que la información no puede propagarse numéricamente más rápido de lo que lo hace físicamente. La condición se expresa como:
+\begin{equation}
+    \text{CFL} = \frac{\max(|\lambda|) \Delta t}{\Delta x} \le C_{max}
+\end{equation}
+donde $\max(|\lambda|)$ es la velocidad de onda característica máxima del sistema. En \texttt{CLAWPACK}, el paso de tiempo $\Delta t$ se ajusta automáticamente en cada iteración para satisfacer una condición CFL deseada, asegurando que la simulación se mantenga dentro de los límites de estabilidad.
+
+\subsection{Estabilidad y Convergencia}
+La \textbf{estabilidad} de un esquema numérico implica que los errores no crecen de forma ilimitada a medida que avanza la solución en el tiempo. Para esquemas lineales, la estabilidad se puede analizar mediante el análisis de von Neumann. Para esquemas no lineales, el concepto de \textbf{Disminución de Variación Total (TVD - Total Variation Diminishing)} es una propiedad deseable que garantiza la no aparición de oscilaciones espurias cerca de las discontinuidades, contribuyendo a la estabilidad. Los limitadores de onda empleados en \texttt{CLAWPACK} están diseñados para conferir esta propiedad o, al menos, para mantener el esquema no oscilatorio.
+
+El \textbf{Teorema de Lax-Equivalencia} es un resultado fundamental que establece que, para un esquema numérico lineal y consistente, la estabilidad es una condición necesaria y suficiente para la \textbf{convergencia} (es decir, que la solución numérica se aproxime a la solución exacta a medida que $\Delta x, \Delta t \to 0$). Aunque la aplicación directa de este teorema a problemas no lineales con discontinuidades es más compleja, sus principios subyacen al diseño de los métodos de volúmenes finitos.
+
+\subsection{Orden de Precisión}
+El \textbf{orden de precisión} de un método numérico describe la tasa a la que el error de la solución disminuye a medida que se refina la malla. El método de Godunov de primer orden tiene una precisión $O(\Delta x)$, mientras que las extensiones de alta resolución de \texttt{CLAWPACK}, mediante el uso de limitadores, están diseñadas para alcanzar una precisión de segundo orden $O(\Delta x^2)$ en regiones suaves de la solución, preservando al mismo tiempo la monotonicidad cerca de las discontinuidades.
+
+\subsection{Validación Numérica y Error Discreto}
+Cuando se conoce la solución exacta $q(x,t)$ (por ejemplo, mediante la fórmula de D'Alembert en el caso 1D homogéneo) o se dispone de una solución de referencia en una malla muy fina, la validación cuantitativa del esquema se realiza midiendo el error global $E_i^n = Q_i^n - q(x_i, t^n)$ en las normas discretas usuales:
+\begin{equation}
+	\|E\|_{1} = \Delta x \sum_{i} \left|E_i^n\right|, \qquad
+	\|E\|_{2} = \left(\Delta x \sum_{i} \left|E_i^n\right|^2\right)^{1/2}, \qquad
+	\|E\|_{\infty} = \max_{i} \left|E_i^n\right|.
+\end{equation}
+Si se ejecutan simulaciones en dos mallas con pasos $\Delta x_1$ y $\Delta x_2$ (típicamente $\Delta x_2 = \Delta x_1 / 2$) manteniendo fijo el número de Courant, el \textbf{orden experimental de convergencia} (EOC) se estima mediante:
+\begin{equation}
+	p_{\text{EOC}} = \frac{\log\left(E(\Delta x_1)/E(\Delta x_2)\right)}{\log\left(\Delta x_1/\Delta x_2\right)}.
+\end{equation}
+Para un esquema consistente de orden $p$, se espera que $p_{\text{EOC}} \to p$ a medida que $\Delta x \to 0$.
+
+\subsection{Método de las Soluciones Manufacturadas (MMS)}
+En problemas multidimensionales o con términos fuente geométricos donde no siempre se dispone de una solución analítica cerrada, el \textbf{Método de las Soluciones Manufacturadas} (MMS, por sus siglas en inglés) permite verificar rigurosamente la implementación del código. El procedimiento consiste en:
+\begin{enumerate}
+	\item Elegir a priori una función suave $q_m(x,t)$ (por ejemplo, una combinación de funciones trigonométricas o exponenciales) que satisfaga las condiciones de frontera deseadas.
+	\item Sustituir $q_m(x,t)$ en el operador diferencial para obtener un término fuente residual:
+	\begin{equation}
+		s(x,t) = \diffp{q_m}{t} + A\diffp{q_m}{x}.
+	\end{equation}
+	\item Resolver numéricamente el problema modificado $\partial_t q + A\partial_x q = s(x,t)$ con dato inicial $q(x,0) = q_m(x,0)$, implementando $s(x,t)$ en la subrutina \texttt{src1.f} de \texttt{CLAWPACK}.
+	\item Comparar la solución numérica obtenida con $q_m(x,t)$ en las normas $L^1$, $L^2$ y $L^\infty$, verificando que el orden experimental $p_{\text{EOC}}$ coincida con el orden teórico del esquema.
+\end{enumerate}

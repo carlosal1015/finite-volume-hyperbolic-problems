@@ -1,0 +1,452 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+
+\noindent\parbox[c]{.18\textwidth}{\includegraphics[width=2.8cm]{logouni}}\hfill
+\parbox[c]{1\textwidth}{\raggedright%
+	{\large\textbf{Universidad Nacional de Ingeniería} \par\smallskip}
+	{\large\textbf{Facultad de Ciencias} \par\smallskip}
+	{\large\textbf{Escuela Profesional de Matemática}\hfil\qquad\qquad\qquad\textbf{Ciclo 2026-II}}
+}
+
+\begin{center}\bfseries\large
+	Práctica Dirigida N$^{\circ}$1 de Estadística Inferencial (CM 2H2)
+\end{center}
+
+\vspace{-0.5cm}
+
+\hrulefill
+\vspace{-2.5mm}
+
+\rule{16.5cm}{0.8mm}
+
+\begin{questions}
+	\question
+
+	Considérese una población en la que se estudia una característica
+	$X$ que sigue una distribución normal con media $\mu=12$ y varianza
+	$\sigma^{2}=16$.
+	Se pide:
+
+	\begin{parts}
+		\part
+
+		¿Cuál es la probabilidad de que un elemento de dicha población,
+		elegido al azar, tenga un valor superior a $14$ en dicha
+		característica?
+
+		\part
+
+		Considérese una muestra aleatoria de tamaño $n=9$.
+		¿Cuál es la probabilidad de que la media muestral
+		$\overline{X}$ sea superior a $14$?
+		\begin{math}
+			\overline{X}\sim
+			\mathcal{N}
+			\big(\mu,\frac{\sigma}{\sqrt{n}}\big)
+		\end{math}.
+	\end{parts}
+
+
+	\question
+
+	En un servicio de atención al cliente, el tiempo de espera hasta
+	recibir atención es una variable aleatoria normal con media de $10$
+	minutos y desviación típica de $2$ minutos.
+	Se toman muestras aleatorias del tiempo de espera de los clientes
+	que llegan en un día determinado.
+	Se pide:
+
+	\begin{parts}
+		\part
+
+		¿Cuál es la probabilidad de que el tiempo medio de espera de una
+		muestra de $25$ clientes no supere los $9$ minutos?
+
+		\part
+
+		¿Cuál es la distribución de la media muestral si se toman
+		muestras aleatorias de tamaño $n = 64$ clientes?
+		Especifique sus parámetros.
+	\end{parts}
+
+	\question
+
+	La edad a la que contraen matrimonio los hombres en la Isla
+	Barataria es una variable aleatoria que se puede aproximar mediante
+	una distribución normal con media de $35$ años y desviación típica
+	de $5$ años.
+	Se elige aleatoriamente una muestra de $100$ hombres de dicha isla.
+	Sea $\overline{X}$ la media muestral de la edad de casamiento.
+
+	\begin{parts}
+		\part
+
+		¿Cuáles son la media y la varianza de $\overline{X}$?
+
+		\part
+
+		¿Cuál es la probabilidad de que la edad media de casamiento de la
+		muestra esté comprendida entre $36$ y $37$ años?
+	\end{parts}
+
+	\question
+
+	La duración de las baterías de un determinado modelo de teléfono
+	móvil sigue una distribución normal con media de $34.5$ horas y
+	desviación típica de $6.9$ horas.
+	Se toma una muestra aleatoria simple de $36$ teléfonos móviles.
+
+	\begin{parts}
+		\part
+
+		¿Cuál es la probabilidad de que la duración media de las baterías
+		de la muestra esté comprendida entre $32$ y $33.5$ horas?
+
+		\part
+
+		¿Y de que dicha duración media sea mayor a $38$ horas?
+	\end{parts}
+
+	\question
+
+	En cierta población humana, la característica $X$ sigue una
+	distribución normal.
+	Se selecciona una muestra aleatoria de tamaño $n=100$.
+	Se sabe que la probabilidad de que la media muestral $\overline{X}$
+	sea menor o igual que $75$ es $0.58$, y la probabilidad de que
+	$\overline{X}$ sea mayor que $80$ es $0.04$.
+	Calcule la media $\mu$ y la desviación típica $\sigma$ de la
+	población.
+
+	\question
+
+	Se sabe que el peso de los recién nacidos en una determinada
+	población sigue una distribución normal con media de
+	\qty{3600}{\gram} y desviación típica de \qty{280}{\gram}.
+	Se toma una muestra al azar de $196$ de estos recién nacidos y se
+	calcula la media muestral $\overline{X}$.
+	¿Cuál es la probabilidad de que esta media esté entre
+	\qty{3580}{\gram} y \qty{3620}{\gram}?
+
+	\question
+
+	Se asume que la longitud de los recién nacidos en una determinada
+	población sigue una distribución normal con media de
+	\qty{50}{\centi\metre} y desviación típica de
+	\qty{6}{\centi\metre}.
+	Se toma una muestra al azar de $144$ recién nacidos y se calcula su
+	longitud media.
+	¿Cuál es la probabilidad de que esta media muestral se encuentre
+	entre \qty{49}{\centi\metre} y \qty{51}{\centi\metre}?
+
+	\question
+
+	Una fábrica de automóviles lanza al mercado el modelo Mathe, cuyos
+	pesos se distribuyen normalmente con media de
+	\qty{3100}{\kilo\gram} y desviación típica de
+	\qty{130}{\kilo\gram}.
+
+	\begin{parts}
+		\part
+
+		¿Cuál es la probabilidad de que, al comprar un automóvil Mathe al
+		azar, este pese más de \qty{3130}{\kilo\gram}?
+
+		\part
+
+		¿Qué distribución sigue la media muestral en muestras de tamaño
+		$n=100$ de automóviles Mathe?
+
+		\part
+
+		¿Cuál es la probabilidad de que el peso medio de una muestra de
+		$100$ automóviles esté entre \qty{2900}{\kilo\gram} y
+		\qty{3500}{\kilo\gram}?
+	\end{parts}
+
+	\question
+
+	La vida útil de operación de una pila de linterna se distribuye
+	normalmente con una media de $24$ horas y una desviación típica de
+	$3$ horas.
+	¿Cuál es la probabilidad de que una muestra aleatoria de $100$
+	pilas tenga una media que se desvíe en más de $30$ minutos
+	(es decir, $0.5$ horas) del promedio poblacional?
+
+	\question
+
+	Se toma una muestra aleatoria de $36$ observaciones de una máquina
+	acuñadora de monedas conmemorativas.
+	Se asume que el espesor de las monedas sigue una distribución
+	normal con un promedio de \qty{0.20}{\centi\metre} y una
+	desviación típica de \qty{0.01}{\centi\metre}.
+	¿Cuál es la probabilidad de que el espesor promedio de las $36$
+	monedas de la muestra supere los \qty{0.21}{\centi\metre}?
+
+	\question
+	En un estudio para comparar el peso promedio de niños y niñas de
+	sexto grado en una escuela primaria, se seleccionará una muestra
+	aleatoria de $20$ niños y otra independiente de $25$ niñas.
+	Se sabe que el peso tanto de niños como de niñas sigue una
+	distribución normal.
+	El peso medio de todos los niños de sexto grado es de
+	\qty{100}{\pounds} con una desviación estándar de
+	\qty{14.142}{\pounds}, mientras que el de las niñas es de
+	\qty{85}{\pounds} con una desviación estándar de
+	\qty{12.247}{\pounds}.
+	¿Cuál es la probabilidad de que el peso medio de la muestra de $20$
+	niños sea al menos \qty{20}{\pounds} mayor que el de la muestra de
+	$25$ niñas?
+
+	\question
+
+	Previo a una elección, una senadora contrata una empresa consultora
+	para evaluar la intención de voto de los electores.
+	Ella considera que si obtiene al menos el $45\%$ de los votos en
+	las elecciones, logrará la nominación de acuerdo con su estrategia
+	de campaña.
+	Suponiendo que la empresa contratada selecciona una muestra
+	aleatoria simple de $1600$ electores registrados, ¿cuál es la
+	probabilidad de que la proporción muestral sea del $45\%$ o más,
+	sabiendo que la verdadera proporción poblacional a su favor es del
+	$40\%$?
+
+	\question
+
+	En una población de votantes para una elección con tres candidatos,
+	la distribución porcentual de la preferencia electoral es la
+	siguiente:
+	\begin{center}
+		\begin{tabular}{lc}
+			\hline
+			Candidato   & Porcentaje de votantes \\ \hline
+			Candidato 1 & $30\%$                 \\
+			Candidato 2 & $40\%$                 \\
+			Candidato 3 & $30\%$                 \\ \hline
+		\end{tabular}
+	\end{center}
+	Si se toma una muestra aleatoria simple de $n=500$ votantes, ¿cuál
+	es la probabilidad de que la proporción muestral del Candidato 1
+	supere a la del Candidato 2?
+
+	\question
+
+	Un fabricante de focos afirma que su producto dura en promedio
+	$500$ horas de trabajo.
+	Para verificar este promedio, la empresa evalúa mensualmente una
+	muestra de $25$ focos.
+	En un determinado mes, se obtuvo la siguiente muestra de duraciones
+	(en horas) para $n=25$ focos:
+	\begin{center}
+		\begin{tabular}{ccccc}
+			520 & 521 & 511 & 513 & 510 \\
+			513 & 522 & 500 & 521 & 495 \\
+			496 & 488 & 500 & 502 & 512 \\
+			510 & 510 & 475 & 505 & 521 \\
+			506 & 503 & 487 & 493 & 500
+		\end{tabular}
+	\end{center}
+	Datos muestrales: $\mu_{0}=500$, $n=25$, media muestral
+	$\overline{x}=505.36$ y desviación estándar muestral
+	$s=12.07$.
+	Analice la muestra y determine qué conclusión se debe obtener sobre
+	la afirmación del fabricante.
+
+	\question
+
+	De un total de $1000$ muestras aleatorias de $200$ recién nacidos
+	cada una (asumiendo que la probabilidad de que un recién nacido sea
+	niña es $p=0.5$), ¿en cuántas de dichas muestras cabe esperar que:
+	\begin{parts}
+		\part
+
+		menos del $40\%$ sean niños?
+
+		\part
+
+		entre el $40\%$ y el $60\%$ sean niñas?
+
+		\part
+
+		el $53\%$ o más sean niñas?
+	\end{parts}
+
+	\question
+	Dada una población bernoulli con proporción $\pi=0.6$ y una muestra
+	aleatoria simple de esta población de tamaño $n = 100$, calcule:
+	\begin{parts}
+		\part
+
+		$\mathbb{P}\left[\widehat{p}\geq 0.65\right]$.
+
+		\part
+
+		$\mathbb{P}\left[\widehat{p}\leq 0.58\right]$.
+
+		\part
+
+		$\mathbb{P}\left[0.56\leq\widehat{p}\leq 0.63\right]$.
+	\end{parts}
+
+	\question
+
+	El director de una empresa estima que el $30\%$ de los pedidos
+	provienen de nuevos compradores.
+	Para verificar la proporción de nuevos compradores, se toma una
+	muestra aleatoria simple de $100$ pedidos.
+	¿Cuál es la probabilidad de que la proporción muestral
+	$\widehat{p}$ se encuentre entre el $20\%$ y el $40\%$?
+
+	\question
+
+	Se sabe que el $35\%$ de los miembros de una población padece de
+	una o más enfermedades crónicas.
+	¿Cuál es la probabilidad de que en una muestra aleatoria de $200$
+	individuos, $80$ o más de ellos tengan al menos una enfermedad
+	crónica?
+
+	\question
+
+	Se sabe que en un barrio de $1000$ habitantes, $400$ son
+	simpatizantes del partido político $A$.
+	Se selecciona una muestra aleatoria sin reemplazo de $150$
+	habitantes.
+	¿Cuál es la probabilidad de que el porcentaje de simpatizantes del
+	partido $A$ en la muestra sea menor o igual al $20\%$?
+
+	\question
+
+	En el contexto de las elecciones presenciales de $2012$, se tomó
+	una muestra aleatoria de $200$ personas en la cual $60$ estuvieron
+	a favor del candidato Andrés Manuel López Obrador
+	($\widehat{p}_{\text{López}} = 0.30$), y una segunda muestra
+	independiente de $300$ personas donde $80$ estuvieron a favor del
+	candidato Enrique Peña Nieto ($\widehat{p}_{\text{Peña}} = 0.267$).
+	Asumiendo que las proporciones poblacionales de simpatizantes para
+	López Obrador y Peña Nieto son $p_{\text{López}}= 0.36$ y
+	$p_{\text{Peña}}=0.22$, respectivamente, calcule en qué porcentaje
+	de muestras independientes de tamaños $n_{1}=200$ y $n_{2}=300$
+	se cumple que
+	$\widehat{p}_{\text{López}}-\widehat{p}_{\text{Peña}}>0.20$.
+
+	\question
+
+	Un fabricante de insecticidas en aerosol desea comparar dos nuevos
+	productos.
+	En el experimento se utilizan dos habitaciones de las mismas
+	dimensiones, cada una con una muestra de $1000$ moscas.
+	En una habitación se rocía el insecticida $A$ y en la otra el
+	insecticida $B$ en igual cantidad.
+	Se asume que las efectividades poblacionales de los insecticidas
+	son del $85\%$ y $76\%$, respectivamente.
+
+	\begin{parts}
+		\part
+
+		¿Cuál es la probabilidad de que la proporción de moscas muertas
+		en la muestra del insecticida $A$ supere a la del insecticida $B$
+		al menos en un $14\%$?
+
+		\part
+
+		Encuentre el tamaño mínimo de muestra igual para ambos grupos
+		($n_{A}=n_{B}=n$) que se debe considerar para que la probabilidad
+		del inciso (a) sea menor a $0.001$.
+	\end{parts}
+
+	\question
+
+	Suponga que en un estudio sobre el uso de sistemas de información
+	computarizados se observa que el $62.5\%$ de los gobiernos de las
+	ciudades y el $48.1\%$ de los gobiernos estatales emplean estos
+	sistemas para el manejo de registros de personal.
+	\begin{parts}
+		\part
+
+		Calcule la probabilidad de que, al seleccionar muestras
+		independientes de tamaño $n = 200$ de cada tipo de gobierno, la
+		diferencia en las proporciones muestrales entre ciudades y
+		estados sea menor al $10\%$.
+
+		\part
+
+		Encuentre el tamaño mínimo de muestra ($n$) para cada grupo para
+		que la probabilidad en el inciso (a) sea de al menos $0.90$.
+	\end{parts}
+
+	\question
+
+	Dos fabricantes de pasta dental, A y B, afirman que el $50\%$ y
+	el $30\%$ de la población utiliza sus respectivas marcas.
+	Se toman dos muestras independientes de la población, de tamaño
+	$n_{1}=n_{2}=300$.
+	A las personas de la muestra 1 se les consulta si usan la marca
+	A, y a las de la muestra 2 si usan la marca B.
+
+	\begin{parts}
+		\part
+
+		Si en la muestra 1 un total de $140$ personas responden
+		afirmativamente y en la muestra 2 responden $104$, calcule la
+		probabilidad de que la diferencia de proporciones muestrales
+		($\widehat{p}_{\text{A}}-\widehat{p}_{\text{B}}$) sea mayor a la
+		observada entre estas dos muestras.
+		¿Corrobora este resultado la diferencia planteada por los
+		productores?
+
+		\part
+
+		Asumiendo que se mantienen las proporciones muestrales observadas
+		en (a), ¿qué tamaño mínimo de muestra debió elegirse para que la
+		probabilidad del inciso (a) fuera mayor a $0.95$?
+
+		\part
+
+		¿Se podrían resolver con el mismo método los incisos (a) y (b) si
+		en lugar de dos muestras se estudiara una sola y la pregunta
+		fuera de opción múltiple (marca $A$, marca $B$ u otra)?
+		Explique su respuesta.
+	\end{parts}
+
+	\question
+
+	Los medicamentos genéricos tienen una alta demanda debido a su bajo
+	costo y efectividad.
+	Para comprobarlo, se comparan dos medicamentos semejantes: uno
+	estándar y otro genérico.
+	Los fabricantes afirman que ambos tienen una efectividad del $80\%$
+	en un lapso de tres días.
+	Se consideran dos muestras aleatorias independientes de pacientes
+	con la misma afección: a la muestra 1 ($n_{1}=80$) se le administra
+	el medicamento estándar, y a la muestra 2 ($n_{2}=100$) el
+	genérico.
+	Calcule la probabilidad de que las proporciones muestrales de
+	efectividad se desvíen a lo más en un $10\%$ (es decir,
+	$\left|\widehat{p}_{1}-\widehat{p}_{2}\right|\leq 0.10$).
+\end{questions}
+
+\vfill
+\begin{flushright}\bfseries
+	Lima, 3 de septiembre de 2026
+\end{flushright}
+
+\end{document}

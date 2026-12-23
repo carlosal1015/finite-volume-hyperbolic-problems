@@ -1,0 +1,76 @@
+\question[5]
+
+Se desea contrastar si el rendimiento laboral se distribuye de igual forma en tres estratos de coeficiente intelectual (CI). Una muestra estratificada de $400$ trabajadores arrojó los siguientes datos:
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{lcccc}
+		\hline
+		\textbf{Estrato de CI} & \textbf{Deficiente} & \textbf{Regular} & \textbf{Bueno} & \textbf{Total} \\ \hline
+		Bajo el promedio       & 67                  & 64               & 25             & 156            \\
+		Promedio               & 42                  & 76               & 56             & 174            \\
+		Sobre el promedio      & 10                  & 23               & 37             & 70             \\ \hline
+		\textbf{Total}         & 119                 & 163              & 118            & \textbf{400}   \\ \hline
+	\end{tabular}
+\end{table}
+
+Verifique si la distribución del rendimiento es homogénea entre los niveles de CI con un nivel de significación $\alpha = \qty{5}{\percent}$.
+
+\noindent\textit{Sugerencia:} Formule la prueba como un contraste de homogeneidad multinomial ($\mathbf{p}_1 = \mathbf{p}_2 = \mathbf{p}_3$) e identifique en los residuos qué estratos presentan mayor discrepancia.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{pc4_assets/pc4_q3_rendimiento.pdf}
+	\end{center}
+
+	Al ser los tamaños marginales de fila fijados por el diseño muestral
+	($R_1 = 156, R_2 = 174, R_3 = 70$), el contraste corresponde a una
+	prueba de \emph{Homogeneidad de Poblaciones}:
+	\[
+		H_0\colon \mathbf{p}_1 = \mathbf{p}_2 = \mathbf{p}_3
+		\text{ vs. }
+		H_1\colon \exists\, i \neq i' \text{ tal que } \mathbf{p}_i \neq \mathbf{p}_{i'},
+	\]
+	donde $\mathbf{p}_i = (p_{i1}, p_{i2}, p_{i3})$ denota el vector de
+	probabilidades de rendimiento para el estrato de CI $i$.
+
+	Bajo $H_0$, la proporción común de la categoría $j$ es
+	$\hat{p}_{\cdot j} = \frac{C_j}{n}$ ($n = 400$).
+	Las frecuencias esperadas $E_{ij} = \frac{R_i C_j}{n}$ son
+	\begin{align*}
+		E_{11} & = \frac{156 \times 119}{400} = 46.410. & E_{12} & = \frac{156 \times 163}{400} = 63.570. & E_{13} & = \frac{156 \times 118}{400} = 46.020. \\
+		E_{21} & = \frac{174 \times 119}{400} = 51.765. & E_{22} & = \frac{174 \times 163}{400} = 70.905. & E_{23} & = \frac{174 \times 118}{400} = 51.330. \\
+		E_{31} & = \frac{70 \times 119}{400} = 20.825.  & E_{32} & = \frac{70 \times 163}{400} = 28.525.  & E_{33} & = \frac{70 \times 118}{400} = 20.650.
+	\end{align*}
+
+	El estadístico de bondad de ajuste de Pearson es $X^2 = \sum \sum \frac{(O_{ij} - E_{ij})^2}{E_{ij}}$.
+	Las contribuciones individuales se detallan a continuación:
+	\begin{center}\small\setlength{\tabcolsep}{5pt}
+		\begin{tabular}{lcccc}
+			\hline
+			\textbf{Estrato de CI} & \textbf{Deficiente} & \textbf{Regular} & \textbf{Bueno} & \textbf{Suma Parcial} \\ \hline
+			Bajo el promedio       & 9.1350              & 0.0029           & 9.6010         & 18.7389               \\
+			Promedio               & 1.8421              & 0.3661           & 0.4248         & 2.6330                \\
+			Sobre el promedio      & 5.6269              & 1.0701           & 12.9454        & 19.6424               \\ \hline
+			\textbf{Total}         & 16.6040             & 1.4391           & 22.9712        & \textbf{41.0143}      \\ \hline
+		\end{tabular}
+	\end{center}
+
+	Los grados de libertad son $\mathrm{gl} = (r - 1)(c - 1) = (3 - 1)(3 - 1) = 4$.
+	Con $\alpha = 0.05$, el valor crítico es $\chi^2_{0.95; 4} = 9.4877$.
+	Dado que
+	\[
+		X^2_{\text{obs}} = 41.0143 \gg 9.4877 \quad
+		(p\text{-valor} = 2.67 \times 10^{-8}),
+	\]
+	se rechaza contundentemente $H_0$.
+	Las proporciones de rendimiento difieren sustancialmente según el nivel de CI.
+	El análisis de celdas muestra que el $93.6\%$ del estadístico se
+	debe a los estratos polares: exceso marcado de rendimiento
+	deficiente en CI bajo el promedio ($67$ vs. $46.41$) y predominio
+	notable de rendimiento bueno en CI sobre el promedio
+	($37$ vs. $20.65$).
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{pc4_assets/pc4_q3.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{pc4_assets/pc4_q3.txt}
+\end{solution}

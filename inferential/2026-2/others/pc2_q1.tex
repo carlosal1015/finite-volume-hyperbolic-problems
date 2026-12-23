@@ -1,0 +1,125 @@
+\question
+
+Una fábrica de chocolates encargó a dos empresas de estudios de
+mercado FRIC y FRAC que estimen el consumo promedio mensual $\mu$ de
+chocolate per cápita en la población chilena.
+La empresa FRIC obtiene los consumos mensuales de chocolate per
+cápita sobre una m.a.s. $X_{1},\dotsc,X_{n}$ de media muestral
+$\overline{X}$ y de varianza muestral
+\begin{equation*}
+	S_{n}^{2}\coloneqq
+	\frac{1}{n}
+	\sum_{i=1}^{n}
+	\left(X_{i}-\overline{X}\right)^{2},
+\end{equation*}
+y la empresa FRAC una m.a.s. $Y_{1},\dotsc,Y_{m}$ de media muestral
+$\overline{Y}$ y de varianza muestral
+\begin{math}
+	T_{m}^{2}\coloneqq
+	\dfrac{1}{m}
+	\sum_{i=1}^{m}
+		{\left(Y_{i}-\overline{Y}\right)}^{2}
+\end{math}.
+Como las estimaciones de $\mu$, $\overline{X}$ e $\overline{Y}$,
+dadas respectivamente por FRIC y FRAC no son iguales, la fábrica
+decide combinar las dos estimaciones; proponen dos estimadores:
+\begin{equation*}
+	\widehat{\mu}_{1}=
+	\frac{\overline{X}+\overline{Y}}{2},\qquad
+	\widehat{\mu}_{2}=
+	\frac{n\overline{X}}{m+n}+
+	\frac{m\overline{Y}}{m+n}.
+\end{equation*}
+
+\begin{parts}
+	\part[2]
+	Calcule la esperanza y la varianza de ambos estimadores
+	\textbf{en función de la varianza $\sigma^{2}$} en la población.
+
+	\part[2]
+	Sea $\widehat{\mu}_{a} = a\overline{X}+(1-a)\overline{Y}$ en que $0\leq a\leq 1$.
+	Encuentre el valor de $a$ que minimiza la varianza de $\widehat{\mu}_{a}$.
+
+	\part[1]
+	La fábrica propone ahora tres estimadores para la varianza $\sigma^{2}$:
+	\begin{equation*}
+		\widehat{\sigma}_{1}^{2} = \frac{S_{n}^{2}}{2}+\frac{T_{m}^{2}}{2};
+		\qquad
+		\widehat{\sigma}_{2}^{2} = \frac{nS_{n}^{2}}{m+n}+\frac{mT_{m}^{2}}{m+n};
+		\qquad
+		\widehat{\sigma}_{3}^{2} = \frac{nS_{n}^{2}+mT_{m}^{2}}{m+n-2}
+	\end{equation*}
+	¿Para cuáles se cumple que $E(\widehat{\sigma}_{i}^{2}) = \sigma^{2}$? $i=1,2,3$
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part Sean $\mu$ y $\sigma^{2}$ la media y la varianza poblacionales.
+		Por independencia de las dos muestras,
+		\begin{equation*}
+			\mathbb{E}(\overline{X}) = \mu,
+			\qquad
+			\operatorname{Var}(\overline{X}) = \frac{\sigma^{2}}{n},
+			\qquad
+			\mathbb{E}(\overline{Y}) = \mu,
+			\qquad
+			\operatorname{Var}(\overline{Y}) = \frac{\sigma^{2}}{m}.
+		\end{equation*}
+		Para $\widehat{\mu}_{1}$, por linealidad de la esperanza y aditividad de varianzas de variables independientes:
+		\begin{align*}
+			\mathbb{E}(\widehat{\mu}_{1})         & =
+			\frac{\mathbb{E}(\overline{X})+\mathbb{E}(\overline{Y})}{2} = \frac{\mu+\mu}{2} = \mu, \\
+			\operatorname{Var}(\widehat{\mu}_{1}) & =
+			\frac{1}{4}\left[\operatorname{Var}(\overline{X})+\operatorname{Var}(\overline{Y})\right]=
+			\frac{\sigma^{2}}{4}\left(\frac{1}{n}+\frac{1}{m}\right).
+		\end{align*}
+		Para $\widehat{\mu}_{2}$:
+		\begin{align*}
+			\mathbb{E}(\widehat{\mu}_{2})         & =
+			\frac{n\,\mathbb{E}(\overline{X})+m\,\mathbb{E}(\overline{Y})}{m+n} = \frac{n\mu+m\mu}{m+n} = \mu,                                                                    \\
+			\operatorname{Var}(\widehat{\mu}_{2}) & =
+			\frac{n^{2}\operatorname{Var}(\overline{X})+m^{2}\operatorname{Var}(\overline{Y})}{(m+n)^{2}} = \frac{n^{2}\frac{\sigma^{2}}{n}+m^{2}\frac{\sigma^{2}}{m}}{(m+n)^{2}} \\
+			                                      & =
+			\frac{\sigma^{2}(n+m)}{(m+n)^{2}} = \frac{\sigma^{2}}{m+n}.
+		\end{align*}
+		Ambos son estimadores insesgados de $\mu$; sin embargo,
+		$\operatorname{Var}(\widehat{\mu}_{2}) = \frac{\sigma^{2}}{m+n}$ es estrictamente menor que
+		$\operatorname{Var}(\widehat{\mu}_{1}) = \frac{\sigma^{2}}{4}\left(\frac{1}{n}+\frac{1}{m}\right)$, pues
+		$\frac{1}{4}\left(\frac{1}{n}+\frac{1}{m}\right)-\frac{1}{m+n} = \frac{(m-n)^{2}}{4mn(m+n)}\geq 0$.
+
+		\part Por linealidad y independencia,
+		\begin{equation*}
+			\operatorname{Var}(\widehat{\mu}_{a}) = a^{2}\operatorname{Var}(\overline{X})+(1-a)^{2}\operatorname{Var}(\overline{Y}) = \left(\frac{a^{2}}{n}+\frac{(1-a)^{2}}{m}\right)\sigma^{2}.
+		\end{equation*}
+		Como $\sigma^{2}>0$, basta minimizar $g(a) = \frac{a^{2}}{n}+\frac{(1-a)^{2}}{m}$ sobre $[0,1]$:
+		\begin{equation*}
+			g'(a) = \frac{2a}{n}-\frac{2(1-a)}{m} = 0
+			\implies am = n(1-a)
+			\implies a(m+n) = n
+			\implies a^{\star} = \frac{n}{m+n}.
+		\end{equation*}
+		Como $g''(a) = \frac{2}{n}+\frac{2}{m} > 0$, $a^{\star}$ es el mínimo. Además $a^{\star}\in[0,1]$, y la varianza mínima es
+		\begin{equation*}
+			\operatorname{Var}(\widehat{\mu}_{a^{\star}}) = \left(\frac{1}{n}\left(\frac{n}{m+n}\right)^{2}+\frac{1}{m}\left(\frac{m}{m+n}\right)^{2}\right)\sigma^{2} = \frac{n+m}{(m+n)^{2}}\sigma^{2} = \frac{\sigma^{2}}{m+n},
+		\end{equation*}
+		es decir, se recupera exactamente la varianza del estimador $\widehat{\mu}_{2}$ (equivalentemente, $\widehat{\mu}_{2} = \widehat{\mu}_{a^{\star}}$).
+
+		\part Recordemos que, con la varianza muestral definida con denominador $n$,
+		\begin{equation*}
+			\mathbb{E}(S_{n}^{2}) = \frac{n-1}{n}\sigma^{2},
+			\qquad
+			\mathbb{E}(T_{m}^{2}) = \frac{m-1}{m}\sigma^{2}.
+		\end{equation*}
+		Entonces:
+		\begin{align*}
+			\mathbb{E}(\widehat{\sigma}_{1}^{2}) & = \frac{\mathbb{E}(S_{n}^{2})}{2}+\frac{\mathbb{E}(T_{m}^{2})}{2} = \frac{1}{2}\left(\frac{n-1}{n}+\frac{m-1}{m}\right)\sigma^{2} = \frac{1}{2}\left(2-\frac{1}{n}-\frac{1}{m}\right)\sigma^{2} \neq \sigma^{2}, \\
+			\mathbb{E}(\widehat{\sigma}_{2}^{2}) & = \frac{n\,\mathbb{E}(S_{n}^{2})+m\,\mathbb{E}(T_{m}^{2})}{m+n} = \frac{(n-1)\sigma^{2}+(m-1)\sigma^{2}}{m+n} = \frac{m+n-2}{m+n}\sigma^{2} \neq \sigma^{2},                                                     \\
+			\mathbb{E}(\widehat{\sigma}_{3}^{2}) & = \frac{n\,\mathbb{E}(S_{n}^{2})+m\,\mathbb{E}(T_{m}^{2})}{m+n-2} = \frac{(n-1+m-1)\sigma^{2}}{m+n-2} = \sigma^{2}.
+		\end{align*}
+		Por tanto, solo $\widehat{\sigma}_{3}^{2} = \frac{nS_{n}^{2}+mT_{m}^{2}}{m+n-2}$ cumple $\mathbb{E}(\widehat{\sigma}_{i}^{2}) = \sigma^{2}$: es el único estimador insesgado de los tres propuestos (los ponderadores de $\widehat{\sigma}_{2}^{2}$ compensan exactamente el sesgo $-\frac{2}{m+n}\sigma^{2}$, y $\widehat{\sigma}_{1}^{2}$ pondera de forma igual los tamaños muestrales distintos).
+	\end{parts}
+
+	\paragraph{Verificación en Python}
+	\inputminted[fontsize=\small,frame=single]{python}{pc2_q1.py}
+	\inputminted[fontsize=\small,frame=single]{text}{pc2_q1.txt}
+\end{solution}

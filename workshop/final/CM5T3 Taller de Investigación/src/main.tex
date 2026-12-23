@@ -1,0 +1,58 @@
+\input{preamble}
+
+\title[Modelado de Migración Celular]{
+    Modelado Matemático y Simulación Computacional de la Interacción
+    Neuroblastos-Glía en la Vía Migratoria Rostral
+}
+\subtitle{
+    Hacia una comprensión cuantitativa del desarrollo y reparación
+    cerebral}
+\author{Carlos}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\input{resumen}
+\input{conservation}
+\input{assumptions}
+\input{formulation}
+\input{introduction}
+\input{mathematicalmodel}
+\input{interpretation}
+\input{implementation}
+\input{sensibility}
+\input{further}
+\end{document}
+
+Alvarez-Buylla, A., Garcia-Verdugo, J. M. (2008). Neurogenesis in adult subventricular zone. \textit{J. Neurosci.}, 28(2), 201-210.
+
+Kettyle, L. M., Lathia, J. D. (2011). The migratory stream: New insights into neural stem cell migration. \textit{Cell Stem Cell}, 8(2), 132-134.
+
+Murray, J. D. (2002). \textit{Mathematical Biology: I. An Introduction}. Springer.
+
+LeVeque, R. J. (2002). \textit{Finite Volume Methods for Hyperbolic Problems}. Cambridge University Press.
+
+Mantzaris, N. V., et al. (2004). Mathematical modeling of tumor-induced angiogenesis. \textit{J. Math. Biol.}, 49(2), 111-187.
+
+Keller, E. F., \& Segel, L. A. (1970). Initiation of slime mold aggregation viewed as an instability. \textit{J. Theor. Biol.}, 26(3), 399-415.
+
+Mandli, K. T., et al. (2012). PyClaw: Accessible, extensible, scalable tools for wave propagation problems. \textit{SIAM J. Sci. Comput.}, 34(4), C210-C231.
+
+\item \texttt{riemann\_olfactory\_1D.py} - Solucionador de Riemann principal
+simulation\_controller.py - Controlador de simulaciones
+gradient\_library.py - Biblioteca de funciones $B$
+parameter\_analysis.py - Análisis de sensibilidad
+mass\_conservation.py - Verificación de conservación
+visualization\_tools.py - Herramientas de visualización
+experiment\_fitting.py - Ajuste a datos experimentales
+stability\_check.py - Análisis de estabilidad numérica
+boundary\_conditions.py - Implementación de condiciones de frontera
+CFL\_calculator.py - Cálculo automático de paso temporal
+parallel\_runner.py - Ejecución paralela de simulaciones
+data\_export.py - Exportación a formatos estándar
+model\_comparison.py - Comparación de modelos alternativos
+unit\_tests.py - Pruebas unitarias
+documentation\_generator.py - Generación automática de documentación

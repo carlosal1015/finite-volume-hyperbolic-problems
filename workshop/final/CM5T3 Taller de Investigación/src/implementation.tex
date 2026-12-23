@@ -1,0 +1,164 @@
+\section{Implementación Computacional}
+
+\begin{frame}
+	\frametitle{Estrategia Numérica: PyClaw}
+
+	\begin{columns}
+		\begin{column}{0.6\textwidth}
+			\begin{block}{PyClaw: Framework para EDPs hiperbólicas}
+				\begin{itemize}
+					\item
+
+					      Métodos de volúmenes finitos.
+
+					\item
+
+					      Solucionadores de Riemann adaptativos.
+
+					\item
+
+					      Integración temporal con control de CFL.
+
+					\item
+
+					      Paralelización automática.
+				\end{itemize}
+			\end{block}
+
+			\begin{block}{Nuestras contribuciones}
+				\begin{enumerate}
+					\item
+
+					      Solucionador de Riemann personalizado.
+
+					\item
+
+					      Manejo de condiciones de frontera.
+
+					\item
+
+					      Adaptación para sistemas acoplados.
+
+					\item
+
+					      Análisis de conservación de masa.
+				\end{enumerate}
+			\end{block}
+		\end{column}
+
+		\begin{column}{0.4\textwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.8\textwidth]{pyclaw_logo.png}
+				\caption{Logo de PyClaw}
+			\end{figure}
+
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.8\textwidth]{clawpack_arch.png}
+				\caption{Arquitectura Clawpack}
+			\end{figure}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Esquema del Solucionador de Riemann Personalizado}
+
+	\begin{figure}
+		\centering
+		\begin{tikzpicture}[
+				box/.style={draw=blue!55!black,fill=blue!5,rounded corners=2pt,
+						minimum height=0.78cm,text width=2.25cm,align=center,font=\small},
+				arrow/.style={->,>=stealth,thick,draw=gray!75}
+			]
+			\node[box] (recon) at (0,0) {Reconstrucción\\$q^-_{i+1/2},q^+_{i+1/2}$};
+			\node[box] (riem) at (3,0) {Problema de Riemann\\local};
+			\node[box] (wave) at (6,0) {Ondas y velocidades\\características};
+			\node[box] (flux) at (6,-1.65) {Flujo numérico\\$F_{i+1/2}$};
+			\node[box] (update) at (3,-1.65) {Actualización\\conservativa};
+			\draw[arrow] (recon)--(riem);
+			\draw[arrow] (riem)--(wave);
+			\draw[arrow] (wave)--(flux);
+			\draw[arrow] (flux)--(update);
+		\end{tikzpicture}
+	\end{figure}
+
+	\begin{block}{Algoritmo en cada interfaz}
+		\begin{enumerate}
+			\item
+
+			      Reconstrucción de estados $q_{\text{L}}$, $q_{\text{R}}$
+			      (WENO).
+
+			\item
+
+			      Solución del problema de Riemann local.
+
+			\item
+
+			      Cálculo de flujos numéricos $F_{i+\frac{1}{2}}$.
+
+			\item
+
+			      Actualización conservativa:
+			      \begin{math}
+				      q_{i}^{n+1}=
+				      q_{i}^{n}-
+				      \frac{\Delta t}{\Delta x}
+				      \left(
+				      F_{i+\frac{1}{2}}-
+				      F_{i-\frac{1}{2}}
+				      \right)
+			      \end{math}.
+		\end{enumerate}
+	\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Validación Numérica: Conservación de Masa}
+
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			\begin{definition}[Masa total]
+				\begin{align*}
+					M_{v}\left(t\right) & \coloneqq
+					\int_{0}^{1}v\left(x,t\right)\dl x. \\
+					M_{u}\left(t\right) & \coloneqq
+					\int_{0}^{1}u\left(x,t\right)\dl x.
+				\end{align*}
+			\end{definition}
+
+			\begin{theorem}[Conservación]
+				Para condiciones de frontera de no flujo:
+				\begin{align*}
+					\diff{M_{v}\left(t\right)}{t} & = 0. \\
+					\diff{M_{u}\left(t\right)}{t} & = 0.
+				\end{align*}
+			\end{theorem}
+		\end{column}
+
+		\begin{column}{0.5\textwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=\textwidth]{mass_conservation.png}
+				\caption{Conservación de masa en simulación numérica}
+				\label{fig:mass_conservation}
+			\end{figure}
+
+			\begin{itemize}
+				\item
+
+				      Error relativo: $< 10^{-6}$ por paso de tiempo.
+
+				\item
+
+				      Orden de convergencia: $O(\Delta x^2)$.
+
+				\item
+
+				      Estable bajo condición CFL.
+			\end{itemize}
+		\end{column}
+	\end{columns}
+\end{frame}

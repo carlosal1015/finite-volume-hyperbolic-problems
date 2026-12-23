@@ -188,3 +188,5 @@ output*
 *.ind
 svg-inkscape
 *.synctex.gz
+*.bbl
+*.blg

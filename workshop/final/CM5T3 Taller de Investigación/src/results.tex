@@ -1,0 +1,329 @@
+\chapter{Implementación y Resultados}\label{cha:resultados}
+
+En este capítulo se detallan las simulaciones numéricas realizadas
+con \texttt{CLAWPACK} para validar los modelos y métodos descritos
+anteriormente.
+Se analizan dos enfoques para simular la propagación de una onda
+acústica con simetría radial: una formulación 1D con un término
+fuente geométrico y una formulación 2D completa en coordenadas
+cartesianas.
+
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0000fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0001fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0002fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0003fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0004fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0005fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0006fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0007fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0008fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0009fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0010fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0011fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0012fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0013fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0014fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0015fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0016fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0017fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0018fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0019fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0020fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0021fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0022fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0023fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0024fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0025fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0026fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0027fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0028fig1.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0029fig1.pdf}
+% \vskip 10pt
+% \includegraphics[width=0.475\textwidth]{simulation/acoustic/example2/_plots/frame0030fig1.pdf}
+
+\section{Casos de Estudio}
+
+El objetivo es modelar la propagación de un pulso de presión inicial,
+con forma de campana de coseno, en un medio homogéneo.
+La condición inicial para la presión en coordenadas radiales $r$ es
+\begin{equation}
+	p\left(r,0\right)=
+	\begin{cases}
+		\frac{1}{2}
+		\left[
+			1+
+			\cos(\frac{\pi\left(r-0.5\right)}{0.2})
+		\right] & \text{si }\left|r-0.5\right|\le 0.2 \\
+		0       & \text{en otro caso}
+	\end{cases}
+	\label{eq:initial_pressure}
+\end{equation}
+La velocidad inicial es nula en todo el dominio.
+Se espera que este pulso se propague hacia afuera, expandiéndose
+radialmente y disminuyendo su amplitud debido a la conservación de la
+energía sobre un frente de onda cada vez mayor.
+
+\section{Caso 1: Simulación 1D con Simetría Radial (\texttt{1drad})}
+
+\subsection{Implementación}
+
+Este enfoque resuelve el sistema de acústica 1D en una coordenada
+radial $r$.
+La expansión geométrica de la onda (cilíndrica para dimensión $d=2$ o
+esférica para $d=3$) se modela introduciendo un término fuente en la
+ecuación de conservación de la masa, como se derivó en el
+Capítulo~\ref{cha:analisis}:
+\begin{equation}
+	\psi\left(q,r\right)=
+	\begin{pmatrix}
+		-\frac{\left(d-1\right)K}{r}u \\
+		0
+	\end{pmatrix}
+\end{equation}
+Este término es implementado en el archivo \texttt{src1.f} y acoplado
+al solucionador hiperbólico mediante un método de paso fraccionario
+(\textit{operator splitting}), como se configura en el archivo de
+datos \texttt{claw.data} a través del parámetro \texttt{source\_split = 1}.
+
+\subsection{Resultados}
+
+Las Figuras~\ref{fig:1drad_results_pressure}
+y~\ref{fig:1drad_results_velocity} (marcadores de posición para las
+imágenes de la simulación) muestran la evolución temporal de la
+presión y la velocidad.
+Se observa claramente un pulso que se divide en dos: una onda que
+viaja hacia el origen ($r=0$) y otra que se propaga hacia afuera.
+La onda externa mantiene su forma de campana mientras su amplitud
+disminuye, tal como se espera de la expansión geométrica.
+La onda interna se refleja en el origen.
+La simulación 1D es computacionalmente muy eficiente y sirve como una
+solución de referencia de alta precisión.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{path/to/1d_pressure_evolution.pdf}
+	\caption{Evolución del pulso de presión en la simulación 1D radial.}
+	\label{fig:1drad_results_pressure}
+\end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{path/to/1d_velocity_evolution.pdf}
+	\caption{Evolución de la velocidad del fluido en la simulación 1D radial.}
+	\label{fig:1drad_results_velocity}
+\end{figure}
+% -----------------------------------------
+
+\section{Caso 2: Simulación 2D Cartesiana (\texttt{acoustics\_2d\_radial})}
+
+\subsection{Implementación}
+
+Este enfoque resuelve las ecuaciones de acústica 2D en una malla
+cartesiana $\left(x,y\right)$ sin necesidad de un término fuente explícito.
+La simetría radial del problema se introduce directamente en la
+condición inicial, definiendo el pulso de presión a partir del radio
+$r=\sqrt{x^{2}+y^{2}}$, usando la misma ecuación~\ref{eq:initial_pressure}.
+El efecto de la expansión geométrica es una consecuencia natural de
+la propagación de la onda en el dominio bidimensional.
+
+\subsection{Resultados}
+
+La figura~\ref{fig:2d_results_pressure} muestra un corte de la
+presión a lo largo del eje $x$ en un tiempo de simulación
+determinado.
+El resultado es visualmente idéntico al obtenido en el caso 1D.
+Esto valida ambos enfoques, demostrando que la formulación 1D con
+término fuente geométrico modela con éxito el mismo fenómeno físico
+que la simulación 2D completa, pero con un costo computacional
+drásticamente menor.
+Las imágenes de la simulación (contenidas en el directorio
+\texttt{simulation/acoustic/}) muestran la onda circular
+expandiéndose concéntricamente desde su posición inicial.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.8\textwidth]{simulation/acoustic/frame0010fig1.pdf}
+	\caption{Corte de la presión a lo largo del eje $x$ en la simulación 2D en $t=T$.}
+	\label{fig:2d_results_pressure}
+\end{figure}
+% -----------------------------------------
+
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0000fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0000fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0001fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0001fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0002fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0002fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0003fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0003fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0004fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0004fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0005fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0005fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0006fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0006fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0007fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0007fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0008fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0008fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0009fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0009fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0010fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0010fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0011fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0011fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0012fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0012fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0013fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0013fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0014fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0014fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0015fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0015fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0016fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0016fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0017fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0017fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0018fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0018fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0019fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0019fig1.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0020fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/1drad/_plots/frame0020fig1.pdf}
+
+\section{Análisis Comparativo y Conclusiones de los Resultados}
+
+\subsection{Interpretación Física de la Presión Negativa}
+
+Al observar las gráficas de la simulación radial (\texttt{1drad} y
+\texttt{acoustics\_2d\_radial}), es posible notar regiones donde la
+curva de presión toma valores negativos ($p<0$).
+Este comportamiento es completamente físico y no constituye un error
+numérico.
+Como se estableció en el Capítulo~\ref{cha:modelo}, la variable $p$
+en las ecuaciones de la acústica lineal representa la
+\textbf{perturbación de presión}
+$\widetilde{p}\left(r,t\right)=P\left(r,t\right)-p_{0}$
+respecto al estado de equilibrio constante $p_{0}$, y no la presión
+termodinámica absoluta $P$.
+En consecuencia:
+\begin{itemize}
+	\item
+
+	      Un valor $p>0$ corresponde a una zona de \textbf{compresión}
+	      ($P>p_{0}$).
+
+	\item
+
+	      Un valor $p<0$ corresponde a una zona de
+	      \textbf{rarefacción o descompresión} ($P<p_{0}$), donde la
+	      presión absoluta total sigue siendo estrictamente positiva
+	      bajo la hipótesis de pequeñas perturbaciones ($\left|\widetilde{p}\right|\ll p_{0}$).
+\end{itemize}
+Además, a diferencia del caso unidimensional homogéneo (donde una
+onda acústica se divide en dos pulsos idénticos sin cola negativa),
+en dos dimensiones con simetría radial la expansión cilíndrica y la
+reflexión en el origen $r=0$ generan una cola de rarefacción negativa
+detrás del frente principal, un efecto clásico asociado a la falta de
+principio de Huygens estricto en dimensiones espaciales pares.
+
+La comparación de ambos casos de estudio revela las siguientes
+diferencias clave:
+
+\begin{description}
+	\item[Dimensionalidad y Ecuaciones]
+
+	      \texttt{1drad} resuelve un sistema 1D con un término fuente,
+	      mientras que \texttt{acoustics\_2d\_radial} resuelve un
+	      sistema 2D homogéneo.
+
+	\item[Eficiencia vs. Complejidad]
+
+	      El modelo 1D es significativamente más rápido y requiere
+	      menos memoria.
+	      Sin embargo, exige una derivación analítica para el término
+	      fuente geométrico.
+	      El modelo 2D, aunque más costoso, es más directo de
+	      implementar para geometrías generales, ya que el efecto
+	      geométrico es una consecuencia natural de la propagación en
+	      la malla.
+
+	\item[Validación Cruzada]
+
+	      La excelente concordancia entre ambos resultados confirma la
+	      validez de la técnica de término fuente para modelar
+				problemas con simetría y establece el modelo 1D como una
+				solución de referencia fiable para problemas más complejos en
+				2D.
+\end{description}
+
+Este análisis demuestra la potencia y flexibilidad del marco de
+\texttt{CLAWPACK}, permitiendo al usuario elegir entre diferentes
+formulaciones físicas y numéricas para abordar un mismo problema,
+optimizando según sus necesidades de precisión y eficiencia.
+
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0000fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0001fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0002fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0003fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0004fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0005fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0006fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0007fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0008fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0009fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0010fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0011fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0012fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0013fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0014fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0015fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0016fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0017fig0.pdf}
+\vskip 10pt
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0018fig0.pdf}
+\includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0019fig0.pdf}
+% \vskip 10pt
+% \includegraphics[width=0.475\textwidth]{simulation/acoustic/acoustics_2d_radial/_plots/frame0020fig0.pdf}

@@ -1,0 +1,496 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'pdf', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+\input{preambleclases}
+
+\title{Estadística Inferencial~CM 2H2 A}
+\subtitle{Análisis de Varianza de un Factor: Modelo Lineal y Diseños Completamente Aleatorizados\\[.5\baselineskip]\small\url{https://fidel-jara.github.io/CM2H2.github.io}}
+\author{Prof.~Fidel Jara Huanca}
+\institute{Facultad de Ciencias, Universidad Nacional de Ingeniería}
+\date{Lunes, 23 de noviembre de 2026}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}[label=toc]\transblindsvertical
+	\frametitle{\contentsname}
+	\begin{columns}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={1-3}]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={4-6}]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{El Problema de las Comparaciones Múltiples}
+
+\begin{frame}
+	\frametitle{Limitación del Contraste $t$ Bivariado e Inflación del Error Tipo~I}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Comparación Simultánea de $k$ Tratamientos}
+				Al contrastar la homogeneidad de medias poblacionales entre $k \ge 3$ poblaciones normales independientes:
+				\begin{equation*}
+					H_0: \mu_1 = \mu_2 = \dots = \mu_k \quad \text{vs} \quad H_1: \exists\, i \neq j \text{ tal que } \mu_i \neq \mu_j.
+				\end{equation*}
+				Realizar pruebas $t$ independientes por pares exige ejecutar:
+				\begin{equation*}
+					c = \binom{k}{2} = \frac{k(k-1)}{2} \text{ contrastes bivariados.}
+				\end{equation*}
+			\end{block}
+			\begin{exampleblock}{Tasa de Error Global por Familia (FWER)}
+				Si cada contraste individual se fija a nivel nominal $\alpha$, bajo la veracidad de $H_0$ global:
+				\begin{equation*}
+					\mathbb{P}(\text{Al menos un falso positivo}) = 1 - (1 - \alpha)^c.
+				\end{equation*}
+			\end{exampleblock}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{alertblock}{Crecimiento del Riesgo Falso Positivo}
+				Fijando un nivel nominal estándar $\alpha = 0.05$:
+				\begin{itemize}
+					\item Para $k = 3 \implies c = 3 \implies \alpha_{\text{global}} = 1 - 0.95^3 \approx 0.143$.
+					\item Para $k = 5 \implies c = 10 \implies \alpha_{\text{global}} = 1 - 0.95^{10} \approx 0.401$.
+					\item Para $k = 10 \implies c = 45 \implies \alpha_{\text{global}} = 1 - 0.95^{45} \approx 0.901$.
+				\end{itemize}
+				El procedimiento múltiple pierde control estocástico del error.
+			\end{alertblock}
+			\begin{block}{Principio Unificador del ANOVA}
+				El Análisis de Varianza condensa la evidencia de los $k$ grupos en una única prueba simultánea garantizando la cota nominal $\alpha$.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Formulación del Modelo Lineal Unifactorial}
+
+\begin{frame}
+	\frametitle{Estructura del Modelo y Supuestos Clásicos}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Ecuación del Modelo de Efectos Fijos}
+				Para $i = 1, \dotsc, k$ tratamientos y $j = 1, \dotsc, n_i$ réplicas experimentales:
+				\begin{equation*}
+					Y_{ij} = \mu + \tau_i + \varepsilon_{ij} = \mu_i + \varepsilon_{ij},
+				\end{equation*}
+				donde:
+				\begin{itemize}
+					\item $\mu$: media global poblacional no observable.
+					\item $\tau_i$: efecto neto atribuible al nivel $i$, de modo que $\mu_i = \mu + \tau_i$.
+					\item $\varepsilon_{ij}$: perturbación estocástica aleatoria.
+				\end{itemize}
+			\end{block}
+			\begin{alertblock}{Restricción de Identificabilidad}
+				Para garantizar solución única al sistema normal:
+				\begin{equation*}
+					\sum_{i=1}^k n_i \tau_i = 0 \quad \left(\text{o bien } \sum_{i=1}^k \tau_i = 0 \text{ si } n_i = n\right).
+				\end{equation*}
+			\end{alertblock}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Supuestos de Gauss--Markov--Normal}
+				\begin{enumerate}
+					\item \textbf{Normalidad:} $\varepsilon_{ij} \sim \mathcal{N}(0, \sigma^2)$ para todo par $(i, j)$.
+					\item \textbf{Homocedasticidad:} $\operatorname{Var}(\varepsilon_{ij}) = \sigma^2$ homogénea entre los niveles.
+					\item \textbf{Independencia:} $\operatorname{Cov}(\varepsilon_{ij}, \varepsilon_{rs}) = 0$ para todo $(i,j) \neq (r,s)$.
+				\end{enumerate}
+			\end{block}
+			\begin{exampleblock}{Formulación de Hipótesis en Efectos}
+				La hipótesis nula de homogeneidad equivale a la ausencia de aportes individuales:
+				\begin{equation*}
+					H_0: \tau_1 = \tau_2 = \dots = \tau_k = 0
+				\end{equation*}
+				frente a la existencia de discrepancias sistemáticas:
+				\begin{equation*}
+					H_1: \exists\, i \in \{1, \dots, k\} \text{ tal que } \tau_i \neq 0.
+				\end{equation*}
+			\end{exampleblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Estimación de Parámetros por Mínimos Cuadrados}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Optimización Mínimo-Cuadrática}
+				Buscamos minimizar la suma residual ponderada sujeta al vínculo lineal $\sum n_i \tau_i = 0$:
+				\begin{equation*}
+					L = \sum_{i=1}^k \sum_{j=1}^{n_i} (y_{ij} - \mu - \tau_i)^2 - \lambda \sum_{i=1}^k n_i \tau_i.
+				\end{equation*}
+				Las ecuaciones normales resultan de anular el gradiente:
+				\begin{align*}
+					\frac{\partial L}{\partial \mu}    & = -2 \sum_{i=1}^k \sum_{j=1}^{n_i} (y_{ij} - \mu - \tau_i) = 0,  \\
+					\frac{\partial L}{\partial \tau_i} & = -2 \sum_{j=1}^{n_i} (y_{ij} - \mu - \tau_i) - \lambda n_i = 0.
+				\end{align*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Estimadores Óptimos Insesgados}
+				Definiendo las medias muestrales parciales y la gran media:
+				\begin{equation*}
+					\bar{Y}_{i\cdot} = \frac{1}{n_i}\sum_{j=1}^{n_i} Y_{ij}, \quad \bar{Y}_{\cdot\cdot} = \frac{1}{N}\sum_{i=1}^k \sum_{j=1}^{n_i} Y_{ij},
+				\end{equation*}
+				los estimadores mínimo-cuadráticos e insesgados son:
+				\begin{align*}
+					\widehat{\mu}    & = \bar{Y}_{\cdot\cdot},                    \\
+					\widehat{\tau}_i & = \bar{Y}_{i\cdot} - \bar{Y}_{\cdot\cdot}, \\
+					\widehat{\mu}_i  & = \bar{Y}_{i\cdot}.
+				\end{align*}
+				Los residuos muestrales observados son:
+				\begin{equation*}
+					e_{ij} = Y_{ij} - \widehat{Y}_{ij} = Y_{ij} - \bar{Y}_{i\cdot}.
+				\end{equation*}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Descomposición Geométrica de la Variabilidad}
+
+\begin{frame}
+	\frametitle{Identidad Fundamental del Análisis de Varianza}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Descomposición Algebraica de Desviaciones}
+				Para cualquier observación individual se cumple la identidad:
+				\begin{equation*}
+					Y_{ij} - \bar{Y}_{\cdot\cdot} = (\bar{Y}_{i\cdot} - \bar{Y}_{\cdot\cdot}) + (Y_{ij} - \bar{Y}_{i\cdot}).
+				\end{equation*}
+				Elevando al cuadrado y sumando sobre todas las réplicas y tratamientos:
+				\begin{align*}
+					\sum_{i=1}^k \sum_{j=1}^{n_i} (Y_{ij} - \bar{Y}_{\cdot\cdot})^2 & = \sum_{i=1}^k n_i (\bar{Y}_{i\cdot} - \bar{Y}_{\cdot\cdot})^2       \\
+					                                                                & \quad + \sum_{i=1}^k \sum_{j=1}^{n_i} (Y_{ij} - \bar{Y}_{i\cdot})^2,
+				\end{align*}
+				ya que el producto cruzado se anula idénticamente:
+				\begin{equation*}
+					2 \sum_{i=1}^k (\bar{Y}_{i\cdot} - \bar{Y}_{\cdot\cdot}) \underbrace{\sum_{j=1}^{n_i}(Y_{ij} - \bar{Y}_{i\cdot})}_{= 0} = 0.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{alertblock}{Ecuación Fundamental}
+				\begin{equation*}
+					SS_{\text{Total}} = SS_{\text{Trat}} + SS_{\text{Error}}
+				\end{equation*}
+				\begin{itemize}
+					\item $SS_{\text{Total}}$: Dispersión total ($N - 1$ grados de libertad).
+					\item $SS_{\text{Trat}}$: Dispersión explicada por niveles ($k - 1$ gl).
+					\item $SS_{\text{Error}}$: Dispersión residual intra-grupo ($N - k$ gl).
+				\end{itemize}
+			\end{alertblock}
+			\begin{exampleblock}{Ortogonalidad en $\mathbb{R}^N$}
+				El vector de datos centrados se proyecta sobre subespacios lineales ortogonales de dimensiones $k-1$ y $N-k$, garantizando la aditividad de las formas cuadráticas.
+			\end{exampleblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Visualización Geométrica de las Fuentes de Variabilidad}
+	\begin{columns}[c]
+		\begin{column}{0.55\paperwidth}
+			\begin{center}
+				\includegraphics[width=\linewidth]{fig_anova_descomposicion}
+			\end{center}
+		\end{column}
+		\begin{column}{0.42\paperwidth}
+			\begin{block}{Interpretación Probabilística}
+				\begin{itemize}
+					\item \textbf{Variabilidad Intra-Nivel:} Cuantifica el ruido estocástico no controlado; es una propiedad física inherente a los errores experimentales $\varepsilon_{ij}$.
+					\item \textbf{Variabilidad Entre-Niveles:} Mide la dispersión mutua de los centroides $\bar{Y}_{i\cdot}$ respecto al centroide global $\bar{Y}_{\cdot\cdot}$.
+					\item Si las medias poblacionales coinciden ($H_0$), las fluctuaciones entre centroides provienen únicamente del muestreo aleatorio.
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Deducción de Esperanzas Cuadráticas y Fundamento del Test $F$}
+
+\begin{frame}
+	\frametitle{Esperanzas Matemáticas de los Cuadrados Medios}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Definición de Cuadrados Medios}
+				\begin{equation*}
+					MS_{\text{Trat}} = \frac{SS_{\text{Trat}}}{k - 1}, \quad MS_{\text{Error}} = \frac{SS_{\text{Error}}}{N - k}.
+				\end{equation*}
+			\end{block}
+			\begin{block}{Insesgadez Universal del Cuadrado Medio del Error}
+				Escribiendo $SS_{\text{Error}} = \sum_{i=1}^k (n_i - 1) S_i^2$, dado que $\mathbb{E}[S_i^2] = \sigma^2$:
+				\begin{equation*}
+					\mathbb{E}[MS_{\text{Error}}] = \frac{\sum_{i=1}^k (n_i - 1)\sigma^2}{N - k} = \sigma^2.
+				\end{equation*}
+				$MS_{\text{Error}}$ estima insesgadamente a $\sigma^2$ sea $H_0$ cierta o falsa.
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{alertblock}{Esperanza del Efecto de Tratamientos}
+				Bajo el modelo general con restricción $\sum n_i \tau_i = 0$:
+				\begin{equation*}
+					\mathbb{E}[MS_{\text{Trat}}] = \sigma^2 + \frac{1}{k - 1} \sum_{i=1}^k n_i \tau_i^2.
+				\end{equation*}
+			\end{alertblock}
+			\begin{exampleblock}{Mecanismo del Contraste Unilateral}
+				\begin{itemize}
+					\item Si $H_0$ es cierta ($\tau_i = 0$):
+					      \begin{equation*}
+						      \mathbb{E}[MS_{\text{Trat}}] = \sigma^2 = \mathbb{E}[MS_{\text{Error}}].
+					      \end{equation*}
+					\item Si $H_1$ es cierta ($\exists\,\tau_i \neq 0$):
+					      \begin{equation*}
+						      \mathbb{E}[MS_{\text{Trat}}] > \sigma^2 = \mathbb{E}[MS_{\text{Error}}].
+					      \end{equation*}
+				\end{itemize}
+				Toda discrepancia sistemática incrementa el numerador, fundamentando un contraste de cola superior.
+			\end{exampleblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Teorema de Cochran y Distribución de Snedecor}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Teorema de Cochran}
+				Bajo los supuestos de normalidad, homocedasticidad e independencia:
+				\begin{enumerate}
+					\item $\frac{SS_{\text{Error}}}{\sigma^2} \sim \chi^2_{N-k}$.
+					\item Bajo $H_0$, $\frac{SS_{\text{Trat}}}{\sigma^2} \sim \chi^2_{k-1}$.
+					\item Las formas cuadráticas $SS_{\text{Trat}}$ y $SS_{\text{Error}}$ son mutuamente independientes.
+				\end{enumerate}
+			\end{block}
+			\begin{block}{Estadístico del Contraste}
+				El cociente de variables chi-cuadrado escaladas:
+				\begin{equation*}
+					F = \frac{MS_{\text{Trat}}}{MS_{\text{Error}}} \underset{H_0}{\sim} \mathcal{F}_{k-1, N-k}.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{alertblock}{Comportamiento bajo la Alternativa $H_1$}
+				Si existen efectos de tratamiento no nulos:
+				\begin{equation*}
+					F \sim \mathcal{F}_{k-1, N-k}(\lambda), \quad \lambda = \frac{\sum_{i=1}^k n_i \tau_i^2}{\sigma^2},
+				\end{equation*}
+				siendo $\lambda > 0$ el parámetro de no centralidad que traslada la masa de probabilidad hacia la derecha.
+			\end{alertblock}
+			\begin{exampleblock}{Región Crítica Canónica}
+				A nivel de significación $\alpha \in (0,1)$:
+				\begin{equation*}
+					\mathcal{R} = \{F_{\text{obs}} \in \mathbb{R} : F_{\text{obs}} > \mathcal{F}_{1-\alpha; k-1, N-k}\}.
+				\end{equation*}
+				Se rechaza $H_0$ cuando $F_{\text{obs}} \in \mathcal{R}$ o equivalentemente si $p\text{-valor} < \alpha$.
+			\end{exampleblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Distribución de Densidad y Región de Rechazo}
+	\begin{columns}[c]
+		\begin{column}{0.55\paperwidth}
+			\begin{center}
+				\includegraphics[width=\linewidth]{fig_anova_f_dist}
+			\end{center}
+		\end{column}
+		\begin{column}{0.42\paperwidth}
+			\begin{block}{Propiedades del Test Ómnibus}
+				\begin{itemize}
+					\item Valores de $F_{\text{obs}} \approx 1$ confirman la hipótesis de que las variaciones observadas son imputables exclusivamente al azar.
+					\item Valores $F_{\text{obs}} \gg 1$ evidencian que la discrepancia entre tratamientos supera de modo concluyente el ruido de fondo.
+					\item La prueba ómnibus detecta heterogeneidad global sin indicar de antemano qué pares específicos difieren.
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Estructura Canónica de la Tabla ANOVA y Diagnóstico}
+
+\begin{frame}
+	\frametitle{Tabla de Análisis de Varianza Canónica}
+	\begin{table}[H]
+		\centering
+		\renewcommand{\arraystretch}{1.3}
+		\small
+		\begin{tabular}{lcccc}
+			\hline\hline
+			\textbf{Fuente de Variación} & \textbf{Suma de Cuadrados (SS)}                                          & \textbf{gl} & \textbf{Cuadrado Medio (MS)}                        & \textbf{Estadístico $F$}                                      \\
+			\hline
+			Entre Tratamientos           & $SS_{\text{Trat}} = \sum n_i(\bar{Y}_{i\cdot} - \bar{Y}_{\cdot\cdot})^2$ & $k-1$       & $MS_{\text{Trat}} = \frac{SS_{\text{Trat}}}{k-1}$   & $F_{\text{obs}} = \frac{MS_{\text{Trat}}}{MS_{\text{Error}}}$ \\[0.3cm]
+			Intra / Error Residual       & $SS_{\text{Error}} = \sum \sum (Y_{ij} - \bar{Y}_{i\cdot})^2$            & $N-k$       & $MS_{\text{Error}} = \frac{SS_{\text{Error}}}{N-k}$ & ---                                                           \\[0.3cm]
+			\hline
+			\textbf{Total}               & $SS_{\text{Total}} = \sum \sum (Y_{ij} - \bar{Y}_{\cdot\cdot})^2$        & $N-1$       & ---                                                 & ---                                                           \\
+			\hline\hline
+		\end{tabular}
+	\end{table}
+
+	\begin{block}{Expresiones Abreviadas para el Cómputo Práctico}
+		Sean los totales por tratamiento $T_{i\cdot} = \sum_{j=1}^{n_i} Y_{ij}$ y el gran total $T_{\cdot\cdot} = \sum_{i=1}^k T_{i\cdot}$:
+		\begin{equation*}
+			SS_{\text{Total}} = \sum_{i=1}^k \sum_{j=1}^{n_i} Y_{ij}^2 - \frac{T_{\cdot\cdot}^2}{N}, \qquad SS_{\text{Trat}} = \sum_{i=1}^k \frac{T_{i\cdot}^2}{n_i} - \frac{T_{\cdot\cdot}^2}{N}, \qquad SS_{\text{Error}} = SS_{\text{Total}} - SS_{\text{Trat}}.
+		\end{equation*}
+	\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Coeficiente de Determinación, Homocedasticidad y Pruebas Post-Hoc}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Tamaño del Efecto ($R^2 = \eta^2$)}
+				Proporción de varianza explicada por los tratamientos:
+				\begin{equation*}
+					\eta^2 = R^2 = \frac{SS_{\text{Trat}}}{SS_{\text{Total}}} = 1 - \frac{SS_{\text{Error}}}{SS_{\text{Total}}}.
+				\end{equation*}
+				Mide la relevancia práctica más allá de la significación estadística.
+			\end{block}
+			\begin{block}{Validación de Homocedasticidad}
+				Contrastes formales de igualdad de varianzas:
+				\begin{itemize}
+					\item \textbf{Bartlett:} Sensible al supuesto de normalidad estricta.
+					\item \textbf{Levene:} Basado en desviaciones absolutas $|Y_{ij} - \bar{Y}_{i\cdot}|$, robusto ante asimetrías.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{alertblock}{Comparaciones Múltiples Post-Hoc}
+				Al rechazar $H_0$, se aplican métodos para identificar los pares heterogéneos controlando la tasa de error global:
+				\begin{itemize}
+					\item \textbf{Tukey HSD:} Emplea el rango estudiantizado $q$ para comparar todos los pares posibles de medias:
+					      \begin{equation*}
+						      \Delta_{\text{crit}} = q_{\alpha; k, N-k} \sqrt{\frac{MS_{\text{Error}}}{n}}.
+					      \end{equation*}
+					\item \textbf{Bonferroni:} Ajusta conservadoramente el nivel individual a $\alpha / c$.
+					\item \textbf{Scheffé:} Válido para contrastes complejos arbitrarios $\sum c_i \mu_i$.
+				\end{itemize}
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Caso de Estudio: Rendimiento Agrícola por Fertilizantes}
+
+\begin{frame}
+	\frametitle{Caso de Estudio: Rendimiento de Semilla de Algodón}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Contexto Experimental}
+				Se evalúa el rendimiento por unidad de superficie de algodón bajo $k = 5$ tipos de fertilizantes en un diseño no balanceado ($N = 26$ parcelas):
+				\begin{itemize}
+					\item $F_1$ ($n_1=6$): 51, 49, 50, 49, 51, 50 ($T_1=300$).
+					\item $F_2$ ($n_2=5$): 56, 60, 56, 56, 57 ($T_2=285$).
+					\item $F_3$ ($n_3=5$): 48, 50, 53, 44, 45 ($T_3=240$).
+					\item $F_4$ ($n_4=4$): 47, 48, 49, 44 ($T_4=188$).
+					\item $F_5$ ($n_5=6$): 43, 43, 46, 47, 45, 46 ($T_5=270$).
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Medias Muestrales y Gran Total}
+				Gran total: $T_{\cdot\cdot} = 1283$, con $N = 26$.
+				\begin{equation*}
+					\bar{y}_{\cdot\cdot} = \frac{1283}{26} = 49.346.
+				\end{equation*}
+				Medias observadas por tratamiento:
+				\begin{align*}
+					\bar{y}_{1\cdot} & = 50.000, \quad \bar{y}_{2\cdot} = 57.000, \\
+					\bar{y}_{3\cdot} & = 48.000, \quad \bar{y}_{4\cdot} = 47.000, \\
+					\bar{y}_{5\cdot} & = 45.000.
+				\end{align*}
+				Se observa una marcada ventaja preliminar del fertilizante 2 frente al fertilizante 5.
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Descomposición Numérica y Construcción de la Tabla ANOVA}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Cálculo de Formas Cuadráticas}
+				Término de corrección:
+				\begin{equation*}
+					C = \frac{T_{\cdot\cdot}^2}{N} = \frac{1283^2}{26} = 63311.115.
+				\end{equation*}
+				Suma de cuadrados de tratamientos:
+				\begin{align*}
+					SS_{\text{Trat}} & = \sum_{i=1}^5 \frac{T_{i\cdot}^2}{n_i} - C = 63751.000 - 63311.115 \\
+					                 & = 439.885.
+				\end{align*}
+				Suma total de cuadrados:
+				\begin{equation*}
+					SS_{\text{Total}} = \sum \sum y_{ij}^2 - C = 63849 - C = 537.885.
+				\end{equation*}
+				Suma residual de error:
+				\begin{equation*}
+					SS_{\text{Error}} = 537.885 - 439.885 = 98.000.
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Tabla ANOVA del Experimento}
+				\begin{table}[H]
+					\centering
+					\footnotesize
+					\setlength{\tabcolsep}{3.5pt}
+					\begin{tabular}{lccccc}
+						\hline
+						\textbf{Fuente} & \textbf{SS} & \textbf{gl} & \textbf{MS} & \textbf{$F_{\text{obs}}$} & \textbf{$p$-valor}   \\ \hline
+						Tratamientos    & 439.89      & 4           & 109.97      & 23.57                     & $1.6 \times 10^{-7}$ \\
+						Error           & 98.00       & 21          & 4.67        &                           &                      \\ \hline
+						Total           & 537.89      & 25          &             &                           &                      \\ \hline
+					\end{tabular}
+				\end{table}
+			\end{block}
+			\begin{alertblock}{Regla de Decisión y Tamaño del Efecto}
+				Para $\alpha = 0.05$, el cuantil crítico es $\mathcal{F}_{0.95; 4, 21} = 2.840$.
+				Puesto que $F_{\text{obs}} = 23.57 \gg 2.840$, se rechaza rotundamente $H_0$. El tipo de fertilizante explica el:
+				\begin{equation*}
+					R^2 = \frac{439.885}{537.885} = 81.78\% \text{ de la variabilidad total.}
+				\end{equation*}
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Referencias}
+	\begin{itemize}
+		\item Montgomery, Douglas C. \emph{Design and Analysis of Experiments}. John Wiley \& Sons, 9na edición, 2017.
+		\item Casella, George y Berger, Roger L. \emph{Statistical Inference}. Duxbury Press, 2da edición, 2002.
+		\item Scheffé, Henry. \emph{The Analysis of Variance}. John Wiley \& Sons, 1959.
+	\end{itemize}
+\end{frame}
+
+\end{document}
+agy --conversation=ee5400f5-832f-4f0e-8b50-7307a94b399f

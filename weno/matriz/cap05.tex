@@ -1,0 +1,52 @@
+\chapter{Discusión, Conclusiones y Trabajos Futuros}
+ 
+
+\section{Discusión}
+
+\subsection{Capacidad de captura de choques y no oscilación}
+
+Los resultados numéricos confirman que el esquema WENO5 es capaz de capturar el choque en la ecuación de Burgers sin introducir oscilaciones espurias. Esta propiedad es consecuencia directa de la construcción del método WENO, que utiliza una ponderación no lineal de los stencils basada en los indicadores de suavidad \(\beta_j\). Sin embargo, es importante enfatizar que la transición en el choque no es una línea vertical perfecta; el choque se resuelve en un número finito de celdas, aproximadamente \(3\) a \(4\). Este es un compromiso inherente de los esquemas de captura de choques: deben balancear la precisión en regiones suaves con la estabilidad cerca de discontinuidades. La ventaja de WENO5 sobre ENO3 en este contexto es que la combinación convexa de stencils produce un flujo numérico más suave, reduciendo la posibilidad de cambios bruscos en el stencil seleccionado.
+
+\subsection{Orden de convergencia y elección del tiempo final}
+
+La elección de \(t = 0.5\) para el estudio de convergencia es correcta, ya que el orden de convergencia formal de los métodos WENO se demuestra para soluciones suaves. En presencia de discontinuidades, el orden de convergencia se degrada localmente a primer orden. Por lo tanto, realizar el estudio en \(t = 1.5\) (donde ya hay un choque) daría órdenes de convergencia espurios y no sería representativo de la precisión del método en regiones suaves. Aunque no se muestra aquí, la convergencia global del esquema WENO en problemas con choques es de primer orden cerca de la discontinuidad, pero de alto orden en las regiones suaves, propiedad conocida como convergencia esencialmente no oscilatoria.
+
+\subsection{Eficiencia del método de Newton para la solución exacta}
+
+La solución exacta de Burgers mediante el método de Newton es un recurso valioso para la validación. Sin embargo, este método no es aplicable a problemas más complejos como las ecuaciones de Euler, donde la solución exacta no está disponible. El uso de una solución de referencia obtenida en una malla muy fina (\(N = 1600\)) es una práctica estándar en la literatura para problemas no lineales sin solución analítica. Para el problema de Burgers, el método de Newton es eficiente y preciso, pero para problemas más complejos, se debe confiar en la convergencia de la malla para obtener una referencia.
+
+\subsection{Estabilidad y rol del TVD-RK3}
+
+La estabilidad del esquema WENO5 + TVD-RK3 es fundamental para obtener resultados confiables. El TVD-RK3 es un integrador temporal de tercer orden que preserva la propiedad TVD, crucial para evitar oscilaciones inducidas por el tiempo. A diferencia de un RK4 clásico, que aunque es de cuarto orden y más preciso para soluciones suaves, no es TVD y puede generar pequeñas oscilaciones cerca de discontinuidades. La elección de \(\text{CFL} = 0.5\) es conservadora pero necesaria para garantizar la estabilidad. El TVD-RK3 es el estándar de facto en la comunidad de WENO por su balance entre precisión y estabilidad.
+
+\subsection{Sensibilidad del método a los parámetros numéricos}
+
+El método WENO5 tiene parámetros numéricos que pueden afectar los resultados, como \(\epsilon = 10^{-6}\) en los pesos no lineales y el CFL. El valor de \(\epsilon\) es crítico en regiones de flujo constante; si \(\beta_j\) es muy pequeño, \(\epsilon\) evita la división por cero. Sin embargo, un \(\epsilon\) demasiado grande puede afectar la precisión del esquema. La sensibilidad del método a estos parámetros es baja para los valores estándar utilizados. Para problemas con soluciones muy suaves, se podría utilizar un \(\epsilon\) más pequeño para mejorar la precisión. La condición CFL es otro parámetro clave; si se aumenta demasiado, el método puede volverse inestable, mientras que si se disminuye, el costo computacional aumenta sin una mejora significativa en la precisión.
+
+\section{Conclusiones}
+
+\subsection{Capacidad del WENO5 para resolver Burgers}
+
+Se concluye que el esquema WENO5 acoplado con TVD-RK3 es capaz de resolver la ecuación de Burgers de manera estable y precisa. La solución numérica captura el choque sin oscilaciones espurias, manteniendo una transición abrupta en aproximadamente \(3\) a \(4\) celdas para \(N = 200\). En regiones suaves, la solución se superpone casi exactamente con la solución de referencia, confirmando que el método WENO5 mantiene su alta precisión incluso en problemas no lineales con formación de choques.
+
+\subsection{Validez del orden de convergencia}
+
+El estudio de convergencia en \(t = 0.5\) confirma que el esquema WENO5 alcanza el quinto orden de precisión en regiones suaves de la ecuación de Burgers. Los errores en las normas \(L^1\), \(L^2\) y \(L^\infty\) decrecen a la misma tasa que \(h^5\), verificando que
+
+\[
+\|E(h)\| = \mathcal{O}(h^5).
+\]
+
+Este resultado es consistente con la teoría de Jiang y Shu (1996) y valida la implementación numérica realizada.
+
+\subsection{Robustez del TVD-RK3 en problemas no lineales}
+
+Se concluye que el integrador temporal TVD-RK3 es una elección adecuada para problemas hiperbólicos no lineales como la ecuación de Burgers. La propiedad TVD del integrador es fundamental para preservar la no oscilación del esquema espacial, especialmente cerca de discontinuidades. El uso de una condición CFL adaptativa con \(\text{CFL} = 0.5\) garantiza la estabilidad del esquema, incluso cuando la velocidad local \(u\) varía significativamente.
+
+\subsection{Implementación de la solución exacta}
+
+El método de Newton implementado para resolver la ecuación implícita \(x = \xi + t(0.5 + \sin(\xi))\) es efectivo y preciso. La convergencia del método es rápida y robusta para todos los puntos de la malla, permitiendo calcular una solución de referencia con alta precisión. Esta solución exacta es fundamental para la validación del código numérico.
+
+\subsection{Extensión a sistemas de ecuaciones}
+
+La metodología WENO5 + TVD-RK3, validada para la ecuación de Burgers, sienta las bases para su extensión a sistemas de leyes de conservación, como las ecuaciones de Euler para flujos compresibles. Aunque la ecuación de Burgers es un modelo simplificado, captura la esencia de los fenómenos no lineales y la formación de choques. La implementación para sistemas requerirá aplicar la reconstrucción componente a componente o en variables características, pero los principios básicos (ponderación no lineal, indicadores de suavidad, TVD-RK3) son directamente transferibles. Los resultados obtenidos demuestran que la metodología es robusta y precisa, justificando su aplicación a problemas más complejos en trabajos futuros.

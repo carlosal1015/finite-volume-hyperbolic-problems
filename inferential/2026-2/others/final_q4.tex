@@ -1,0 +1,97 @@
+\question
+
+Para evaluar la durabilidad de cuatro tipos de plástico ($k = 4$: A, B, C y D), se sometieron a degradación ambiental $8$ probetas independientes por material:
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{lcccccccc}
+		\hline
+		\textbf{Plástico} & \multicolumn{8}{c}{\textbf{Resistencia a la degradación}}                                           \\ \hline
+		Plástico A        & 135                                                       & 175 & 97  & 169 & 213 & 171 & 115 & 143 \\
+		Plástico B        & 275                                                       & 170 & 154 & 133 & 219 & 187 & 220 & 185 \\
+		Plástico C        & 169                                                       & 239 & 184 & 222 & 253 & 179 & 280 & 193 \\
+		Plástico D        & 115                                                       & 105 & 93  & 85  & 120 & 74  & 87  & 63  \\ \hline
+	\end{tabular}
+\end{table}
+
+Al nivel de significación $\alpha = \qty{5}{\percent}$, contraste si existen diferencias significativas entre las resistencias medias y determine qué plásticos difieren entre sí mediante la prueba de Tukey (HSD).
+
+\noindent\textit{Sugerencia:} Construya la tabla ANOVA para el modelo de efectos fijos completamente aleatorizado ($Y_{ij} = \mu + \tau_i + \varepsilon_{ij}$) antes de realizar las comparaciones múltiples par a par.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{final_assets/final_q4_plasticos.pdf}
+	\end{center}
+
+	Se formula el modelo lineal de efectos fijos de un factor bajo
+	supuestos de Gauss--Markov extendidos
+	\[
+		Y_{ij} = \mu + \tau_i + \varepsilon_{ij}, \quad
+		i \in \{1, 2, 3, 4\}, \; j \in \{1, \dots, 8\}, \quad
+		\varepsilon_{ij} \overset{\text{iid}}{\sim} \mathcal{N}(0, \sigma^2), \quad
+		\sum_{i=1}^4 \tau_i = 0.
+	\]
+	Se contrasta la hipótesis nula de homogeneidad de medias de
+	tratamiento
+	\[
+		H_0\colon \mu_A = \mu_B = \mu_C = \mu_D \iff
+		\tau_1 = \tau_2 = \tau_3 = \tau_4 = 0
+		\text{ vs. }
+		H_1\colon \exists\, i \text{ tal que } \tau_i \neq 0.
+	\]
+	Las medias muestrales de cada plástico ($n = 8$) y la gran media
+	global ($N = 32$) son
+	\[
+		\bar{y}_{A\cdot} = 152.250, \quad
+		\bar{y}_{B\cdot} = 192.875, \quad
+		\bar{y}_{C\cdot} = 214.875, \quad
+		\bar{y}_{D\cdot} = 92.750, \quad
+		\bar{y}_{\cdot\cdot} = 163.1875.
+	\]
+	La partición ortogonal de sumas de cuadrados resulta:
+	\begin{align*}
+		SS_{\text{Trat}}  & = 8 \sum_{i=1}^4 (\bar{y}_{i\cdot} - \bar{y}_{\cdot\cdot})^2 = 63065.625. \\
+		SS_{\text{Error}} & = \sum_{i=1}^4 \sum_{j=1}^8 (y_{ij} - \bar{y}_{i\cdot})^2 = 34157.250.    \\
+		SS_{\text{Total}} & = SS_{\text{Trat}} + SS_{\text{Error}} = 97222.875.
+	\end{align*}
+	Los cuadrados medios asociados son
+	\[
+		MS_{\text{Trat}} = \frac{63065.625}{4 - 1} = 21021.875, \quad
+		MS_{\text{Error}} = \frac{34157.250}{32 - 4} = 1219.9018.
+	\]
+	El estadístico de contraste de Fisher--Snedecor es
+	\[
+		F_{\text{obs}} = \frac{MS_{\text{Trat}}}{MS_{\text{Error}}} = \frac{21021.875}{1219.9018} = 17.2324.
+	\]
+
+	\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+		\begin{tabular}{lccccc}
+			\hline
+			\textbf{Fuente de Variación}     & \textbf{Suma de Cuadrados} & \textbf{gl} & \textbf{Cuadrado Medio} & \textbf{Estadístico $F$} & \textbf{$p$-valor}    \\ \hline
+			Entre Plásticos (Tratamientos)   & 63065.625                  & 3           & 21021.875               & 17.2324                  & $1.94 \times 10^{-6}$ \\
+			Intra Plásticos (Error Residual) & 34157.250                  & 28          & 1219.902                &                          &                       \\ \hline
+			\textbf{Total}                   & 97222.875                  & 31          &                         &                          &                       \\ \hline
+		\end{tabular}
+	\end{center}
+
+	Para $\alpha = 0.05$, el valor crítico tabulado es $\mathcal{F}_{0.95; 3, 28} = 2.9467$.
+	Dado que $F_{\text{obs}} = 17.2324 \gg 2.9467$ ($p\text{-valor} = 1.94 \times 10^{-6}$), se rechaza con contundencia la hipótesis nula $H_0$.
+
+	Para precisar qué marcas difieren, se aplica el método de Tukey (HSD) con $q_{0.05; 4, 28} \approx 3.8612$:
+	\[
+		\text{HSD} = 3.8612 \times \sqrt{\frac{1219.9018}{8}} = 3.8612 \times \sqrt{152.4877} = 3.8612 \times 12.3486 = 47.680\text{ unidades.}
+	\]
+	Evaluando las diferencias absolutas de medias:
+	\begin{align*}
+		|\bar{y}_C - \bar{y}_B| & = 214.88 - 192.88 = 22.00 < 47.68 \implies \text{No significativo ($p = 0.5284$)}.           \\
+		|\bar{y}_C - \bar{y}_A| & = 214.88 - 152.25 = 62.63 > 47.68 \implies \text{Significativo ($p = 0.0033$)}.              \\
+		|\bar{y}_B - \bar{y}_A| & = 192.88 - 152.25 = 40.63 < 47.68 \implies \text{No significativo ($p = 0.1245$)}.           \\
+		|\bar{y}_A - \bar{y}_D| & = 152.25 - 92.75  = 59.50 > 47.68 \implies \text{Significativo ($p = 0.0057$)}.              \\
+		|\bar{y}_B - \bar{y}_D| & = 192.88 - 92.75  = 100.13 > 47.68 \implies \text{Significativo ($p = 1.1 \times 10^{-5}$)}. \\
+		|\bar{y}_C - \bar{y}_D| & = 214.88 - 92.75  = 122.13 > 47.68 \implies \text{Significativo ($p = 1.0 \times 10^{-6}$)}.
+	\end{align*}
+	Los plásticos C y B constituyen el grupo de mayor resistencia a la
+	degradación ambiental (sin diferencia estadística entre sí).
+	El plástico D es significativamente el más deficiente y vulnerable
+	del mercado.
+\end{solution}

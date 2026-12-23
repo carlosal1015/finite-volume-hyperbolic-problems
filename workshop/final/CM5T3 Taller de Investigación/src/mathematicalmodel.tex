@@ -1,0 +1,89 @@
+\begin{frame}
+	\frametitle{Formulación como Sistema de Leyes de Conservación}
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Ecuaciones de conservación:}
+				\begin{align*}
+					\diffp{v}{t}+
+					\diffp{J_{v}}{x} & =
+					0.                   \\
+					\diffp{u}{t}+
+					\diffp{J_{u}}{x} & =
+					0.
+				\end{align*}
+				Donde
+				\begin{description}
+					\item[$v\left(x,t\right)$]
+
+					      densidad de glía.
+
+					\item[$u\left(x,t\right)$]
+
+					      densidad de neuroblastos.
+
+					\item[$J_{v}$, $J_{u}$]
+
+					      flujos celulares.
+				\end{description}
+			\end{block}
+		\end{column}
+
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Descomposición del flujo:}
+				\begin{align*}
+					J_{v} & =
+					\underbrace{-D_v\diffp{v}{x}}_{\text{difusión}}+
+					\underbrace{v\cdot c_{g}\left(x,u\right)}_{\text{transporte}}. \\
+					J_{u} & =
+					\underbrace{-D_u\diffp{u}{x}}_{\text{difusión}}+
+					\underbrace{u\cdot c_{n}\left(x,v,u\right)}_{\text{transporte}}.
+				\end{align*}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Modelo Específico: Acoplamiento No Lineal}
+
+	\begin{block}{Supuestos Simplificadores}
+		\begin{enumerate}
+			\item
+
+			      Migración principalmente dirigida
+			      ($D_{v},D_{u}\approx 0$).
+
+			\item
+
+			      Glía responde solo al bulbo olfatorio.
+
+			\item
+
+			      Neuroblastos responden al bulbo Y a las glías.
+
+			\item
+
+			      Respuesta instantánea a señales.
+		\end{enumerate}
+	\end{block}
+
+	\begin{exampleblock}{Sistema Final (1D)}
+		\begin{align*}
+			\diffp{v}{t}+
+			\diffp{c_{g}\left(x\right)v}{x}     & =
+			0.                                      \\
+			\diffp{u}{t}+
+			\diffp{c_{n}\left(x,v,u\right)u}{x} & =
+			0.
+		\end{align*}
+		con
+		\begin{align*}
+			c_{g}\left(x\right)     & =
+			\diff{B}{x}.                \\
+			c_{n}\left(x,v,u\right) & =
+			\lambda\left[p\diff{B}{x}\right]+
+			\left(1-\lambda\right)
+			\left[v\left(x,t\right)-u\left(x,t\right)\right].
+		\end{align*}
+	\end{exampleblock}
+\end{frame}

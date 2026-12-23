@@ -1,0 +1,26 @@
+\question[10]
+
+Sea $\Omega$ el espacio muestral.
+Demostrar que
+\begin{math}
+	\forall A,B\subset\Omega:
+	\mathbb{P}\left(A\cup B\right)\geq
+	1-
+	\mathbb{P}\left(\overline{A}\right)-
+	\mathbb{P}\left(\overline{B}\right)
+\end{math}.
+
+\begin{solution}
+	Por el principio de inclusión-exclusión y sabiendo que $\mathbb{P}(A\cap B) \le 1$:
+	\begin{equation*}
+		\mathbb{P}\left(A\cup B\right) = \mathbb{P}\left(A\right) + \mathbb{P}\left(B\right) - \mathbb{P}\left(A\cap B\right) \geq \mathbb{P}\left(A\right) + \mathbb{P}\left(B\right) - 1.
+	\end{equation*}
+	Aplicando la propiedad del complemento, $\mathbb{P}(A) = 1 - \mathbb{P}(\overline{A})$ y $\mathbb{P}(B) = 1 - \mathbb{P}(\overline{B})$:
+	\begin{equation*}
+		\mathbb{P}\left(A\cup B\right) \geq \left[1 - \mathbb{P}\left(\overline{A}\right)\right] + \left[1 - \mathbb{P}\left(\overline{B}\right)\right] - 1 = 1 - \mathbb{P}\left(\overline{A}\right) - \mathbb{P}\left(\overline{B}\right).
+	\end{equation*}
+	\emph{Demostración alternativa:} Por leyes de De Morgan y subaditividad de la probabilidad:
+	\begin{equation*}
+		\mathbb{P}\left(A\cup B\right) = 1 - \mathbb{P}\left(\overline{A\cup B}\right) = 1 - \mathbb{P}\left(\overline{A}\cap\overline{B}\right) \geq 1 - \mathbb{P}\left(\overline{A}\right) \geq 1 - \mathbb{P}\left(\overline{A}\right) - \mathbb{P}\left(\overline{B}\right).
+	\end{equation*}
+\end{solution}

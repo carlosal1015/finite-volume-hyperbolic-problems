@@ -1,0 +1,55 @@
+\question
+
+Los tiempos de vida útil (en horas) de dos marcas de baterías, Marca A y Marca B, siguen distribuciones normales independientes:
+\begin{align*}
+	X & \sim\mathcal{N}\left(\mu_{X}=120,\sigma_{X}^{2}=25\right), \\
+	Y & \sim\mathcal{N}\left(\mu_{Y}=115,\sigma_{Y}^{2}=16\right).
+\end{align*}
+Se toman muestras aleatorias independientes de tamaños $n_{X}=25$ de la Marca A y $n_{Y}=16$ de la Marca B.
+
+\begin{parts}
+	\part[2]
+	Determine la distribución muestral exacta de la diferencia de medias muestrales $\overline{X}-\overline{Y}$, especificando su media $\mu_{\overline{X}-\overline{Y}}$ y su varianza $\sigma^{2}_{\overline{X}-\overline{Y}}$.
+
+	\part[3]
+	Calcule la probabilidad de que la media muestral de la Marca A supere a la de la Marca B por al menos \qty{7}{\hour}, es decir, $\mathbb{P}\bigl[\overline{X}-\overline{Y} \geq \num{7}\bigr]$.
+\end{parts}
+
+\textit{Sugerencia}:
+\begin{itemize}
+	\item Si $U\sim\mathcal{N}\left(\mu_{U},\sigma^{2}_{U}\right)$ y $V\sim\mathcal{N}\left(\mu_{V},\sigma^{2}_{V}\right)$ son independientes, entonces
+	      \begin{equation*}
+		      aU+bV\sim \mathcal{N}\left(a\mu_{U}+b\mu_{V}, a^{2}\sigma^{2}_{U}+b^{2}\sigma^{2}_{V}\right).
+	      \end{equation*}
+
+	\item Estandarización de la diferencia de medias:
+	      \begin{math}
+		      Z = \frac{\left(\overline{X}-\overline{Y}\right)-\left(\mu_{X}-\mu_{Y}\right)}{\sqrt{\frac{\sigma^{2}_{X}}{n_{X}}+\frac{\sigma_{Y}^{2}}{n_{Y}}}}.
+	      \end{math}
+
+	\item Para $Z\sim\mathcal{N}(0,1)$, $\Phi(\sqrt{2}) \approx \Phi(\num{1.414}) = \num{0.9214}$.
+\end{itemize}
+
+\begin{solution}
+	\begin{parts}
+		\part Las medias muestrales $\overline{X}$ e $\overline{Y}$ son independientes y siguen distribuciones $\overline{X} \sim \mathcal{N}\left(120, \frac{25}{25}\right) = \mathcal{N}(120, 1)$ e $\overline{Y} \sim \mathcal{N}\left(115, \frac{16}{16}\right) = \mathcal{N}(115, 1)$.
+
+		Por linealidad de variables normales independientes:
+		\begin{align*}
+			\mu_{\overline{X}-\overline{Y}}      & = \mu_X - \mu_Y = 120 - 115 = 5,                         \\
+			\sigma^2_{\overline{X}-\overline{Y}} & = \frac{\sigma_X^2}{n_X} + \frac{\sigma_Y^2}{n_Y} = 1 + 1 = 2.
+		\end{align*}
+		Así, la distribución muestral exacta de la diferencia es $\overline{X}-\overline{Y} \sim \mathcal{N}(5, 2)$.
+
+		\part Definimos $Z = \frac{(\overline{X}-\overline{Y}) - 5}{\sqrt{2}} \sim \mathcal{N}(0,1)$. Calculamos la probabilidad:
+		\begin{align*}
+			\mathbb{P}(\overline{X}-\overline{Y} \geq 7)
+			 & = \mathbb{P}\left(Z \geq \frac{7 - 5}{\sqrt{2}}\right) = \mathbb{P}\left(Z \geq \sqrt{2}\right) = 1 - \Phi(\sqrt{2}) \\
+			 & \approx 1 - \Phi(\num{1.4142}) \approx 1 - \num{0.92135} = \num{0.07865}.
+		\end{align*}
+	\end{parts}
+
+	\paragraph{Verificación en Python}
+	\inputminted[fontsize=\small,frame=single]{python}{pc1_q2.py}
+	\inputminted[fontsize=\small,frame=single]{text}{pc1_q2.txt}
+\end{solution}

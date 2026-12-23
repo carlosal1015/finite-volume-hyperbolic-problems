@@ -1,0 +1,46 @@
+\question
+
+Sea $X\sim\mathcal{N}\left(\mu=500,\sigma^{2}=20^{2}\right)$ el peso
+(en gramos) de un paquete en una línea de producción.
+
+\begin{parts}
+	\part[2]
+
+	Estandarice $X$ ($Z=\frac{X-\mu}{\sigma}$) para expresar
+	$\mathbb{P}\left[480\leq X\leq 530\right]$ en términos de
+	$\Phi\left(z\right)=\mathbb{P}\left[Z\leq z\right]$, donde
+	$Z\sim\mathcal{N}\left(0,1\right)$.
+
+	\part[3]
+
+	Dada una muestra aleatoria independiente de tamaño $n=100$,
+	determine la distribución muestral de la media $\overline{X}$
+	(tipo de distribución, media $\mu_{\overline{X}}$ y error estándar
+	$\sigma_{\overline{X}}$).
+\end{parts}
+
+\textbf{Sugerencia}:
+Para una muestra de tamaño $n\geq 30$ de una población
+$\mathcal{N}\left(\mu,\sigma^{2}\right)$, la media muestral cumple:
+$\overline{X}\sim\mathcal{N}\left(\mu,\frac{\sigma^2}{n}\right)$.
+
+\begin{solution}
+	\begin{parts}
+		\part Con $\mu = 500$ y $\sigma = 20$, estandarizando:
+		\begin{equation*}
+			Z = \frac{X - 500}{20} \implies \mathbb{P}\left[480 \leq X \leq 530\right] = \mathbb{P}\left[\frac{480 - 500}{20} \leq Z \leq \frac{530 - 500}{20}\right] = \mathbb{P}\left[-1 \leq Z \leq 1.5\right].
+		\end{equation*}
+		Por ende:
+		\begin{equation*}
+			\mathbb{P}\left[480 \leq X \leq 530\right] = \Phi\left(1.5\right) - \Phi\left(-1\right) \quad \left(= \Phi\left(1.5\right) + \Phi\left(1\right) - 1\right).
+		\end{equation*}
+
+		\part Dado que la población es normal $X \sim \mathcal{N}(500, 20^{2})$ y la muestra es de tamaño $n = 100$:
+		\begin{itemize}
+			\item \textbf{Tipo de distribución:} Normal exacta.
+			\item \textbf{Media muestral:} $\mu_{\overline{X}} = \mu = 500\text{ g}$.
+			\item \textbf{Error estándar:} $\sigma_{\overline{X}} = \frac{\sigma}{\sqrt{n}} = \frac{20}{\sqrt{100}} = \frac{20}{10} = 2\text{ g}$.
+		\end{itemize}
+		En consecuencia, $\overline{X} \sim \mathcal{N}\left(500, 2^{2}\right) = \mathcal{N}\left(500, 4\right)$.
+	\end{parts}
+\end{solution}

@@ -1,0 +1,60 @@
+\question
+
+La tensión del concreto debe superar los \qty{300}{psi}. Para evaluar una marca de cemento se realizaron $n = 15$ ensayos independientes, obteniéndose $\bar{x} = \qty{304}{psi}$. Se asume distribución Normal con $\sigma = \qty{10}{psi}$. Se exige un riesgo máximo $\alpha = 0.05$ de adquirir cemento cuando no cumpla la especificación:
+
+\begin{parts}
+	\part[2]
+	Plantee el contraste de hipótesis y determine la decisión técnica de compra.
+
+	\part[1]
+	Calcule el $p$-valor e indique para qué valores de $\alpha$ se rechazaría la hipótesis nula.
+
+	\part[2]
+	Halle el tamaño muestral necesario para garantizar una potencia de al menos $0.95$ ante una tensión media alternativa de \qty{302}{psi}.
+\end{parts}
+
+\noindent\textit{Sugerencia:} Formule $H_0\colon \mu \le 300$ frente a $H_1\colon \mu > 300$. Para la potencia en contrastes unilaterales normales, utilice la relación analítica $n \ge \left[ \frac{(z_{1-\alpha} + z_{1-\beta})\sigma}{\mu_1 - \mu_0} \right]^2$.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{sustitutorio_assets/sustitutorio_q3_potencia.pdf}
+	\end{center}
+
+	\begin{parts}
+		\part
+		Comprar cemento que no cumple con las especificaciones técnicas ($\mu \le 300$) representa un error de consecuencias críticas que debe controlarse bajo la tasa $\alpha = 0.05$. En consecuencia, la compra solo procede si existe evidencia muestral suficiente que rechace $H_0$. El contraste unilateral a la derecha es:
+		\[
+			H_0\colon \mu \le 300 \quad \text{frente a} \quad H_1\colon \mu > 300.
+		\]
+		Bajo $H_0$ con $\sigma = 10$ y $n = 15$, el estadístico de prueba estandarizado es:
+		\[
+			Z_{\text{obs}} = \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}} = \frac{304 - 300}{10 / \sqrt{15}} = \frac{4}{2.581989} = 1.5492.
+		\]
+		Para $\alpha = 0.05$, la región de rechazo está delimitada por $z_{0.95} = 1.6449$.
+		Dado que:
+		\[
+			Z_{\text{obs}} = 1.5492 < 1.6449,
+		\]
+		no se rechaza la hipótesis nula $H_0$. Con la evidencia de $15$ probetas, no se puede certificar que el concreto supere los \qty{300}{psi}; por tanto, el constructor no debe adquirir el cemento ``Loma Blanca''.
+
+		\part
+		El $p$-valor del contraste unilateral derecho es:
+		\[
+			p\text{-valor} = \mathbb{P}(Z \ge 1.5492) = 1 - \Phi(1.5492) = 1 - 0.93933 = 0.06067.
+		\]
+		En un contraste por regla de $p$-valor, se rechaza $H_0$ si y solo si $\alpha \ge p\text{-valor}$. En consecuencia, la hipótesis nula se rechazaría para cualquier nivel de significación $\alpha > 0.06067$ (aproximadamente $\alpha > \qty{6.07}{\percent}$).
+
+		\part
+		Bajo la hipótesis alternativa específica $\mu_1 = \qty{302}{psi}$, con riesgo de error tipo I $\alpha = 0.05$ ($z_{1-\alpha} = 1.6449$) y potencia requerida $1 - \beta \ge 0.95 \implies \beta = 0.05$ ($z_{1-\beta} = 1.6449$):
+		\[
+			n \ge \left[ \frac{(z_{1-\alpha} + z_{1-\beta})\sigma}{\mu_1 - \mu_0} \right]^2 = \left[ \frac{(1.6449 + 1.6449) \times 10}{302 - 300} \right]^2 = \left[ \frac{32.898}{2} \right]^2 = (16.449)^2 \approx 270.57.
+		\]
+		Redondeando al entero superior más próximo para garantizar la cota de potencia, se requiere un tamaño muestral de al menos:
+		\[
+			n = 271\text{ mediciones.}
+		\]
+	\end{parts}
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{sustitutorio_assets/sustitutorio_q3.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{sustitutorio_assets/sustitutorio_q3.txt}
+\end{solution}

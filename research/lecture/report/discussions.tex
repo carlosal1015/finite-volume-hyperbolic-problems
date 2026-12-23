@@ -13,59 +13,106 @@ For tests that focused on reaction rate measurements, the airflow rate was kept 
 	% \vspace{6pt}
 	\begin{tabular}{c c c c}
 		\hline
-		Symbol       & Physical quantity                        & Value                 & Unit (SI)    \\ \hline
-		$T_{res}$    & Initial reservoir temperature            & 300                   & K            \\
-		$C_m$        & Rock matrix heat capacity                & $2 \times 10^6$       & J/(m$^3$K)   \\
-		$Q_r$        & Enthalpy of the mobile fuel at $T_{res}$ & $4.4\times 10^5$      & J/mol        \\
+		Symbol            & Physical quantity                        & Value                 & Unit (SI)    \\ \hline
+		$T_{res}$         & Initial reservoir temperature            & 300                   & K            \\
+		$C_{\text{m}}$    & Rock matrix heat capacity                & $2 \times 10^6$       & J/(m$^3$K)   \\
+		$Q_r$             & Enthalpy of the mobile fuel at $T_{res}$ & $4.4\times 10^5$      & J/mol        \\
 		%\multirow{2}{*}{$Q_r$} &Entalp\'ia de combusti\'on de combustible \\ & inm\'ovil en la $T_{res}$ & $4.4 \times 10^5$ & J/mol\\
-		$E_r$        & Activation energy                        & 51247                 & J/mol        \\
-		$k_p$        & Frequency factor for the reaction        & $24556$               & 1/s          \\
-		$R$          & Gas constant                             & 8.314                 & J/(mol K)    \\
-		$\varphi$    & Porosity                                 & 0.3                   &              \\
-		$\rho_o$     & Average molar density of oil             & 1366.88               & mol/m$^3$    \\
-		$c_o$        & Molar heat capacity of oil               & 1097.4                & J/mol K      \\
-		$u$          & Darcy velocity of oil and gas mixture    & $2.03 \times 10^{-3}$ & m/s          \\
-		$u_g$        & Relative Darcy velocity of gas           & $2 \times 10^{-3}$    & m/s          \\
-		$u_o$        & Relative Darcy velocity of oil           & $1.86 \times 10^{-8}$ & m/s          \\
-		$\rho_{g}$   & Average molar density of gas             & 45                    & mol/m$^3$    \\
-		$\rho_{res}$ & Average initial molar density of oil     & 372                   & mol/m$^3$    \\
-		$L_{res}$    & Reservoir length                         & $50$                  & m            \\
-		$\alpha$     & Heat loss constant                       & $0.2$                 & J/(m$^3$K s) \\
+		$E_r$             & Activation energy                        & 51247                 & J/mol        \\
+		$k_p$             & Frequency factor for the reaction        & $24556$               & 1/s          \\
+		$R$               & Gas constant                             & 8.314                 & J/(mol K)    \\
+		$\varphi$         & Porosity                                 & 0.3                   &              \\
+		$\rho_{\text{o}}$ & Average molar density of oil             & 1366.88               & mol/m$^3$    \\
+		$c_o$             & Molar heat capacity of oil               & 1097.4                & J/mol K      \\
+		$u$               & Darcy velocity of oil and gas mixture    & $2.03 \times 10^{-3}$ & m/s          \\
+		$u_{\text{g}}$    & Relative Darcy velocity of gas           & $2 \times 10^{-3}$    & m/s          \\
+		$u_{\text{o}}$    & Relative Darcy velocity of oil           & $1.86 \times 10^{-8}$ & m/s          \\
+		$\rho_{g}$        & Average molar density of gas             & 45                    & mol/m$^3$    \\
+		$\rho_{res}$      & Average initial molar density of oil     & 372                   & mol/m$^3$    \\
+		$L_{res}$         & Reservoir length                         & $50$                  & m            \\
+		$\alpha$          & Heat loss constant                       & $0.2$                 & J/(m$^3$K s) \\
 		\hline
 	\end{tabular}
 \end{table}
 
+In what follows, we present the graphs of the approximate solutions of
+both the PDE and ODE models, respectively,
+% both without thermal losses $\left(\alpha=0\right)$ and
+with thermal losses $\left(\alpha=0.2\right)$.
 % TODO: First with heat losses and then without heat losses. % It is concluded that it does not affect the model much.
-\subsection{Case with heat loss constant $\alpha=0.2$ with \texttt{mesh801}}
+
+% \begin{figure}[ht!]
+% 	\centering
+% 	\includegraphics[width=.85\paperwidth]{alpha_0_mesh_801_I}
+% 	\includegraphics[width=.85\paperwidth]{alpha_0_mesh_801_II}
+% 	\includegraphics[width=.85\paperwidth]{alpha_0_mesh_801_III}
+% 	\caption{Case with heat loss constant $\alpha=0$ with \texttt{mesh801}.}
+% \end{figure}
+
+% \begin{figure}[ht!]
+% 	\centering
+% 	\includegraphics[width=.8\paperwidth]{ode_solution_alpha_0_0.pdf}
+% 	\caption{Case with heat loss constant $\alpha=0$ with \texttt{mesh801}.}
+% \end{figure}
+
+% \cleardoublepage
 
 \begin{figure}[ht!]
 	\centering
-	\includegraphics[width=.64\paperwidth]{alpha_0_2_mesh_801_I}
+	\includegraphics[width=.85\paperwidth]{nocomparisonPDE_ODE_initial}
+	\caption{Initial condition, heat loss constant $\alpha=0.2$ with \texttt{mesh801}.}
+	% \includegraphics[width=.85\paperwidth]{alpha_0_2_hasta_malla_801_khat10_8_15072026_1}
+	% \includegraphics[width=.85\paperwidth]{alpha_0_2_hasta_malla_801_khat10_8_15072026_2}
+	% \includegraphics[width=.85\paperwidth]{alpha_0_2_hasta_malla_801_khat10_8_15072026_3}
+	% \includegraphics[width=.85\paperwidth]{alpha_0_2_mesh_801_I}
+	% \includegraphics[width=.85\paperwidth]{alpha_0_2_mesh_801_II}
+	% \includegraphics[width=.85\paperwidth]{alpha_0_2_mesh_801_III}
 \end{figure}
 
 \begin{figure}[ht!]
 	\centering
-	\includegraphics[width=.64\paperwidth]{alpha_0_2_mesh_801_II}
-	\includegraphics[width=.64\paperwidth]{alpha_0_2_mesh_801_III}
-	\includegraphics[width=.64\paperwidth]{alpha_0_2_mesh_801_IV}
-	\includegraphics[width=.64\paperwidth]{ode_solution_alpha_0_2.pdf}
+	\includegraphics[width=.85\paperwidth]{nocomparisonPDE_ODE}
+	% \includegraphics[width=.8\paperwidth]{ode_solution_alpha_0_2.pdf}
+	\caption{Numerical solution of system~\eqref{eq:14}-\eqref{eq:16} for time $t=4.072\times 10^{4}$s.}
+	% \caption{Case with heat loss constant $\alpha=0.2$ with \texttt{mesh801}.}
+\end{figure}
+
+\begin{figure}[ht!]
+	\centering
+	\includegraphics[width=.85\paperwidth]{comparisonPDE_ODE}
+	\caption{Comparison between the results obtained in the numerical solution (solid line) of the system~\eqref{eq:14}-\eqref{eq:16} and the obtained in the traveling wave solution (dashed line) defined in~\eqref{eq:ode_So_hl}-\eqref{eq:ode_theta_hl}.}
 \end{figure}
 
 \cleardoublepage
 
-\subsection{Case with heat loss constant $\alpha=0$ with \texttt{mesh801}}
+% > En @discussions.tex podrías mejorar a partir de la línea 88 la redacción y
+\section{Numerical results II}
+
+In this section, we present the numerical results of the
+classification of the $\Gamma$ curve in its different cases:
+
+\subsection{Case I}
 
 \begin{figure}[ht!]
 	\centering
-	\includegraphics[width=.64\paperwidth]{alpha_0_mesh_801_I}
-	\includegraphics[width=.64\paperwidth]{alpha_0_mesh_801_II}
-	\includegraphics[width=.64\paperwidth]{alpha_0_mesh_801_III}
-	\includegraphics[width=.64\paperwidth]{alpha_0_mesh_801_IV}
+	\includegraphics[width=.85\paperwidth]{../../gamma_case1}
+	\caption{.}
 \end{figure}
 
+\subsection{Case II}
+
 \begin{figure}[ht!]
 	\centering
-	\includegraphics[width=.64\paperwidth]{ode_solution_alpha_0_0.pdf}
+	\includegraphics[width=.85\paperwidth]{../../gamma_case2}
+	\caption{.}
+\end{figure}
+
+\subsection{Case III}
+
+\begin{figure}[ht!]
+	\centering
+	\includegraphics[width=.85\paperwidth]{../../gamma_case3}
+	\caption{.}
 \end{figure}
 
 \cleardoublepage

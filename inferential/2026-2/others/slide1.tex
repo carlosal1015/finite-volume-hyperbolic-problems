@@ -1,0 +1,615 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% --- Paquetes e Idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+
+% --- Tema de Beamer ---
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+% --- Información de la Presentación ---
+\title[Distribuciones Muestrales]{Estadística Inferencial: Capítulo 1}
+\subtitle{Teoría Completa de Distribuciones Muestrales y Muestreo Aleatorio}
+\author{Basado en el Capítulo 1 / Capítulo 8}
+\institute{Universidad Nacional de Ingeniería}
+\date{\today}
+
+\begin{document}
+
+% -------------------------------------------------------------------
+% Slide 1: Título
+% -------------------------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% -------------------------------------------------------------------
+% Slide 2: Agenda
+% -------------------------------------------------------------------
+\begin{frame}{Contenido del Capítulo}
+    \tableofcontents
+\end{frame}
+
+% ===================================================================
+% SECCIÓN 1: MUESTREO ALEATORIO Y CONCEPTOS INICIALES
+% ===================================================================
+\section{Muestreo Aleatorio y Conceptos Iniciales}
+
+\begin{frame}{Población, Parámetros y Muestra Aleatoria}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{definition}[Población y Parámetros]
+                \begin{itemize}
+                    \item \textbf{Población ($N$):} Totalidad de personas u objetos con características medibles.
+                    \item \textbf{Parámetros:} Medidas descriptivas de la población ($\mu, \sigma^2, p$).
+                \end{itemize}
+            \end{definition}
+            \vspace{0.1cm}
+            \begin{block}{Variables de Interés}
+                Cada elemento se asocia con una variable aleatoria $X$ cuya distribución $f(x)$ define la población.
+            \end{block}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{definition}[Muestra Aleatoria Simple (MAS)]
+                Un conjunto $X_1, X_2, \dots, X_n$ de $n$ variables aleatorias forma una \textbf{MAS} si:
+                \begin{enumerate}
+                    \item Son \textbf{independientes}.
+                    \item Son \textbf{idénticamente distribuidas} según $f(x)$.
+                \end{enumerate}
+                \[
+                    f(x_1, x_2, \dots, x_n) = \prod_{i=1}^n f(x_i)
+                \]
+            \end{definition}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Métodos de Muestreo Probabilístico}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Muestreo Estratificado}
+                La población de tamaño $N$ se divide en $L$ estratos homogéneos ($N_1, \dots, N_L$).
+                Se extrae una muestra aleatoria de tamaño $n_h$ en cada estrato:
+                \[
+                    n = \sum_{h=1}^L n_h
+                \]
+            \end{block}
+            \vspace{0.1cm}
+            \begin{block}{Muestreo Sistemático}
+                Se selecciona un elemento de inicio al azar entre los primeros $k = N/n$ elementos y luego cada $k$-ésimo término.
+            \end{block}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Muestreo por Conglomerados}
+                La población se divide de forma natural en subgrupos heterogéneos (ej. zonas geográficas).
+                Se selecciona una muestra aleatoria de conglomerados y se investigan todos o parte de sus elementos.
+            \end{block}
+            \vspace{0.1cm}
+            \begin{alertblock}{Muestreo Con vs. Sin Reemplazo}
+                Si $N$ es finita y el muestreo es \textbf{sin reemplazo}, las variables $X_i$ no son estrictamente independientes, requiriendo factores de corrección.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Estadísticas y Estimadores Muestrales}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{definition}[Estadística / Estimador]
+                Cualquier función de las variables observadas en la muestra $T = g(X_1, \dots, X_n)$ que no contenga parámetros desconocidos.
+            \end{definition}
+            
+            \begin{block}{Media Muestral ($\bar{X}$)}
+                \[
+                    \bar{X} = \frac{1}{n} \sum_{i=1}^n X_i, \quad E(\bar{X}) = \mu
+                \]
+            \end{block}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Varianza y Cuasivarianza Muestral}
+                \begin{itemize}
+                    \item \textbf{Varianza muestral:} $S^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar{X})^2$
+                    \item \textbf{Cuasivarianza (insesgada):} 
+                    \[
+                        S_{n-1}^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2 = \frac{n}{n-1}S^2
+                    \]
+                \end{itemize}
+            \end{block}
+            
+            \begin{block}{Proporción Muestral ($\bar{P}$)}
+                Para $X_i \sim \text{Bernoulli}(p)$: $\bar{P} = \frac{1}{n}\sum X_i = \frac{X}{n}$.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===================================================================
+% SECCIÓN 2: DISTRIBUCIONES MUESTRALES DE UNA ÚNICA MUESTRA
+% ===================================================================
+\section{Distribuciones Muestrales de una Única Muestra}
+
+\begin{frame}{Distribución Muestral de la Media y TLC}
+    \begin{columns}[c]
+        \begin{column}{0.52\textwidth}
+            \begin{theorem}[Teorema del Límite Central (TLC)]
+                Sea $X_1, \dots, X_n$ una MAS de una población con media $\mu$ y varianza $\sigma^2$.
+                \begin{itemize}
+                    \item $E(\bar{X}) = \mu$
+                    \item $\operatorname{Var}(\bar{X}) = \sigma_{\bar{X}}^2 = \frac{\sigma^2}{n}$
+                \end{itemize}
+                Para $n \ge 30$ (o cualquier $n$ si la población es Normal):
+                \[
+                    Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}} \xrightarrow{d} N(0,1)
+                \]
+            \end{theorem}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\textwidth]{clt_plot.pdf}
+                \caption{Disminución del error estándar $\sigma/\sqrt{n}$ conforme crece $n$.}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Notas Importantes sobre el TLC}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Condiciones de Aplicación}
+                \begin{enumerate}
+                    \item La aproximación $\bar{X} \sim N(\mu, \sigma^2/n)$ es \textbf{buena si $n \ge 30$}, sin importar si la población es discreta o continua.
+                    \item Si la MAS proviene de una población \textbf{Normal $N(\mu, \sigma^2)$}, la distribución de $\bar{X}$ es \textbf{exactamente} $N(\mu, \sigma^2/n)$ para \textbf{cualquier} tamaño $n \ge 2$.
+                \end{enumerate}
+            \end{alertblock}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Ejemplo 8.1 (Propiedad Reproductiva)}
+                Sea $X_1, \dots, X_6$ una MAS de $N(\mu=20, \sigma^2=25)$. \\
+                \textbf{b1)} Para $Y = X_1 + X_3 + X_4 - X_6$:
+                \begin{align*}
+                    E(Y) &= 20+20+20-20 = 40 \\
+                    V(Y) &= 25+25+25+25 = 100
+                \end{align*}
+                $Y \sim N(40, 100)$, luego:
+                \[
+                    P[Y > 52] = P\!\left[Z > \frac{52-40}{10}\right] = P[Z>1.2] = 0.1151
+                \]
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%% ---- Ejemplo fundamental: construcción tabular de f(x_barra) ----
+\begin{frame}{Ejemplo 8.2: Construyendo la Distribución Muestral de $\bar{X}$}
+    \begin{example}[Fábrica con $N=5$ operarios — años de servicio: 3, 4, 7, 9, 12]
+        Parámetros poblacionales: $\mu = 7$, $\sigma^2 = 10.8$.
+    \end{example}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{b) Sin reposición ($n=2$):} $C_2^5 = 20$ muestras posibles.
+            
+            \smallskip
+            \begin{tabular}{ccc}
+                \toprule
+                $\bar{x}$ & $f(\bar{x})$ & \\
+                \midrule
+                3.5 & 2/20 & \\
+                5.0 & 2/20 & \\
+                5.5 & 2/20 & \\
+                6.0 & 2/20 & \\
+                6.5 & 2/20 & \dots \\
+                \bottomrule
+            \end{tabular}
+            
+            \smallskip
+            $\mu_{\bar{X}} = E(\bar{X}) = 7$, \quad
+            $\sigma_{\bar{X}}^2 = \frac{\sigma^2}{n}\!\cdot\!\frac{N-n}{N-1} = \frac{10.8}{2}\cdot\frac{3}{4} = 4.05$
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \textbf{c) Con reposición ($n=2$):} $5^2 = 25$ muestras.
+            
+            \smallskip
+            $\mu_{\bar{X}} = 7$, \quad $\sigma_{\bar{X}}^2 = \frac{\sigma^2}{n} = \frac{10.8}{2} = 5.4$
+
+            \vspace{0.4cm}
+            \textbf{d) Para $n = 36$ con reposición:}
+            \begin{align*}
+                \sigma_{\bar{X}} &= \sqrt{10.8/36} = 0.55 \\
+                Z &= \frac{\bar{X} - 7}{0.55}
+            \end{align*}
+            \[
+                P[5 \le \bar{X} \le 8] = P[-3.64 \le Z \le 1.82] = \mathbf{0.9655}
+            \]
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%% ---- Ejemplo 8.3: distribución discreta → TLC ----
+\begin{frame}{Ejemplo 8.3: Distribución Discreta y TLC (Automóviles)}
+    \begin{example}[Número de automóviles por familia — distribución discreta]
+        \centering
+        \begin{tabular}{cccccc}
+            \toprule
+            $x$ & 0 & 1 & 2 & 3 & 4 \\
+            \midrule
+            $f(x)$ & 4/12 & 4/12 & 2/12 & 1/12 & 1/12 \\
+            \bottomrule
+        \end{tabular}
+    \end{example}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{a) Parámetros poblacionales:}
+            \begin{align*}
+                \mu_X &= 0\!\cdot\!\tfrac{4}{12} + 1\!\cdot\!\tfrac{4}{12} + 2\!\cdot\!\tfrac{2}{12} + 3\!\cdot\!\tfrac{1}{12} + 4\!\cdot\!\tfrac{1}{12} = 1.25 \\
+                \sigma_X^2 &= E(X^2) - \mu_X^2 = 3.08 - 1.5625 = 1.52
+            \end{align*}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \textbf{b) TLC con $n=49$ familias:}
+            \[
+                \sigma_{\bar{X}} = \sqrt{\frac{1.52}{49}} = 0.176, \quad Z = \frac{\bar{X} - 1.25}{0.176}
+            \]
+            \[
+                P[1 \le \bar{X} \le 2] \cong P[-1.42 \le Z \le 4.26] = \mathbf{0.9222}
+            \]
+            \begin{alertblock}{Clave}
+                La población es \emph{discreta}, pero con $n=49 \ge 30$ la distribución de $\bar{X}$ es aproximadamente Normal.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+%% ---- Ejemplo 8.4: factor de corrección para población finita ----
+\begin{frame}{Ejemplo 8.4: Factor de Corrección — Población Finita}
+    \begin{example}[Cuentas por cobrar — Ejemplo 8.4]
+        Un auditor selecciona $n=100$ cuentas de una población finita de $N=500$.
+        La desviación estándar poblacional es $\sigma = \$145$.
+        ¿Cuál es la probabilidad de que $|\bar{X} - \mu| > \$26$?
+    \end{example}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Error estándar con FCPF:}
+            \[
+                \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}\sqrt{\frac{N-n}{N-1}} = \frac{145}{\sqrt{100}}\sqrt{\frac{400}{499}} \approx 12.982
+            \]
+            \begin{block}{Factor de Corrección de Pobl. Finita}
+                \[
+                    \text{FCPF} = \sqrt{\frac{N - n}{N - 1}}
+                \]
+                Se usa cuando la fracción $n/N > 0.05$.
+            \end{block}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \textbf{Cálculo de Probabilidad:}
+            \[
+                P[|\bar{X} - \mu| > 26] = P\!\left[|Z| > \frac{26}{12.982}\right]
+            \]
+            \[
+                = P[|Z| > 2.00] = \mathbf{0.0456}
+            \]
+            \begin{alertblock}{Nota}
+                Si se ignorara el FCPF: $\sigma_{\bar{X}} = 14.5$ y $P = 0.073$ — resultado \textbf{incorrecto} al no corregir por la finitud de la población.
+            \end{alertblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}{Factor de Corrección para Población Finita}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Muestreo Sin Reemplazo ($N$ finita)}
+                Cuando la población es finita de tamaño $N$ y la muestra de tamaño $n$ se extrae sin reemplazo:
+                \[
+                    \operatorname{Var}(\bar{X}) = \frac{\sigma^2}{n} \cdot \left( \frac{N - n}{N - 1} \right)
+                \]
+            \end{block}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Factor de Corrección de Población Finita (FCPF)}
+                \[
+                    \text{FCPF} = \sqrt{\frac{N - n}{N - 1}}
+                \]
+                Si la fracción de muestreo $n/N \le 0.05$, el FCPF es aproximadamente $1$ y se omite.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Distribución Muestral de la Proporción ($\bar{P}$)}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{theorem}[Distribución de $\bar{P}$]
+                Sea $X_1, \dots, X_n$ una MAS de una población Bernoulli con parámetro $p$:
+                \begin{itemize}
+                    \item Esperanza: $E(\bar{P}) = p$
+                    \item Varianza: $\sigma_{\bar{P}}^2 = \frac{p(1-p)}{n}$
+                \end{itemize}
+                Para $n$ grande ($np \ge 5$ y $n(1-p) \ge 5$):
+                \[
+                    Z = \frac{\bar{P} - p}{\sqrt{\frac{p(1-p)}{n}}} \sim N(0,1)
+                \]
+            \end{theorem}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Error Estándar de la Proporción}
+                \[
+                    \sigma_{\bar{P}} = \sqrt{\frac{p(1-p)}{n}}
+                \]
+            \end{block}
+            \begin{block}{Caso de Población Finita sin Reemplazo}
+                \[
+                    \sigma_{\bar{P}} = \sqrt{\frac{p(1-p)}{n}} \cdot \sqrt{\frac{N - n}{N - 1}}
+                \]
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Distribución Muestral de la Varianza ($S^2$)}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{theorem}[Distribución Chi-Cuadrado de $S^2$]
+                Si $X_1, \dots, X_n$ es una MAS escogida de una población Normal $N(\mu, \sigma^2)$:
+                \begin{enumerate}
+                    \item Esperanza de $S^2$: $E(S^2) = \frac{n-1}{n}\sigma^2$.
+                    \item La variable aleatoria:
+                    \[
+                        \chi^2 = \frac{n S^2}{\sigma^2} = \frac{(n-1) S_{n-1}^2}{\sigma^2} \sim \chi^2_{n-1}
+                    \]
+                    sigue una distribución Chi-cuadrado con $n-1$ grados de libertad.
+                \end{enumerate}
+            \end{theorem}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Propiedades de la Chi-Cuadrado}
+                \begin{itemize}
+                    \item Asimétrica positiva, definida para $x \ge 0$.
+                    \item Media: $E(\chi^2) = \nu = n-1$.
+                    \item Varianza: $\operatorname{Var}(\chi^2) = 2\nu = 2(n-1)$.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Distribución $t$-Student ($\sigma^2$ Desconocida)}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{theorem}[Distribución $t$ para Muestras Pequeñas]
+                Si la población es Normal $N(\mu, \sigma^2)$ pero $\sigma^2$ es **desconocida**, sustituimos $\sigma$ por la cuasidesviación muestral $S_{n-1}$:
+                \[
+                    T = \frac{\bar{X} - \mu}{S_{n-1} / \sqrt{n}} \sim t_{n-1}
+                \]
+                La variable $T$ sigue una distribución $t$-Student con $n-1$ grados de libertad.
+            \end{theorem}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Características de la $t$-Student}
+                \begin{itemize}
+                    \item Simétrica alrededor de cero, acampanada.
+                    \item Posee colas más pesadas que la Normal $N(0,1)$.
+                    \item Cuando $n \to \infty$, $t_{n-1} \xrightarrow{d} N(0,1)$.
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===================================================================
+% SECCIÓN 3: DISTRIBUCIONES MUESTRALES PARA DOS MUESTRAS
+% ===================================================================
+\section{Distribuciones Muestrales para Dos Muestras}
+
+\begin{frame}{Diferencia de Medias ($\bar{X}_1 - \bar{X}_2$) — $\sigma_1^2, \sigma_2^2$ Conocidas}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{theorem}[Varianzas Conocidas]
+                Sean dos muestras independientes de tamaños $n_1, n_2$ seleccionadas de poblaciones con medias $\mu_1, \mu_2$ y varianzas $\sigma_1^2, \sigma_2^2$:
+                \begin{align*}
+                    E(\bar{X}_1 - \bar{X}_2) &= \mu_1 - \mu_2 \\
+                    \operatorname{Var}(\bar{X}_1 - \bar{X}_2) &= \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}
+                \end{align*}
+            \end{theorem}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Estandarización Normal}
+                Para $n_1, n_2 \ge 30$ (o poblaciones normales):
+                \[
+                    Z = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}} \sim N(0,1)
+                \]
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Diferencia de Medias — $\sigma_1^2, \sigma_2^2$ Desconocidas}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Caso 1: Varianzas Iguales ($\sigma_1^2 = \sigma_2^2 = \sigma^2$)}
+                Se calcula la varianza ponderada (\textit{pooled variance}):
+                \[
+                    S_p^2 = \frac{(n_1-1)S_{1, n-1}^2 + (n_2-1)S_{2, n-1}^2}{n_1 + n_2 - 2}
+                \]
+                La estadística resultante sigue $t$ con $n_1+n_2-2$ g.l.:
+                \[
+                    T = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{S_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \sim t_{n_1 + n_2 - 2}
+                \]
+            \end{block}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Caso 2: Varianzas Distintas ($\sigma_1^2 \neq \sigma_2^2$)}
+                Aproximación de Welch para los grados de libertad $\nu$:
+                \[
+                    \nu = \frac{\left( \frac{S_1^2}{n_1} + \frac{S_2^2}{n_2} \right)^2}{\frac{(S_1^2/n_1)^2}{n_1-1} + \frac{(S_2^2/n_2)^2}{n_2-1}}
+                \]
+                Redondeado al entero más cercano.
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Diferencia de Proporciones Muestrales ($\bar{P}_1 - \bar{P}_2$)}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{theorem}[Distribución de $\bar{P}_1 - \bar{P}_2$]
+                Para dos muestras independientes de poblaciones Bernoulli con parámetros $p_1$ y $p_2$:
+                \begin{align*}
+                    E(\bar{P}_1 - \bar{P}_2) &= p_1 - p_2 \\
+                    \sigma_{\bar{P}_1 - \bar{P}_2}^2 &= \frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}
+                \end{align*}
+            \end{theorem}
+        \end{column}
+        \hfill
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Variable Estandarizada Normal}
+                Para muestras grandes:
+                \[
+                    Z = \frac{(\bar{P}_1 - \bar{P}_2) - (p_1 - p_2)}{\sqrt{\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}}} \sim N(0,1)
+                \]
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Razón de Varianzas Muestrales ($S_1^2 / S_2^2$) y Distribución $F$}
+    \begin{columns}[c]
+        \begin{column}{0.52\textwidth}
+            \begin{theorem}[Distribución $F$ de Snedecor]
+                Si $S_1^2$ y $S_2^2$ son las varianzas de dos muestras independientes de poblaciones Normales $N(\mu_1, \sigma_1^2)$ y $N(\mu_2, \sigma_2^2)$:
+                \[
+                    F = \frac{S_{1, n-1}^2 / \sigma_1^2}{S_{2, n-1}^2 / \sigma_2^2} \sim F_{n_1-1, \, n_2-1}
+                \]
+                Si $\sigma_1^2 = \sigma_2^2$, entonces $F = \frac{S_{1, n-1}^2}{S_{2, n-1}^2} \sim F_{n_1-1, \, n_2-1}$.
+            \end{theorem}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \begin{figure}
+                \centering
+                \includegraphics[width=\textwidth]{dist_plot.pdf}
+                \caption{Familias de distribuciones $\chi^2$, $t$-Student y $F$.}
+            \end{figure}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ===================================================================
+% SECCIÓN 4: EJERCICIOS RESUELTOS DEL CAPÍTULO
+% ===================================================================
+\section{Ejercicios Resueltos}
+
+\begin{frame}{Ejercicio Resuelto 1: TLC y Tamaño Muestral}
+    \begin{example}[Máquina de Refrescos — Ejemplo 8.5]
+        Llenado de vasos con $\sigma = 0.5$ oz (Normal).
+        \begin{enumerate}
+            \item Hallar $\mu$ para que en vasos de 10 oz solo se derrame el $3\%$.
+            \item Para $n=100$, hallar $P(\bar{X} > 10.06)$.
+        \end{enumerate}
+    \end{example}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Parte (1):} $P(X > 10) = 0.03 \implies P\left(Z > \frac{10-\mu}{0.5}\right) = 0.03$.
+            De tabla Normal: $Z_{0.03} = 1.88$.
+            \[
+                \frac{10-\mu}{0.5} = 1.88 \implies \mathbf{\mu = 9.06 \text{ oz}}
+            \]
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Parte (2):} Para $n=100$: $\sigma_{\bar{X}} = \frac{0.5}{\sqrt{100}} = 0.05$.
+            \[
+                Z = \frac{10.06 - 9.06}{0.05} = 2.00
+            \]
+            \[
+                P(\bar{X} > 10.06) = P(Z > 2.00) = \mathbf{0.0228}
+            \]
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Ejercicio Resuelto 2: Distribución Chi-Cuadrado de la Varianza}
+    \begin{example}[Distribución de $S^2$ — Ejemplo 8.8]
+        De una población normal con $\mu=100$ y $\sigma^2=4$, se toma una muestra de $n=15$.
+        Calcular $P(1.2428 < S^2 < 7.7708)$.
+    \end{example}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Solución:}
+            Con $n=15$, la variable $\frac{n S^2}{\sigma^2} = \frac{15 S^2}{4}$ se distribuye como $\chi^2_{14}$ con $14$ grados de libertad.
+            \begin{align*}
+                P(1.2428 < S^2 < 7.7708) &= P\left( \frac{15(1.2428)}{4} < \chi^2_{14} < \frac{15(7.7708)}{4} \right) \\
+                &= P(4.66 < \chi^2_{14} < 29.14)
+            \end{align*}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Valores de Tabla $\chi^2_{14}$:}
+            \begin{itemize}
+                \item $P(\chi^2_{14} > 29.14) = 0.01$
+                \item $P(\chi^2_{14} > 4.66) = 0.99$
+            \end{itemize}
+            \[
+                P = 0.99 - 0.01 = \mathbf{0.98}
+            \]
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Ejercicio Resuelto 3: Diferencia de Proporciones Muestrales}
+    \begin{example}[Juego de Monedas — Ejemplo 8.11]
+        Dos jugadores $A$ y $B$ lanzan una moneda justa 35 veces cada uno. $B$ gana si saca al menos 7 caras más que $A$ (diferencia de proporción $\bar{P}_B - \bar{P}_A \ge 0.2$). Hallar $P(B\text{ gane})$.
+    \end{example}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \textbf{Parámetros y Error Estándar:}
+            \begin{align*}
+                p_A = p_B = 0.5, &\quad n_A = n_B = 35 \\
+                E(\bar{P}_B - \bar{P}_A) &= 0 \\
+                \sigma_{\bar{P}_B - \bar{P}_A} &= \sqrt{\frac{0.25}{35} + \frac{0.25}{35}} \approx 0.1195
+            \end{align*}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \textbf{Cálculo de Probabilidad:}
+            \[
+                Z = \frac{0.2 - 0}{0.1195} \approx 1.67
+            \]
+            \begin{align*}
+                P(\bar{P}_B - \bar{P}_A \ge 0.2) &= P(Z \ge 1.67) \\
+                &= 1 - 0.9525 = \mathbf{0.0475}
+            \end{align*}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% -------------------------------------------------------------------
+% Slide Final
+% -------------------------------------------------------------------
+\begin{frame}
+    \centering
+    \Huge \textcolor{blue!80!black}{\textbf{¡Fin del Capítulo 1!}}
+    
+    \vspace{0.5cm}
+    \Large Preguntas y Comentarios
+\end{frame}
+
+\end{document}

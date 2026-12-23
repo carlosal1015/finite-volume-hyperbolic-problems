@@ -1,0 +1,260 @@
+% !TeX document-id = {4a66a092-a797-425f-b588-c0b0f6bcb4d3}
+% !TeX TXS-program:compile = txs:///lualatex/ | txs:///biber | txs:///lualatex | txs:///lualatex | txs:///view
+% arara: clean: { extensions: ['aux', 'bbl', 'bcf', 'blg', 'log', 'pdf', 'run.xml'] }
+% arara: lualatex
+% arara: biber
+% arara: lualatex
+% arara: lualatex
+% arara: clean: { extensions: ['aux', 'bbl', 'bcf', 'blg', 'log', 'run.xml'] }
+\documentclass[
+	DIV=calc,
+	final,
+	fontsize=11pt,
+	paper=landscape
+]{scrartcl}
+\usepackage[left=1.2cm,right=1.2cm,top=1.8cm,bottom=1.8cm]{geometry}
+
+% Font loading and micro-typography (LuaLaTeX)
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\renewcommand{\familydefault}{\sfdefault} % use sans as the default family
+\usepackage{microtype}
+
+\usepackage[spanish]{babel}
+\usepackage{csquotes}
+
+\usepackage[svgnames]{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\definecolor{Primary}{named}{DarkSlateBlue}
+\definecolor{Secondary}{named}{CornflowerBlue}
+\definecolor{TeoriaColor}{RGB}{230,240,250}
+\definecolor{LabColor}{RGB}{232,245,233}
+\definecolor{EvalColor}{RGB}{255,243,224}
+
+\usepackage[
+	colorlinks=true,
+	urlcolor=Primary,
+	linkcolor=Primary,
+	anchorcolor=Primary,
+	citecolor=Primary
+]{hyperref}
+
+\newlength{\cellwidth}
+\setlength{\cellwidth}{\dimexpr 11.5cm-2\tabcolsep\relax}
+\newcommand{\cellteoria}[1]{\cellcolor{TeoriaColor}\parbox[c]{\cellwidth}{\raggedright\small #1}}
+\newcommand{\celllab}[1]{\cellcolor{LabColor}\parbox[c]{\cellwidth}{\raggedright\small #1}}
+\newcommand{\cellevaluacion}[1]{\cellcolor{EvalColor}\parbox[c]{\cellwidth}{\centering\small #1}}
+
+\usepackage[citestyle=numeric,backend=biber,style=ieee]{biblatex}
+\addbibresource{references.bib}
+
+\pagestyle{empty}
+
+\newcommand{\CourseTitle}{Sílabo dosificado de Métodos Numéricos~PM 311}
+\newcommand{\Professor}{Fidel Jara Huanca}
+\newcommand{\Term}{2026-2}
+\newcommand{\CourseURL}{https://pm-311.github.io}
+
+% PDF metadata and hyperref setup
+\hypersetup{
+	pdftitle={\CourseTitle},
+	pdfauthor={\Professor},
+	pdfsubject={Syllabus},
+	unicode=true
+}
+\newcommand{\MVAt}{{\usefont{U}{mvs}{m}{n}\symbol{`@}}}
+
+\begin{document}
+
+\begin{center}
+	\Large\bfseries\color{Primary}
+	\CourseTitle
+
+	\vspace{0.1cm}
+
+	\small\color{Primary}
+	Profesor: \Professor.\qquad
+	Correo electrónico: \href{mailto:fjarah@uni.edu.pe}{\texttt{fjarah\MVAt uni.edu.pe}}.\qquad
+	Ciclo: \Term.\qquad
+	Sitio web: \url{\CourseURL}
+
+	\textcolor{Secondary}{\rule{0.9\textwidth}{0.3pt}}
+\end{center}
+
+\begin{center}
+	\small
+	\colorbox{TeoriaColor}{\strut Teoría: 2 horas}\qquad
+	\colorbox{LabColor}{\strut Laboratorio / Práctica: 3 horas}\qquad
+	\colorbox{EvalColor}{\strut Evaluación (laboratorio en Python)}
+\end{center}
+
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% \textwidth is 27.3cm.
+% Column 1: 1.5cm (Semana)
+% Column 2: 11.5cm (Teoría)
+% Column 3: 11.5cm (Laboratorio)
+% Total table width = 1.5 + 11.5 + 11.5 = 24.5cm (+ padding/borders = ~27.3cm)
+
+\begin{longtable}{|C{1.5cm}|L{11.5cm}|L{11.5cm}|}
+
+	\hline
+	\rowcolor{Primary}
+	\multicolumn{1}{|C{1.5cm}|}{\textcolor{white}{\bfseries Semana}}                &
+	\multicolumn{1}{C{11.5cm}|}{\textcolor{white}{\bfseries Sesión 1: Teoría (2h)}} &
+	\multicolumn{1}{C{11.5cm}|}{\textcolor{white}{\bfseries Sesión 2: Laboratorio / Evaluación (3h)}}  \\
+	\hline
+	\endhead
+
+	\hline
+	\endlastfoot
+	31/08                                                                           &
+	\cellteoria{
+		Prueba de entrada.
+		Entrega del sílabo y presentación del curso.
+		Concepto y clasificación de errores.
+		Errores absolutos y relativos.
+		Procesos estables e inestables.
+		Cálculo de series, estimación de errores y orden de aproximación.
+	}                                                                               &
+	\celllab{
+		Introducción a Python, NumPy, SciPy y Matplotlib~\cite{Altaç2024}.
+		Errores absolutos, relativos y su propagación de errores en Python.
+		Criterios de parada de un proceso infinito.
+		Representación de números flotantes~\cite{Burden2017,Maron1987}.
+	}                                                                                                  \\
+	\hline
+	07/09                                                                           &
+	\cellteoria{
+		Ecuaciones no lineales: modelos matemáticos.
+		Métodos cerrados: método de bisección.
+		Análisis de convergencia y estimación de error~\cite{Burden2017}.
+	}                                                                               &
+	\celllab{
+		Implementación en Python del método de bisección~\cite{Altaç2024,Dukkipati2023}.
+	}                                                                                                  \\
+	\hline
+	14/09                                                                           &
+	\cellteoria{
+		Métodos abiertos: Newton-Raphson y secante.
+		Funciones contractivas, método de aproximaciones sucesivas (punto fijo) y su convergencia~\cite{Burden2017,Maron1987}.
+	}                                                                               &
+	\celllab{
+		Implementación en Python de los métodos de Newton-Raphson y la secante.
+		Visualización de convergencia y análisis numérico comparativo~\cite{Dukkipati2023}.
+	}                                                                                                  \\
+	\hline
+	21/09                                                                           &
+	\cellteoria{
+		Normas matriciales y número de condición~\cite{Akai1994,Nieves2012}.
+		Sistemas de ecuaciones lineales.
+		Métodos directos: eliminación gaussiana con pivoteo, factorización $LU$ y Cholesky~\cite{Burden2017}.
+	}                                                                               &
+	\cellevaluacion{\textbf{Práctica Calificada 1}}                                                    \\
+	\hline
+	28/09                                                                           &
+	\cellteoria{
+		Métodos iterativos para sistemas lineales: Jacobi y Gauss-Seidel.
+		Criterios de convergencia~\cite{Burden2017}.
+	}                                                                               &
+	\celllab{
+		Implementación de factorizaciones matriciales ($LU$, Cholesky) y cálculo del número de condición con NumPy y SciPy~\cite{Altaç2024}.
+	}                                                                                                  \\
+	\hline
+	05/10                                                                           &
+	\cellteoria{
+		Análisis de convergencia numérica y comparación con métodos directos~\cite{Burden2017,Dukkipati2023}.
+	}                                                                               &
+	\cellevaluacion{\textbf{Práctica Calificada 2}}                                                    \\
+	\hline
+	12/10                                                                           &
+	\cellteoria{
+		Autovalores y autovectores.
+		Método de la potencia y de la potencia inversa~\cite{Burden2017}.
+	}                                                                               &
+	\celllab{
+		Implementación en Python de métodos iterativos (Jacobi, Gauss-Seidel)~\cite{Fox2024}.
+	}                                                                                                  \\
+	\hline
+	19/10                                                                           &
+	\multicolumn{2}{c|}{\cellevaluacion{\textbf{Examen Parcial} (19 al 24 de octubre de 2026)}}        \\
+	\hline
+	26/10                                                                           &
+	\cellteoria{
+		Operadores de diferencias finitas (progresivas, regresivas, centrales) para la aproximación de funciones.
+		Diferencias divididas y construcción de tablas de interpolación~\cite{Maron1987}.
+	}                                                                               &
+	\celllab{
+		Construcción de tablas de diferencias divididas en Python~\cite{Dukkipati2023}.
+	}                                                                                                  \\
+	\hline
+	02/11                                                                           &
+	\cellteoria{
+		Polinomios de interpolación de Newton y Lagrange.
+		Interpolación con nodos no equiespaciados, interpolación inversa y estimación de error~\cite{Burden2017,Nieves2012}.
+	}                                                                               &
+	\celllab{
+		Ajuste polinomial y trigonométrico de curvas (Transformada Discreta de Fourier) en Python~\cite{Fox2024}.
+	}                                                                                                  \\
+	\hline
+	09/11                                                                           &
+	\cellteoria{
+		Diferenciación numérica: fórmulas de diferencias finitas y orden del error de aproximación.
+		Integración numérica: reglas del trapecio y Simpson ($1/3$ y $3/8$)~\cite{Akai1994,Burden2017}.
+	}                                                                               &
+	\cellevaluacion{\textbf{Práctica Calificada 3}}                                                    \\
+	\hline
+	16/11                                                                           &
+	\cellteoria{
+		Cuadratura Gaussiana (integración en nodos no equiespaciados) y método de Romberg con extrapolación de Richardson~\cite{Burden2017,Maron1987}.
+	}                                                                               &
+	\celllab{
+		Implementación en Python de fórmulas de diferenciación e integración numérica (trapecio y Simpson) con análisis del error de truncamiento~\cite{Altaç2024}.
+	}                                                                                                  \\
+	\hline
+	23/11                                                                           &
+	\cellteoria{
+		Solución numérica de EDO: Problemas de Valor Inicial (PVI).
+		Métodos de un paso: Euler, predictor-corrector de Heun y Runge-Kutta (orden $2$ y $4$)~\cite{Burden2017}.
+	}                                                                               &
+	\celllab{
+		Implementación en Python de cuadratura Gaussiana, algoritmo de Romberg y métodos de Runge-Kutta para PVI~\cite{Dukkipati2023}.
+	}                                                                                                  \\
+	\hline
+	30/11                                                                           &
+	\cellteoria{
+		Sistemas de EDO de primer orden y EDO de orden superior.
+		Reducción a sistemas de primer orden y generalización de métodos numéricos~\cite{Burden2017,Fox2024}.
+	}                                                                               &
+	\cellevaluacion{\textbf{Práctica Calificada 4}}                                                    \\
+	\hline
+	07/12                                                                           &
+	\cellteoria{
+		Métodos de diferencias finitas para Problemas de Valor en la Frontera (PVF) en 1D.
+		Construcción y resolución del sistema tridiagonal~\cite{Nieves2012}.
+	}                                                                               &
+	\celllab{
+		Resolución de sistemas de EDO (modelo presa-depredador, órbita) y Problemas de Valor en la Frontera (PVF) con SciPy (\texttt{solve\_ivp}, \texttt{solve\_bvp})~\cite{Altaç2024}.
+	}                                                                                                  \\
+	\hline
+	14/12                                                                           &
+	\multicolumn{2}{c|}{\cellevaluacion{\textbf{Examen Final} (14 al 19 de diciembre de 2026)}}        \\
+	\hline
+	21/12                                                                           &
+	\multicolumn{2}{c|}{\cellevaluacion{\textbf{Examen Sustitutorio} (21 al 26 de diciembre de 2026)}} \\
+	\hline
+\end{longtable}
+
+\printbibliography[title={\color{Primary}Referencias}]
+
+\end{document}

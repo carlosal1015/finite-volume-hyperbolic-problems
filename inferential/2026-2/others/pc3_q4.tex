@@ -1,0 +1,78 @@
+\question[5]
+
+Usando datos diarios reanalizados ERA5 para Lima e Iquitos en octubre
+de 2024, se obtienen, con $n_1=n_2=31$ observaciones,
+\[
+	(\overline{x}_1,s_1)
+	=(17.0064516,0.4373675)\,\unit{\degreeCelsius},
+\]
+\[
+	(\overline{x}_2,s_2)
+	=(27.5000000,1.1801130)\,\unit{\degreeCelsius}.
+\]
+
+Usando el resultado de la prueba F de la pregunta anterior,
+justifique la distribución del estadístico y pruebe, suponiendo
+poblaciones normales con varianzas desconocidas y distintas,
+$H_0\colon\mu_1-\mu_2=0$ contra
+$H_1\colon\mu_1-\mu_2\neq0$ al nivel $\alpha=0.05$.
+
+\textit{Sugerencia}: use
+\[
+	t=\frac{\overline X_1-\overline X_2-(\mu_1-\mu_2)}
+	{\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}},
+\]
+y aproxime los grados de libertad mediante la ecuación de Welch.
+
+
+\noindent\textit{Fuente}: datos diarios reanalizados ERA5,
+Open-Meteo, Lima  e Iquitos, del 1 al 31 de octubre de 2024,
+\url{https://open-meteo.com/en/docs/historical-weather-api}.
+% \((-12.0464,-77.0428)\) \((-3.7491,-73.2538)\)
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=.82\textwidth]{pc3_assets/pc3_q4_welch.pdf}
+	\end{center}
+
+	Se contrasta
+	\[
+		H_0\colon\mu_1-\mu_2=0
+		\quad\text{frente a}\quad
+		H_1\colon\mu_1-\mu_2\neq0
+	\]
+	mediante la prueba $t$ de Welch.
+	El error estándar y los grados de libertad son
+	\[
+		\operatorname{EE}
+		=\sqrt{\frac{0.4373675^2}{31}
+			+\frac{1.1801130^2}{31}}
+		=0.226043,
+	\]
+	\[
+		\nu
+		=\frac{
+			(0.4373675^2/31+1.1801130^2/31)^2}
+		{(0.4373675^2/31)^2/30+
+			(1.1801130^2/31)^2/30}
+		=38.088720.
+	\]
+	Así,
+	\[
+		t_{\mathrm{obs}}
+		=\frac{17.0064516-27.5}{0.226043}
+		=-46.422821.
+	\]
+	El valor crítico bilateral aproximado es
+	$t_{0.975,38.089}=2.024239$ y el valor $p$ es
+	$3.88\times10^{-35}$.
+	Puesto que $|t_{\mathrm{obs}}|>2.024239$ y $p<0.05$, se rechaza
+	$H_0$. Hay evidencia de diferencia entre las temperaturas medias.
+
+	El intervalo de confianza bilateral al \qty{95}{\percent} para
+	$\mu_1-\mu_2$ es
+	\[
+		(-10.951113,-10.035983)\,\unit{\degreeCelsius}.
+	\]
+	Por tanto, la temperatura media de Lima fue inferior a la de Iquitos
+	por aproximadamente \qtyrange{10.04}{10.95}{\degreeCelsius}.
+\end{solution}

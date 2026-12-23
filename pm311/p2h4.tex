@@ -1,0 +1,179 @@
+\cleardoublepage
+\question
+
+Para aproximar la segunda derivada en la frontera izquierda de un
+dominio unidimensional, se dispone únicamente del esténcil unilateral
+progresivo de cuatro nodos con espaciamiento uniforme $h>0$.
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[scale=1.0, >=latex]
+		\fill[gray!25] (-0.6, -0.6) rectangle (0, 1.1);
+		\draw[thick, line width=1.4pt] (0, -0.6) -- (0, 1.1);
+		\foreach \y in {-0.4, -0.1, 0.2, 0.5, 0.8} {
+				\draw[gray!60, thin] (-0.4, \y-0.15) -- (0, \y);
+			}
+		\node[rotate=90, above] at (-0.25, 0.25) {\scriptsize \textbf{Frontera}};
+		\draw[->, thick, color=black!75] (0, 0) -- (6.4, 0) node[right] {\small $x$};
+		\foreach \x/\nodelabel in {
+		0.0/{x_0=0},
+		1.8/{x_1=h},
+		3.6/{x_2=2h},
+		5.4/{x_3=3h}
+		} {
+		\draw[thick] (\x, 0.15) -- (\x, -0.15);
+		\filldraw[fill=red!20, draw=red!80, thick] (\x, 0) circle (2.8pt);
+		\node[below=4pt] at (\x, -0.1) {\footnotesize $\nodelabel$};
+		% \node[above=4pt, fill=white, inner sep=1pt] at (\x, 0.2) {\scriptsize $\weight$};
+		}
+
+		\draw[<->, red!70!black, thin] (0.0, -0.85) -- (1.8, -0.85) node[midway, below] {\scriptsize $h$};
+		\draw[<->, red!70!black, thin] (1.8, -0.85) -- (3.6, -0.85) node[midway, below] {\scriptsize $h$};
+		\draw[<->, red!70!black, thin] (3.6, -0.85) -- (5.4, -0.85) node[midway, below] {\scriptsize $h$};
+	\end{tikzpicture}
+\end{figure}
+
+\begin{parts}
+	\part[2]
+
+	Plantee la combinación lineal
+	\begin{math}
+		f^{\prime\prime}\left(x_{0}\right)\approx
+		\dfrac{1}{h^{2}}
+		\sum\limits_{k=0}^{3}
+		c_{k}
+		f\left(x_{k}\right)
+	\end{math}.
+	Mediante expansiones en serie de Taylor, resuelva el sistema
+	algebraico de consistencia y muestre que
+	\begin{math}
+		E_{\text{trunc}}\left(h\right)=
+		-\frac{11}{12}
+		h^{2}
+		f^{\left(4\right)}
+		\left(\xi\right)
+	\end{math}.
+
+	\part[1]
+
+	Explique por qué un esténcil interior centrado requiere solo tres
+	nodos $\left\{x_{i-1},x_{i},x_{i+1}\right\}$ para lograr orden
+	$\mathcal{O}\left(h^{2}\right)$, mientras que en la frontera se
+	requieren obligatoriamente cuatro nodos unilaterales para alcanzar
+	el mismo orden.
+
+	\part
+
+	Para $f\left(x\right)=\ln\left(1+x\right)$ en $x_{0}=0$.
+	\begin{subparts}
+		\subpart[\half]
+
+		Calcule el valor analítico exacto de
+		$f^{\prime\prime}\left(0\right)$.
+
+		\subpart[\half]
+
+		Aproxime $f^{\prime\prime}\left(0\right)$ mediante la fórmula
+		deducida con $h=0.1$ y determine el error relativo porcentual.
+	\end{subparts}
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part
+
+		Expandiendo cada nodo
+		$f\left(x_{k}\right)=f\left(x_{0}+kh\right)$ alrededor de
+		$x_{0}$:
+		\begin{equation*}
+			f\left(x_{k}\right)=
+			f_{0}+
+			\left(kh\right)
+			f^{\prime}_{0}+
+			\frac{{\left(kh\right)}^{2}}{2}
+			f^{\prime\prime}_{0}+
+			\frac{{\left(kh\right)}^{3}}{6}
+			f^{\prime\prime\prime}_{0}+
+			\frac{{\left(kh\right)}^{4}}{24}
+			f^{\left(4\right)}_{0}+
+			\mathcal{O}\left(h^{5}\right).
+		\end{equation*}
+		Sustituyendo en $\sum_{k=0}^{3}c_{k}f\left(x_{k}\right)$ e
+		igualando a
+		$h^{2}f^{\prime\prime}_{0}+\mathcal{O}\left(h^{4}\right)$:
+		\begin{align*}
+			c_{0} + c_{1}  + c_{2} + c_{3} & = 0, \\
+			c_{1} + 2c_{2} + 3c_{3}        & = 0, \\
+			c_{1} + 4c_{2} + 9c_{3}        & = 2, \\
+			c_{1} + 8c_{2} + 27c_{3}       & = 0.
+		\end{align*}
+		Restando sucesivamente las ecuaciones, se obtiene
+		\begin{equation*}
+			\begin{aligned}
+				c_{0} & =2.   \\
+				c_{1} & =-5.  \\
+				c_{2} & =4.   \\
+				c_{3} & = -1.
+			\end{aligned}
+		\end{equation*}
+		El error dominante proviene del término de cuarto orden es
+		\begin{equation*}
+			E_{\text{trunc}}\left(h\right)=
+			-\frac{h^{2}}{24}
+			\sum_{k=0}^{3}
+			k^{4}
+			c_{k}
+			f^{\left(4\right)}\left(\xi\right)=
+			-\frac{h^{2}}{24}\left(-5 + 64 - 81\right)f^{\left(4\right)}\left(\xi\right)=
+			-\frac{11}{12}
+			h^{2}
+			f^{\left(4\right)}\left(\xi\right).
+		\end{equation*}
+
+		\part
+
+		En nodos interiores simétricos
+		$\left\{x_{0}-h,x_{0},x_{0}+h\right\}$, las potencias impares de Taylor
+		($h f^\prime, h^3 f^{\prime\prime\prime}$) se cancelan naturalmente por simetría par.
+		En la frontera unilateral, la asimetría impide la cancelación espontánea de
+		$f^{\prime\prime\prime}(x_0)$; por tanto, se requiere imponer una
+		condición algebraica adicional ($c_1 + 8c_2 + 27c_3 = 0$),
+		exigiendo un cuarto grado de libertad ($4$ nodos) para garantizar
+		orden $\mathcal{O}(h^2)$.
+
+		\part
+
+		Para $f\left(x\right)=\ln\left(1+x\right)$:
+		\begin{subparts}
+			\subpart
+
+			\begin{math}
+				f^{\prime}\left(x\right)=
+				\frac{1}{1+x}\implies
+				f^{\prime\prime}\left(x\right)=
+				-\frac{1}{\left(1+x\right)^{2}}\implies
+				f^{\prime\prime}\left(0\right)=
+				-1.000000
+			\end{math}.
+
+			\subpart
+
+			Con $h=0.1$: $f\left(0\right)=0$, $f\left(0.1\right)\approx 0.09531018$,
+			$f\left(0.2\right)\approx 0.18232156$, $f\left(0.3\right)\approx 0.26236426$.
+			\begin{equation*}
+				f^{\prime\prime}\left(0\right)\approx
+				\frac{2(0) - 5(0.09531018) + 4(0.18232156) - 0.26236426}{0.01}=
+				% \frac{-0.00962892}{0.01}=
+				-0.962892.
+			\end{equation*}
+			El error relativo porcentual es
+			\begin{math}
+				\left|
+				\frac{-1.000000-\left(-0.962892\right)}{-1.000000}
+				\right|\times
+				100\%=
+				3.71\%
+			\end{math}.
+		\end{subparts}
+	\end{parts}
+\end{solution}

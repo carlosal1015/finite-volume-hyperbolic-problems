@@ -1,0 +1,171 @@
+\question
+
+Considere la familia geométrico-diferencial de parábolas cuyo vértice
+se desplaza libremente a lo largo del eje cartesiano $X$, manteniendo
+su eje de simetría paralelo al eje $Y$ y con una distancia focal fija
+$a>0$ entre el foco y el vértice.
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[
+			scale=0.92, transform shape, >=stealth,
+			axis/.style={->, line width=1.1pt, color=black!85},
+			grid/.style={color=gray!25, thin, dashed}
+		]
+		% --- RETÍCULA Y EJES CARTESIANOS PROFESIONALES ---
+		\draw[grid] (-4.2, -0.8) grid[step=1cm] (4.5, 4.2);
+
+		% Ejes principales con origen graduado
+		\draw[axis] (-4.5, 0) -- (4.8, 0) node[right, font=\sffamily\small\bfseries] {$X$};
+		\draw[axis] (0, -0.8) -- (0, 4.5) node[above, font=\sffamily\small\bfseries] {$Y$};
+		\node[anchor=north east, font=\sffamily\tiny, color=black!70] at (0,0) {$\left(0,0\right)$};
+
+		% --- PARÁBOLA 1 (Vértice V_1(h_1, 0) en h_1 = 1.6) ---
+		\draw[line width=1.3pt, color=blue!85!black, domain=-1.9:1.9, samples=60]
+		plot ({\x + 1.6}, {0.3125*\x*\x})
+		node[above right=-2pt, font=\sffamily\scriptsize, fill=white, inner sep=1pt, rounded corners=1pt] {$y=\frac{1}{4a}{\left(x-h_{1}\right)}^{2}$};
+
+		% Vértice y Foco de Parábola 1
+		\filldraw[color=blue!90!black] (1.6, 0) circle (2.2pt) node[anchor=north, font=\sffamily\scriptsize\bfseries, yshift=-2pt] {$V_{1}\left(h_{1},0\right)$};
+		\filldraw[color=blue!90!black] (1.6, 0.8) circle (2pt) node[anchor=west, font=\sffamily\scriptsize, xshift=2pt] {$F_{1}\left(h_{1},a\right)$};
+
+		% Eje de simetría vertical x = h_1
+		\draw[dashed, color=blue!60!gray, semithick] (1.6, 0) -- (1.6, 3.8);
+
+		% Cota de distancia focal a para Parábola 1
+		\draw[<->, >=latex, line width=0.9pt, color=red!85!black] (1.1, 0) -- node[left, font=\sffamily\scriptsize\bfseries] {$a$} (1.1, 0.8);
+		\draw[dotted, color=black!50] (1.1, 0) -- (1.6, 0);
+		\draw[dotted, color=black!50] (1.1, 0.8) -- (1.6, 0.8);
+
+		% --- PARÁBOLA 2 (Vértice V_2(h_2, 0) en h_2 = -2.2) ---
+		\draw[line width=1.3pt, color=green!60!black, domain=-2.0:2.0, samples=60]
+		plot ({\x - 2.2}, {0.3125*\x*\x})
+		node[above left=-2pt, font=\sffamily\scriptsize, fill=white, inner sep=1pt, rounded corners=1pt] {$y=\frac{1}{4a}{\left(x-h_{2}\right)}^{2}$};
+
+		% Vértice y Foco de Parábola 2
+		\filldraw[color=green!70!black] (-2.2, 0) circle (2.2pt) node[anchor=north, font=\sffamily\scriptsize\bfseries, yshift=-2pt] {$V_{2}\left(h_{2},0\right)$};
+		\filldraw[color=green!70!black] (-2.2, 0.8) circle (2pt) node[anchor=east, font=\sffamily\scriptsize, xshift=-2pt] {$F_{2}\left(h_{2},a\right)$};
+
+		% Eje de simetría vertical x = h_2
+		\draw[dashed, color=green!60!gray, semithick] (-2.2, 0) -- (-2.2, 3.8);
+
+		% --- PARÁBOLA 3 (Tercer miembro de la familia) ---
+		\draw[thick, color=purple!70!black, opacity=0.45, domain=-1.8:1.8, samples=50]
+		plot ({\x - 0.3}, {0.3125*\x*\x});
+		\filldraw[color=purple!70!black, opacity=0.5] (-0.3, 0) circle (1.8pt) node[anchor=north, font=\sffamily\tiny] {$V_{3}\left(h_{3},0\right)$};
+
+		% --- CUADRO TÉCNICO DE LA FAMILIA DE CURVAS ---
+		\node[draw=black!70, fill=white, rounded corners=2pt, inner sep=4pt, font=\sffamily\scriptsize, align=left] at (0, 3.6) {
+			\textbf{Familia de curvas monoparamétrica:}\\[1pt]
+			${\left(x-h\right)}^{2}=4ay$, $h\in\mathbb{R}$ (parámetro)
+		};
+	\end{tikzpicture}
+	\caption{Familia de parábolas ${\left(x-h\right)}^{2}=4ay$ con eje
+		vertical, vértices $V\left(h,0\right)$ sobre el eje $X$ y
+		distancia focal constante $a$.}
+\end{figure}
+\begin{parts}
+	\part[2]
+
+	Plantear la ecuación algebraica de la familia de curvas
+	identificando el parámetro arbitrario $h\in\mathbb{R}$ y deducir la
+	ecuación diferencial ordinaria de primer orden y segundo grado
+	eliminando dicho parámetro.
+
+	\part[2]
+
+	Demostrar que la ecuación diferencial obtenida admite la forma no
+	lineal implícita:
+	\begin{equation*}
+		y
+		{\left(
+		\diff{y}{x}
+		\right)}^{2}=
+		a
+	\end{equation*}
+	e interpretar el significado geométrico de la presencia del término
+	cuadrático
+	\begin{math}
+		{\left(
+			\diff{y}{x}
+			\right)}^{2}
+	\end{math}.
+
+	\part[1]
+
+	Determinar la familia de trayectorias ortogonales a esta familia de
+	parábolas y describir su geometría.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part
+
+		La familia monoparamétrica con parámetro $h\in\mathbb{R}$ y $a>0$
+		fijo es
+		\begin{equation}
+			F\left(x,y,h\right)=
+			{\left(x-h\right)}^{2}-
+			4ay=0\iff
+			y=
+			\frac{{\left(x-h\right)}^{2}}{4a}.\label{eq:3a}
+		\end{equation}
+		Derivando~\eqref{eq:3a} respecto a $x$,
+		\begin{equation}
+			2\left(x-h\right)=
+			4a\diff{y}{x}\iff
+			x-h=
+			2a
+			\diff{y}{x}.\label{eq:3b}
+		\end{equation}
+		Sustituyendo~\eqref{eq:3b} en~\eqref{eq:3a}:
+		\begin{math}
+			{\left(2a\diff{y}{x}\right)}^{2}=
+			4ay\iff
+			a{\left(\diff{y}{x}\right)}^{2}-y=
+			0
+		\end{math}
+		con $y\geq 0$
+		es una EDO de primer orden y segundo grado (cuadrática en $\diff{y}{x}$).
+
+		\part
+
+		El término ${\left(\diff{y}{x}\right)}^{2}$ desdobla la EDO en
+		dos ramas
+		\begin{math}
+			\diff{y}{x}=
+			\pm
+			\sqrt{\frac{y}{a}}
+		\end{math},
+		correspondientes a las dos ramas simétricas de cada parábola a
+		ambos lados de su eje $x=h$; la EDO es no lineal y no satisface
+		unicidad en $y=0$.
+
+		\part
+
+		Sea $\diff{y}{x}=\pm\sqrt{\frac{y}{a}}$ la pendiente de la
+		parábola~\eqref{eq:3a} y $\diff{z}{x}$ la de su
+		trayectoria ortogonal $z\left(x\right)$; en cada
+		intersección $y=z$ la ortogonalidad es
+		$\diff{y}{x}\diff{z}{x}=-1$.
+		Luego, en variables de la familia ortogonal,
+		\begin{equation*}
+			\diff{z}{x}=
+			\mp\sqrt{\frac{a}{z}},\quad
+			z\geq 0.
+		\end{equation*}
+		Integrando,
+		\begin{math}
+			\dfrac{2}{3}
+			z^{3/2}=
+			\mp\sqrt{a}x+
+			C_{1}\iff
+			{\left(x-C_{2}\right)}^{2}=
+			\dfrac{4}{9a}z^{3},
+			C_{1},C_{2}\in
+			\mathbb{R}
+		\end{math}.
+		Obtenemos la Familia de parábolas semicúbicas (de Neile)
+		$z^{3}=\frac{9a}{4}{\left(x-C_{1}\right)}^{2}$, con cúspide sobre
+		el eje $X$.
+	\end{parts}
+\end{solution}

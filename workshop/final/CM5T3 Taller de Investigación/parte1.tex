@@ -1,0 +1,85 @@
+\chapter{Parte introductoria del trabajo}
+
+\section{Descripción del problema de investigación}
+
+En el ámbito de las leyes de conservación se encuentran los sistemas
+de ondas acústicas, cuya solución numérica sean computacionalmente
+eficientes.
+Es por ello, que empleamos nuevos métodos adecuados como una alternativa de
+solución para un sistema bidimensional de ondas acústicas con simetría radial
+que se convierte a un sistema de ondas acústicas unidimensional con término
+fuente geométrico.
+
+% Algunos problemas de las ondas acústicas se han estudiado sin término fuente.
+% En este trabajo estamos empleando métodos numéricos adecuados teniendo en cuenta
+% el término fuente y cabe destacar y realizando un análisis comparativo de la
+% precisión y la eficiencia computacional de dos formulaciones numéricas
+% distintas (unidimensional con término fuente y bidimensional cartesiana) para
+% simular la propagación de ondas acústicas con simetría radial,
+% utilizando métodos de volúmenes finitos de alta resolución
+% implementados en el paquete de software CLAWPACK.
+
+\section{Objetivos}
+\subsection{Objetivos Generales}
+
+Emplear el método de volúmenes finitos de alta resolución para los
+sistemas de leyes de conservación que con ayuda del paquete de código
+abierto CLAWPACK simularemos y analizaremos la propagación de ondas
+acústicas lineales.
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+	\item
+
+	      En el ámbito de los sistemas de leyes de conservación
+	      hiperbólicos, se busca validar y comprender
+	      la implementación de los métodos numéricos para un caso
+	      canónico dentro del contexto de formación de ondas acústicas.
+
+	\item
+
+	      Realizar un análisis comparativo de dos enfoques distintos
+	      para modelar un problema de simetría radial en el contexto de
+	      ondas acústicas.
+
+	\item
+
+
+	      Implementar y validar un modelo numérico para la propagación de ondas
+	      acústicas lineales en una dimensión utilizando los solucionadores y la estructura de CLAWPACK.
+
+	\item
+	      Desarrollar y aplicar una formulación unidimensional en coordenadas radiales para las ondas acústicas,
+	      incorporando el término fuente geométrico a través de un método de paso fraccionario.                                                                                                                                                                 3.  Implementar una simulación de referencia en dos dimensiones en coordenadas cartesianas que modele la propagación de una onda con simetría radial.4.  Realizar una comparación cuantitativa y cualitativa de los resultados obtenidos de la simulación 1D con término fuente y la simulación 2D, evaluando la precisión en la captura de la forma y la amplitud de la onda, así como la eficiencia computacional de cada enfoque.
+
+	\item
+
+	      Implementar una simulación de referencia en dos dimensiones en coordenadas cartesianas que modele
+	      la propagación de una onda con simetría radial.
+
+	\item
+
+	      Realizar una comparación cuantitativa y cualitativa de los resultados obtenidos de la
+	      simulación 1D con término fuente y la simulación 2D, evaluando la precisión en la captura
+	      de la forma y la amplitud de la onda, así como la eficiencia computacional de cada enfoque.
+
+	      % \item
+
+	      %       Analizar la influencia de los parámetros numéricos, como el tamaño de la malla y el número de
+	      %       Courant-Friedrichs-Lewy (CFL), en la calidad de la solución para ambos  enfoques.                                                                                                                                                                             6.  Establecer una base metodológica para extender el análisis a sistemas no lineales, como las ecuaciones de Euler, identificando los cambios necesarios en el solucionador de Riemann y la estructura del código.
+
+	      % \item
+
+	      %       Establecer una base metodológica para extender el análisis a sistemas no lineales, como las ecuaciones de Euler, identificando los cambios necesarios en el solucionador de Riemann y la estructura del código.
+\end{itemize}
+
+
+\section{Antecedentes de investigación}
+
+Uno de los primeros artículos de investigación que me motivó para la
+presente tesis se desarrolló en el año~\citeyear{Leveque1990}~\cite{Leveque1990}.
+Otro artículo que me ayudó en la comprensión del módulo numérico/computacional
+en el año~\citeyear{Tyson2000}~\cite{Tyson2000}.
+Finalmente, el artículo basado en el software de código abierto
+CLAWPACK en el año~\citeyear{Mandli2016}~\cite{Mandli2016}.

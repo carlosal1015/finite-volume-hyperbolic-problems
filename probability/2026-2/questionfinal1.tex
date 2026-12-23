@@ -1,0 +1,168 @@
+\question[5]
+
+Sean $X\sim\mathcal{N}\left(\mu_{1},\sigma_{1}^{2}\right)$ e
+$Y\sim\mathcal{N}\left(\mu_{2},\sigma_{2}^{2}\right)$ dos variables
+aleatorias independientes en
+$\left(\Omega,\mathcal{F},\mathbb{P}\right)$,
+con $\mu_{1},\mu_{2}\in\mathbb{R}$ y $\sigma_{1},\sigma_{2}>0$.
+Demuestre que
+\begin{math}
+	X+Y\sim
+	\mathcal{N}
+	\left(\mu_{1}+\mu_{2},\sigma_{1}^{2}+\sigma_{2}^{2}\right)
+\end{math}.
+
+\begin{solutionordottedlines}
+	Sea $W\sim\mathcal{N}\left(\mu,\sigma^{2}\right)$ con
+	$u=\dfrac{w-\mu}{\sigma}$.
+	Entonces $\forall t\in\mathbb{R}$:
+	\begin{align*}
+		M_{W}\left(t\right)=
+		\mathbb{E}\left[e^{tW}\right] & =
+		\int_{-\infty}^{\infty}
+		e^{tw}\frac{1}{\sqrt{2\pi}\sigma}
+		\exp\left(-\frac{(w-\mu)^2}{2\sigma^2}\right)
+		\dl w.                                                                                                          \\
+		                              & =
+		\frac{1}{\sqrt{2\pi}}
+		\int_{-\infty}^{\infty}
+		\exp\left(t(\mu+\sigma u)-\frac{u^2}{2}\right)
+		\dl u.                                                                                                          \\
+		                              & =
+		\exp\left(\mu t + \frac{1}{2}\sigma^2 t^2\right)
+		\underbrace{\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}\exp\left(-\frac{(u-\sigma t)^2}{2}\right) \dl u}_{= 1} \\
+		                              & =
+		\exp\left(\mu t + \frac{1}{2}\sigma^2 t^2\right).
+	\end{align*}
+	Si $X \perp Y$, entonces $e^{tX} \perp e^{tY}$, luego:
+	\begin{align*}
+		M_{X+Y}(t) = \mathbb{E}[e^{t(X+Y)}]
+		 & =
+		\mathbb{E}\left[e^{tX}\right]
+		\mathbb{E}\left[e^{tY}\right]=
+		M_{X}\left(t\right)
+		M_{Y}\left(t\right).                              \\
+		 & =
+		\exp
+		\left(\mu_1 t + \frac{1}{2}\sigma_1^2 t^2\right)
+		\exp
+		\left(\mu_2 t + \frac{1}{2}\sigma_2^2 t^2\right). \\
+		 & =
+		\exp
+		\left((\mu_1 + \mu_2)t + \frac{1}{2}(\sigma_1^2 + \sigma_2^2)t^2\right).
+	\end{align*}
+	Dado que $\forall t\in\mathbb{R}$:
+	$M_{X+Y}\left(t\right)=M_{\mathcal{N}(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)}\left(t\right)$,
+	por el teorema de unicidad de la función generadora de momentos:
+	\begin{equation*}
+		X+Y\sim
+		\mathcal{N}
+		\left(\mu_{1}+\mu_{2},\sigma_{1}^{2}+\sigma_{2}^{2}\right).
+	\end{equation*}
+\end{solutionordottedlines}
+
+\question
+
+Sea $\left(X,Y\right)$ un vector aleatorio discreto con función de
+masa de probabilidad conjunta
+$f\left(x,y\right)=\mathbb{P}\left(X=x,Y=y\right)$:
+\begin{center}
+	\begin{tabular}{c|cc}
+		\hline
+		$X \setminus Y$ & $0$    & $1$    \\
+		\hline
+		$0$             & $0.40$ & $0.10$ \\
+		$1$             & $0.25$ & $0.10$ \\
+		$2$             & $0.10$ & $0.05$ \\
+		\hline
+	\end{tabular}
+\end{center}
+
+\begin{parts}
+	\part[1]
+	Verifique que $\sum_{x}\sum_{y}f\left(x,y\right)=1$ y obtenga las
+	densidades marginales $f_{X}\left(x\right)$ y $f_{Y}\left(y\right)$.
+
+	\part[1]
+
+	Calcule $\mathbb{P}\left[X+Y\leq 1\right]$.
+
+	\part[1]
+
+	Calcule $\mathbb{P}\left[X=2\mid Y=1\right]$.
+
+	\part[1]
+
+	Determine si $X$ e $Y$ son variables aleatorias independientes.
+
+	\part[1]
+
+	Calcule $\operatorname{Cov}\left(X,Y\right)$ y $\rho_{XY}$.
+\end{parts}
+
+\begin{solutionordottedlines}
+	\begin{parts}
+		\part
+		\begin{equation*}
+			\sum_{x=0}^2 \sum_{y=0}^1 f(x, y) = 0.40 + 0.10 + 0.25 + 0.10 + 0.10 + 0.05 = 1.00.
+		\end{equation*}
+		Distribuciones marginales:
+		\begin{center}
+			\begin{tabular}{c|cc|c}
+				\hline
+				$X \setminus Y$ & $0$    & $1$    & $f_X(x)$ \\
+				\hline
+				$0$             & $0.40$ & $0.10$ & $0.50$   \\
+				$1$             & $0.25$ & $0.10$ & $0.35$   \\
+				$2$             & $0.10$ & $0.05$ & $0.15$   \\
+				\hline
+				$f_Y(y)$        & $0.75$ & $0.25$ & $1.00$   \\
+				\hline
+			\end{tabular}
+		\end{center}
+		donde:
+		\begin{align*}
+			f_X(0) & = 0.50, & f_X(1) & = 0.35, & f_X(2) & = 0.15; \\
+			f_Y(0) & = 0.75, & f_Y(1) & = 0.25. &        &
+		\end{align*}
+
+		\part
+		\begin{align*}
+			\mathbb{P}(X + Y \leq 1) & = f(0, 0) + f(1, 0) + f(0, 1) \\
+			                         & = 0.40 + 0.25 + 0.10 = 0.75.
+		\end{align*}
+
+		\part
+		\begin{equation*}
+			\mathbb{P}(X = 2 \mid Y = 1) = \frac{f(2, 1)}{f_Y(1)} = \frac{0.05}{0.25} = 0.20.
+		\end{equation*}
+
+		\part
+		\begin{equation*}
+			\left.
+			\begin{aligned}
+				f(0, 0)       & = 0.40                 \\
+				f_X(0) f_Y(0) & = (0.50)(0.75) = 0.375
+			\end{aligned}
+			\right\}
+			\implies f(0, 0) \neq f_X(0) f_Y(0) \implies X \not\perp Y.
+		\end{equation*}
+
+		\part
+		\begin{align*}
+			\mathbb{E}[X]  & = 0(0.50) + 1(0.35) + 2(0.15) = 0.65,       \\
+			\mathbb{E}[Y]  & = 0(0.75) + 1(0.25) = 0.25,                 \\
+			\mathbb{E}[XY] & = 1 \cdot 1(0.10) + 2 \cdot 1(0.05) = 0.20.
+		\end{align*}
+		\begin{equation*}
+			\operatorname{Cov}(X, Y) = \mathbb{E}[XY] - \mathbb{E}[X]\mathbb{E}[Y] = 0.20 - (0.65)(0.25) = 0.0375.
+		\end{equation*}
+		\begin{align*}
+			\operatorname{Var}(X) & = 0^2(0.50) + 1^2(0.35) + 2^2(0.15) - (0.65)^2 = 0.95 - 0.4225 = 0.5275, \\
+			\operatorname{Var}(Y) & = 0^2(0.75) + 1^2(0.25) - (0.25)^2 = 0.25 - 0.0625 = 0.1875.
+		\end{align*}
+		\begin{equation*}
+			\rho_{XY} = \frac{\operatorname{Cov}(X, Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}} = \frac{0.0375}{\sqrt{0.5275 \times 0.1875}} = \frac{0.0375}{\sqrt{0.09890625}} \approx 0.1192.
+		\end{equation*}
+	\end{parts}
+\end{solutionordottedlines}

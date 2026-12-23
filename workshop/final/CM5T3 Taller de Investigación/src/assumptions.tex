@@ -1,0 +1,75 @@
+\begin{frame}
+	\frametitle{Supuestos para la migración celular en la vía rostral}
+
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Migración principalmente dirigida}
+				\begin{equation*}
+					\left|\mathbf{J}_{\text{taxis}}\right|\gg
+					\left|\mathbf{J}_{\text{diff}}\right|\implies
+					D\approx 0.
+				\end{equation*}
+				\textit{Justificación:}
+				La migración es altamente dirigida y coordinada.
+			\end{block}
+
+			\begin{block}{No hay proliferación/muerte durante migración}
+				\begin{equation*}
+					S=
+					0.
+				\end{equation*}
+				\textit{Justificación:}
+				Las células migran sin dividirse ni apoptosar.
+			\end{block}
+
+			\begin{block}{Respuesta lineal a gradientes}
+				\begin{equation*}
+					\mathbf{v}_{\text{dir}}=
+					\chi\nabla C
+					\text{ (respuesta lineal)}.
+				\end{equation*}
+				\textit{Justificación:}
+				Aproximación válida para pequeños gradientes.
+			\end{block}
+		\end{column}
+		\begin{column}{0.5\textwidth}
+
+			\begin{block}{Dominio unidimensional}
+				\begin{equation*}
+					\mathbf{x}=
+					x\hat{\mathbf{i}},\quad
+					x\in\left[0,L\right].
+				\end{equation*}
+				\textit{Justificación:}
+				La vía rostral migratoria es esencialmente un ``tubo'' 1D.
+
+				\begin{tikzpicture}[x=0.72cm,y=0.72cm,>=stealth]
+					\fill[blue!8,rounded corners] (0,0) rectangle (6,0.8);
+					\draw[blue!60!black,thick] (0,0) rectangle (6,0.8);
+					\foreach \x in {0.65,1.65,2.65,3.65,4.65} {
+							\draw[->,blue!70!black,thick] (\x,0.4)--(\x+0.55,0.4);
+						}
+					\node[anchor=south] at (0,0.9) {SVZ};
+					\node[anchor=south] at (6,0.9) {OB};
+					\draw[<->] (0,-0.45)--(6,-0.45) node[midway,fill=white,inner sep=2pt] {$L$};
+					\node[anchor=north] at (3,-0.55) {coordenada $x$};
+				\end{tikzpicture}
+			\end{block}
+
+			\begin{block}{Señales estacionarias}
+				\begin{equation*}
+					C\left(\mathbf{x},t\right)=
+					C\left(\mathbf{x}\right)
+					\text{ (independiente del tiempo)}.
+				\end{equation*}
+				\textit{Justificación:}
+				Los gradientes químicos cambian lentamente.
+			\end{block}
+
+			\begin{block}{Acoplamiento unidireccional}
+				Glías afectan neuroblastos, pero no viceversa (en primera
+				aproximación).
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}

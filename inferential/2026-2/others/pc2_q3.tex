@@ -1,0 +1,70 @@
+\question
+
+Una máquina produce un cierto componente electrónico una vez al día. La máquina puede fallar durante el día con probabilidad $p$. El operario de la máquina desea estimar esta probabilidad de falla a partir de un registro detallado de los días transcurridos para cada mes de funcionamiento hasta la primera falla.
+
+\begin{parts}
+	\part[2]
+	Si $X_{i}$ representa el número de días transcurridos del mes $i$ hasta que falla la máquina. ¿Qué distribución sigue $X_{i}$?
+
+	\part[2]
+	Si se toma una muestra aleatoria simple de $n$ meses, encuentre el EMV para $p$.
+
+	\part[1]
+	Un estudio estadístico posterior del problema arrojó que la variable $X$ seguía una distribución exponencial de parámetro $p$. Encuentre el EMV para $p$ en este caso y compárelo con el obtenido en la parte anterior. Comente.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part Cada día la máquina falla con probabilidad $p$ de forma independiente entre días, y $X_{i}$ cuenta los días hasta el primer fallo (éxito = falla). Por tanto, $X_{i}$ sigue una distribución geométrica con parámetro $p$:
+		\begin{equation*}
+			\mathbb{P}(X_{i}=x) = p(1-p)^{x-1},
+			\qquad x = 1,2,\dotsc,
+			\qquad
+			\mathbb{E}(X_{i}) = \frac{1}{p}.
+		\end{equation*}
+
+		\part Sean $x_{1},\dotsc,x_{n}$ las observaciones (días hasta la primera falla en cada mes). Por independencia de la muestra, la verosimilitud es
+		\begin{equation*}
+			L(p) = \prod_{i=1}^{n}p(1-p)^{x_{i}-1} = p^{n}(1-p)^{\sum_{i=1}^{n}x_{i}-n},
+			\qquad 0 < p \leq 1.
+		\end{equation*}
+		Como el logaritmo es una función estrictamente creciente, el máximo de $L(p)$ coincide con el de su logaritmo, la log-verosimilitud:
+		\begin{equation*}
+			\ell(p) = \ln L(p) = n\ln p + \left(\sum_{i=1}^{n}x_{i}-n\right)\ln(1-p).
+		\end{equation*}
+		Derivando e igualando a cero:
+		\begin{equation*}
+			\ell'(p) = \frac{n}{p}-\frac{\sum_{i}x_{i}-n}{1-p} = 0
+			\implies n(1-p) = p\left(\sum_{i}x_{i}-n\right)
+			\implies n = p\sum_{i=1}^{n}x_{i},
+		\end{equation*}
+		de donde
+		\begin{equation*}
+			\hat{p} = \frac{n}{\sum_{i=1}^{n}x_{i}} = \frac{1}{\overline{x}}.
+		\end{equation*}
+		Además $\ell''(p) = -\frac{n}{p^{2}}-\frac{\sum_{i}x_{i}-n}{(1-p)^{2}} < 0$ para $0<p<1$, de modo que el punto crítico es un máximo. Así, el EMV es
+		\begin{equation*}
+			\hat{p} = \frac{n}{\sum_{i=1}^{n}X_{i}} = \frac{1}{\overline{X}}.
+		\end{equation*}
+
+		\part Para una distribución exponencial con parámetro $p$ (parámetro de tasa), la densidad es $f(x) = p\,e^{-px}$, $x > 0$. La verosimilitud y su logaritmo son
+		\begin{equation*}
+			L(p) = \prod_{i=1}^{n}p\,e^{-px_{i}} = p^{n}\exp\left(-p\sum_{i=1}^{n}x_{i}\right),
+			\qquad
+			\ell(p) = n\ln p - p\sum_{i=1}^{n}x_{i}.
+		\end{equation*}
+		Entonces
+		\begin{equation*}
+			\ell'(p) = \frac{n}{p}-\sum_{i=1}^{n}x_{i} = 0
+			\implies
+			\hat{p} = \frac{n}{\sum_{i=1}^{n}x_{i}} = \frac{1}{\overline{x}},
+		\end{equation*}
+		y $\ell''(p) = -n/p^{2} < 0$ garantiza que es un máximo.
+
+		\textbf{Comparación:} en ambos modelos el EMV coincide: $\hat{p} = n/\sum_{i}X_{i} = 1/\overline{X}$. Es esperable: tanto la geométrica (discreta, días hasta el primer fallo) como la exponencial (continua) son modelos de tiempo hasta el primer evento con el mismo parámetro de tasa/tasa de falla $p$, y en ambos la verosimilitud es proporcional a $p^{n}e^{-p\sum x_{i}}$ (o su versión discreta equivalente), cuyo máximo ocurre en $1/\overline{X}$. El estimador es una función del estadístico suficiente $\sum_{i}X_{i}$ (y $\mathbb{E}(\hat{p}^{-1}) = \mathbb{E}(\overline{X}) = 1/p$ sugiere que $\overline{X}$ es un estimador casi insesgado de $1/p$).
+	\end{parts}
+
+	\paragraph{Verificación en Python}
+	\inputminted[fontsize=\small,frame=single]{python}{pc2_q3.py}
+	\inputminted[fontsize=\small,frame=single]{text}{pc2_q3.txt}
+\end{solution}

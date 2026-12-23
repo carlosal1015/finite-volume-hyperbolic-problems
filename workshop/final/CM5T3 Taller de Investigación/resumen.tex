@@ -2,30 +2,14 @@
 \begin{center}
 	\fontsize{14}{17}\selectfont\bfseries Resumen\addcontentsline{toc}{chapter}{Resumen}
 \end{center}
-\noindent Esta tesis se refiere al uso del método del paso
-fraccionario para la solución numérica de un sistema hiperbólico de
-leyes de conservación.
-En esta tesis.
-Tres aspectos principales del método son considerados.
-La primera es la \emph{precisión} y la \emph{eficiencia}
-del método de paso fraccionario en relación con los métodos
-completamente implícitos.
-El segundo tema es la estabilidad de los métodos de paso fraccionario.
-En la primera parte, generalizamos el concepto de una solución
-clásica y definimos una convergencia en el sentido distribucional
-acerca de cuál solución débil corresponde a la solución físicamente
-coherente.
-También, presentamos métodos populares del esquema de volúmenes
-finitos, la convergencia, la consistencia y la estabilidad son
-definidos en el contexto vectorial.
-En la segunda parte, mostramos los sistemas hiperbólicos a analizar
-y desarrollar, con ayuda del programa \textsc{Clawpack} (Conservation
-Laws Package)~\cite{Clawpack2025,Mandli2016} y modelamos el flujo de
-un fluido de dos fases en un medio poroso.
-Finalmente, se discute la calidad de las soluciones aproximadas con
-respecto a otro enfoque popular de semidiscretización como el método
-de las líneas.
+\noindent Esta tesis se centra en la solución numérica de sistemas hiperbólicos de leyes de conservación utilizando métodos de volúmenes finitos de alta resolución. El trabajo utiliza el paquete de software de código abierto \textsc{Clawpack} para simular y analizar la propagación de ondas acústicas lineales, un problema fundamental en la física de ondas que sirve como base para el estudio de sistemas no lineales más complejos.
 
-\noindent Palabras clave --- Método de volúmenes finitos, sistema
-hiperbólico de leyes de conservación, Clawpack, método de paso
-fraccionario.
+El objetivo principal es doble. Primero, se busca validar y comprender la implementación de los métodos numéricos de \textsc{Clawpack} en un caso canónico. Segundo, se realiza un análisis comparativo de dos enfoques distintos para modelar un problema con simetría radial: una formulación unidimensional (1D) en coordenadas radiales, que requiere la inclusión de un término fuente geométrico para tener en cuenta la expansión de la onda; y una formulación bidimensional (2D) en coordenadas cartesianas, donde la simetría es una consecuencia de las condiciones iniciales.
+
+En el desarrollo de la tesis, se presenta el modelo matemático de la acústica lineal y se detalla el método numérico de volúmenes finitos, incluyendo los conceptos de solucionadores de Riemann, limitadores de onda y el método de paso fraccionario para tratar términos fuente. El análisis de los resultados numéricos demuestra una excelente concordancia entre los enfoques 1D y 2D, validando la eficacia de la formulación con término fuente como una alternativa computacionalmente eficiente para problemas con simetría.
+
+Finalmente, el trabajo concluye estableciendo una base sólida para la investigación futura, proponiendo la extensión de la metodología a las ecuaciones de Euler para el flujo de gas compresible. Esto implicaría el desarrollo de un solucionador de Riemann para un sistema no lineal y el análisis de fenómenos como las ondas de choque y las discontinuidades de contacto.
+
+\vspace{1cm}
+
+\noindent \textbf{Palabras clave:} Método de volúmenes finitos, sistema hiperbólico de leyes de conservación, acústica lineal, Clawpack, método de paso fraccionario, problema de Riemann.

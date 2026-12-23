@@ -1,0 +1,67 @@
+\begin{frame}
+	\frametitle{Análisis de Sensibilidad a Parámetros}
+
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=\textwidth]{sensitivity_lambda.png}
+				\caption{Tiempo de llegada vs. $\lambda$}
+				\label{fig:sens_lambda}
+			\end{figure}
+		\end{column}
+
+		\begin{column}{0.5\textwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=\textwidth]{sensitivity_p.png}
+				\caption{Separación poblacional vs. $p$}
+				\label{fig:sens_p}
+			\end{figure}
+		\end{column}
+	\end{columns}
+
+	\begin{block}{Métricas cuantitativas}
+		\begin{itemize}
+			\item Tiempo de llegada al bulbo ($x > 0.95$).
+			\item Separación espacial entre picos de $v$ y $u$.
+			\item Ancho del frente migratorio.
+			\item Velocidad de onda promedio.
+		\end{itemize}
+	\end{block}
+\end{frame}
+
+\begin{frame}{Comparación de Formas de $B\left(x\right)$}
+	\begin{table}
+		\centering
+		\begin{tabular}{lccc}
+			\hline
+			\textbf{Forma $B$} & \textbf{Tiempo llegada} & \textbf{Separación} & \textbf{Estabilidad} \\
+			\hline
+			Gaussiana          & $8.2\pm 0.3$            & $0.15\pm 0.02$      & Alta                 \\
+			Exponencial        & $7.5\pm 0.4$            & $0.12\pm 0.03$      & Media                \\
+			Sigmoide           & $9.1\pm 0.2$            & $0.18\pm 0.01$      & Alta                 \\
+			PDD                & $8.7\pm 0.3$            & $0.16\pm 0.02$      & Media                \\
+			\hline
+		\end{tabular}
+		\caption{Métricas comparativas para diferentes $B\left(x\right)$ ($\lambda=0.7$, $p=1.2$).}
+	\end{table}
+
+	\begin{block}{Recomendación}
+		\begin{itemize}
+			\item
+
+			      Gaussiana:
+						Buena para estudios teóricos (suave, diferenciable).
+
+			\item
+
+			      Sigmoide:
+						Biológicamente más realista (transición abrupta).
+
+			\item
+
+			      La elección final debe basarse en datos experimentales.
+		\end{itemize}
+	\end{block}
+\end{frame}

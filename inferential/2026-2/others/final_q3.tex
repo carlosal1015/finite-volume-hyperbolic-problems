@@ -1,0 +1,96 @@
+\question
+
+En un sistema fluvial se capturaron $400$ truchas cafés clasificadas según su longitud corporal relativa y el sector del río de extracción:
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{lcccc}
+		\hline
+		\textbf{Longitud Corporal} & \textbf{Sector Alto} & \textbf{Sector Centro} & \textbf{Sector Bajo} & \textbf{Total ($R_i$)} \\ \hline
+		Bajo el promedio           & 67                   & 64                     & 25                   & 156                    \\
+		Promedio                   & 42                   & 76                     & 56                   & 174                    \\
+		Sobre el promedio          & 10                   & 23                     & 37                   & 70                     \\ \hline
+		\textbf{Total ($C_j$)}     & 119                  & 163                    & 118                  & \textbf{400}           \\ \hline
+	\end{tabular}
+\end{table}
+
+Con un nivel de significación $\alpha = \qty{5}{\percent}$:
+
+\begin{parts}
+	\part[3]
+
+	¿Existe asociación estadística entre la longitud de las truchas y el sector del río?
+
+	\noindent\textit{Sugerencia:} Formule la prueba de independencia chi-cuadrado ($H_0\colon p_{ij} = p_{i\cdot} p_{\cdot j}$) y contraste con el cuantil crítico con $4$ grados de libertad.
+
+	\part[2]
+
+	Cuantifique la intensidad de la asociación mediante los coeficientes $V$ de Cramér y $C$ de Pearson.
+\end{parts}
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{final_assets/final_q3_truchas.pdf}
+	\end{center}
+
+	\begin{parts}
+		\part
+
+		Sean $X$ el estrato de longitud corporal ($r=3$) e $Y$ el
+		sector de captura ($c=3$).
+		Se contrasta la hipótesis de independencia estocástica:
+		\[
+			H_0\colon p_{ij} = p_{i}\cdot p_{j}, \quad
+			\forall\, i, j \in \{1, 2, 3\} \quad \text{vs.} \quad H_1\colon \exists\, (i, j) \text{ tal que } p_{ij} \neq p_{i}\cdot p_{j}.
+		\]
+		Bajo $H_0$, las frecuencias esperadas son
+		$E_{ij} = \frac{R_i C_j}{n}$ con $n = 400$:
+		\begin{align*}
+			E_{11} & = \frac{156 \times 119}{400} = 46.410. & E_{12} & = \frac{156 \times 163}{400} = 63.570. & E_{13} & = \frac{156 \times 118}{400} = 46.020. \\
+			E_{21} & = \frac{174 \times 119}{400} = 51.765. & E_{22} & = \frac{174 \times 163}{400} = 70.905. & E_{23} & = \frac{174 \times 118}{400} = 51.330. \\
+			E_{31} & = \frac{70 \times 119}{400} = 20.825.  & E_{32} & = \frac{70 \times 163}{400} = 28.525.  & E_{33} & = \frac{70 \times 118}{400} = 20.650.
+		\end{align*}
+
+		El estadístico chi-cuadrado de Pearson es
+		$X^2 = \sum_{i=1}^3 \sum_{j=1}^3 \frac{(O_{ij} - E_{ij})^2}{E_{ij}}$:
+		\begin{center}\small\setlength{\tabcolsep}{5pt}
+			\begin{tabular}{lcccc}
+				\hline
+				\textbf{Longitud} & \textbf{Sector Alto} & \textbf{Sector Centro} & \textbf{Sector Bajo} & \textbf{Total Parcial} \\ \hline
+				Bajo promedio     & 9.1350               & 0.0029                 & 9.6010               & 18.7389                \\
+				Promedio          & 1.8421               & 0.3661                 & 0.4248               & 2.6330                 \\
+				Sobre promedio    & 5.6269               & 1.0701                 & 12.9454              & 19.6424                \\ \hline
+				\textbf{Total}    & 16.6040              & 1.4391                 & 22.9712              & \textbf{41.0143}       \\ \hline
+			\end{tabular}
+		\end{center}
+
+		Los grados de libertad son $\mathrm{gl} = (r - 1)(c - 1) = (3 - 1)(3 - 1) = 4$.
+		Con $\alpha = 0.05$, el valor crítico es $\chi^2_{0.95; 4} = 9.4877$.
+		Dado que
+		\[
+			X^2_{\text{obs}} = 41.0143 > 9.4877 \quad (p\text{-valor} = 2.67 \times 10^{-8}),
+		\]
+		se rechaza contundentemente $H_0$.
+		Existe relación estadísticamente muy significativa entre la
+		longitud de las truchas y el sector del río donde habitan.
+
+		\part
+
+		Para evaluar la fuerza de la relación:
+
+		El coeficiente $V$ de Cramér es
+		\[
+			V = \sqrt{\frac{X^2}{n \min(r-1, c-1)}} = \sqrt{\frac{41.0143}{400 \times 2}} = \sqrt{\frac{41.0143}{800}} = \sqrt{0.051268} = 0.2264.
+		\]
+		El coeficiente de contingencia $C$ de Pearson y ajustado es
+		\[
+			C = \sqrt{\frac{X^2}{X^2 + n}} = \sqrt{\frac{41.0143}{441.0143}} = 0.3049,
+		\]
+		con $C_{\max} = \sqrt{2/3} \approx 0.8165$, se tiene $C_{\text{adj}} = \frac{0.3049}{0.8165} = 0.3734$.
+
+		El coeficiente $V = 0.2264$ denota una asociación moderada y biológicamente coherente: las truchas de menor tamaño se concentran en el sector alto (cabecera con aguas rápidas y menor biomasa), mientras que los ejemplares de mayor porte predominan marcadamente en el sector bajo (aguas más profundas y mayor disponibilidad de alimento).
+	\end{parts}
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{final_assets/final_q3.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{final_assets/final_q3.txt}
+\end{solution}

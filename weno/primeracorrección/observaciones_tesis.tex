@@ -1,0 +1,103 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm}
+
+\title{Revisión del Borrador de Tesis (CM5D1)}
+\author{Asesor: Fidel Jara Huanca}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+Wilson, he revisado el borrador de tu tesis. El trabajo algebraico que hiciste está bien, pero el documento actual no tiene formato de tesis de ciencias matemáticas. Parece un cuaderno de apuntes. Tienes errores conceptuales graves entre lo que dices en la teoría y lo que programaste en MATLAB, y hay una carencia total de rigor formal (definiciones y teoremas) además de gráficas faltantes. 
+
+Aplica las siguientes correcciones antes de volver a enviarme el documento. No lo aceptaré si el rigor matemático, las figuras y las tablas de convergencia siguen faltando.
+
+\section*{Tabla de Correcciones}
+
+\begin{longtable}{@{} c p{6.5cm} p{6.5cm} @{}}
+\toprule
+\textbf{Pág.} & \textbf{El error (Lo que pusiste)} & \textbf{La solución (Lo que debe ir)} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{c}{\textit{Viene de la página anterior}} \\
+\toprule
+\textbf{Pág.} & \textbf{El error (Lo que pusiste)} & \textbf{La solución (Lo que debe ir)} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{\textit{Continúa en la siguiente página}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+1 & Tu título dice ``Sistemas Hiperbólicos'', pero solo resolviste la ecuación escalar de advección lineal. & Cambia el título a ``Ecuaciones Hiperbólicas Escalares'' o resuelve un sistema real (como las ecuaciones de Euler). \\
+\addlinespace
+
+16--17 & Defines matricialmente las ecuaciones de Euler, pero jamás las simulas. & Bórralo si no vas a programarlo. Si lo dejas, tienes que mostrar resultados numéricos de Euler. \\
+\addlinespace
+
+18 & Hablas de ``ondas de choque'' y discontinuidades de manera muy coloquial. No hay ni una sola definición matemática formal de lo que es un choque. & Usa entornos formales (\textbf{Definición}, \textbf{Teorema}, \textbf{Demostración}). Define matemáticamente qué es un choque, incluye la condición de Rankine-Hugoniot y la condición de entropía. \\
+\addlinespace
+
+32--55 & Metiste 23 páginas de derivaciones algebraicas de polinomios paso a paso. Interrumpe toda la lectura. & Mueve todo ese relleno algebraico al Apéndice A. En el Capítulo 3 pon solo las fórmulas finales. \\
+\addlinespace
+
+60 & Figura 3.6: Usas texto como ``Queremos saber cuánto vale u''. Es un tono informal y los gráficos parecen hechos a mano. & Haz diagramas formales (usa TikZ). Cambia la redacción a algo académico (ej. ``Interpolación en la interfaz''). \\
+\addlinespace
+
+73--87 & Otras 14 páginas derivando a mano los indicadores $\beta_1, \beta_2, \beta_3$. & Mándalo al Apéndice B. El cuerpo principal solo lleva las fórmulas de Jiang-Shu. \\
+\addlinespace
+
+85--88 & Pegaste el código de MATLAB crudo al final del capítulo 3. & Ponlo en un Apéndice C usando el paquete \texttt{listings} de LaTeX. \\
+\addlinespace
+
+89--91 & Muestras el error de redondeo, pero no hay tablas del orden de convergencia ($L_1$ y $L_\infty$). & Tienes que probar empíricamente que tu WENO llega al 5to orden. Genera una solución suave, refina la malla y haz la tabla de convergencia. \\
+\addlinespace
+
+90 & Dices: ``La solución numérica (Figura propuesta) muestra...''. No insertaste la figura. & Inserta las gráficas de perfil de solución (solución exacta vs. tu WENO5) mostrando cómo capturas el choque. \\
+\addlinespace
+
+101 & Usaste un RK4 clásico para integrar en el tiempo. & El RK4 destruye la monotonía. Cambia tu código a TVD-RK3. \\
+\addlinespace
+
+101 & Dices que evalúas la solución analítica en $t=2\pi$, pero tu función pulso \texttt{u0(x)} no es periódica. Te dará cero. & Arregla tu código. Usa \texttt{mod(x, 2*pi)} al evaluar la analítica para que la onda regrese al dominio. \\
+\addlinespace
+
+101 & Inicializas tu malla evaluando $u_0(x_c)$ en el centro de la celda. & Eso limita el error global a 2do orden. Usa cuadratura de Gauss para inicializar los promedios celulares. \\
+\addlinespace
+
+102 & Tienes una referencia rota: ``La Figura ?? muestra...''. & Compila bien tu archivo LaTeX y pon las figuras de los choques. \\
+
+\end{longtable}
+
+\section*{Discusión Conceptual sobre Malla Uniforme (Urgente)}
+
+Wilson, hay un problema crítico de concepto en tu Capítulo 4. 
+
+Dedicas muchas páginas a decir que la interpolación de Lagrange sufre de pérdida de cifras significativas por dividir entre $\Delta x$ cuando la malla es pequeña (ej. $10^{-16}$). Dices que usar Diferencias Divididas soluciona esto. Sin embargo, en tu propio código, usas malla uniforme. Por diseño analítico, la formulación de WENO en malla uniforme cancela esos $\Delta x$, dejándote con coeficientes fraccionarios fijos (como $1/3$, $7/6$). Tu programa de MATLAB \textbf{nunca} divide por $\Delta x$ para generar la reconstrucción. Estás advirtiendo sobre un problema numérico del que tu propio algoritmo está exento gracias al álgebra. 
+
+Tienes que corregir el Capítulo 4. Aclara que el problema de Lagrange aplica para mallas dinámicas o no uniformes, pero reconoce que en tu simulación (malla uniforme) evadiste la inestabilidad por diseño.
+
+\section*{Consejos Finales para la Sustentación}
+\begin{itemize}
+    \item \textbf{Rigor Matemático.} Estás presentando una tesis en la Escuela de Matemática, no puedes referirte a conceptos clave como si fuera una plática. Todo debe estar respaldado por entornos de Definición, Lema, Teorema y Demostración. Si hablas de onda de choque, tienes que definirla.
+    \item \textbf{Corta el álgebra.} El jurado asume que sabes sumar fracciones. Quieren ver gráficas de choques y tablas de convergencia. Eso es el núcleo de tu investigación.
+    \item \textbf{Verifica tu MATLAB.} Corrige la inicialización con Gauss y pasa a TVD-RK3. Si llegas a la sustentación evaluando el centro de la celda, te van a decir que tu WENO5 en la práctica es de orden 2.
+    \item \textbf{Sin gráficas no hay tesis.} La ventaja de WENO es que elimina las oscilaciones de Gibbs. Necesito ver gráficas superpuestas del choque exacto contra el WENO. 
+\end{itemize}
+
+Corrige estos puntos y envíame la nueva versión en PDF compilada sin errores de referencias rotas.
+
+Atentamente,
+
+Fidel Jara
+\end{document}

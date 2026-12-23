@@ -3,34 +3,32 @@
 The model with time coordinate $t$, space coordinate $x$ and
 main variables $T$ (temperature), $S_{\text{o}}$, $Y$ (oxygen
 fraction) is composed by the equations describing the heat
-balance~\eqref{Ec1a}, molar balance for oxygen,~\eqref{Ec2a} and
-molar balance for oil~\eqref{Ec3a}:
-\begin{equation}
-	C_{m}\diffp{T}{t}+
-	\diffp*{[c_{\text{o}}\rho_{\text{o}}S_{\text{o}}u_{\text{o}}\left(T-T_{\text{res}}\right)]}{x}=
+balance~\eqref{eq:heat_balance}, the molar balance for
+oxygen~\eqref{eq:oxygen_balance}, and the molar balance for
+oil~\eqref{eq:oil_balance}:
+\begin{align}
+	C_{\text{m}}\diffp{T}{t}+
+	\diffp*{[c_{\text{o}}\rho_{\text{o}}S_{\text{o}}u_{\text{o}}\left(T-T_{\text{res}}\right)]}{x} & =
 	\rho_{\text{o}}Q_{\text{r}}YS_\text{g}S_{\text{o}}W_{\text{r}}
 	\textcolor{red}{-\alpha\left(T-T_{\text{res}}\right)}.
-	\label{Ec1a}
-\end{equation}
-\begin{equation}
+	\label{eq:heat_balance}                                                                            \\
 	\varphi
 	\diffp*{\left(YS_\text{g}\rho_{\text{g}}\right)}{t}+
-	\diffp*{\left(YS_\text{g}\rho_{g}u_{\text{g}}\right)}{x}=
+	\diffp*{\left(YS_\text{g}\rho_{g}u_{\text{g}}\right)}{x}                                       & =
 	-w\varphi
 	\rho_{\text{o}}YS_\text{g}S_{\text{o}}W_{\text{r}}.
-	\label{Ec2a}
-\end{equation}
-\begin{equation}
+	\label{eq:oxygen_balance}                                                                          \\
 	\varphi
 	\diffp*{\left(\rho_{\text{o}}S_{\text{o}}\right)}{t}+
-	\diffp*{\left(\rho_{\text{o}}S_{\text{o}}u_{\text{o}}\right)}{x}=
+	\diffp*{\left(\rho_{\text{o}}S_{\text{o}}u_{\text{o}}\right)}{x}                               & =
 	-\varphi\rho_{\text{o}}YS_\text{g}S_{\text{o}}W_{\text{r}}.
-	\label{Ec3a}
-\end{equation}
-Where $C_{m}$ is the heat capacity of the matrix, $c_{\text{o}}$ is
-the oil molar heat capacity, $\frac{\rho_{\text{o}}}{\rho_{\text{g}}}$
-are oil/gas densities, $u_{\text{o}}$/$u_{\text{g}}$ are oil/gas
-velocities, $T_{\text{res}}$ is the reservoir initial temperature,
+	\label{eq:oil_balance}
+\end{align}
+Where $C_{\text{m}}$ is the heat capacity of the matrix,
+$c_{\text{o}}$ is the oil molar heat capacity,
+$\dfrac{\rho_{\text{o}}}{\rho_{\text{g}}}$ are oil/gas densities,
+$\dfrac{u_{\text{o}}}{u_{\text{g}}}$ are oil/gas velocities,
+$T_{\text{res}}$ is the reservoir initial temperature,
 $Q_{\text{r}}$ is the oil reaction enthalpy, $\varphi$ is the
 porosity, and $\omega$ is a stochiometric coefficient for the
 oil-oxygen reaction.
@@ -40,20 +38,23 @@ $W_{\text{r}}$ is given by Arrhenius law:
 	W_{\text{r}}=
 	k_{p}\exp
 	\Big(-\frac{E_\text{r}}{RT}\Big),
-	\label{Ec4a}
+	\label{eq:arrhenius}
 \end{equation}
 where $E_\text{r}$ is the activation energy, $R$ is the gas constant,
 and $k_{p}$ is the pre-exponential coefficient.
 
 In order to allow rigorous mathematical analysis, we follow
-\cite{traveling,chapiro2012asymptotic,chapiro2014combustion,zavala2020classification,chapiro2015combustion} and assume constant oil and gas partial velocities $u_o$ and $u_g$.
-As our goal is to compare our results to a more realistic model and experimental data.
+\cite{traveling,chapiro2012asymptotic,chapiro2014combustion,zavala2020classification,chapiro2015combustion}
+and assume constant oil and gas partial velocities $u_{\text{o}}$ and
+$u_{\text{g}}$.
+As our goal is to compare our results to a more realistic model and
+experimental data.
 %, we explain the best way to estimate these velocities in Appendix \ref{sec:appendix_velocities}.
 
 \subsection{Dimensionless model}
 
-In order to allow the mathematical analysis of the system~\eqref{Ec1a}-\eqref{Ec3a}, we change the variables to dimensionless ones:
-\begin{equation}\label{eq5}
+In order to allow the mathematical analysis of the system~\eqref{eq:heat_balance}--\eqref{eq:oil_balance}, we change the variables to dimensionless ones:
+\begin{equation}\label{eq:dimensionless_vars}
 	\bar{t} = \frac{t}{t^{\ast}},
 	\;\;
 	\bar{x} = \frac{x}{x^{\ast}},
@@ -66,91 +67,164 @@ In order to allow the mathematical analysis of the system~\eqref{Ec1a}-\eqref{Ec
 	\;\;
 	x^{\ast} = \frac{\rho_g}{\rho^{res}}\frac{u}{k_{p}},
 \end{equation}
-where bars indicate the dimensionless variables and $t^{\ast}$, $x^{\ast}$ are reference values for time and space.
+where bars indicate the dimensionless variables and $t^{\ast}$,
+$x^{\ast}$ are reference values for time and space.
 
-Using~\eqref{eq5} and omitting the bars, the system given by~\eqref{Ec1a}--\eqref{Ec3a} is written in dimensionless form as:
+Using~\eqref{eq:dimensionless_vars} and omitting the bars, the system
+given by~\eqref{eq:heat_balance}--\eqref{eq:oil_balance} is written
+in dimensionless form as
 \begin{equation}
 	\label{eq:14}
-	\displaystyle\frac{\partial \theta}{\partial t} + a_1 \displaystyle\frac{\partial }{\partial x}(S_{\text{o}} \theta) = b_1 S_{\text{o}} S_{\text{y}} \Phi - \textcolor{red}{\beta \theta},
+	\diffp{\theta}{t}+
+	a_{1}
+	\diffp*{(S_{\text{o}} \theta)}{x}=
+	b_{1}S_{\text{o}}S_{\text{y}}\Phi-
+	\textcolor{red}{\beta\theta},
 \end{equation}
 \begin{equation}
 	\label{eq:15}
-	\displaystyle\frac{\partial S_{\text{y}}}{\partial t} + a_2 \displaystyle\frac{\partial S_{\text{y}}}{\partial x} = - b_2 S_{\text{o}} S_{\text{y}} \Phi,
+	\diffp{S_{\text{y}}}{t}+
+	a_{2}
+	\diffp{S_{\text{y}}}{x}=
+	-b_{2}S_{\text{o}}S_{\text{y}}\Phi,
 \end{equation}
 \begin{equation}
 	\label{eq:16}
-	\displaystyle\frac{\partial S_{\text{o}}}{\partial t} + a_3 \displaystyle\frac{\partial S_{\text{o}}}{\partial  x} =
-	- b_3 S_{\text{o}} S_{\text{y}} \Phi,
+	\diffp{S_{\text{o}}}{t}+
+	a_{3}
+	\diffp{S_{\text{o}}}{x}=
+	-b_{3}S_{\text{o}}S_{\text{y}}
+	\Phi,
 \end{equation}
-where we introduced the variable $S_{\text{y}}=S_\text{g} Y$, $\Phi = t^{*} W_{\text{r}}$, and the constants are given by:
+where we introduced the variable $S_{\text{y}}=S_\text{g}Y$,
+$\Phi=t^{\ast}W_{\text{r}}$, and the constants are given by:
 \begin{equation}\label{eq:17}
-	a_1 = \displaystyle\frac{t^{*} u_o c_o \rho_o }{C_m x^{*}}, \;
-	a_2 = \displaystyle\frac{t^{\ast} u_g}{\varphi x^{\ast}}, \;
-	a_3 = \displaystyle\frac{t^{\ast} u_o}{\varphi x^{\ast}}, \;
-	b_1 = \displaystyle\frac{\rho_o  Q_r }{C_m T^{*}}, \;
-	b_2 = \displaystyle\frac{w \rho_o}{\rho_g},\;
-	b_3 = 1, \\
-	\textcolor{red}{\beta = \displaystyle\frac{\alpha t^{*}}{C_m}}
+	a_{1}=\frac{t^{\ast} u_{\text{o}} c_o \rho_{\text{o}} }{C_{\text{m}} x^{\ast}}, \;
+	a_{2}=\frac{t^{\ast} u_{\text{g}}}{\varphi x^{\ast}}, \;
+	a_{3}=\frac{t^{\ast} u_{\text{o}}}{\varphi x^{\ast}}, \;
+	b_{1}=\frac{\rho_{\text{o}}  Q_r }{C_{\text{m}} T^{\ast}}, \;
+	b_{2}=\frac{w \rho_{\text{o}}}{\rho_g},\;
+	b_{3}=1, \\
+	\textcolor{red}{\beta=\frac{\alpha t^{\ast}}{C_{\text{m}}}}
 \end{equation}
 
 \subsection{Initial and boundary conditions}
-\subsubsection{Without heat losses}
 
-To complete system~\eqref{eq:14}-\eqref{eq:16}, we need initial and boundary conditions.
-Physically, there is no chemical reaction in the reservoir before the combustion and no reaction happening in the injection well. Mathematically, this means that the source terms in~\eqref{eq:14}-\eqref{eq:16} are equal to zero ($S_{\text{y}} S_{\text{o}} \Phi = 0$), as the temperature is always positive, this equation yields $S_{\text{y}} = 0$ or $S_{\text{o}} = 0$. Thus, we can expect the following options for the limit states (initial and injection conditions).
-\begin{enumerate}
-	\item If $S_{\text{y}}= S_\text{g} Y = 0$ then  $Y = 0$ or $S_\text{g} = 0$, therefore:
-	      \begin{enumerate}
-		      \item If $Y = 0$ then $S_{\text{y}} = 0$ and the limit state is:
-		            \begin{equation}\label{eq8c}
-			            (\theta,S_{\text{y}},S_{\text{o}}) = (\theta,0,S_{\text{o}}).
-		            \end{equation}
-		      \item If $S_\text{g} = 0$ then $S_{\text{o}} = 1$, $S_{\text{y}} = 0$, and the limit state is:
-		            \begin{equation}\label{eq9c}
-			            (\theta,S_{\text{y}},S_{\text{o}}) = (\theta,0,1).
-		            \end{equation}
-	      \end{enumerate}
-	\item If $S_{\text{o}} = 0$ then $S_\text{g}=1$, and the limit state is:
-	      \begin{equation}\label{eq10c}
-		      (\theta,S_{\text{y}},S_{\text{o}}) = (\theta,S_{\text{y}},0).
-	      \end{equation}
-\end{enumerate}
-In summary, we have two cases for boundary conditions:~\eqref{eq8c} and~\eqref{eq9c} with no oxygen, and~\eqref{eq10c} without oil.
-Based on the physical problem we are interested in, we consider no oil in the injected fluid (left condition) and no oxygen in the initial (right) conditions.
+% \subsubsection{Without heat losses}
+
+% To complete system~\eqref{eq:14}--\eqref{eq:16}, we need initial and boundary conditions.
+% Physically, there is no chemical reaction in the reservoir before the combustion and no reaction happening in the injection well. Mathematically, this means that the source terms in~\eqref{eq:14}-\eqref{eq:16} are equal to zero ($S_{\text{y}} S_{\text{o}} \Phi = 0$), as the temperature is always positive, this equation yields $S_{\text{y}} = 0$ or $S_{\text{o}} = 0$. Thus, we can expect the following options for the limit states (initial and injection conditions).
+% \begin{enumerate}
+% 	\item If $S_{\text{y}}= S_\text{g} Y = 0$ then  $Y = 0$ or $S_\text{g} = 0$, therefore:
+% 	      \begin{enumerate}
+% 		      \item If $Y = 0$ then $S_{\text{y}} = 0$ and the limit state is:
+% 		            \begin{equation}\label{eq:bc_nohl_Y0}
+% 			            (\theta,S_{\text{y}},S_{\text{o}}) = (\theta,0,S_{\text{o}}).
+% 		            \end{equation}
+% 		      \item If $S_\text{g} = 0$ then $S_{\text{o}} = 1$, $S_{\text{y}} = 0$, and the limit state is:
+% 		            \begin{equation}\label{eq:bc_nohl_Sg0}
+% 			            (\theta,S_{\text{y}},S_{\text{o}}) = (\theta,0,1).
+% 		            \end{equation}
+% 	      \end{enumerate}
+% 	\item If $S_{\text{o}} = 0$ then $S_\text{g}=1$, and the limit state is:
+% 	      \begin{equation}\label{eq:bc_nohl_So0}
+% 		      (\theta,S_{\text{y}},S_{\text{o}}) = (\theta,S_{\text{y}},0).
+% 	      \end{equation}
+% \end{enumerate}
+% In summary, we have two cases for boundary conditions:~\eqref{eq:bc_nohl_Y0} and~\eqref{eq:bc_nohl_Sg0} with no oxygen, and~\eqref{eq:bc_nohl_So0} without oil.
+% Based on the physical problem we are interested in, we consider no oil in the injected fluid (left condition) and no oxygen in the initial (right) conditions.
 
 \subsubsection{With heat losses}
 
-In the case of heat losses ($\beta > 0$), for the states to be at equilibrium, the source terms in~\eqref{eq:14}-\eqref{eq:16} must be zero. Mathematically, this requires $S_{\text{y}} S_{\text{o}} \Phi = 0$ and $-\beta \theta = 0$. This second condition directly implies that the temperature must return to the reservoir temperature, i.e., $\theta = 0$. Following the same logic as in the case without heat losses, we obtain the following options for the limit states:
+In the case of heat losses ($\beta > 0$), for the states to be at
+equilibrium, the source terms in~\eqref{eq:14}--\eqref{eq:16} must be zero.
+Mathematically, this requires $S_{\text{y}}S_{\text{o}}\Phi=0$ and $-\beta\theta=0$.
+This second condition directly implies that the temperature must
+return to the reservoir temperature, i.e., $\theta=0$.
+Following the same logic as in the case without heat losses, we
+obtain the following options for the limit states:
 \begin{enumerate}
-	\item If $S_{\text{y}}= S_\text{g} Y = 0$ then $Y = 0$ or $S_\text{g} = 0$, therefore:
+	\item
+
+	      If $S_{\text{y}}=S_\text{g}Y=0$ then $Y=0$ or $S_\text{g}=0$,
+	      therefore
 	      \begin{enumerate}
-		      \item If $Y = 0$ then $S_{\text{y}} = 0$ and the limit state is:
-		            \begin{equation}\label{eq8cl}
-			            (\theta,S_{\text{y}},S_{\text{o}}) = (0,0,S_{\text{o}}).
+		      \item
+
+		            If $Y=0$ then $S_{\text{y}}=0$ and the limit state is
+		            \begin{equation}\label{eq:bc_hl_Y0}
+			            \left(
+			            \theta,
+			            S_{\text{y}},
+			            S_{\text{o}}
+			            \right)=
+			            \left(
+			            0,
+			            0,
+			            S_{\text{o}}
+			            \right).
 		            \end{equation}
-		      \item If $S_\text{g} = 0$ then $S_{\text{o}} = 1$, $S_{\text{y}} = 0$, and the limit state is:
-		            \begin{equation}\label{eq9cl}
-			            (\theta,S_{\text{y}},S_{\text{o}}) = (0,0,1).
+
+		      \item
+
+		            If $S_\text{g}=0$ then $S_{\text{o}}=1$,
+		            $S_{\text{y}}=0$, and the limit state is
+		            \begin{equation}\label{eq:bc_hl_Sg0}
+			            (\theta,S_{\text{y}},S_{\text{o}})=
+			            \left(
+			            0,
+			            0,
+			            1
+			            \right).
 		            \end{equation}
 	      \end{enumerate}
-	\item If $S_{\text{o}} = 0$ then $S_\text{g}=1$, and the limit state is:
-	      \begin{equation}\label{eq10cl}
-		      (\theta,S_{\text{y}},S_{\text{o}}) = (0,S_{\text{y}},0).
+	\item
+
+	      If $S_{\text{o}}=0$ then $S_\text{g}=1$, and the limit state
+	      is
+	      \begin{equation}\label{eq:bc_hl_So0}
+		      \left(
+		      \theta,
+		      S_{\text{y}},
+		      S_{\text{o}}
+		      \right)=
+		      \left(
+		      0,
+		      S_{\text{y}},
+		      0
+		      \right).
 	      \end{equation}
 \end{enumerate}
 
 In the present paper, we study the Riemann problem composed of
-equations~\eqref{eq:14}-\eqref{eq:16} with initial conditions defined
-as a step function with no oil as the left condition ($x<0$) and no
-oxygen as the right condition ($x>0$):
+equations~\eqref{eq:14}--\eqref{eq:16} with initial conditions
+defined as a step function with no oil as the left condition ($x<0$)
+and no oxygen as the right condition ($x>0$):
 \begin{equation}
 	\label{eq:Riemann_boundary}
-	(\theta^{\text{L}},S_{\text{y}}^{\text{L}},S_{\text{o}}^{\text{L}})=
-	\left(0,S_{\text{y}}^L,0\right)
+	\left(
+	\theta^{\text{L}},
+	S_{\text{y}}^{\text{L}},
+	S_{\text{o}}^{\text{L}}
+	\right)=
+	\left(
+	0,
+	S_{\text{y}}^{\text{L}},
+	0
+	\right)
 	\text{ and }
-	\left(\theta^{\text{R}},S_{\text{y}}^{\text{R}},S_{\text{o}}^{\text{R}}\right)=
-	\left(0,0,S_{\text{o}}^{\text{R}}\right),
+	\left(
+	\theta^{\text{R}},
+	S_{\text{y}}^{\text{R}},
+	S_{\text{o}}^{\text{R}}
+	\right)=
+	\left(
+	0,
+	0,
+	S_{\text{o}}^{\text{R}}
+	\right),
 \end{equation}
 where it was assumed that the injected air was not heated.
-Thus, both initial and injection temperatures coincide with the reservoir temperature and are equal to zero following~\eqref{eq5}.
-\cite{zavala2020classification}
+Thus, both initial and injection temperatures coincide with the
+reservoir temperature and are equal to zero
+following~\eqref{eq:dimensionless_vars}~\cite{zavala2020classification}.

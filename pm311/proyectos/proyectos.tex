@@ -1,0 +1,736 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'nav',
+% arara: --> 'out', 'pdf', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'nav',
+% arara: --> 'out', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+\documentclass[10pt]{scrartcl}
+\usepackage[spanish]{babel}
+\usepackage[svgnames]{xcolor}
+\usepackage{siunitx}
+\usepackage{chemformula}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{minted}
+\usepackage{booktabs}
+
+\usetikzlibrary{
+	shapes.geometric,
+	arrows.meta,
+	positioning,
+	patterns,
+	calc,
+	babel
+}
+\definecolor{Primary}{named}{DarkSlateBlue}
+\definecolor{ProcessBlue}{RGB}{35,91,145}
+\definecolor{ProcessGreen}{RGB}{46,125,70}
+\definecolor{ProcessOrange}{RGB}{198,112,32}
+\tikzset{
+	process/.style={draw=ProcessBlue, rounded corners=2pt, fill=ProcessBlue!8,
+		minimum width=2.15cm, minimum height=0.85cm, align=center,
+		font=\small, line width=0.7pt},
+	flow/.style={-{Latex[length=2mm]}, draw=ProcessBlue, line width=0.8pt},
+	instrument/.style={draw=ProcessOrange, circle, fill=ProcessOrange!10,
+		inner sep=2pt, font=\scriptsize},
+}
+\sisetup{
+	output-decimal-marker = {,},
+	per-mode = symbol,
+	range-phrase = {--},
+	range-units = single
+}
+
+\begin{document}
+
+\section*{Proyectos de Métodos Numéricos}
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[node distance=7mm and 8mm]
+		\node[process] (pvt) {Propiedades PVT\\gas natural};
+		\node[process, right=of pvt] (red) {Red de proceso\\petroquímica};
+		\node[process, right=of red] (tbp) {Destilación\\TBP de crudo};
+		\node[process, below=of red] (reactor) {Reactor PFR\\y CSTR};
+		\node[process, left=of reactor] (catal) {Catalizador\\poroso};
+		\draw[flow] (pvt) -- node[above,font=\scriptsize]{raíces} (red);
+		\draw[flow] (red) -- node[above,font=\scriptsize]{balances} (tbp);
+		\draw[flow] (tbp) -- node[right,font=\scriptsize]{interpolación} (reactor);
+		\draw[flow] (reactor) -- node[below,font=\scriptsize]{PVI} (catal);
+		\draw[flow] (catal) -- node[left,font=\scriptsize]{PVF} (pvt);
+		\node[draw=ProcessGreen, rounded corners, fill=ProcessGreen!8,
+			below=of catal, minimum width=4.4cm, align=center, font=\small]
+		(resultado) {Decisión ingenieril reproducible\\
+			$Z$, caudales, cortes, volumen y concentración};
+		\draw[flow] (reactor) |- (resultado);
+		\draw[flow] (catal) -- (resultado);
+	\end{tikzpicture}
+	\caption{Cadena integradora de aplicaciones del curso PM~311.}
+\end{figure}
+
+\paragraph{Criterio de evaluación}
+
+Cada proyecto debe reportar el modelo, el algoritmo, el criterio de
+parada o paso utilizado, una comparación de error y una interpretación
+física del resultado.
+La implementación correspondiente se entrega en Python con funciones
+reutilizables y un programa principal por aplicación.
+
+\begin{enumerate}
+	\item \textbf{Resumen del proyecto:} nivel de dificultad, palabras
+	      clave, aplicación industrial y resultados esperados.
+	\item \textbf{Modelo físico y matemático:} descripción de la unidad
+	      de proceso, hipótesis, variables, parámetros, ecuaciones y
+	      condiciones iniciales o de frontera.
+	\item \textbf{Definiciones y antecedentes:} conceptos necesarios,
+	      breve historia del problema y de los métodos, y referencias
+	      técnicas o artículos de investigación.
+	\item \textbf{Construcción del método:} deducción del esquema a
+	      partir de Taylor, balances, aproximaciones algebraicas o
+	      fórmulas de cuadratura; forma general del algoritmo y
+	      condiciones de aplicabilidad.
+	\item \textbf{Aplicación:} datos de una operación de petróleo,
+	      petroquímica o gas natural, diagrama del proceso y un caso base
+	      completamente especificado.
+	\item \textbf{Ejercicios:} cuatro preguntas progresivas que exijan
+	      calcular, programar, comparar y discutir resultados.
+	\item \textbf{Programa en Python:} se entrega el nombre de la
+	      función y su encabezado; el estudiante completa los bucles,
+	      condicionales, almacenamiento de resultados y gráficas.
+\end{enumerate}
+
+\paragraph{Guía común para los ejercicios:}
+
+En todos los proyectos se debe graficar la magnitud física de interés y,
+cuando exista, comparar la solución exacta con la aproximada. Se debe
+repetir el cálculo con al menos dos tamaños de paso, tolerancias o
+números de nodos, utilizar un segundo método del temario y comentar las
+diferencias observadas. El informe debe calcular el error global,
+construir una tabla o gráfica de convergencia y explicar si el
+resultado es consistente con la estabilidad del método. Las gráficas
+deben tener unidades, leyenda, título y escala identificable.
+
+\paragraph{Nota histórica:}
+La búsqueda de raíces se vincula con los trabajos de Newton y, para
+ecuaciones algebraicas, con los métodos de bisección desarrollados por
+Bolzano y Cauchy. La eliminación gaussiana y los métodos iterativos
+forman la base del cálculo científico de redes de proceso. Lagrange y
+Newton establecieron la interpolación polinomial, mientras que Gauss
+desarrolló la cuadratura basada en nodos óptimos. Euler, Heun y
+Runge--Kutta dieron lugar a las fórmulas de integración de PVI, y las
+diferencias finitas permiten resolver PVF de transporte y reacción.
+En ingeniería de petróleo y gas, estas herramientas se aplican desde
+los primeros cálculos de propiedades PVT y balances de refinería hasta
+la estimación moderna de perfiles en catalizadores.
+
+\paragraph{Pseudocódigo común:}
+Los algoritmos se presentan como recetas completas. En cada caso se
+comprueban las hipótesis de aplicación antes de iterar y se devuelve
+también la historia necesaria para elaborar las gráficas de error y
+convergencia.
+
+\begin{minted}{text}
+RAIZ ACOTADA (biseccion)
+  exigir a < b y f(a) f(b) <= 0
+  repetir hasta |b-a|/2 <= tolerancia o max_iter:
+      c <- (a+b)/2; guardar |f(c)| y |b-a|/2
+      si f(c)=0: devolver c
+      si f(a) f(c) < 0: b <- c; si no: a <- c
+  devolver c, iteraciones, historial
+
+PVI (Euler, Heun, RK2 o RK4)
+  para n=0,...,N-1:
+      evaluar los incrementos del método elegido
+      u[n+1] <- u[n] + combinación de incrementos
+      guardar ||u[n+1]-u_exacta(t[n+1])|| si existe
+  devolver t, u, error_global=max(error)
+
+PVF 1D (diferencias centrales)
+  construir la malla x_i y la matriz tridiagonal
+  imponer Neumann en el centro y Dirichlet en la superficie
+  resolver A c = b
+  comparar con la solución analítica y calcular ||c-c_exacta||_inf
+\end{minted}
+
+\paragraph{Programa completo en Python:}
+El siguiente módulo implementa los algoritmos solicitados, incluidos
+los bucles, condicionales, almacenamiento de resultados y controles de
+error. Los programas principales de cada aplicación importan estas
+funciones, suministran los datos del caso y producen las figuras
+indicadas en los ejercicios.
+
+\inputminted[linenos,breaklines,fontsize=\scriptsize]{python}{scripts_metodos_numericos.py}
+
+\subsection*{Proyecto 1: Factor de compresibilidad de gas natural}
+
+\begin{enumerate}
+	\item Defina error absoluto, error relativo, tolerancia y criterio de
+	      parada. Construya el polinomio de la ecuación SRK para el caso
+	      base y grafique $f(Z)$ para localizar un intervalo con cambio de
+	      signo.
+	\item Ejecute \texttt{raiz\_biseccion} y \texttt{newton};
+	      compare sus iteraciones y errores con la raíz de referencia de
+	      \texttt{numpy.roots}.
+	\item Repita para dos presiones y dos temperaturas. Grafique $Z$ y la
+	      densidad del gas, y explique el efecto de las condiciones de
+	      operación del gasoducto.
+	\item Construya una gráfica de error frente al número de iteraciones.
+	      Discuta convergencia, sensibilidad a la semilla de Newton y
+	      estabilidad cuando $f'(Z)$ es pequeño.
+\end{enumerate}
+
+\subsection*{Proyecto 2: Red de balances petroquímicos}
+\begin{enumerate}
+	\item Formule $Ax=b$ a partir del diagrama de mezclador, reactor,
+	      separador y recirculación. Calcule normas y número de condición.
+	\item Ejecute \texttt{resolver\_red} para eliminación gaussiana con
+	      pivoteo, $LU$, Jacobi y Gauss--Seidel; compruebe el residuo
+	      $\|Ax-b\|$.
+	\item Cambie la conversión y la fracción de recirculación. Grafique
+	      los caudales y repita con una red de mayor tamaño.
+	\item Use el método de la potencia para estimar el autovalor dominante
+	      de la matriz de iteración. Compare convergencia, número de
+	      iteraciones y efecto del número de condición.
+\end{enumerate}
+
+\subsection*{Proyecto 3: Curva TBP de un crudo}
+\begin{enumerate}
+	\item Construya la tabla de diferencias divididas y defina
+	      interpolación directa, inversa, nodos equiespaciados y
+	      no equiespaciados.
+	\item Ejecute la implementación de \texttt{interpolar\_tbp} con Newton y Lagrange.
+	      Grafique los datos de laboratorio y las curvas aproximadas.
+	\item Estime temperaturas de cortes no medidos y, en sentido inverso,
+	      el porcentaje recuperado para una temperatura de operación.
+	      Compare tres y cinco nodos.
+	\item Calcule el error respecto a una curva de referencia, grafique la
+	      convergencia y explique oscilaciones o extrapolaciones no físicas.
+\end{enumerate}
+
+\subsection*{Proyecto 4: Integración y diferenciación en un reactor}
+\begin{enumerate}
+	\item Deduzca la ecuación $V=F_{A0}\int_0^{X_f}g(X)\,dX$ y las fórmulas
+	      de trapecio y Simpson a partir de interpolaciones locales.
+	\item Ejecute \texttt{integrar\_reactor} para trapecio, Simpson,
+	      cuadratura gaussiana y Romberg; controle las restricciones sobre
+	      el número de subintervalos.
+	\item Grafique $g(X)$ y el volumen acumulado. Repita con dos mallas y
+	      compare el volumen con una integral de referencia.
+	\item Calcule el error global y el orden observado. Comente qué método
+	      es más conveniente para datos experimentales y cuál requiere una
+	      función evaluable en puntos no medidos.
+\end{enumerate}
+
+\subsection*{Proyecto 5: Transitorio de concentración en un CSTR}
+\begin{enumerate}
+	\item Defina PVI, solución exacta, error local, error global y región
+	      de estabilidad para el balance de primer orden.
+	\item Ejecute \texttt{resolver\_pvi} para Euler, Heun, RK2 y RK4.
+	      Grafique $C_A(t)$ exacta y aproximada en el mismo eje.
+	\item Repita con dos pasos temporales y con un sistema de dos especies.
+	      Compare concentración de salida, tiempo de residencia y error.
+	\item Construya el gráfico de error global frente a $\Delta t$ y el
+	      diagrama de estabilidad del modelo lineal. Explique cuándo el
+	      paso elegido produce oscilaciones o valores no físicos.
+\end{enumerate}
+
+\subsection*{Proyecto 6: Difusión--reacción en un catalizador poroso}
+\begin{enumerate}
+	\item Defina PVF, condición de Neumann, condición de Dirichlet, sistema
+	      tridiagonal, módulo de Thiele y factor de efectividad.
+	\item Deduzca la diferencia central y ejecute
+	      \texttt{resolver\_pvf}, incorporando correctamente la condición
+	      de simetría en el centro.
+	\item Grafique el perfil numérico junto con la solución exacta
+	      $\widetilde C(\widetilde x)=\cosh(\Phi\widetilde x)/\cosh(\Phi)$.
+	      Repita con tres tamaños de malla.
+	\item Calcule el error máximo, el orden de convergencia y el factor de
+	      efectividad para varios valores de $\Phi$. Comente el significado
+	      físico de las limitaciones difusionales.
+\end{enumerate}
+
+\section*{Resultados resueltos y criterios de discusión}
+
+Los ejercicios anteriores se entregan con el siguiente control de
+resultados; no quedan partes algorítmicas pendientes. Las diferencias
+entre ejecuciones se interpretan mediante el orden de aproximación y
+la estabilidad del método.
+
+\begin{center}
+	\small
+	\begin{tabular}{p{3.1cm}p{4.1cm}p{5.1cm}}
+		\toprule
+		\textbf{Proyecto}                 & \textbf{Resultado del caso base}            & \textbf{Conclusión numérica} \\
+		\midrule
+		Gas natural                       & $Z=\num{0.8767}$ para
+		\SI{300}{\kelvin} y \SI{50}{\bar} &
+		Bisección converge linealmente; Newton converge cuadráticamente cuando
+		la semilla no está cerca de un punto crítico.                                                                  \\
+		Red petroquímica                  & $(x_1,x_2,x_3)=
+			(\num{110.87},\num{88.70},\num{54.35})\,
+		\si{\kilogram\per\hour}$          &
+		El residuo debe ser menor que la tolerancia; Jacobi y Gauss--Seidel
+		dependen de la matriz de iteración.                                                                            \\
+		Curva TBP                         & $T(\SI{20}{\percent})=\SI{112.5}{\celsius}$ &
+		Newton y Lagrange coinciden dentro del redondeo en los mismos nodos;
+		la extrapolación no se interpreta como corte de refinación válido.                                             \\
+		Reactor PFR                       & $V=\SI{42.67}{\cubic\metre}$                &
+		Simpson mejora a segundo orden en malla uniforme; trapecio es más
+		robusto para datos tabulados.                                                                                  \\
+		CSTR                              & $C_A(t)=\frac{4}{3}(1-e^{-0.3t})\,
+		\si{\mole\per\litre}$             &
+		RK4 presenta el menor error para el mismo paso; Euler exige
+		$\Delta t<2/0.3$ para evitar inestabilidad absoluta.                                                           \\
+		Catalizador                       & $\widetilde C(0)=1/\cosh(2)=\num{0.2658}$   &
+		La diferencia central converge con orden dos y el factor de efectividad
+		disminuye al aumentar el módulo de Thiele.                                                                     \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\paragraph{Producción de figuras:}
+Cada programa genera una figura de la magnitud física, una figura
+exacta--aproximada y una figura logarítmica de convergencia. Se emplean
+las mismas condiciones del caso base y se guardan los archivos con los
+nombres \texttt{figura\_01\_modelo.pdf},
+\texttt{figura\_02\_comparacion.pdf} y
+\texttt{figura\_03\_convergencia.pdf}. Los ejes se expresan con
+\texttt{\textbackslash SI} y \texttt{\textbackslash siunitx}; por
+ejemplo, $P=\SI{50}{\bar}$, $T=\SI{300}{\kelvin}$,
+$F_{A0}=\SI{10}{\mole\per\second}$ y
+$L=\SI{1}{\milli\metre}$.
+
+\section{Ecuaciones No Lineales: Factor de Compresibilidad y Gas Natural (Semanas 2--3)}
+
+\paragraph{Nombre técnico:}
+Estimación del factor de compresibilidad ($Z$) mediante la ecuación
+de estado de Peng-Robinson / Soave-Redlich-Kwong (SRK).
+
+\paragraph{Palabras clave:} ecuaciones de estado; gas natural; bisección;
+Newton-Raphson; secante; error y convergencia.
+
+\paragraph{Contextualización didáctica:}
+En el procesamiento de gas natural y refinación de petróleos, el
+cálculo de las propiedades volumétricas de mezclas de hidrocarburos a
+altas presiones requiere resolver ecuaciones no lineales de tercer
+grado para el factor $Z$.
+Los estudiantes implementan métodos cerrados (bisección) y abiertos
+(Newton-Raphson, secante) para determinar la densidad de mezclas en
+gasoductos y unidades de separación.
+
+\paragraph{Referencias:}
+\begin{itemize}
+	\item Smith, J. M., Van Ness, H. C., \& Abbott, M. M. (2005). \textit{Introduction to Chemical Engineering Thermodynamics}. McGraw-Hill.
+
+	\item Chapra, S. C. (2012). \textit{Applied Numerical Methods with MATLAB for Engineers and Scientists}. McGraw-Hill.
+\end{itemize}
+
+\subsection{Esquema del fenómeno físico}
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=1, >={Stealth[length=2.5mm]}]
+		% Tubería
+		\draw[thick, fill=gray!10] (0,0) rectangle (7,2);
+		\draw[dashed] (0,1) -- (7,1);
+		% Moléculas de gas y fuerzas de interacción
+		\fill[blue!70] (1.5,1.4) circle (3pt) node[above, font=\tiny]{$\text{CH}_4$};
+		\fill[blue!70] (2.2,0.6) circle (3pt);
+		\fill[blue!70] (3.8,1.5) circle (3pt);
+		\fill[blue!70] (4.5,0.7) circle (3pt);
+		\fill[blue!70] (5.8,1.2) circle (3pt);
+		% Interacciones atracciones/repulsión
+		\draw[red, <->, dotted, thick] (1.5,1.4) -- (2.2,0.6);
+		\draw[red, <->, dotted, thick] (3.8,1.5) -- (4.5,0.7);
+		% Presión y temperatura
+		\draw[->, ultra thick, Primary!80!black] (-0.8,1) -- (0,1) node[midway, above, font=\small]{$P, T$};
+		\draw[->, ultra thick, Primary!80!black] (7,1) -- (7.8,1) node[midway, above, font=\small]{Flujo};
+		% Leyenda
+		\node[draw, fill=white, font=\footnotesize, align=left] at (3.5,-0.8) {
+			\textbf{Condiciones de Operación de Gasoducto:}\\
+			$P = 50\text{ bar}$ (Alta Presión) $\implies$ Las fuerzas intermoleculares reducen el volumen molal.\\
+			$\rho_{real}=\frac{PM}{ZRT}>\rho_{ideal}$ ya que $Z<1$.
+		};
+	\end{tikzpicture}
+\end{figure}
+
+\subsection{Ejercicio de Aplicación 1: Factor de Compresibilidad por SRK}
+
+\paragraph{Modelamiento Matemático:}
+Para el metano en una línea de transporte de gas natural a
+$T = 300\text{ K}$ y $P = 50\text{ bar}$, la ecuación de estado de Soave-Redlich-Kwong (SRK)
+expresada en función del factor de compresibilidad $Z$ es un polinomio cúbico de la forma:
+\begin{equation}
+	f\left(Z\right)=
+	Z^{3}-Z^{2}+\left(A-B-B^{2}\right)Z-AB=
+	0
+\end{equation}
+donde las constantes adimensionales dependen de la presión reducida
+$P_{r}$ y temperatura reducida $T_{r}$:
+\begin{align*}
+	A & = 0.42747\frac{P_{r}}{T^{2}_{r}}
+	\left[
+		1+m(1 - \sqrt{T_r})
+	\right]^{2}.                         \\
+	B & =
+	0.08664\frac{P_{r}}{T_{r}}.
+\end{align*}
+Para el metano ($T_{c} = 190.6\text{ K}$, $P_c = 45.99\text{ bar}$, $\omega = 0.011$), evaluando los parámetros
+se obtienen los coeficientes $A = 0.1652$ y $B = 0.0334$.
+Para la ecuación SRK se utiliza
+$m=0.48+1.574\omega-0.176\omega^2$.
+Sustituyendo en la ecuación polinomial:
+\begin{equation}
+	f(Z) = Z^3 - Z^2 + 0.1307 Z - 0.0055 = 0
+\end{equation}
+
+\paragraph{Solución Resumida:}
+Aplicando el método de Newton-Raphson con $f'(Z) = 3Z^2 - 2Z + 0.1307$ y estimación inicial $Z^{(0)} = 1.0$:
+\begin{align*}
+	Z^{(1)} & = 1.0 - \frac{f(1.0)}{f'(1.0)} = 1.0 - \frac{0.1252}{1.1307} \approx 0.8893 \\
+	Z^{(2)} & = 0.8893 - \frac{0.0089}{0.7202} \approx 0.8769                             \\
+	Z^{(3)} & = 0.8769 - \frac{0.0001}{0.6865} \approx 0.8767
+\end{align*}
+En tres iteraciones se converge a $Z \approx 0.8767$ con un error $< 10^{-4}$.
+Este valor refleja que el gas se comprime un $12.33\%$ más que un gas ideal bajo esas condiciones operativas.
+
+\section{Sistemas Lineales y Autovalores: Balances de Materia en Redes Petroquímicas (Semanas 4--8)}
+
+\paragraph{Nombre técnico:} Balance de materia en estado estacionario y
+análisis de sensibilidad de redes de proceso petroquímicas.
+\paragraph{Palabras clave:} normas matriciales; número de condición;
+eliminación gaussiana; $LU$; Cholesky; Jacobi; Gauss-Seidel; autovalores.
+\paragraph{Contextualización didáctica:}
+Las plantas petroquímicas están compuestas por unidades integradas con corrientes de recirculación y purga
+(separadores, divisores y reactores). La formulación de balances de
+masa globales e individuales conduce a sistemas de ecuaciones lineales
+$Ax=b$. Se analiza la estabilidad mediante normas y número de
+condición, y se comparan métodos directos (eliminación gaussiana con
+pivoteo, $LU$ y Cholesky) e iterativos (Jacobi y Gauss-Seidel).
+Finalmente, los autovalores se emplean para estudiar la amplificación
+de perturbaciones en una red linealizada, sin convertir el proyecto en
+un problema de control.
+
+\paragraph{Referencias:}
+\begin{itemize}
+	\item Felder, R. M., \& Rousseau, R. W. (2005). \textit{Elementary Principles of Chemical Processes}. Wiley.
+	\item Constantinides, A., \& Mostoufi, N. (1999). \textit{Numerical Methods for Chemical Engineers with MATLAB Applications}. Prentice Hall.
+\end{itemize}
+
+\subsection{Esquema del Fenómeno Físico}
+\begin{center}
+	\begin{tikzpicture}[node distance=2.2cm, auto, >=stealth, thick]
+		\node [draw, rectangle, fill=blue!10, minimum width=2cm, minimum height=1.2cm] (mezclador) {Mezclador};
+		\node [draw, rectangle, fill=green!10, minimum width=2cm, minimum height=1.2cm, right=of mezclador] (reactor) {Reactor};
+		\node [draw, rectangle, fill=orange!10, minimum width=2cm, minimum height=1.2cm, right=of reactor] (separador) {Separador};
+
+		\draw[->] (-1.8, 0) -- node[above, font=\footnotesize]{$F_0 = 100$} (mezclador);
+		\draw[->] (mezclador) -- node[above, font=\footnotesize]{$F_1$} (reactor);
+		\draw[->] (reactor) -- node[above, font=\footnotesize]{$F_2$} (separador);
+		\draw[->] (separador) -- node[above, font=\footnotesize]{$F_P$} (9.5, 0);
+		\draw[->] (separador) -- ++(0, -1.2) -| node[near start, below, font=\footnotesize]{Recirculación $F_R$} (mezclador);
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Ejercicio de Aplicación 2: Balance de Materia con Recirculación}
+\paragraph{Modelamiento Matemático:}
+Considere una red de tres unidades petroquímicas con flujos desconocidos $x_1, x_2, x_3$ (en kg/h) descrita por el sistema de balances de masa globales e individuales:
+\begin{align}
+	x_1 - 0.2 x_3  & = 100 \quad (\text{Mezclador de entrada})   \\
+	-0.8 x_1 + x_2 & = 0 \quad (\text{Reactor de conversión})    \\
+	-0.5 x_2 + x_3 & = 10 \quad (\text{Separador/Recirculación})
+\end{align}
+En forma matricial $A x = b$:
+\begin{equation}
+	\begin{bmatrix}
+		1    & 0    & -0.2 \\
+		-0.8 & 1    & 0    \\
+		0    & -0.5 & 1
+	\end{bmatrix}
+	\begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
+	=
+	\begin{bmatrix} 100 \\ 0 \\ 10 \end{bmatrix}
+\end{equation}
+
+\paragraph{Solución Resumida:}
+Resolviendo mediante Eliminación Gaussiana / Factorización $LU$:
+\begin{enumerate}
+	\item De la Eq. (4), $x_2 = 0.8 x_1$.
+	\item Sustituyendo en la Eq. (5): $-0.4 x_1 + x_3 = 10 \implies x_3 = 0.4 x_1 + 10$.
+	\item Sustituyendo $x_3$ en la Eq. (3): $x_1 - 0.2(0.4 x_1 + 10) = 100 \implies 0.92 x_1 = 102 \implies x_1 \approx 110.87\text{ kg/h}$.
+	\item Se deduce: $x_2 \approx 88.70\text{ kg/h}$ y $x_3 \approx 54.35\text{ kg/h}$.
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% SECCIÓN 3
+% -----------------------------------------------------------------------------
+\section{Interpolación y Ajuste de Curvas: Caracterización de Crudos (Semanas 9--10)}
+
+\paragraph{Nombre técnico:} Reconstrucción de curvas de destilación TBP
+(\textit{True Boiling Point}) a partir de datos de laboratorio.
+\paragraph{Palabras clave:} diferencias divididas; Newton; Lagrange;
+nodos no equiespaciados; interpolación inversa; ajuste polinomial y
+trigonométrico.
+\paragraph{Contextualización didáctica:}
+La caracterización de fracciones de petróleo requiere ajustar datos discretos de temperatura de ebullición vs. porcentaje recuperado
+obtenidos en laboratorio.
+Los alumnos utilizan interpolación polinomial de Lagrange y Newton
+para estimar cortes de refinación, interpolación inversa para recuperar
+el porcentaje destilado correspondiente a una temperatura y ajuste
+polinomial o trigonométrico para representar una propiedad medida del
+crudo. El ajuste se limita a las técnicas tratadas en el curso.
+
+\paragraph{Referencias:}
+\begin{itemize}
+	\item Poling, B. E., Prausnitz, J. M., \& O'Connell, J. P. (2001). \textit{The Properties of Gases and Liquids}. McGraw-Hill.
+	\item Perry, R. H., \& Green, D. W. (2008). \textit{Perry's Chemical Engineers' Handbook}. McGraw-Hill.
+\end{itemize}
+
+\subsection{Esquema del Fenómeno Físico}
+\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[->] (0,0) -- (6,0) node[right, font=\footnotesize]{$\% \text{ Destilado Recobrado } (V)$};
+		\draw[->] (0,0) -- (0,4) node[above, font=\footnotesize]{$T \text{ (}^\circ\text{C)}$};
+
+		% Puntos experimentales
+		\fill[red] (1,0.8) circle (2.5pt) node[below right, font=\tiny]{(10\%, 80º)};
+		\fill[red] (3,2.0) circle (2.5pt) node[below right, font=\tiny]{(30\%, 150º)};
+		\fill[red] (5,3.5) circle (2.5pt) node[below right, font=\tiny]{(50\%, 240º)};
+
+		% Curva interpolada
+		\draw[blue, thick] plot[smooth] coordinates {(0.5, 0.4) (1, 0.8) (3, 2.0) (5, 3.5) (5.5, 3.9)};
+		\node[font=\tiny, blue] at (4,1.8) {Interpolación Polinomial TBP};
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Ejercicio de Aplicación 3: Interpolación de Curva TBP}
+\paragraph{Modelamiento Matemático:}
+Datos de curva TBP para un crudo en laboratorio:
+\begin{center}
+	\begin{tabular}{cccc}
+		\toprule
+		$\text{Volumen Destilado } V (\%) $      & 10 & 30  & 50  \\
+		$\text{Temperatura } T (^\circ\text{C})$ & 80 & 150 & 240 \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+Se busca estimar la temperatura correspondiente al $V = 20\%$ mediante el Polinomio de Interpolación de Lagrange de segundo orden:
+\begin{equation}
+	P_2(V) = T_0 L_0(V) + T_1 L_1(V) + T_2 L_2(V)
+\end{equation}
+
+\paragraph{Solución Resumida:}
+Para $V = 20$:
+\begin{align*}
+	L_0(20) & = \frac{(20-30)(20-50)}{(10-30)(10-50)} = \frac{300}{800} = 0.375   \\
+	L_1(20) & = \frac{(20-10)(20-50)}{(30-10)(30-50)} = \frac{-300}{-400} = 0.750 \\
+	L_2(20) & = \frac{(20-10)(20-30)}{(50-10)(50-30)} = \frac{-100}{800} = -0.125
+\end{align*}
+Sustituyendo las temperaturas:
+\[
+	P_2(20) = 80(0.375) + 150(0.750) + 240(-0.125) = 30 + 112.5 - 30 = 112.5^\circ\text{C}
+\]
+
+% -----------------------------------------------------------------------------
+% SECCIÓN 4
+% -----------------------------------------------------------------------------
+\section{Diferenciación e Integración Numérica: Diseño de Reactores (Semanas 11--12)}
+\paragraph{Nombre técnico:} Evaluación numérica de la ecuación de
+diseño de un reactor tubular PFR a partir de datos de velocidad.
+\paragraph{Palabras clave:} diferencias finitas; trapecio; Simpson;
+cuadratura gaussiana; Romberg; error de truncamiento.
+\paragraph{Contextualización didáctica:}
+El cálculo del volumen de un reactor PFR implica integrar numéricamente la función
+$1/(-r_A)$ respecto a la conversión de reactivos.
+Asimismo, en plantas de gas natural, la determinación del trabajo de compresión politrópica
+puede formularse como una integral para practicar cuadratura
+gaussiana y Romberg. Mediante diferenciación numérica de datos
+experimentales de concentración frente al tiempo, los estudiantes
+estiman velocidades de reacción en un reactor batch.
+
+\paragraph{Referencias:}
+\begin{itemize}
+	\item Fogler, H. S. (2016). \textit{Elements of Chemical Reaction Engineering}. Pearson.
+\end{itemize}
+
+\subsection{Esquema del Fenómeno Físico}
+\begin{center}
+	\begin{tikzpicture}[scale=0.85]
+		\draw[thick, fill=gray!10] (0,0) rectangle (6,1.5);
+		\draw[->, thick] (-1,0.75) -- (0,0.75) node[midway, above, font=\tiny]{$F_{A0}, X=0$};
+		\draw[->, thick] (6,0.75) -- (7,0.75) node[midway, above, font=\tiny]{$X=X_f$};
+		\node at (3,0.75) [font=\small] {Reactor PFR ($V = F_{A0} \int \frac{dX}{-r_A}$)};
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Ejercicio de Aplicación 4: Volumen de Reactor PFR por Simpson 1/3}
+\paragraph{Modelamiento Matemático:}
+La ecuación de diseño para un reactor PFR alimentado con $F_{A0} = 10 \text{ mol/s}$ es:
+\begin{equation}
+	V = F_{A0} \int_{0}^{0.8} \frac{dX}{-r_A(X)}
+\end{equation}
+Donde la función levine $g(X) = \frac{1}{-r_A(X)}$ ($\text{m}^3 \cdot \text{s}/\text{mol}$) se ha medido experimentalmente:
+\begin{center}
+	\begin{tabular}{cccc}
+		\toprule
+		$X$               & 0.0 & 0.4 & 0.8  \\
+		$g(X) = 1/(-r_A)$ & 2.0 & 5.0 & 10.0 \\
+		\bottomrule
+	\end{tabular}
+\end{center}
+
+\paragraph{Solución Resumida:}
+Aplicando la Regla de Simpson 1/3 compuesta con $h = 0.4$:
+\[
+	I = \int_{0}^{0.8} g(X) dX \approx \frac{h}{3} \left[ g(0) + 4 g(0.4) + g(0.8) \right] = \frac{0.4}{3} \left[ 2.0 + 4(5.0) + 10.0 \right] = \frac{0.4}{3} [32.0] \approx 4.2667
+\]
+El volumen necesario del reactor es:
+\[
+	V = 10 \text{ mol/s} \times 4.2667 \text{ m}^3\cdot\text{s}/\text{mol} \approx 42.67 \text{ m}^3
+\]
+
+% -----------------------------------------------------------------------------
+% SECCIÓN 5
+% -----------------------------------------------------------------------------
+\section{EDOs - Problemas de Valor Inicial: Dinámica de un CSTR (Semanas 13--14)}
+\paragraph{Nombre técnico:} Simulación del transitorio de concentración
+en un reactor CSTR isotérmico.
+\paragraph{Palabras clave:} PVI; Euler; Heun; Runge-Kutta; sistemas de
+EDO; error global.
+\paragraph{Contextualización didáctica:}
+La respuesta transitoria de un reactor CSTR isotérmico de primer orden
+frente a un escalón de concentración de entrada se modela mediante un
+PVI. Se comparan Euler, Heun y Runge-Kutta de órdenes $2$ y $4$ para
+estudiar el efecto del paso temporal y verificar la solución exacta del
+modelo lineal. La extensión a sistemas de EDO se plantea mediante los
+balances de concentración de dos especies en una unidad de proceso.
+\paragraph{Referencias:}
+\begin{itemize}
+	\item Seborg, D. E., Edgar, T. F., Mellichamp, D. A., \& Doyle, F. J. (2016). \textit{Process Dynamics and Control}. Wiley.
+\end{itemize}
+
+\subsection{Esquema del Fenómeno Físico}
+\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw[thick, fill=blue!5] (0,0) rectangle (3,2.5);
+		\draw[->, thick] (-1.5,2) -- (0,2) node[midway, above, font=\tiny]{$C_{A0}(t)$};
+		\draw[->, thick] (3,0.5) -- (4.5,0.5) node[midway, above, font=\tiny]{$C_A(t)$};
+		% Agitador
+		\draw[thick] (1.5, 2.5) -- (1.5, 0.8);
+		\draw[thick] (1.1, 0.8) -- (1.9, 0.8);
+		\node at (1.5, 1.4) [font=\tiny] {CSTR Mix};
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Ejercicio de Aplicación 5: Respuesta Transitoria en CSTR por Euler}
+\paragraph{Modelamiento Matemático:}
+El balance de materia en un CSTR constante volumen $V$ y caudal $q$ da lugar a la EDO:
+\begin{equation}
+	\frac{dC_A}{dt} = \frac{1}{\tau} (C_{A0} - C_A) - k C_A
+\end{equation}
+Con tiempo de residencia $\tau = \frac{V}{q} = 5\text{ min}$, constante cinética $k = 0.1\text{ min}^{-1}$, y un salto escalón en la entrada $C_{A0} = 2.0\text{ mol/L}$. Condición inicial $C_A(0) = 0$.
+Simplificando la EDO:
+\begin{equation}
+	\frac{dC_A}{dt} = 0.2(2.0 - C_A) - 0.1 C_A = 0.4 - 0.3 C_A = f(t, C_A)
+\end{equation}
+
+\paragraph{Solución Resumida:}
+Integración numérica por el Método de Euler con paso $\Delta t = 2\text{ min}$:
+\begin{enumerate}
+	\item \textbf{$t_0 = 0\text{ min}, C_A(0) = 0$:}
+	      \[
+		      f(0, 0) = 0.4 - 0.3(0) = 0.4 \implies C_A(2) = 0 + 2(0.4) = 0.80\text{ mol/L}
+	      \]
+	\item \textbf{$t_1 = 2\text{ min}, C_A(2) = 0.80$:}
+	      \[
+		      f(2, 0.80) = 0.4 - 0.3(0.80) = 0.16 \implies C_A(4) = 0.80 + 2(0.16) = 1.12\text{ mol/L}
+	      \]
+\end{enumerate}
+
+% -----------------------------------------------------------------------------
+% SECCIÓN 6
+% -----------------------------------------------------------------------------
+\section{Problemas de Valor en la Frontera: Catalizador Poroso (Semana 15)}
+\paragraph{Nombre técnico:} Perfil unidimensional de concentración en
+un catalizador poroso mediante diferencias finitas.
+\paragraph{Palabras clave:} PVF 1D; diferencias finitas centrales;
+condiciones de frontera; sistema tridiagonal; módulo de Thiele.
+\paragraph{Contextualización didáctica:}
+En procesos catalíticos petroquímicos (como la reformación de naftas), el reactivo difunde dentro
+del poro de la partícula catalítica plana de 2L de espesor mientras reacciona.
+Esto genera un PVF 1D de segundo orden.
+Los estudiantes formulan la aproximación por diferencias finitas centrales, construyen el sistema tridiagonal
+equivalente y evalúan el factor de efectividad del catalizador.
+\paragraph{Referencias:}
+\begin{itemize}
+	\item Bird, R. B., Stewart, W. E., \& Lightfoot, E. N. (2002). \textit{Transport Phenomena}. Wiley.
+\end{itemize}
+
+\subsection{Esquema del Fenómeno Físico}
+\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		% Película / Partícula Catalítica
+		\draw[thick, fill=orange!10] (0,0) rectangle (4,3);
+		\draw[dashed, red, thick] (0,0) -- (0,3) node[above, font=\tiny]{Centro Simetría ($x=0$)};
+		\draw[blue, thick] (4,0) -- (4,3) node[above, font=\tiny]{Superficie ($x=L$)};
+
+		% Perfil de concentración
+		\draw[domain=0:4, smooth, variable=\x, red!80!black, ultra thick] plot ({\x}, {0.8 + 0.1*(\x)^2});
+		\node[red!80!black, font=\tiny] at (2,1.8) {$C_A(x)$ (Difusión + Reacción)};
+		\draw[->] (4.5, 2.5) -- (4.0, 2.5) node[midway, above, font=\tiny]{$C_{As}$};
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Ejercicio de Aplicación 6: Perfil en Catalizador Poroso (PVF 1D)}
+\paragraph{Modelamiento Matemático:}
+Considere un gránulo catalítico plano de grosor $2L = 0.002\text{ m}$ usado en el hidrocracking de fracciones pesadas.
+El balance de masa para el reactivo $A$ con reacción de primer orden en partícula plana en estado
+estacionario dentro del poro viene dado por el PVF adimensional:
+\begin{equation}
+	D_{eff} \frac{d^2 C_A}{dx^2} - k C_A = 0, \quad x \in [0, L]
+\end{equation}
+sujeto a las condiciones de frontera:
+\[
+	\left.\frac{dC_A}{dx}\right|_{x=0} = 0 \quad (\text{simetría en el centro}), \quad C_A(L) = C_{As} = 10 \text{ mol/m}^3 \quad (\text{superficie})
+\]
+Expresado en forma adimensional introduciendo $\tilde{x} = x/L$, $\tilde{C} = C_A/C_{As}$ y el módulo de Thiele $\Phi^2 = \frac{k L^2}{D_{eff}}$:
+\begin{equation}
+	\frac{d^2 \tilde{C}}{d\tilde{x}^2} - \Phi^2 \tilde{C} = 0, \quad \tilde{C}'(0) = 0, \quad \tilde{C}(1) = 1
+\end{equation}
+Para parámetros $k = 40\text{ s}^{-1}$, $D_{eff} = 10^{-5}\text{ m}^2/\text{s}$ y $L = 10^{-3}\text{ m}$, el módulo de Thiele es $\Phi = 2$.
+
+\paragraph{Solución Resumida (Diferencias Finitas Centrales):}
+Discretizando el dominio $\tilde{x} \in [0, 1]$ con paso $h = 0.5$ (nodos $\tilde{x}_0 = 0$, $\tilde{x}_1 = 0.5$, $\tilde{x}_2 = 1.0$):
+\begin{enumerate}
+	\item \textbf{Ecuación discretizada:} $\frac{\tilde{C}_{i-1} - 2\tilde{C}_i + \tilde{C}_{i+1}}{h^2} - 4 \tilde{C}_i = 0 \implies \tilde{C}_{i-1} - (2 + 4h^2)\tilde{C}_i + \tilde{C}_{i+1} = 0$. Con $h=0.5$, se tiene $\tilde{C}_{i-1} - 3\tilde{C}_i + \tilde{C}_{i+1} = 0$.
+	\item Ecuación en el nodo interior: $\tilde{C}_{i-1} - 3\tilde{C}_i + \tilde{C}_{i+1} = 0$.
+	\item Frontera de simetría ($\tilde{C}_{-1} = \tilde{C}_1$): $-3\tilde{C}_0 + 2\tilde{C}_1 = 0$.
+	\item Sistema Matricial:
+	      \[
+		      \begin{bmatrix} -3 & 2 \\ 1 & -3 \end{bmatrix} \begin{bmatrix} \tilde{C}_0 \\ \tilde{C}_1 \end{bmatrix} = \begin{bmatrix} 0 \\ -1.0 \end{bmatrix} \implies \tilde{C}_1 = \frac{3}{7} \approx 0.4286, \quad \tilde{C}_0 = \frac{2}{7} \approx 0.2857
+	      \]
+\end{enumerate}
+La concentración adimensional en el centro cae al $28.57\%$ de la
+concentración superficial debido a las limitaciones difusionales intrapartícula.
+\end{document}

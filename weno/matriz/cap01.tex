@@ -1,0 +1,73 @@
+\chapter{Introducción y Planteamiento del Problema}\label{cap.introduccion}
+%\pagenumbering{arabic}
+\noindent
+\textbf{JUSTIFICACIÓN CIENTÍFICA:}\\
+\section{Contextualización}
+
+\noindent Las ecuaciones diferenciales parciales (EDP) de tipo hiperbólico modelan una amplia variedad de fenómenos físicos, como la dinámica de fluidos, la propagación de ondas de choque y el tráfico vehicular. Estas ecuaciones, representadas en su forma general como leyes de conservación \(u_t + f(u)_x = 0\), presentan un desafío numérico fundamental: incluso cuando las condiciones iniciales son suaves, las soluciones pueden desarrollar discontinuidades (shocks) en tiempo finito.\\
+
+\noindent  Para abordar este problema, los esquemas ENO (Essentially Non-Oscillatory) y WENO (Weighted Essentially Non-Oscillatory) se han consolidado como herramientas de vanguardia, ya que combinan alta precisión en regiones suaves con un comportamiento estable y sin oscilaciones cerca de discontinuidades. Sin embargo, la implementación práctica de estos métodos requiere un cuidado especial en la reconstrucción polinomial, pues el error de redondeo puede afectar significativamente la precisión cuando el tamaño de malla \(\Delta x\) es muy pequeño.\\
+
+\noindent En este contexto, la presente investigación aborda dos aspectos fundamentales. Por un lado, se analiza la pérdida de cifras significativas en la interpolación de Lagrange frente al uso de diferencias divididas, evaluando su impacto en la estabilidad numérica de la reconstrucción. Por otro lado, se aplica la metodología ENO/WENO al problema de advección lineal con condición inicial discontinua, validando su capacidad para capturar choques sin oscilaciones espurias y su precisión de quinto orden en regiones suaves.\\
+
+
+\section{Planteamiento del Problema}
+
+\noindent  La investigación se centra en dos problemas específicos:
+
+\textbf{Problema 1: Pérdida de cifras significativas en la reconstrucción polinomial.} La interpolación de Lagrange, utilizada comúnmente para construir los polinomios de reconstrucción en esquemas ENO/WENO, requiere dividir por potencias del tamaño de malla \(\Delta x\) (como \((\Delta x)^3\)). Cuando \(\Delta x\) es extremadamente pequeño (del orden de \(10^{-14}\) o menor), estas divisiones amplifican el error de redondeo, provocando una pérdida significativa de cifras significativas. Surge entonces la pregunta: ¿es posible mitigar este problema utilizando diferencias divididas (interpolación de Newton) sin alterar el resultado matemático de la reconstrucción?\\
+
+\textbf{Problema 2: Captura de discontinuidades en problemas de advección lineal.} Los esquemas lineales de alto orden fallan al aproximar soluciones con discontinuidades, generando el fenómeno de Gibbs con oscilaciones no físicas. Los métodos ENO y WENO prometen superar esta limitación mediante la selección adaptativa de stencils (ENO) o la ponderación no lineal (WENO). Sin embargo, es necesario validar experimentalmente su capacidad para capturar choques en el problema de advección lineal \(u_t + u_x = 0\), así como verificar que alcanzan el orden de precisión teórico en regiones suaves.\\
+
+
+
+\section{Preguntas de Investigación}
+
+\noindent  Con base en los dos problemas planteados, se formulan las siguientes preguntas de investigación:\\
+
+\begin{enumerate}
+\item ¿Cómo afecta la elección entre la interpolación de Lagrange y las diferencias divididas a la precisión numérica de la reconstrucción en esquemas ENO/WENO cuando \(\Delta x\) es extremadamente pequeño? ¿Qué método conserva mejor las cifras significativas en el límite de la doble precisión?
+
+\item ¿Es capaz el esquema WENO de quinto orden de capturar una discontinuidad en el problema de advección lineal \(u_t + u_x = 0\) sin introducir oscilaciones espurias, manteniendo una transición abrupta en un número reducido de celdas?
+
+\item ¿Se alcanza el quinto orden de precisión formal en regiones suaves al utilizar la combinación convexa de los tres stencils de tercer orden con los pesos lineales \(\gamma_1 = 1/10\), \(\gamma_2 = 3/5\), \(\gamma_3 = 3/10\) en el esquema WENO5?
+\end{enumerate}
+
+\vspace{10pt}
+
+\textbf{OBJETIVOS:}
+
+
+
+\subsection{Objetivo General}
+
+\noindent  Analizar e implementar los métodos ENO y WENO para la resolución numérica de ecuaciones hiperbólicas en leyes de conservación, evaluando tanto la estabilidad numérica de la reconstrucción polinomial (diferencias divididas vs. Lagrange) como la capacidad de captura de discontinuidades y el orden de precisión en el problema de advección lineal.
+
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+\item Implementar los esquemas ENO de tercer orden y WENO de quinto orden para el problema de advección lineal con condición inicial discontinua (choque artificial).
+
+\item Comparar numéricamente la pérdida de cifras significativas en la interpolación de Lagrange frente al uso de diferencias divididas para la reconstrucción de la función \(u(x) = e^x\), evaluando el error absoluto y relativo para distintos valores de \(\Delta x\).
+
+\item Verificar que el esquema WENO5 captura la discontinuidad sin oscilaciones espurias y que alcanza el quinto orden de precisión en regiones suaves, validando la combinación convexa de los tres stencils con los pesos lineales óptimos \(\gamma_1 = 1/10\), \(\gamma_2 = 3/5\), \(\gamma_3 = 3/10\).
+
+\item Comparar los resultados numéricos obtenidos con la solución exacta \(u(x,t) = u_0(x - t)\) para el problema de advección lineal, analizando la transición en la discontinuidad y la precisión en regiones suaves.
+\end{itemize}
+
+
+
+\section{Justificación y Alcances}
+
+\noindent La implementación de esquemas ENO y WENO es fundamental en simulaciones modernas de dinámica de fluidos, acústica y otras áreas donde las soluciones presentan discontinuidades y estructuras suaves complejas. Sin embargo, la precisión de estos métodos puede verse comprometida por errores de redondeo si no se elige adecuadamente la técnica de interpolación.\\
+
+\noindent El presente trabajo contribuye en dos direcciones. Por un lado, proporciona evidencia cuantitativa sobre la superioridad de las diferencias divididas frente a la interpolación de Lagrange para la reconstrucción en mallas finas, lo que tiene implicaciones prácticas para la implementación robusta de códigos ENO/WENO. Por otro lado, valida experimentalmente la capacidad de estos esquemas para capturar discontinuidades y alcanzar alto orden de precisión en el problema de advección lineal, sentando las bases para su extensión a problemas no lineales como la ecuación de Burgers o las ecuaciones de Euler.\\
+
+Los alcances de la investigación incluyen:
+\begin{itemize}
+\item El desarrollo teórico y la implementación computacional de la reconstrucción ENO y WENO en una dimensión.
+\item El análisis numérico comparativo entre las interpolaciones de Lagrange y Newton (diferencias divididas).
+\item La simulación del problema de advección lineal con condición inicial discontinua, utilizando el método de volúmenes finitos con flujo de Lax-Friedrichs e integración temporal RK4.
+\item La discusión de los resultados y la formulación de conclusiones que orienten futuras extensiones a sistemas no lineales y mallas no estructuradas.
+\end{itemize}

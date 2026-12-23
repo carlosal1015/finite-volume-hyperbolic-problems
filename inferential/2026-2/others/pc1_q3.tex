@@ -1,0 +1,40 @@
+\question
+Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de una población con distribución normal $\mathcal{N}\left(\mu,\sigma^{2}\right)$, donde la varianza $\sigma^2$ es desconocida.
+
+\begin{parts}
+	\part[2]
+	Justifique por qué el estadístico $Z = \frac{\overline{X}-\mu}{\frac{\sigma}{\sqrt{n}}}$ no puede emplearse directamente en la práctica para realizar inferencias sobre $\mu$. Defina la variable aleatoria $T \coloneqq \frac{\overline{X}-\mu}{\frac{S}{\sqrt{n}}}$ e indique la distribución teórica que sigue $T$, precisando sus grados de libertad.
+
+	\part[3]
+	En una muestra de $n=10$ mediciones de la resistencia a la tensión de un hilo sintético procedente de un proceso estandarizado con media $\mu = \qty{18.5}{\kg\per\cm\squared}$, se obtuvo una desviación estándar muestral $s = \qty{1.2}{\kg\per\cm\squared}$. Calcule la probabilidad de que la media muestral sea de al menos $\qty{19.1}{\kg\per\cm\squared}$, es decir, $\mathbb{P}\bigl[\overline{X}\geq \num{19.1}\bigr]$, asumiendo normalidad poblacional.
+\end{parts}
+
+\textit{Sugerencia}:
+\begin{itemize}
+	\item Definición de la distribución $t$ de Student: $T = \frac{Z}{\sqrt{W/r}}$, donde $Z\sim\mathcal{N}\left(0,1\right)$ y $W\sim\chi^{2}\left(r\right)$ son independientes, con $r = n-1$ grados de libertad.
+	\item Para $n=10$ ($v=9$ grados de libertad), los cuantiles críticos son $t_{\num{0.05},9} = \num{1.833}$ y $t_{\num{0.025},9} = \num{2.262}$.
+\end{itemize}
+
+\begin{solution}
+	\begin{parts}
+		\part En la práctica, el valor del parámetro poblacional $\sigma^2$ suele ser desconocido, impidiendo la evaluación directa del estadístico $Z$. Al sustituir $\sigma$ por la desviación estándar muestral $S$, la variable aleatoria resultante
+		\begin{equation*}
+			T \coloneqq \frac{\overline{X}-\mu}{\frac{S}{\sqrt{n}}} = \frac{\frac{\overline{X}-\mu}{\sigma/\sqrt{n}}}{\sqrt{\frac{(n-1)S^2/\sigma^2}{n-1}}} = \frac{Z}{\sqrt{W/r}}
+		\end{equation*}
+		sigue una distribución $t$ de Student con $r = n-1$ grados de libertad.
+
+		\part Con $n = 10$, se tienen $v = 9$ grados de libertad. Para $\mu = \qty{18.5}{\kg\per\cm\squared}$ y $s = \qty{1.2}{\kg\per\cm\squared}$, el valor del estadístico $T$ correspondiente a $\overline{X} = \num{19.1}$ es:
+		\begin{equation*}
+			t_{\text{calc}} = \frac{\num{19.1} - \num{18.5}}{\frac{\num{1.2}}{\sqrt{10}}} = \frac{\num{0.6}}{\num{0.37947}} \approx \num{1.5811}.
+		\end{equation*}
+		Buscamos $\mathbb{P}(T_9 \geq \num{1.5811})$. Como $t_{\text{calc}} = \num{1.5811} < t_{\num{0.05},9} = \num{1.833}$, se concluye que:
+		\begin{equation*}
+			\mathbb{P}\bigl[\overline{X}\geq \num{19.1}\bigr] = \mathbb{P}(T_9 \geq \num{1.5811}) > \num{0.05}.
+		\end{equation*}
+		El valor exacto calculado de la probabilidad es aproximadamente $\num{0.0742}$.
+	\end{parts}
+
+	\paragraph{Verificación en Python}
+	\inputminted[fontsize=\small,frame=single]{python}{pc1_q3.py}
+	\inputminted[fontsize=\small,frame=single]{text}{pc1_q3.txt}
+\end{solution}

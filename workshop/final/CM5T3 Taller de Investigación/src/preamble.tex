@@ -1,0 +1,41 @@
+\documentclass[
+    8pt,
+    aspectratio=1610,
+    c,
+    spanish,
+    handout,
+    intlimits,
+    leqno,
+    professionalfonts,
+    spanish,
+    xcolor=svgnames,
+]{beamer}
+
+\usepackage[spanish]{babel}
+\usepackage{unicode-math}
+\usepackage{mathtools}
+\usepackage{diffcoeff}
+\usepackage{tikz}
+\usepackage{siunitx}
+\usefonttheme[onlymath]{serif}
+\setbeamercolor{structure}{fg=DarkBlue}
+\setbeamertemplate{footline}[frame number]{}
+\setbeamertemplate{frametitle}[default][center]
+\setbeamertemplate{headline}{}
+\setbeamercovered{transparent}
+\setbeamertemplate{enumerate item}[circle]
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize subitem}[ball]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{theorems}[ams style]
+\addtobeamertemplate{theorem begin}{\normalfont}{}
+
+\DeclareMathAlphabet{\mathbb}{U}{msb}{m}{n}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+
+\let\oldforall\forall
+\renewcommand{\forall}{\oldforall \, }
+\let\oldexist\exists
+\renewcommand{\exists}{\oldexist \: }
+
+\removenolimits{\int\iint\iiint}

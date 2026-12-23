@@ -1,0 +1,3480 @@
+\appendix
+\chapter{Cálculos Ejemplo 01}
+%\section{Cálculo de $L'_{0}(x_{i+0.5}),L'_{1}(x_{i+0.5}), L'_{2}(x_{i+0.5}),L'_{3}(x_{i+0.5})$ }
+%\textbf{Instrucciones:} Vamos a desarrollar las expresiones $L'_{k}(x_{i+0.5})$
+
+
+%INICIO EJEMPLO 01  (EJERCICIO 5 DEL PDF)  HECHO DE LA 2DA FORMA DONDE SE DERIVA UN PRODUCTO f(x)=(x-a)(x-b)(x-c)
+\newpage
+%A1
+\section{Cálculo de $L'_0(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5}$ \: y \: $ x_{i+0.5}$ , empezamos con $x_{i-2.5}$
+
+\begin{flalign*}
+L_0(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}
+{(x_{i-2.5} - x_{i-1.5})(x_{i-2.5} - x_{i-0.5})(x_{i-2.5} - x_{i+0.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{(-\Delta x)(-2\Delta x)(-3\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_0(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-1.5}]'(\mathbf{x}-x_{\scriptscriptstyle i-0.5})(\mathbf{x}-x_{\scriptscriptstyle i+0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-1.5})[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-1.5})(\mathbf{x}-x_{\scriptscriptstyle i-0.5})[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'}{-6(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+
+{\footnotesize
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+0.5}) + (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+0.5}) + (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{ (2\Delta x)(\Delta x)}{-6(\Delta x)^{3}} \: = \: \frac{ 2(\Delta x)^{2}}{-6(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+\begin{equation}
+L_0'(x_{i+0.5}) \: = \: -\frac{1}{3\Delta x} 
+\end{equation}
+
+\newpage
+
+%A2
+\section{Cálculo de $L'_1(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5}$ \: y \: $ x_{i+0.5}$ , empezamos con $x_{i-1.5}$
+
+\begin{flalign*}
+L_1(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}
+{(x_{i-1.5} - x_{i-2.5})(x_{i-1.5} - x_{i-0.5})(x_{i-1.5} - x_{i+0.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{(\Delta x)(-\Delta x)(-2\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_1(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-2.5}]'(\mathbf{x}-x_{\scriptscriptstyle i-0.5})(\mathbf{x}-x_{\scriptscriptstyle i+0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-2.5})[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-2.5})(\mathbf{x}-x_{\scriptscriptstyle i-0.5})[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'}{2(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+
+{\footnotesize
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+0.5}) + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i+0.5}) + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-0.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-0.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{ (3\Delta x)(\Delta x)}{2(\Delta x)^{3}} \: = \: \frac{ 3(\Delta x)^{2}}{2(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+\begin{equation}
+L_1'(x_{i+0.5}) \: = \: \frac{3}{2\Delta x} 
+\end{equation}
+
+\newpage
+
+%A3
+\section{Cálculo de $L'_2(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5}$ \: y \: $ x_{i+0.5}$ , empezamos con $x_{i-0.5}$
+
+\begin{flalign*}
+L_2(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})}
+{(x_{i-0.5} - x_{i-2.5})(x_{i-0.5} - x_{i-1.5})(x_{i-0.5} - x_{i+0.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})}{(2\Delta x)(\Delta x)(-\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_2(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-2.5}]'(\mathbf{x}-x_{\scriptscriptstyle i-1.5})(\mathbf{x}-x_{\scriptscriptstyle i+0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-2.5})[\mathbf{x}-x_{\scriptscriptstyle i-1.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-2.5})(\mathbf{x}-x_{\scriptscriptstyle i-1.5})[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'}{-2(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+
+{\footnotesize
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+0.5}) + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i+0.5}) + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+
+{\footnotesize
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{ (3\Delta x)(2\Delta x)}{-2(\Delta x)^{3}} \: = \: \frac{ 6(\Delta x)^{2}}{-2(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+\begin{equation}
+L_2'(x_{i+0.5}) \: = \: -\frac{3}{\Delta x} 
+\end{equation}
+
+\newpage
+
+%A4
+\section{Cálculo de $L'_3(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5}$ \: y \: $ x_{i+0.5}$ , empezamos con $x_{i+0.5}$
+
+\begin{flalign*}
+L_3(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})}
+{(x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})}{(3\Delta x)(2\Delta x)(\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_3(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-2.5}]'(\mathbf{x}-x_{\scriptscriptstyle i-1.5})(\mathbf{x}-x_{\scriptscriptstyle i-0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-2.5})[\mathbf{x}-x_{\scriptscriptstyle i-1.5}]'(\mathbf{x}-x_{\scriptscriptstyle i-0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-2.5})(\mathbf{x}-x_{\scriptscriptstyle i-1.5})[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'}{6(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+
+{\footnotesize
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5}) + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-0.5}) + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{ (2\Delta x)(\Delta x) + (3\Delta x)(\Delta x) + (3\Delta x)(2\Delta x)}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{ 2(\Delta x)^{2} + 3(\Delta x)^{2} + 6(\Delta x)^{2}}{6(\Delta x)^{3}} \: = \: \frac{ 11(\Delta x)^{2}}{6(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+\begin{equation}
+L_3'(x_{i+0.5}) \: = \: \frac{11}{6\Delta x} 
+\end{equation}
+
+\newpage
+
+
+%1.5.5 Reemplazamos datos en la formula
+\subsection*{Reemplazamos datos en la fórmula:}
+
+\vspace{-1.2cm}
+
+\begin{flushright}
+$\displaystyle
+P'(x)=\sum_{k=0}^{r}U(\widetilde{x}_k)L'_k(x)
+$
+\end{flushright}
+
+\vspace{10pt}
+
+\noindent Sabemos que $  \: \widetilde{x}_{0} \: = \: x_{i-2.5} \:\:  ,\:  \: \widetilde{x}_{1} \: = \: x_{i-1.5} \:\:  ,\:  \:  \widetilde{x}_{2} \: = \: x_{i-0.5} \:\:  ,\:  \:  \widetilde{x}_{3} \: = \: x_{i+0.5} \:  $ 
+
+\noindent Así tenemos que:
+
+\begin{equation}
+ P'(\mathbf{x}) \: =  \: \sum_{\substack{k=0}}^{3} U(\widetilde{x}_{k}) L'_{k}(\mathbf{x})
+\end{equation}
+
+
+
+\begin{equation}
+P'(\mathbf{x})= L_0'(\mathbf{x})U(\widetilde{x}_{0}) \: + \:  L_1'(\mathbf{x})U(\widetilde{x}_{1}) \: + \:  L_2'(\mathbf{x})U(\widetilde{x}_{2}) \: + \: L_3'(\mathbf{x})U(\widetilde{x}_{3}) 
+\end{equation}
+
+\begin{equation}
+P'(x_{i+0.5})= L_0'(x_{i+0.5})U(x_{i-2.5}) \: + \:  L_1'(x_{i+0.5})U(x_{i-1.5}) \: + \:  L_2'(x_{i+0.5})U(x_{i-0.5}) \: + \: L_3'(x_{i+0.5})U(x_{i+0.5})  
+\end{equation}
+
+
+
+
+
+\vspace{20 pt}
+%A5
+\section{Cálculo de $\overline{u}_{i},\overline{u}_{i-1},\overline{u}_{i-2}$ }
+
+\subsection*{Reemplazamos datos en la fórmula:}
+\vspace{-1.2cm}
+
+\begin{flushright}
+$\displaystyle
+\overline{u}_{i} =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx
+$
+\end{flushright}
+
+\vspace{10 pt}
+
+
+
+
+
+\noindent Por la ecuación (2.1) se sabe que:
+
+\begin{flalign*}
+\overline{u}_{i} =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx
+\end{flalign*}
+
+\noindent Reemplazamos $i-1 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i-1} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i-1+0.5}}_{x_{i-1-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i-0.5}}_{x_{i-1.5}}u(x)dx
+\end{flalign*}
+
+\noindent Reemplazamos $i-2 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i-2} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i-2+0.5}}_{x_{i-2-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i-1.5}}_{x_{i-2.5}}u(x)dx
+\end{flalign*}
+
+\noindent Entonces
+
+\begin{equation}
+\displaystyle \int^{x_{i-0.5}}_{x_{i-1.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i-1}
+\end{equation}
+\begin{equation}
+\displaystyle \int^{x_{i-1.5}}_{x_{i-2.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i-2}
+\end{equation}
+
+
+\newpage
+%A6
+\section{Cálculo de $U(x_{i-2.5}) \: , \: U(x_{i-1.5}) \: , \:U(x_{i-0.5}) \: , \:U(x_{i+0.5})$}
+\vspace{10pt}
+
+\noindent Definimos la primitiva con límite inferior $x_{i-2.5}$:
+
+\[
+U(x)=\int_{x_{i-2.5}}^{x} u(\varepsilon)\,d\varepsilon
+\]
+
+\noindent Entonces:
+
+\begin{align}
+U(x_{i-2.5}) &= 0 \\[0.3cm]
+U(x_{i-1.5}) &= \int_{x_{i-2.5}}^{x_{i-1.5}} u(\varepsilon)\,d\varepsilon = \Delta x\,\overline{u}_{i-2} \\[0.3cm]
+U(x_{i-0.5}) &= \int_{x_{i-2.5}}^{x_{i-1.5}} u(\varepsilon)\,d\varepsilon + \int_{x_{i-1.5}}^{x_{i-0.5}} u(\varepsilon)\,d\varepsilon = \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}) \\[0.3cm]
+U(x_{i+0.5}) &= \int_{x_{i-2.5}}^{x_{i-1.5}} u(\varepsilon)\,d\varepsilon + \int_{x_{i-1.5}}^{x_{i-0.5}} u(\varepsilon)\,d\varepsilon + \int_{x_{i-0.5}}^{x_{i+0.5}} u(\varepsilon)\,d\varepsilon = \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i})
+\end{align}
+
+\noindent Así tenemos:
+
+\begin{alignat*}{2}
+L_0'(x_{i+0.5}) &= -\frac{1}{3\Delta x} & \quad \quad \quad , \hspace{2cm} U(x_{i-2.5}) &= 0 \\ \\
+L_1'(x_{i+0.5}) &= \frac{3}{2\Delta x}  & \quad \quad \quad , \hspace{2cm} U(x_{i-1.5}) &= \Delta x \overline{u}_{i-2} \\ \\
+L_2'(x_{i+0.5}) &= -\frac{3}{\Delta x}  & \quad \quad \quad , \hspace{2cm} U(x_{i-0.5}) &= \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}) \\ \\
+L_3'(x_{i+0.5}) &= \frac{11}{6\Delta x} & \quad \quad \quad , \hspace{2cm} U(x_{i+0.5}) &= \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i})
+\end{alignat*}
+
+\newpage
+%A7
+\section{Cálculo de $p(x_{i+0.5}) = P'(x_{i+0.5})=u^{(1)}_{i+\frac12}$}
+%1.2.8 reemplazamos datos en la formula
+\subsection*{Reemplazamos datos en la fórmula:}
+
+\vspace{-0.5cm}
+
+\begin{align*}
+P'(\mathbf{x})= L_0'(\mathbf{x})U(\widetilde{x}_{0}) \: + \:  L_1'(\mathbf{x})U(\widetilde{x}_{1}) \: + \:  L_2'(\mathbf{x})U(\widetilde{x}_{2}) \: + \: L_3'(\mathbf{x})U(\widetilde{x}_{3}) 
+\end{align*}
+
+
+%\noindent Reemplazando
+
+\begin{align}
+\begin{split}
+P'(x_{i+0.5}) &= L_0'(x_{i+0.5})U(x_{i-2.5}) + L_1'(x_{i+0.5})U(x_{i-1.5}) + L_2'(x_{i+0.5})U(x_{i-0.5}) + L_3'(x_{i+0.5})U(x_{i+0.5}) 
+\end{split} \nonumber \\[0.61cm]
+\begin{split} %parte de codigo para usarla arriba
+P'(x_{i+0.5}) &= -\dfrac{1}{3 \Delta x} \left( 0 \right) + \dfrac{3}{ 2\Delta x} \left( \Delta x \overline{u}_{i-2}\right) - \dfrac{3}{ \Delta x} \left( \Delta x \overline{u}_{i-2} + \Delta x \overline{u}_{i-1}\right) + \dfrac{11}{6\Delta x} \left( \Delta x \overline{u}_{i-2} + \Delta x \overline{u}_{i-1} + \Delta x \overline{u}_{i} \right)
+\end{split} \nonumber \\[0.61cm] %parte de codigo para usarla arriba
+\begin{split}
+P'(x_{i+0.5}) &= \frac{3}{2}\overline{u}_{i-2} - 3(\overline{u}_{i-2}+\overline{u}_{i-1}) + \frac{11}{6}(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i})
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \overline{u}_{i-2}\left(\frac{9}{6} - \frac{18}{6} + \frac{11}{6}\right) + \overline{u}_{i-1}\left(-\frac{18}{6} + \frac{11}{6}\right) + \frac{11}{6}\overline{u}_{i}
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \frac{1}{3}\overline{u}_{i-2} - \frac{7}{6}\overline{u}_{i-1} + \frac{11}{6}\overline{u}_{i}
+\end{split}
+\end{align}
+
+
+
+\noindent Luego de la ecuación (2.8) tenemos el valor aproximado de $u(x_{i+0.5})$
+
+\begin{align}
+u(x_{i+0.5}) \: = \: U(x_{i+0.5})\: \approx \: P'(x_{i+0.5})\: = \: p(x_{i+0.5}) \nonumber  \\[0.5cm]
+u(x_{i+0.5}) \: \approx \: \frac{1}{3}\overline{u}_{i-2} - \frac{7}{6}\overline{u}_{i-1} + \frac{11}{6}\overline{u}_{i}
+\end{align}
+%FINAL EJEMPLO 01 (EJERCICIO 5 DEL PDF) HECHO DE LA 2DA FORMA DONDE SE DERIVA UN PRODUCTO f(x)=(x-a)(x-b)(x-c)
+
+\begin{equation}
+u^{(1)}_{i+\frac12}=
+\frac13\,u_{i-2}
+-\frac76\,u_{i-1}
++\frac{11}{6}\,u_i,
+\end{equation}
+
+
+%ejemplo 02
+\chapter{Cálculos Ejemplo 02}
+%\section{Cálculo de $L'_{0}(x_{i+0.5}),L'_{1}(x_{i+0.5}), L'_{2}(x_{i+0.5}),L'_{3}(x_{i+0.5})$ }
+%\textbf{Instrucciones:} Vamos a desarrollar las expresiones $L'_{k}(x_{i+0.5})$
+
+
+
+%INICIO PAGINA DONDE APARECE L0 PARA EL EJEMPLO 2
+\newpage
+\section{Cálculo de $L'_0(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5}$ \: y \: $ x_{i+1.5}$ , empezamos con $x_{i-1.5}$
+
+\begin{flalign*}
+L_0(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}
+{(x_{i-1.5} - x_{i-0.5})(x_{i-1.5} - x_{i+0.5})(x_{i-1.5} - x_{i+1.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{(-\Delta x)(-2\Delta x)(-3\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_0(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+0.5})(\mathbf{x}-x_{\scriptscriptstyle i+1.5})+(\mathbf{x}-x_{\scriptscriptstyle i-0.5})[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+1.5})+(\mathbf{x}-x_{\scriptscriptstyle i-0.5})(\mathbf{x}-x_{\scriptscriptstyle i+0.5})[\mathbf{x}-x_{\scriptscriptstyle i+1.5}]'}{-6(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) + (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5}) + (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+
+{\footnotesize
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i+0.5})(x_{i+0.5} - x_{i+1.5}) + (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5}) + (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+0.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{ (\Delta x)(-\Delta x)}{-6(\Delta x)^{3}} \: = \: \frac{ (\Delta x)^{2}}{6(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+
+\begin{equation}
+L_0'(x_{i+0.5}) \: = \: \frac{1}{6\Delta x} 
+\end{equation}
+%FINAL DE LAS 2 PAGINAS DE L0 PARA EL EJEMPLO 2
+
+
+
+
+%INICIO PAGINA DONDE APARECE L1 PARA EL EJEMPLO 2
+\newpage
+\section{Cálculo de $L'_1(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5}$ \: y \: $ x_{i+1.5}$ , empezamos con $x_{i-0.5}$
+
+\begin{flalign*}
+L_1(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}
+{(x_{i-0.5} - x_{i-1.5})(x_{i-0.5} - x_{i+0.5})(x_{i-0.5} - x_{i+1.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{(\Delta x)(-\Delta x)(-2\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_1(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-1.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+0.5})(\mathbf{x}-x_{\scriptscriptstyle i+1.5})+(\mathbf{x}-x_{\scriptscriptstyle i-1.5})[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+1.5})+(\mathbf{x}-x_{\scriptscriptstyle i-1.5})(\mathbf{x}-x_{\scriptscriptstyle i+0.5})[\mathbf{x}-x_{\scriptscriptstyle i+1.5}]'}{2(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+1.5}) + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+
+{\footnotesize
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i+0.5})(x_{i+0.5} - x_{i+1.5}) + (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+1.5}) + (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+0.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+1.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{ (2\Delta x)(-\Delta x)}{2(\Delta x)^{3}} \: = \: \frac{ -2(\Delta x)^{2}}{2(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+
+\begin{equation}
+L_1'(x_{i+0.5}) \: = \: -\frac{1}{\Delta x} 
+\end{equation}
+%FINAL DE LAS 2 PAGINAS DE L1 PARA EL EJEMPLO 2
+
+
+%INICIO PAGINA DONDE APARECE L2 PARA EL EJEMPLO 2
+\newpage
+\section{Cálculo de $L'_2(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5}$ \: y \: $ x_{i+1.5}$ , empezamos con $x_{i+0.5}$
+
+\begin{flalign*}
+L_2(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})}
+{(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})}{(2\Delta x)(\Delta x)(-\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_2(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-1.5}]'(\mathbf{x}-x_{\scriptscriptstyle i-0.5})(\mathbf{x}-x_{\scriptscriptstyle i+1.5})+(\mathbf{x}-x_{\scriptscriptstyle i-1.5})[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+1.5})+(\mathbf{x}-x_{\scriptscriptstyle i-1.5})(\mathbf{x}-x_{\scriptscriptstyle i-0.5})[\mathbf{x}-x_{\scriptscriptstyle i+1.5}]'}{-2(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5}) + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+1.5}) + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+
+{\footnotesize
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5}) + (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+1.5}) + (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+
+{\footnotesize
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{(\Delta x)(-\Delta x) + (2\Delta x)(-\Delta x) + (2\Delta x)(\Delta x)}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+
+
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{- (\Delta x)^{2}}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+
+\begin{equation}
+L_2'(x_{i+0.5}) \: = \: \frac{1}{2\Delta x} 
+\end{equation}
+%FINAL DE LAS 2 PAGINAS DE L2 PARA EL EJEMPLO 2
+
+
+
+
+
+
+
+%INICIO PAGINA DONDE APARECE L3 PARA EL EJEMPLO 2
+\newpage
+\section{Cálculo de $L'_3(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5}$ \: y \: $ x_{i+1.5}$ , empezamos con $x_{i+1.5}$
+
+\begin{flalign*}
+L_3(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}
+{(x_{i+1.5} - x_{i-1.5})(x_{i+1.5} - x_{i-0.5})(x_{i+1.5} - x_{i+0.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{(3\Delta x)(2\Delta x)(\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_3(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-1.5}]'(\mathbf{x}-x_{\scriptscriptstyle i-0.5})(\mathbf{x}-x_{\scriptscriptstyle i+0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-1.5})[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+0.5})+(\mathbf{x}-x_{\scriptscriptstyle i-1.5})(\mathbf{x}-x_{\scriptscriptstyle i-0.5})[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'}{6(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+
+{\footnotesize
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+0.5}) + (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+0.5}) + (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{ (2\Delta x)(\Delta x)}{6(\Delta x)^{3}} \: = \: \frac{ 2(\Delta x)^{2}}{6(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+
+\begin{equation}
+L_3'(x_{i+0.5}) \: = \: \frac{1}{3\Delta x} 
+\end{equation}
+%FINAL DE LAS 2 PAGINAS DE L3 PARA EL EJEMPLO 2
+
+
+
+
+
+
+\newpage
+
+\subsection*{Reemplazamos datos en la fórmula:}
+
+\vspace{-1.2cm}
+
+\begin{flushright}
+$\displaystyle
+P'(\mathbf{x} )=\sum_{k=0}^{r}U(\widetilde{x}_k)L'_k(\mathbf{x})
+$
+\end{flushright}
+
+\vspace{10pt}
+
+\noindent Sabemos que $  \: \widetilde{x}_{0} \: = \: x_{i-1.5} \:\:  ,\:  \: \widetilde{x}_{1} \: = \: x_{i-0.5} \:\:  ,\:  \:  \widetilde{x}_{2} \: = \: x_{i+0.5} \:\:  ,\:  \:  \widetilde{x}_{3} \: = \: x_{i+1.5} \:  $ 
+
+\noindent Así tenemos que:
+
+
+
+
+\begin{equation}
+ P'(\mathbf{x}) \: =  \: \sum_{\substack{k=0}}^{3} U(x_{k}) L'_{k}(\mathbf{x})
+\end{equation}
+
+
+\begin{equation}
+P'(\mathbf{x})= L_0'(\mathbf{x})U(x_{0}) \: + \:  L_1'(\mathbf{x})U(x_{1}) \: + \:  L_2'(\mathbf{x})U(x_{2}) \: + \: L_3'(\mathbf{x})U(x_{3}) 
+\end{equation}
+
+\begin{equation}
+P'(x_{i+0.5})= L_0'(x_{i+0.5})U(x_{i-1.5}) \: + \:  L_1'(x_{i+0.5})U(x_{i-0.5}) \: + \:  L_2'(x_{i+0.5})U(x_{i+0.5}) \: + \: L_3'(x_{i+0.5})U(x_{i+1.5})  
+\end{equation}
+
+
+
+\vspace{20 pt}
+\section{Cálculo de $\overline{u}_{i-1} , \overline{u}_{i} , \overline{u}_{i+1}    $}
+
+\subsection*{Reemplazamos datos en la fórmula:}
+\vspace{-1.2cm}
+
+\begin{flushright}
+$\displaystyle
+\overline{u}_{i} =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx
+$
+\end{flushright}
+
+\vspace{10 pt}
+
+\noindent Por la ecuacion (2.1) se sabe que:
+
+ 
+\begin{flalign*}
+\overline{u}_{i} =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx
+\end{flalign*}\\
+
+
+\noindent Reemplazamos $i+1 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i+1} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+1+0.5}}_{x_{i+1-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+1.5}}_{x_{i+0.5}}u(x)dx
+\end{flalign*}\\
+
+\noindent Entonces
+
+\begin{equation}
+\displaystyle \int^{x_{i+1.5}}_{x_{i+0.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i+1}
+\end{equation}\\
+
+
+\newpage
+
+\section{Cálculo de los $U(x_{i-1.5}) \: , \: U(x_{i-0.5}) \: , \:U(x_{i+0.5}) \: , \:U(x_{i+1.5})$}
+\vspace{10pt}
+
+\noindent Definimos la primitiva con límite inferior $x_{i-1.5}$:
+
+\[
+U(x)=\int_{x_{i-1.5}}^{x} u(\varepsilon)\,d\varepsilon
+\]
+
+\noindent Entonces:
+
+\begin{align}
+U(x_{i-1.5}) &= 0 \\[0.3cm]
+U(x_{i-0.5}) &= \int_{x_{i-1.5}}^{x_{i-0.5}} u(\varepsilon)\,d\varepsilon = \Delta x\,\overline{u}_{i-1} \\[0.3cm]
+U(x_{i+0.5}) &= \int_{x_{i-1.5}}^{x_{i-0.5}} u(\varepsilon)\,d\varepsilon + \int_{x_{i-0.5}}^{x_{i+0.5}} u(\varepsilon)\,d\varepsilon = \Delta x(\overline{u}_{i-1}+\overline{u}_{i}) \\[0.3cm]
+U(x_{i+1.5}) &= \int_{x_{i-1.5}}^{x_{i-0.5}} u(\varepsilon)\,d\varepsilon + \int_{x_{i-0.5}}^{x_{i+0.5}} u(\varepsilon)\,d\varepsilon + \int_{x_{i+0.5}}^{x_{i+1.5}} u(\varepsilon)\,d\varepsilon = \Delta x(\overline{u}_{i-1}+\overline{u}_{i}+\overline{u}_{i+1})
+\end{align}
+
+
+
+
+
+
+\noindent Así tenemos: 
+
+
+
+\begin{alignat*}{2}
+L_0'(x_{i+0.5}) &= \frac{1}{6\Delta x} & \quad \quad \quad , \hspace{2cm} U(x_{i-1.5}) &= 0 \\ \\
+L_1'(x_{i+0.5}) &= -\frac{1}{\Delta x}  & \quad \quad \quad , \hspace{2cm}U(x_{i-0.5}) &= \Delta x \overline{u}_{i-1} \\ \\
+L_2'(x_{i+0.5}) &= \frac{1}{2\Delta x}  & \quad \quad \quad , \hspace{2cm} U(x_{i+0.5}) &= \Delta x \overline{u}_{i-1} + \Delta x \overline{u}_{i} \\ \\
+L_3'(x_{i+0.5}) &= \frac{1}{3\Delta x} & \quad \quad \quad , \hspace{2cm} U(x_{i+1.5}) &= \Delta x \overline{u}_{i-1} + \Delta x \overline{u}_{i} + \Delta x \overline{u}_{i+1}
+\end{alignat*}
+
+
+\newpage
+
+\section{Cálculo de $p(x_{i+0.5}) = P'(x_{i+0.5})=u^{(2)}_{i+\frac12}$}
+%1.3.8. Reemplazamos datos en la formula
+\subsection*{Reemplazamos datos en la fórmula:}
+
+\vspace{-0.5cm}
+
+\begin{align*}
+P'(\mathbf{x})= L_0'(\mathbf{x})U(\widetilde{x}_{0}) \: + \:  L_1'(\mathbf{x})U(\widetilde{x}_{1}) \: + \:  L_2'(\mathbf{x})U(\widetilde{x}_{2}) \: + \: L_3'(\mathbf{x})U(\widetilde{x}_{3}) 
+\end{align*}
+
+
+\noindent Reemplazando
+
+\begin{align}
+\begin{split}
+P'(x_{i+0.5}) &= L_0'(x_{i+0.5})U(x_{i-1.5}) + L_1'(x_{i+0.5})U(x_{i-0.5}) + L_2'(x_{i+0.5})U(x_{i+0.5}) + L_3'(x_{i+0.5})U(x_{i+1.5}) 
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \dfrac{1}{6 \Delta x} \left( 0 \right) + -\dfrac{1}{ \Delta x} \left( \Delta x \overline{u}_{i-1}\right) - \dfrac{1}{ 2\Delta x} \left( \Delta x \overline{u}_{i-1} + \Delta x \overline{u}_{i}\right) + \dfrac{1}{3\Delta x} \left( \Delta x \overline{u}_{i-1} + \Delta x \overline{u}_{i} + \Delta x \overline{u}_{i+1} \right)
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= -\overline{u}_{i-1}  \: +\: \dfrac{1}{2} \left( \: \overline{u}_{i-1}  \: + \: \overline{u}_{i} \: \right) \: + \: \dfrac{1}{3} \left( \: \overline{u}_{i-1}  \: + \: \overline{u}_{i} \: + \: \overline{u}_{i+1} \:   \right) 
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &=  \overline{u}_{i-1} \left( -1 \: + \:\dfrac{1}{2} \: + \: \dfrac{1}{3} \right) \: + \: \overline{u}_{i} \left( \: \dfrac{1}{2}  \: + \: \dfrac{1}{3} \right) \: + \: \overline{u}_{i+1} \left( \dfrac{1}{3} \right) 
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &=   -\dfrac{1}{6}\overline{u}_{i-1}   \: + \: \dfrac{5}{6} \overline{u}_{i} \: + \:  \dfrac{1}{3}\overline{u}_{i+1} 
+\end{split}
+\end{align}\\
+
+
+\noindent Luego de la ecuación (2.8) tenemos el valor aproximado de $u(x_{i+0.5})$
+
+
+\begin{align}
+u(x_{i+0.5}) \: = \: U(x_{i+0.5})\: \approx \: P'(x_{i+0.5})\: = \: p(x_{i+0.5}) \nonumber  \\[0.5cm]
+u(x_{i+0.5}) \: \approx \: -\dfrac{1}{6}\overline{u}_{i-1}   \: + \: \dfrac{5}{6} \overline{u}_{i} \: + \:  \dfrac{1}{3}\overline{u}_{i+1}
+\end{align}
+
+
+\begin{equation}
+u^{(2)}_{i+\frac12}=
+-\frac16\,\overline{u}_{i-1}
++\frac56\,\overline{u}_{i}
++\frac{1}{3}\,\overline{u}_{i+1},
+\end{equation}
+
+
+
+\chapter{Cálculos Ejemplo 03}
+
+
+\newpage
+\section{Cálculo de $L'_0(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i-0.5}$
+
+\begin{flalign*}
+L_0(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}
+{(x_{i-0.5} - x_{i+0.5})(x_{i-0.5} - x_{i+1.5})(x_{i-0.5} - x_{i+2.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{(-\Delta x)(-2\Delta x)(-3\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_0(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+1.5})(\mathbf{x}-x_{\scriptscriptstyle i+2.5})+(\mathbf{x}-x_{\scriptscriptstyle i+0.5})[\mathbf{x}-x_{\scriptscriptstyle i+1.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+2.5})+(\mathbf{x}-x_{\scriptscriptstyle i+0.5})(\mathbf{x}-x_{\scriptscriptstyle i+1.5})[\mathbf{x}-x_{\scriptscriptstyle i+2.5}]'}{-6(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) + (\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5}) + (\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+{\footnotesize
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5}) + (x_{i+0.5} - x_{i+0.5})(x_{i+0.5} - x_{i+2.5}) + (x_{i+0.5} - x_{i+0.5})(x_{i+0.5} - x_{i+1.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5})}{-6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{ (-\Delta x)(-2\Delta x)}{-6(\Delta x)^{3}} \: = \: \frac{ 2(\Delta x)^{2}}{-6(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+\begin{equation}
+L_0'(x_{i+0.5}) \: = \: -\frac{1}{3\Delta x} 
+\end{equation}
+
+\newpage
+\section{Cálculo de $L'_1(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i+0.5}$
+
+\begin{flalign*}
+L_1(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}
+{(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{(\Delta x)(-\Delta x)(-2\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_1(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+1.5})(\mathbf{x}-x_{\scriptscriptstyle i+2.5})+(\mathbf{x}-x_{\scriptscriptstyle i-0.5})[\mathbf{x}-x_{\scriptscriptstyle i+1.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+2.5})+(\mathbf{x}-x_{\scriptscriptstyle i-0.5})(\mathbf{x}-x_{\scriptscriptstyle i+1.5})[\mathbf{x}-x_{\scriptscriptstyle i+2.5}]'}{2(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) + (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+2.5}) + (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+{\footnotesize
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5}) + (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+2.5}) + (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{ (-\Delta x)(-2\Delta x) + (\Delta x)(-2\Delta x) + (\Delta x)(-\Delta x)}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{ 2(\Delta x)^{2} -2(\Delta x)^{2} - (\Delta x)^{2}}{2(\Delta x)^{3}} \: = \: \frac{- (\Delta x)^{2}}{2(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+\begin{equation}
+L_1'(x_{i+0.5}) \: = \: -\frac{1}{2\Delta x} 
+\end{equation}
+
+\newpage
+\section{Cálculo de $L'_2(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i+1.5}$
+
+\begin{flalign*}
+L_2(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5})}
+{(x_{i+1.5} - x_{i-0.5})(x_{i+1.5} - x_{i+0.5})(x_{i+1.5} - x_{i+2.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5})}{(2\Delta x)(\Delta x)(-\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_2(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+0.5})(\mathbf{x}-x_{\scriptscriptstyle i+2.5})+(\mathbf{x}-x_{\scriptscriptstyle i-0.5})[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+2.5})+(\mathbf{x}-x_{\scriptscriptstyle i-0.5})(\mathbf{x}-x_{\scriptscriptstyle i+0.5})[\mathbf{x}-x_{\scriptscriptstyle i+2.5}]'}{-2(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5}) + (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+2.5}) + (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+{\footnotesize
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i+0.5})(x_{i+0.5} - x_{i+2.5}) + (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+2.5}) + (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+0.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+2.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{ (\Delta x)(-2\Delta x)}{-2(\Delta x)^{3}} \: = \: \frac{ -2(\Delta x)^{2}}{-2(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+\begin{equation}
+L_2'(x_{i+0.5}) \: = \: \frac{1}{\Delta x} 
+\end{equation}
+
+\newpage
+\section{Cálculo de $L'_3(x_{i+0.5}):$}
+\vspace{20pt}
+
+\noindent Dados los 4 puntos: $x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i+2.5}$
+
+\begin{flalign*}
+L_3(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}
+{(x_{i+2.5} - x_{i-0.5})(x_{i+2.5} - x_{i+0.5})(x_{i+2.5} - x_{i+1.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{(3\Delta x)(2\Delta x)(\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+{\footnotesize
+\begin{flalign*}
+&L'_3(\mathbf{x})=\frac{[\mathbf{x}-x_{\scriptscriptstyle i-0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+0.5})(\mathbf{x}-x_{\scriptscriptstyle i+1.5})+(\mathbf{x}-x_{\scriptscriptstyle i-0.5})[\mathbf{x}-x_{\scriptscriptstyle i+0.5}]'(\mathbf{x}-x_{\scriptscriptstyle i+1.5})+(\mathbf{x}-x_{\scriptscriptstyle i-0.5})(\mathbf{x}-x_{\scriptscriptstyle i+0.5})[\mathbf{x}-x_{\scriptscriptstyle i+1.5}]'}{6(\Delta x)^{3}} &&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) + (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5}) + (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Evaluamos en $\mathbf{x} = x_{i+0.5}$
+
+{\footnotesize
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i+0.5})(x_{i+0.5} - x_{i+1.5}) + (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5}) + (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+0.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+}
+
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{ (x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_3(x_{i+0.5}) \: = \: \frac{ (\Delta x)(-\Delta x)}{6(\Delta x)^{3}} \: = \: \frac{- (\Delta x)^{2}}{6(\Delta x)^{3}} 
+&&
+\end{flalign*}
+
+\begin{equation}
+L_3'(x_{i+0.5}) \: = \: -\frac{1}{6\Delta x} 
+\end{equation}
+
+
+
+\newpage
+
+
+
+
+\subsection*{Reemplazamos datos en la fórmula:}
+
+\vspace{-1.2cm}
+
+\begin{flushright}
+$\displaystyle
+P'(\mathbf{x} )=\sum_{k=0}^{r}U(\widetilde{x}_k)L'_k(\mathbf{x})
+$
+\end{flushright}
+
+\vspace{10pt}
+
+\noindent Sabemos que $  \: \widetilde{x}_{0} \: = \: x_{i-0.5} \:\:  ,\:  \: \widetilde{x}_{1} \: = \: x_{i+0.5} \:\:  ,\:  \:  \widetilde{x}_{2} \: = \: x_{i+1.5} \:\:  ,\:  \:  \widetilde{x}_{3} \: = \: x_{i+2.5} \:  $ 
+
+\noindent Así tenemos que:
+
+
+
+\begin{equation}
+ P'(\mathbf{x}) \: =  \: \sum_{\substack{k=0}}^{3} U(x_{k}) L'_{k}(\mathbf{x})
+\end{equation}
+
+\begin{equation}
+P'(\mathbf{x})= L_0'(\mathbf{x})U(x_{0}) \: + \:  L_1'(\mathbf{x})U(x_{1}) \: + \:  L_2'(\mathbf{x})U(x_{2}) \: + \: L_3'(\mathbf{x})U(x_{3}) 
+\end{equation}
+
+\begin{equation}
+P'(x_{i+0.5})= L_0'(x_{i+0.5})U(x_{i-0.5}) \: + \:  L_1'(x_{i+0.5})U(x_{i+0.5}) \: + \:  L_2'(x_{i+0.5})U(x_{i+1.5}) \: + \: L_3'(x_{i+0.5})U(x_{i+2.5})  
+\end{equation}
+
+
+
+\vspace{20 pt}
+
+\section{Cálculo de $\overline{u}_{i},\overline{u}_{i+1},\overline{u}_{i+2}$ }
+
+\subsection*{Reemplazamos datos en la fórmula:}
+\vspace{-1.2cm}
+
+\begin{flushright}
+$\displaystyle
+\overline{u}_{i} =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx
+$
+\end{flushright}
+
+\vspace{10 pt}
+
+
+
+
+\noindent Por la ecuación (2.1) se sabe que:
+
+\begin{flalign*}
+\overline{u}_{i} =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx
+\end{flalign*}
+
+\noindent Reemplazamos $i+1 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i+1} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+1+0.5}}_{x_{i+1-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+1.5}}_{x_{i+0.5}}u(x)dx
+\end{flalign*}
+
+\noindent Reemplazamos $i+2 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i+2} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+2+0.5}}_{x_{i+2-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+2.5}}_{x_{i+1.5}}u(x)dx
+\end{flalign*}
+\noindent Entonces
+\begin{equation}
+\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i}
+\end{equation}
+\begin{equation}
+\displaystyle \int^{x_{i+1.5}}_{x_{i+0.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i+1}
+\end{equation}
+\begin{equation}
+\displaystyle \int^{x_{i+2.5}}_{x_{i+1.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i+2}
+\end{equation}
+
+
+\newpage
+
+%1.4.6. Calculo de los U
+\section{Cálculo de los $U(x_{i-0.5}) \: , \: U(x_{i+0.5}) \: , \:U(x_{i+1.5}) \: , \:U(x_{i+2.5})$}
+\vspace{10pt}
+
+
+
+\noindent Definimos la primitiva con límite inferior $x_{i-0.5}$:
+\[U(x)=\int_{x_{i-0.5}}^{x} u(\varepsilon)\,d\varepsilon\]
+\noindent Entonces:
+\begin{align}
+U(x_{i-0.5}) &= 0 \\[0.3cm]
+U(x_{i+0.5}) &= \int_{x_{i-0.5}}^{x_{i+0.5}} u\,dx = \Delta x\,\overline{u}_{i} \\[0.3cm]
+U(x_{i+1.5}) &= \int_{x_{i-0.5}}^{x_{i+0.5}} u\,dx + \int_{x_{i+0.5}}^{x_{i+1.5}} u\,dx = \Delta x(\overline{u}_{i}+\overline{u}_{i+1}) \\[0.3cm]
+U(x_{i+2.5}) &= \int_{x_{i-0.5}}^{x_{i+0.5}} u\,dx + \int_{x_{i+0.5}}^{x_{i+1.5}} u\,dx + \int_{x_{i+1.5}}^{x_{i+2.5}} u\,dx = \Delta x(\overline{u}_{i}+\overline{u}_{i+1}+\overline{u}_{i+2})
+\end{align}
+\noindent Así tenemos:
+\begin{alignat*}{2}
+L_0'(x_{i+0.5}) &= -\frac{1}{3\Delta x} & \quad \quad \quad , \hspace{2cm} U(x_{i-0.5}) &= 0 \\ \\
+L_1'(x_{i+0.5}) &= -\frac{1}{2\Delta x}  & \quad \quad \quad , \hspace{2cm} U(x_{i+0.5}) &= \Delta x \overline{u}_{i} \\ \\
+L_2'(x_{i+0.5}) &= \frac{1}{\Delta x}  & \quad \quad \quad , \hspace{2cm} U(x_{i+1.5}) &= \Delta x(\overline{u}_{i}+\overline{u}_{i+1}) \\ \\
+L_3'(x_{i+0.5}) &= -\frac{1}{6\Delta x} & \quad \quad \quad , \hspace{2cm}U(x_{i+2.5}) &= \Delta x(\overline{u}_{i}+\overline{u}_{i+1}+\overline{u}_{i+2})
+\end{alignat*}
+
+\newpage
+%1.4.7. Reemplazamos datos en la formula
+\section{Cálculo de $p(x_{i+0.5}) = P'(x_{i+0.5})=u^{(3)}_{i+\frac12}$}
+\subsection*{Reemplazamos datos en la fórmula:}
+
+\vspace{-0.5cm}
+
+\begin{align*}
+P'(\mathbf{x})= L_0'(\mathbf{x})U(\widetilde{x}_{0}) \: + \:  L_1'(\mathbf{x})U(\widetilde{x}_{1}) \: + \:  L_2'(\mathbf{x})U(\widetilde{x}_{2}) \: + \: L_3'(\mathbf{x})U(\widetilde{x}_{3}) 
+\end{align*}
+
+\noindent Reemplazando
+\begin{align}
+\begin{split}
+P'(x_{i+0.5}) &= L_0'(x_{i+0.5})U(x_{i-0.5}) + L_1'(x_{i+0.5})U(x_{i+0.5}) + L_2'(x_{i+0.5})U(x_{i+1.5}) + L_3'(x_{i+0.5})U(x_{i+2.5}) 
+\end{split}\nonumber \\[0.61cm]
+\begin{split} %parte de codigo para usarla arriba
+P'(x_{i+0.5}) &= -\dfrac{1}{3 \Delta x} \left( 0 \right)  -\dfrac{1}{2 \Delta x} \left( \Delta x \overline{u}_{i}\right) + \dfrac{1}{ \Delta x} \left( \Delta x \overline{u}_{i} + \Delta x \overline{u}_{i+1}\right) - \dfrac{1}{6\Delta x} \left( \Delta x \overline{u}_{i} + \Delta x \overline{u}_{i+1} + \Delta x \overline{u}_{i+2} \right)
+\end{split} \nonumber \\[0.61cm] %parte de codigo para usarla arriba
+\begin{split}
+P'(x_{i+0.5}) &= -\frac{1}{2}\overline{u}_{i} + (\overline{u}_{i}+\overline{u}_{i+1}) - \frac{1}{6}(\overline{u}_{i}+\overline{u}_{i+1}+\overline{u}_{i+2}) \hphantom{ + L_2'(x_{i+0.5})U(x_{i+1.5}) + L_3'(x_{i+0.5})U(x_{i+2.5})}
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \overline{u}_{i}\left(-\frac{1}{2} + 1 - \frac{1}{6}\right) + \overline{u}_{i+1}\left(1 - \frac{1}{6}\right) + \overline{u}_{i+2}\left(-\frac{1}{6}\right)
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \frac{1}{3}\overline{u}_{i} + \frac{5}{6}\overline{u}_{i+1} - \frac{1}{6}\overline{u}_{i+2}
+\end{split}
+\end{align}
+
+
+\noindent Luego de la ecuación (2.8) tenemos el valor aproximado de $u(x_{i+0.5})$
+\begin{align}
+u(x_{i+0.5}) \: = \: U(x_{i+0.5})\: \approx \: P'(x_{i+0.5})\: = \: p(x_{i+0.5}) \nonumber  \\[0.5cm]
+u(x_{i+0.5}) \: \approx \: \frac{1}{3}\overline{u}_{i} + \frac{5}{6}\overline{u}_{i+1} - \frac{1}{6}\overline{u}_{i+2}
+\end{align}
+
+
+\begin{equation}
+u^{(3)}_{i+\frac12}=
+\frac13\,\overline{u}_{i}
++\frac56\,\overline{u}_{i+1}
+-\frac16\,\overline{u}_{i+2},
+\end{equation}
+
+
+\chapter{Cálculos Ejemplo 04}
+
+\newpage
+
+\section{Cálculo de $L'_0(x_{i+0.5})$:}
+\vspace{20pt}
+
+\noindent Dados los 6 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i-2.5}$
+
+\begin{flalign*}
+L_0(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}
+{(x_{i-2.5} - x_{i-1.5})(x_{i-2.5} - x_{i-0.5})(x_{i-2.5} - x_{i+0.5})(x_{i-2.5} - x_{i+1.5})(x_{i-2.5} - x_{i+2.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{(-\Delta x)(-2\Delta x)(-3\Delta x)(-4\Delta x)(-5\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_0(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{-120(\Delta x)^{5}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+\begin{flalign*}
+L_0'(\mathbf{x}) &= \frac{1}{-120(\Delta x)^{5}} \Big[ 
+\left[ \mathbf{x} - x_{i-1.5} \right]' (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-1.5}) \left[ \mathbf{x} - x_{i-0.5} \right]' (\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5}) \left[ \mathbf{x} - x_{i+0.5} \right]' (\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5}) \left[ \mathbf{x} - x_{i+1.5} \right]' (\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) \left[ \mathbf{x} - x_{i+2.5} \right]' \Big] &
+\end{flalign*}
+
+\noindent Al evaluar $L'_{0}$ en $x=x_{i+0.5}$ se anulan todos los términos que tiene una resta con $x_{i+0.5}$
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5})}{-120(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{(2\Delta x)(\Delta x)(-\Delta x)(-2\Delta x)}{-120(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_0(x_{i+0.5}) \: = \: \frac{4(\Delta x)^{4}}{-120(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{equation}
+L_0'(x_{i+0.5}) \: = \: -\frac{1}{30\Delta x} \tag{2.76}
+\end{equation}
+
+\newpage
+\section{Cálculo de $L'_1(x_{i+0.5})$:}
+\vspace{20pt}
+
+\noindent Dados los 6 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i-1.5}$
+
+\begin{flalign*}
+L_1(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}
+{(x_{i-1.5} - x_{i-2.5})(x_{i-1.5} - x_{i-0.5})(x_{i-1.5} - x_{i+0.5})(x_{i-1.5} - x_{i+1.5})(x_{i-1.5} - x_{i+2.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{(\Delta x)(-\Delta x)(-2\Delta x)(-3\Delta x)(-4\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{24(\Delta x)^{5}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+\begin{flalign*}
+L_1'(\mathbf{x}) &= \frac{1}{24(\Delta x)^{5}} \Big[ 
+\left[ \mathbf{x} - x_{i-2.5} \right]' (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5}) \left[ \mathbf{x} - x_{i-0.5} \right]' (\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5}) \left[ \mathbf{x} - x_{i+0.5} \right]' (\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5}) \left[ \mathbf{x} - x_{i+1.5} \right]' (\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) \left[ \mathbf{x} - x_{i+2.5} \right]' \Big] &
+\end{flalign*}
+
+\noindent Al evaluar $L'_{1}$ en $x=x_{i+0.5}$ se anulan todos los términos que tiene una resta con $x_{i+0.5}$
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5})}{24(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{(3\Delta x)(\Delta x)(-\Delta x)(-2\Delta x)}{24(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_1(x_{i+0.5}) \: = \: \frac{6(\Delta x)^{4}}{24(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{equation}
+L_1'(x_{i+0.5}) \: = \: \frac{1}{4\Delta x} \tag{2.77}
+\end{equation}
+
+\newpage
+\section{Cálculo de $L'_2(x_{i+0.5})$: }
+\vspace{20pt}
+
+\noindent Dados los 6 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i-0.5}$
+
+\begin{flalign*}
+L_2(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}
+{(x_{i-0.5} - x_{i-2.5})(x_{i-0.5} - x_{i-1.5})(x_{i-0.5} - x_{i+0.5})(x_{i-0.5} - x_{i+1.5})(x_{i-0.5} - x_{i+2.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{(2\Delta x)(\Delta x)(-\Delta x)(-2\Delta x)(-3\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{-12(\Delta x)^{5}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+\begin{flalign*}
+L_2'(\mathbf{x}) &= \frac{1}{-12(\Delta x)^{5}} \Big[ 
+\left[ \mathbf{x} - x_{i-2.5} \right]' (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5}) \left[ \mathbf{x} - x_{i-1.5} \right]' (\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5}) \left[ \mathbf{x} - x_{i+0.5} \right]' (\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5}) \left[ \mathbf{x} - x_{i+1.5} \right]' (\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) \left[ \mathbf{x} - x_{i+2.5} \right]' \Big] &
+\end{flalign*}
+
+\noindent Al evaluar $L'_{2}$ en $x=x_{i+0.5}$ se anulan todos los términos que tiene una resta con $x_{i+0.5}$
+
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5})}{-12(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{(3\Delta x)(2\Delta x)(-\Delta x)(-2\Delta x)}{-12(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_2(x_{i+0.5}) \: = \: \frac{12(\Delta x)^{4}}{-12(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{equation}
+L_2'(x_{i+0.5}) \: = \: -\frac{1}{\Delta x} \tag{2.78}
+\end{equation}
+
+\newpage
+\section{Cálculo de $L'_3(x_{i+0.5})$}: 
+\vspace{20pt}
+
+\noindent Dados los 6 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i+0.5}$
+
+\begin{flalign*}
+L_3(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}
+{(x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5})}{(3\Delta x)(2\Delta x)(\Delta x)(-\Delta x)(-2\Delta x)} \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})...}{-12(\Delta x)^{5}}&& 
+\end{flalign*}
+
+
+%\vspace{20pt}
+%\noindent Derivando respecto a $\mathbf{x}$:
+
+\begin{flalign*}
+L_3'(\mathbf{x}) &= \frac{1}{-12(\Delta x)^{5}} \Big[ 
+\left[ \mathbf{x} - x_{i-2.5} \right]' (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5}) \left[ \mathbf{x} - x_{i-1.5} \right]' (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5}) \left[ \mathbf{x} - x_{i-0.5} \right]' (\mathbf{x} - x_{i+1.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5}) \left[ \mathbf{x} - x_{i+1.5} \right]' (\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+1.5}) \left[ \mathbf{x} - x_{i+2.5} \right]' \Big] &
+\end{flalign*}
+
+
+
+
+\begin{flalign*}
+L_3'(x_{i+0.5}) &= \frac{1}{-12(\Delta x)^{5}} \Big[  (x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5}) & \\
+&\quad + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5}) & \\
+&\quad + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i+1.5})(x_{i+0.5} - x_{i+2.5}) & \\
+&\quad + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+2.5}) & \\
+&\quad + (x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})  \Big] \\[1.5ex]
+%
+L_3'(x_{i+0.5}) &= \frac{1}{-12(\Delta x)^{5}} \Big[ (2\Delta x)(\Delta x)(-\Delta x)(-2\Delta x) + (3\Delta x)(\Delta x)(-\Delta x)(-2\Delta x)  \\
+&\quad + (3\Delta x)(2\Delta x)(-\Delta x)(-2\Delta x) + (3\Delta x)(2\Delta x)(\Delta x)(-2\Delta x) \\
+&\quad + (3\Delta x)(2\Delta x)(\Delta x)(-\Delta x)  \Big] \\[1.5ex]
+%
+L_3'(x_{i+0.5}) &= \frac{1}{-12(\Delta x)^{5}} \Big[ 4(\Delta x)^4 + 6(\Delta x)^4 + 12(\Delta x)^4 - 12(\Delta x)^4 - 6(\Delta x)^4 \Big] =  \frac{4(\Delta x)^4}{-12(\Delta x)^{5}} \\
+\end{flalign*}
+
+
+
+
+
+
+
+\begin{equation}
+L_3'(x_{i+0.5}) \: = \: -\frac{1}{3\Delta x} \tag{2.79}
+\end{equation}
+
+\newpage
+\section{Cálculo de $L'_4(x_{i+0.5})$: }
+\vspace{20pt}
+
+\noindent Dados los 6 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i+1.5}$
+
+\begin{flalign*}
+L_4(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5})}
+{(x_{i+1.5} - x_{i-2.5})(x_{i+1.5} - x_{i-1.5})(x_{i+1.5} - x_{i-0.5})(x_{i+1.5} - x_{i+0.5})(x_{i+1.5} - x_{i+2.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_4(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5})}{(4\Delta x)(3\Delta x)(2\Delta x)(\Delta x)(-\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_4(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5})}{-24(\Delta x)^{5}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+\begin{flalign*}
+L_4'(\mathbf{x}) &= \frac{1}{-24(\Delta x)^{5}} \Big[ 
+\left[ \mathbf{x} - x_{i-2.5} \right]' (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5}) \left[ \mathbf{x} - x_{i-1.5} \right]' (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5}) \left[ \mathbf{x} - x_{i-0.5} \right]' (\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5}) \left[ \mathbf{x} - x_{i+0.5} \right]' (\mathbf{x} - x_{i+2.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5}) \left[ \mathbf{x} - x_{i+2.5} \right]' \Big] &
+\end{flalign*}
+
+\noindent Al evaluar $L'_{4}$ en $x=x_{i+0.5}$ se anulan todos los términos que tiene una resta con $x_{i+0.5}$ (el cuarto sumando tiene derivada de $(\mathbf{x} - x_{i+0.5})$ que es 1, y los otros factores se evalúan)
+
+\begin{flalign*}
+L'_4(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+2.5})}{-24(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_4(x_{i+0.5}) \: = \: \frac{(3\Delta x)(2\Delta x)(\Delta x)(-2\Delta x)}{-24(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_4(x_{i+0.5}) \: = \: \frac{-12(\Delta x)^{4}}{-24(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{equation}
+L_4'(x_{i+0.5}) \: = \: \frac{1}{2\Delta x} \tag{2.80}
+\end{equation}
+
+\newpage
+\section{Cálculo de $L'_5(x_{i+0.5})$: }
+\vspace{20pt}
+
+\noindent Dados los 6 puntos: $x_{i-2.5} \: ,\: x_{i-1.5} \: ,\: x_{i-0.5} \: ,\: x_{i+0.5} \: ,\: x_{i+1.5}$ \: y \: $ x_{i+2.5}$ , empezamos con $x_{i+2.5}$
+
+\begin{flalign*}
+L_5(\mathbf{x})  \: = \:  
+\frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}
+{(x_{i+2.5} - x_{i-2.5})(x_{i+2.5} - x_{i-1.5})(x_{i+2.5} - x_{i-0.5})(x_{i+2.5} - x_{i+0.5})(x_{i+2.5} - x_{i+1.5})} && 
+\end{flalign*}
+
+\begin{flalign*}
+L_5(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{(5\Delta x)(4\Delta x)(3\Delta x)(2\Delta x)(\Delta x)} &&
+\end{flalign*}
+
+\begin{flalign*}
+L_5(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5})}{120(\Delta x)^{5}}&&
+\end{flalign*}
+
+\vspace{20pt}
+\noindent Derivando respecto a $\mathbf{x}$:
+
+\begin{flalign*}
+L_5'(\mathbf{x}) &= \frac{1}{120(\Delta x)^{5}} \Big[ 
+\left[ \mathbf{x} - x_{i-2.5} \right]' (\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5}) \left[ \mathbf{x} - x_{i-1.5} \right]' (\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5}) \left[ \mathbf{x} - x_{i-0.5} \right]' (\mathbf{x} - x_{i+0.5})(\mathbf{x} - x_{i+1.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5}) \left[ \mathbf{x} - x_{i+0.5} \right]' (\mathbf{x} - x_{i+1.5}) & \\
+& \quad + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5}) \left[ \mathbf{x} - x_{i+1.5} \right]' \Big] &
+\end{flalign*}
+
+\noindent Al evaluar $L'_{5}$ en $x=x_{i+0.5}$ se anulan todos los términos que tiene una resta con $x_{i+0.5}$ (el cuarto sumando tiene derivada de $(\mathbf{x} - x_{i+0.5})$ que es 1)
+
+\begin{flalign*}
+L'_5(x_{i+0.5}) \: = \: \frac{(x_{i+0.5} - x_{i-2.5})(x_{i+0.5} - x_{i-1.5})(x_{i+0.5} - x_{i-0.5})(x_{i+0.5} - x_{i+1.5})}{120(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_5(x_{i+0.5}) \: = \: \frac{(3\Delta x)(2\Delta x)(\Delta x)(-\Delta x)}{120(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{flalign*}
+L'_5(x_{i+0.5}) \: = \: \frac{-6(\Delta x)^{4}}{120(\Delta x)^{5}} &&
+\end{flalign*}
+
+\begin{equation}
+L_5'(x_{i+0.5}) \: = \: -\frac{1}{20\Delta x} \tag{2.81}
+\end{equation}
+
+\newpage
+
+\subsection*{Reemplazamos datos en la fórmula:}
+
+\vspace{-1.2cm}
+
+\begin{flushright}
+$\displaystyle
+P'(\mathbf{x} )=\sum_{k=0}^{r}U(\widetilde{x}_k)L'_k(\mathbf{x})
+$
+\end{flushright}
+
+\vspace{10pt}
+
+
+\noindent Sabemos que $  \: \widetilde{x}_{0} \: = \: x_{i-2.5} \:\:  ,\:  \: \widetilde{x}_{1} \: = \: x_{i-1.5} \:\:  ,\:  \:  \widetilde{x}_{2} \: = \: x_{i-0.5} \:\:  ,\:  \:  \widetilde{x}_{3} \: = \: x_{i+0.5}  \:\:  ,\:  \:  \widetilde{x}_{4} \: = \: x_{i+1.5}  \:\:  ,\:  \:  \widetilde{x}_{5} \: = \: x_{i+2.5}
+$ 
+
+\noindent Así tenemos que:
+
+\begin{equation}
+ P'(\mathbf{x}) \: =  \: \sum_{\substack{k=0}}^{5} U(x_{k}) L'_{k}(\mathbf{x})
+\end{equation}
+
+\begin{equation}
+P'(\mathbf{x})= L_0'(\mathbf{x})U(x_{0}) \: + \:  L_1'(\mathbf{x})U(x_{1}) \: + \:  L_2'(\mathbf{x})U(x_{2}) \: + \: L_3'(\mathbf{x})U(x_{3}) \: + \: L_4'(\mathbf{x})U(x_{4}) \: + \: L_5'(\mathbf{x})U(x_{5})
+\end{equation}
+
+
+
+\begin{equation}
+\begin{split}
+P'(x_{i+0.5}) = {} & L_0'(x_{i+0.5})U(x_{i-2.5}) + L_1'(x_{i+0.5})U(x_{i-1.5}) + L_2'(x_{i+0.5})U(x_{i-0.5}) \\
+& + L_3'(x_{i+0.5})U(x_{i+0.5}) + L_4'(x_{i+0.5})U(x_{i+1.5}) + L_5'(x_{i+0.5})U(x_{i+2.5})
+\end{split}
+\end{equation}
+
+
+\vspace{20 pt}
+\section{Cálculo de $\overline{u}_{i-2},\overline{u}_{i-1},\overline{u}_{i},\overline{u}_{i+1},\overline{u}_{i+2}$ }
+
+
+\subsection*{Reemplazamos datos en la fórmula:}
+\vspace{-1.2cm}
+
+\begin{flushright}
+$\displaystyle
+\overline{u}_{i} =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx
+$
+\end{flushright}
+
+\vspace{10 pt}
+
+
+\noindent Por la ecuación (2.1) se sabe que:
+
+\begin{flalign*}
+\overline{u}_{i} =  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx
+\end{flalign*}
+
+\noindent Reemplazamos $i-1 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i-1} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i-1+0.5}}_{x_{i-1-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i-0.5}}_{x_{i-1.5}}u(x)dx
+\end{flalign*}
+
+\noindent Reemplazamos $i-2 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i-2} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i-2+0.5}}_{x_{i-2-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i-1.5}}_{x_{i-2.5}}u(x)dx
+\end{flalign*}
+
+\noindent Reemplazamos $i+1 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i+1} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+1+0.5}}_{x_{i+1-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+1.5}}_{x_{i+0.5}}u(x)dx
+\end{flalign*}
+
+\noindent Reemplazamos $i+2 \mapsto i$
+
+\begin{flalign*}
+\overline{u}_{i+2} \: = \:  \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+2+0.5}}_{x_{i+2-0.5}}u(x)dx \: = \: \dfrac{1}{\Delta x}\displaystyle \int^{x_{i+2.5}}_{x_{i+1.5}}u(x)dx
+\end{flalign*}
+
+\noindent Entonces
+\begin{equation}
+\displaystyle \int^{x_{i-1.5}}_{x_{i-2.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i-2}
+\end{equation}
+\begin{equation}
+\displaystyle \int^{x_{i-0.5}}_{x_{i-1.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i-1}
+\end{equation}
+\begin{equation}
+\displaystyle \int^{x_{i+0.5}}_{x_{i-0.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i}
+\end{equation}
+\begin{equation}
+\displaystyle \int^{x_{i+1.5}}_{x_{i+0.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i+1}
+\end{equation}
+\begin{equation}
+\displaystyle \int^{x_{i+2.5}}_{x_{i+1.5}}u(x)dx  \: =  \: \Delta x \overline{u}_{i+2}
+\end{equation}
+
+
+%1.4.6. Calculo de los U
+\section{Cálculo de los $U(x_{i-2.5}) \: , \:U(x_{i-1.5}) \: , \:U(x_{i-0.5}) \: , \: U(x_{i+0.5}) \: ,\\ \:U(x_{i+1.5}) \: , \:U(x_{i+2.5})$}
+\vspace{10pt}
+
+
+\noindent Definimos la primitiva con límite inferior $x_{i-2.5}$:
+\[U(x)=\int_{x_{i-2.5}}^{x} u(\varepsilon)\,d\varepsilon\]
+\noindent Entonces:
+\begin{align}
+U(x_{i-2.5}) &= 0 \\[0.3cm]
+U(x_{i-1.5}) &= \int_{x_{i-2.5}}^{x_{i-1.5}} u\,dx = \Delta x\,\overline{u}_{i-2} \\[0.3cm]
+U(x_{i-0.5}) &= \int_{x_{i-2.5}}^{x_{i-0.5}} u\,dx = \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}) \\[0.3cm]
+U(x_{i+0.5}) &= \int_{x_{i-2.5}}^{x_{i+0.5}} u\,dx = \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}) \\[0.3cm]
+U(x_{i+1.5}) &= \int_{x_{i-2.5}}^{x_{i+1.5}} u\,dx = \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}+\overline{u}_{i+1}) \\[0.3cm]
+U(x_{i+2.5}) &= \int_{x_{i-2.5}}^{x_{i+2.5}} u\,dx = \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}+\overline{u}_{i+1}+\overline{u}_{i+2})
+\end{align}
+
+\noindent Así tenemos:
+\begin{alignat*}{2}
+L_0'(x_{i+0.5}) &= -\frac{1}{30\Delta x} & \hspace{3cm} U(x_{i-2.5}) &= 0 \\ \\
+L_1'(x_{i+0.5}) &= \frac{1}{4\Delta x}  & \hspace{3cm} U(x_{i-1.5}) &= \Delta x \overline{u}_{i-2} \\ \\
+L_2'(x_{i+0.5}) &= -\frac{1}{\Delta x}  & \hspace{3cm} U(x_{i-0.5}) &= \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}) \\ \\
+L_3'(x_{i+0.5}) &= \frac{1}{3\Delta x} & \hspace{3cm} U(x_{i+0.5}) &= \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}) \\ \\
+L_4'(x_{i+0.5}) &= \frac{1}{2\Delta x} & \hspace{3cm} U(x_{i+1.5}) &= \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}+\overline{u}_{i+1}) \\ \\
+L_5'(x_{i+0.5}) &= -\frac{1}{20\Delta x} & \hspace{3cm} U(x_{i+2.5}) &= \Delta x(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}+\overline{u}_{i+1}+\overline{u}_{i+2})
+\end{alignat*}
+
+
+\newpage
+\section{Cálculo de $p(x_{i+0.5}) = P'(x_{i+0.5})=u(x_{i+0.5})$}
+\subsection*{Reemplazamos datos en la fórmula:}
+
+\vspace{-0.5cm}
+
+\begin{align*}
+P'(\mathbf{x})= L_0'(\mathbf{x})U(\widetilde{x}_{0}) \: + \:  L_1'(\mathbf{x})U(\widetilde{x}_{1}) \: + \:  L_2'(\mathbf{x})U(\widetilde{x}_{2}) \: + \: L_3'(\mathbf{x})U(\widetilde{x}_{3}) \: + \: 
+L_4'(\mathbf{x})U(\widetilde{x}_{4}) \: + \: L_5'(\mathbf{x})U(\widetilde{x}_{5}) 
+\end{align*}
+
+
+\begin{align}
+\begin{split}
+P'(x_{i+0.5}) &= L_0'(x_{i+0.5})U(x_{i-2.5}) + L_1'(x_{i+0.5})U(x_{i-1.5}) + L_2'(x_{i+0.5})U(x_{i-0.5}) \\
+&\quad + L_3'(x_{i+0.5})U(x_{i+0.5}) + L_4'(x_{i+0.5})U(x_{i+1.5}) + L_5'(x_{i+0.5})U(x_{i+2.5}) 
+\end{split}\nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= -\dfrac{1}{30 \Delta x} \left( 0 \right) + \dfrac{1}{4 \Delta x} \left( \Delta x \overline{u}_{i-2}\right) - \dfrac{1}{ \Delta x} \left( \Delta x \overline{u}_{i-2} + \Delta x \overline{u}_{i-1}\right) \\
+&\quad + \dfrac{1}{3\Delta x} \left( \Delta x \overline{u}_{i-2} + \Delta x \overline{u}_{i-1} + \Delta x \overline{u}_{i}\right) + \dfrac{1}{2\Delta x} \left( \Delta x \overline{u}_{i-2} + \Delta x \overline{u}_{i-1} + \Delta x \overline{u}_{i} + \Delta x \overline{u}_{i+1}\right) \\
+&\quad - \dfrac{1}{20\Delta x} \left( \Delta x \overline{u}_{i-2} + \Delta x \overline{u}_{i-1} + \Delta x \overline{u}_{i} + \Delta x \overline{u}_{i+1} + \Delta x \overline{u}_{i+2} \right)
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \frac{1}{4}\overline{u}_{i-2} - (\overline{u}_{i-2}+\overline{u}_{i-1}) + \frac{1}{3}(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}) \\
+&\quad + \frac{1}{2}(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}+\overline{u}_{i+1}) - \frac{1}{20}(\overline{u}_{i-2}+\overline{u}_{i-1}+\overline{u}_{i}+\overline{u}_{i+1}+\overline{u}_{i+2})
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \overline{u}_{i-2}\left(\frac{1}{4} - 1 + \frac{1}{3} + \frac{1}{2} - \frac{1}{20}\right) \\
+&\quad + \overline{u}_{i-1}\left(-1 + \frac{1}{3} + \frac{1}{2} - \frac{1}{20}\right) \\
+&\quad + \overline{u}_{i}\left(\frac{1}{3} + \frac{1}{2} - \frac{1}{20}\right) \\
+&\quad + \overline{u}_{i+1}\left(\frac{1}{2} - \frac{1}{20}\right) \\
+&\quad + \overline{u}_{i+2}\left(-\frac{1}{20}\right)
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \overline{u}_{i-2}\left(\frac{2}{60}\right) + \overline{u}_{i-1}\left(-\frac{13}{60}\right) + \overline{u}_{i}\left(\frac{47}{60}\right) + \overline{u}_{i+1}\left(\frac{27}{60}\right) + \overline{u}_{i+2}\left(-\frac{3}{60}\right)
+\end{split} \nonumber \\[0.61cm]
+\begin{split}
+P'(x_{i+0.5}) &= \frac{1}{30}\overline{u}_{i-2} - \frac{13}{60}\overline{u}_{i-1} + \frac{47}{60}\overline{u}_{i} + \frac{9}{20}\overline{u}_{i+1} - \frac{1}{20}\overline{u}_{i+2}
+\end{split}
+\end{align}
+
+\noindent Luego de la ecuación (2.8) tenemos el valor aproximado de $u(x_{i+0.5})$
+\begin{align}
+u(x_{i+0.5}) \: = \: U(x_{i+0.5})\: \approx \: P'(x_{i+0.5})\: = \: p(x_{i+0.5}) \nonumber  \\[0.5cm]
+u(x_{i+0.5}) \: \approx \: \frac{1}{30}\overline{u}_{i-2} - \frac{13}{60}\overline{u}_{i-1} + \frac{47}{60}\overline{u}_{i} + \frac{9}{20}\overline{u}_{i+1} - \frac{1}{20}\overline{u}_{i+2}
+\end{align}
+
+
+\chapter{Cálculos del índice de suavidad $\beta_{j}$ }
+
+\section{cuando $I_{i} \neq \displaystyle \left[ -\dfrac{1}{2},\dfrac{1}{2}\right] $}
+
+\subsection{Paso 1: Polinomio de reconstrucción}
+\vspace{10pt}
+
+
+\noindent PARA EL STENCIL $S_1= \{ I_i-2, I_i-1 , I_i\}  $ vamos a encontrar el indicador de suavidad para el intervalo $I_{i}$
+
+%aca va una imagen
+
+\noindent  Por la fórmula sabemos que 
+
+\begin{equation}
+P(\mathbf{x}) = \sum_{\substack{k=0}}^{3} U(\widetilde{x}_{k}) L_{k}(\mathbf{x})
+\end{equation}
+
+\begin{equation}
+\begin{aligned}
+P(\mathbf{x}) = U(\widetilde{x}_{0})\,L_{0}(\mathbf{x}) 
+        + U(\widetilde{x}_{1})\,L_{1}(\mathbf{x}) 
+        + U(\widetilde{x}_{2})\,L_{2}(\mathbf{x}) 
+        + U(\widetilde{x}_{3})\,L_{3}(\mathbf{x}).
+\end{aligned}
+\end{equation}
+
+
+
+
+\begin{equation}
+\begin{aligned}
+U(\widetilde{x}_0) &= U(x_{i-2.5}) = 0, \\[10pt]
+U(\widetilde{x}_1) &= U(x_{i-1.5}) = \Delta x\,\overline{u}_{i-2}, \\[10pt]
+U(\widetilde{x}_2) &= U(x_{i-0.5}) = \Delta x \left( \overline{u}_{i-2} + \overline{u}_{i-1} \right), \\[10pt]
+U(\widetilde{x}_3) &= U(x_{i+0.5}) = \Delta x \left( \overline{u}_{i-2} + \overline{u}_{i-1} + \overline{u}_{i} \right).
+\end{aligned}
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+
+\noindent  Asi tenemos que 
+
+\begin{equation}
+\begin{aligned}
+P(\mathbf{x}) =  0. L_{0}(\mathbf{x}) + \Delta x\,\overline{u}_{i-2} L_{1}(\mathbf{x}) +\Delta x\,(\overline{u}_{i-2} +\overline{u}_{i-1} ) L_{2}(\mathbf{x}) +\Delta x\,(\overline{u}_{i-2} +\overline{u}_{i-1} +\overline{u}_{i} ) L_{3}(\mathbf{x})
+\end{aligned}
+\end{equation}
+
+\noindent  Considerando que $\Delta x\, = 1$
+
+\begin{equation}
+\begin{aligned}
+P(\mathbf{x}) =  \overline{u}_{i-2} L_{1}(\mathbf{x}) + \,(\overline{u}_{i-2} +\overline{u}_{i-1} ) L_{2}(\mathbf{x}) +\,(\overline{u}_{i-2} +\overline{u}_{i-1} +\overline{u}_{i} ) L_{3}(\mathbf{x})
+\end{aligned}
+\end{equation}
+
+\noindent  Dado que vamos a necesitar hallar $ P'$ y $P''$ entonces vamos a derivar la expresion anterior.
+
+\begin{equation}
+\begin{aligned}
+P'(\mathbf{x}) =  \overline{u}_{i-2} L'_{1}(\mathbf{x}) + \,(\overline{u}_{i-2} +\overline{u}_{i-1} ) L'_{2}(\mathbf{x}) +\,(\overline{u}_{i-2} +\overline{u}_{i-1} +\overline{u}_{i} ) L'_{3}(\mathbf{x})
+\end{aligned}
+\end{equation}
+
+\noindent Ahora vamos a usar las ecuaciones halladas anteriormente donde aparece explicitamente el valor de $ L'_1, L'_2, L'_3$
+
+
+
+\subsection{Cálculo de $L'_1(\mathbf{x})$}
+\vspace{20pt}
+
+\noindent De la página 35 y de la ecuación tenemos:
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\noindent Considerando que $x_{i-2.5} = 0 \: , \quad x_{i-1.5} = 1 \: , \quad  x_{i-0.5} = 2 \: , \quad  x_{i+0.5} = 3 $ \: y \quad  $\Delta x\, = 1$ se tiene que
+
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - 2)(\mathbf{x} - 3) + (\mathbf{x} - 0)(\mathbf{x} - 3) + (\mathbf{x} - 0)(\mathbf{x} - 2)}{2}&&
+\end{flalign*}
+
+\begin{equation}
+L'_1(\mathbf{x}) \: = \: \frac{3\mathbf{x}^2 - 10\mathbf{x} +6}{2}
+\end{equation}
+
+
+
+\subsection{Cálculo de $L'_2(\mathbf{x}) $}
+\vspace{20pt}
+
+\noindent De la página 35 y de la ecuación tenemos:
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\noindent Considerando que $x_{i-2.5} = 0 \: , \quad x_{i-1.5} = 1 \: , \quad  x_{i-0.5} = 2 \: , \quad  x_{i+0.5} = 3 $ \: y \quad  $\Delta x\, = 1$ se tiene que
+
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - 1)(\mathbf{x} - 3) + (\mathbf{x} - 0)(\mathbf{x} - 3) + (\mathbf{x} - 0)(\mathbf{x} - 1)}{-2}&&
+\end{flalign*}
+
+\begin{equation}
+L'_2(\mathbf{x}) \: = \: \frac{-3\mathbf{x}^2 +8\mathbf{x} -3}{2}
+\end{equation}
+
+
+
+
+\subsection{Cálculo de $L'_3(\mathbf{x})$}
+\vspace{20pt}
+
+\noindent De la página 35 y de la ecuación tenemos:
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5})(\mathbf{x} - x_{i-0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\noindent Considerando que $x_{i-2.5} = 0 \: , \quad x_{i-1.5} = 1 \: , \quad  x_{i-0.5} = 2 \: , \quad  x_{i+0.5} = 3 $ \: y \quad  $\Delta x\, = 1$ se tiene que
+
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - 1)(\mathbf{x} - 2) + (\mathbf{x} - 0)(\mathbf{x} - 2) + (\mathbf{x} - 0)(\mathbf{x} - 1)}{6}&&
+\end{flalign*}
+
+\begin{equation}
+L'_3(\mathbf{x}) \: = \: \frac{3\mathbf{x}^2 - 6\mathbf{x} +2}{6}
+\end{equation}
+
+
+
+\subsection{Cálculo de $p(\mathbf{x}) =P'(\mathbf{x})$}
+\vspace{20pt}
+
+
+\noindent  Reemplazamos los valores hallados en la ecuación ( )
+
+
+
+\begin{flalign*}
+p(\mathbf{x})=P'(\mathbf{x}) =  \overline{u}_{i-2} \left( \displaystyle \frac{3\mathbf{x}^2 - 10\mathbf{x} +6}{2}\right) + \,(\overline{u}_{i-2} +\overline{u}_{i-1} )  \left( \displaystyle \frac{-3\mathbf{x}^2 +8\mathbf{x} -3}{2} \right) +\,(\overline{u}_{i-2} +\overline{u}_{i-1} +\overline{u}_{i} )  \left( \displaystyle \frac{3\mathbf{x}^2 - 6\mathbf{x} +2}{6}\right)
+\end{flalign*}
+
+
+
+\begin{flalign*}
+p( \mathbf{x} ) =P'(\mathbf{x}) =& \mathbf{x}^2 \left(\displaystyle \frac{9 \overline{u}_{i-2} -9 (\overline{u}_{i-2} +\overline{u}_{i-1}) + 3(\overline{u}_{i-2} +\overline{u}_{i-1}+\overline{u}_{i}  ) }{6} \right)  + \mathbf{x} \left(\displaystyle -5\overline{u}_{i-2} +4 (\overline{u}_{i-2} +\overline{u}_{i-1}) - (\overline{u}_{i-2} -\overline{u}_{i-1} -\overline{u}_{i})  \right) 
+\\[10pt]
+&+  
+\left(\displaystyle  3 \overline{u}_{i-2} -\frac{3(\overline{u}_{i-2} +\overline{u}_{i-1})}{2} + \frac{(\overline{u}_{i-2} +\overline{u}_{i-1} + \overline{u}_{i})}{3}  \right)
+\end{flalign*}
+
+
+
+
+\begin{equation}
+p(\mathbf{x})=P'(\mathbf{x}) = \mathbf{x}^2 \left(\displaystyle \frac{ \overline{u}_{i-2} -2 \overline{u}_{i-1} + \overline{u}_{i} }{2} \right)  + \mathbf{x} \left(\displaystyle 3\overline{u}_{i-1} -2 \overline{u}_{i-2} -\overline{u}_{i}  \right) +\left(\displaystyle  \frac{11\overline{u}_{i-2} -7\overline{u}_{i-1} + 2\overline{u}_{i}}{6}  \right)
+\end{equation}
+
+
+\noindent Definimos los coeficientes auxiliares:
+
+\[
+A = \frac{\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i}{2}, \qquad
+B = 3\overline{u}_{i-1} - 2\overline{u}_{i-2} - \overline{u}_i, \qquad
+C = \frac{11\overline{u}_{i-2} - 7\overline{u}_{i-1} + 2\overline{u}_i}{6}.
+\]
+
+\noindent De modo que el polinomio se escribe de forma compacta como:
+
+\begin{equation}
+p(\mathbf{x}) = A \mathbf{x}^2 + B \mathbf{x} + C.
+\end{equation}
+
+
+\subsection{Paso 2: Cambio de coordenada}
+\vspace{10pt}
+\noindent Dado que nuestra celda objetivo $I_{i}$ podría no siempre estar centrada, tenemos que hacer un cambio de coordenada.  Para eso definimos:
+
+\begin{equation}
+\xi = \frac{\mathbf{x} - x_i}{\Delta x}
+\end{equation}
+
+\noindent Sabemos que la celda  $I_i$ es de la forma:
+
+\[
+I_i = \left[ \:  x_{i-\frac{1}{2}} \: , \: x_{i+\frac{1}{2}}  \: \right] 
+\]
+
+\noindent El centro de la celda es de la forma:
+
+\[
+x_i = \frac{x_{i-\frac{1}{2}} + x_{i+\frac{1}{2}}}{2}.
+\]
+
+\noindent Además, para una malla uniforme se tiene:
+
+\[
+\Delta x = x_{i+\frac{1}{2}} - x_{i-\frac{1}{2}}.
+\]
+
+\subsection*{ Veamos que $\xi \in \left[ \: -\frac{1}{2} \:  ,\:  \frac{1}{2} \:  \right]$}
+\vspace{10pt}
+
+\begin{flalign*}
+& \text{Sea } \mathbf{x} \in \left[ \:x_{i-1/2}\:  ,\:  x_{i+1/2}\:  \right] && \\[1.5em]
+& x_{i-1/2} \leq \mathbf{x} \leq x_{i+1/2} && \\[1.5em]
+& x_{i-1/2} - x_i \leq \mathbf{x} - x_i \leq x_{i+1/2} - x_i && \\[1.5em]
+& x_{i-1/2} - \left( \frac{x_{i+1/2} + x_{i-1/2}}{2} \right) \leq \mathbf{x} - x_i \leq x_{i+1/2} - \left( \frac{x_{i+1/2} + x_{i-1/2}}{2} \right) && \\[1.5em]
+& \frac{x_{i-1/2} - x_{i+1/2}}{2} \leq \mathbf{x} - x_i \leq \frac{x_{i+1/2} - x_{i-1/2}}{2} && \\[1.5em]
+& -\frac{\Delta x}{2} \leq \mathbf{x} - x_i \leq \frac{\Delta x}{2} && \\[1.5em]
+& \Delta x > 0 && \\[1.5em]
+& -\frac{1}{2} \leq \frac{\mathbf{x} - x_i}{\Delta x} \leq \frac{1}{2} && \\[1.5em]
+& -\frac{1}{2} \leq  \xi \leq \frac{1}{2} && 
+\end{flalign*}
+
+
+\begin{equation}
+\xi \in \left[ -\frac{1}{2}, \frac{1}{2} \right]
+\end{equation}
+ 
+\vspace{10pt}
+
+\noindent Al hacer este cambio de coordenada, vamos a poder "desplazar" el centro de la celda objetivo y asi tener la celda objetivo centrada.
+
+\noindent En este caso nuestra celda objetivo es $ I_{i} = \left[ \: 2\: , \: 3\:\right] $  que deberia estar centrada es decir $ 0 \in I_{i} = \left[ \:-1/2\: , \: 1/2\: \right]$ el centro de la celda es $x_{i} = \displaystyle\frac{2+3}{2} = \frac{5}{2}$ y $\Delta x =1$
+ lo reemplazamos en la ecuación ( ... )
+
+\noindent Por tanto:
+
+\[
+ \xi=  \mathbf{x} - \frac{5}{2} \quad  \rightarrow \quad   \mathbf{x} = \xi + \frac{5}{2} 
+\]
+
+\noindent Sustituyendo en el polinomio:
+
+\[
+p(\xi) = A \left( \xi + \frac{5}{2} \right)^2 + B \left( \xi + \frac{5}{2} \right) + C.
+\]
+
+\noindent Desarrollamos:
+
+\[
+\begin{aligned}
+p(\xi) &= A \left( \xi^2 + 5\xi + \frac{25}{4} \right) + B\xi + \frac{5B}{2} + C \\
+&= A\xi^2 + \left( 5A + B \right) \xi + \left( \frac{25}{4}A + \frac{5}{2}B + C \right).
+\end{aligned}
+\]
+
+
+
+\subsection{Paso 3: Coeficientes en coordenada local}
+
+\noindent Definimos los nuevos coeficientes:
+
+\[
+B_1 = 5A + B, \qquad C_1 = \frac{25}{4}A + \frac{5}{2}B + C.
+\]
+
+\noindent Calculamos explícitamente \(B_1\):
+
+\[
+\begin{aligned}
+5A + B &= \frac{5(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)}{2} + 3\overline{u}_{i-1} - 2\overline{u}_{i-2} - \overline{u}_i \\
+&= \frac{5\overline{u}_{i-2} - 10\overline{u}_{i-1} + 5\overline{u}_i + 6\overline{u}_{i-1} - 4\overline{u}_{i-2} - 2\overline{u}_i}{2} \\
+&= \frac{\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i}{2}.
+\end{aligned}
+\]
+
+\noindent Por tanto, el polinomio en función de $\xi $ queda como:
+
+\begin{equation}
+p(\xi) = A\xi^2 + B_1\xi + C_1
+\end{equation}
+
+\noindent donde
+
+\[
+A = \frac{\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i}{2}, \qquad
+B_1 = \frac{\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i}{2}.
+\]
+
+
+
+
+\noindent Derivamos \(p(\xi)\) respecto a \(\xi\):
+
+\[
+p'(\xi) = 2A\xi + B_1,
+\]
+\[
+p''(\xi) = 2A.
+\]
+
+
+\subsection{Paso 4: Cálculo del indicador de suavidad \(\beta_1\)}
+
+\noindent El indicador de suavidad de Jiang–Shu para \(k=2\) (polinomio cuadrático) se define como:
+
+\[
+\beta_1 = \int_{-1/2}^{1/2} \bigl(p'(\xi)\bigr)^2 d\xi + \int_{-1/2}^{1/2} \bigl(p''(\xi)\bigr)^2 d\xi.
+\]
+\noindent Nota: En la definición original aparece el factor \(\Delta x^{2l-1}\), pero al normalizar con \(\xi = (x - x_i)/\Delta x\), estos factores se cancelan y la integral se reduce a la forma anterior (independiente de \(\Delta x\)).
+
+\noindent Sustituimos las derivadas:
+
+\[
+\beta_1 = \int_{-1/2}^{1/2} (2A\xi + B_1)^2 d\xi + \int_{-1/2}^{1/2} (2A)^2 d\xi.
+\]
+
+\noindent Desarrollamos el cuadrado:
+
+\[
+(2A\xi + B_1)^2 = 4A^2\xi^2 + 4AB_1\xi + B_1^2.
+\]
+
+\noindent Integramos término a término sobre el intervalo simétrico \([-1/2, 1/2]\). Recordamos que:
+
+\[
+\int_{-1/2}^{1/2} \xi \, d\xi = 0, \qquad
+\int_{-1/2}^{1/2} \xi^2 \, d\xi = \frac{1}{12}, \qquad
+\int_{-1/2}^{1/2} 1 \, d\xi = 1.
+\]
+
+\noindent Por tanto:
+
+\[
+\int_{-1/2}^{1/2} (2A\xi + B_1)^2 d\xi
+= 4A^2 \cdot \frac{1}{12} + 4AB_1 \cdot 0 + B_1^2 \cdot 1
+= \frac{A^2}{3} + B_1^2.
+\]
+
+\noindent Y la integral de la segunda derivada:
+
+\[
+\int_{-1/2}^{1/2} (2A)^2 d\xi = 4A^2 \cdot 1 = 4A^2.
+\]
+
+\noindent Sumando ambas contribuciones:
+
+\[
+\beta_1 = \left( \frac{A^2}{3} + B_1^2 \right) + 4A^2 = B_1^2 + \frac{13}{3}A^2.
+\]
+
+
+\subsection{Paso 5: Expresión final en términos de los promedios celulares}
+
+\noindent Sustituimos \(A\) y \(B_1\):
+
+\[
+A = \frac{\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i}{2}, \qquad
+B_1 = \frac{\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i}{2}.
+\]
+
+\noindent Entonces:
+
+\[
+A^2 = \frac{(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)^2}{4}, \qquad
+B_1^2 = \frac{(\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i)^2}{4}.
+\]
+
+\noindent Sustituyendo en \(\beta_1 = B_1^2 + \displaystyle \frac{13}{3}A^2\):
+
+\[
+\beta_1 = \frac{(\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i)^2}{4}
++ \frac{13}{3} \cdot \frac{(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)^2}{4}.
+\]
+
+\noindent Simplificando:
+
+\begin{equation}
+\beta_1 = \frac{13}{12}(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)^2
++ \frac{1}{4}(\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i)^2
+\end{equation}
+
+\vspace{10pt}
+
+\section{cuando $I_{i} = \displaystyle \left[ -\dfrac{1}{2},\dfrac{1}{2}\right] $}
+
+
+\subsection{Paso 1: Valores de la primitiva \(U(x_k)\)}
+
+Elegimos el límite inferior de la primitiva en \(x_0 = -\frac{5}{2}\). Usando la relación entre los promedios celulares y la primitiva, obtenemos:
+
+\[
+\begin{aligned}
+U(x_0) &= U\left(-\frac{5}{2}\right) = 0\\[0.5em]
+U(x_1) &= U\left(-\frac{3}{2}\right) = \Delta x \, \overline{u}_{i-2} = \overline{u}_{i-2} \quad \\[0.5em]
+U(x_2) &= U\left(-\frac{1}{2}\right) = \Delta x (\overline{u}_{i-2} + \overline{u}_{i-1}) = \overline{u}_{i-2} + \overline{u}_{i-1}\\[0.5em]
+U(x_3) &= U\left(\frac{1}{2}\right) = \Delta x (\overline{u}_{i-2} + \overline{u}_{i-1} + \overline{u}_i) = \overline{u}_{i-2} + \overline{u}_{i-1} + \overline{u}_i
+\end{aligned}
+\]
+
+\subsection{Paso 2: Polinomio interpolador de Lagrange \(P(x)\)}
+
+\noindent Sabemos que:
+
+\[
+P(x) = \sum_{k=0}^{3} U(x_k) L_k(x),
+\]
+\noindent Además:
+
+\[
+P(x) = 0 \cdot L_0(x) + \overline{u}_{i-2} L_1(x) + (\overline{u}_{i-2} + \overline{u}_{i-1}) L_2(x) + (\overline{u}_{i-2} + \overline{u}_{i-1} + \overline{u}_i) L_3(x).
+\]
+
+\subsection{Cálculo de $L'_1(\mathbf{x})$}
+\vspace{10pt}
+
+\noindent De la página 35 y de la ecuación tenemos:
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-0.5}) (\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5})}{2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\noindent Considerando que \: $x_{i-2.5} = \displaystyle -\frac{5}{2} \: , \quad x_{i-1.5} = \displaystyle -\frac{3}{2} \: , \quad x_{i-0.5} = \displaystyle -\frac{1}{2} \: , \quad x_{i+0.5} = \displaystyle \frac{1}{2} \: , \quad $ $\Delta x\, = 1$ \: se tiene que
+
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \:  \frac{ \left( \mathbf{x} + \displaystyle \frac{1}{2}\right)\left( \mathbf{x} - \displaystyle \frac{1}{2}\right)
++
+\left( \mathbf{x} + \displaystyle \frac{5}{2}\right)\left( \mathbf{x} -\displaystyle \frac{1}{2}\right) 
++ 
+\left( \mathbf{x} + \displaystyle \frac{5}{2}\right)\left( \mathbf{x} + \displaystyle \frac{1}{2}\right)}{2}&&
+\end{flalign*}
+
+
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \:  \frac{ \mathbf{x}^2 - \displaystyle \frac{1}{4} 
++
+ \mathbf{x}^2 + \displaystyle 2 \mathbf{x} -\displaystyle \frac{5}{4} 
++ 
+\mathbf{x}^2 + \displaystyle 3 \mathbf{x} +\displaystyle \frac{5}{4} }{2}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_1(\mathbf{x}) \: = \:  \frac{ 3\mathbf{x}^2 +5 \mathbf{x} -\displaystyle \frac{1}{4}} {2}
+\end{flalign*}
+
+
+\begin{equation}
+L'_1(\mathbf{x}) \: = \:  \frac{ 3\mathbf{x}^2}{2} +
+ \frac{ 5\mathbf{x}}{2} -\frac{1}{8} 
+\end{equation}
+
+
+\subsection{Cálculo de $L'_2(\mathbf{x})$}
+\vspace{10pt}
+
+\noindent De la página 35 y de la ecuación tenemos:
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5}) (\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i+0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})}{-2(\Delta x)^{3}}&&
+\end{flalign*}
+
+\noindent Considerando que \: $x_{i-2.5} = \displaystyle -\frac{5}{2} \: , \quad x_{i-1.5} = \displaystyle -\frac{3}{2} \: , \quad x_{i-0.5} = \displaystyle -\frac{1}{2} \: , \quad x_{i+0.5} = \displaystyle \frac{1}{2} \: , \quad $ $\Delta x\, = 1$ \: se tiene que
+
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \:  \frac{ \left( \mathbf{x} + \displaystyle \frac{3}{2}\right)\left( \mathbf{x} - \displaystyle \frac{1}{2}\right)
++
+\left( \mathbf{x} + \displaystyle \frac{5}{2}\right)\left( \mathbf{x} -\displaystyle \frac{1}{2}\right) 
++ 
+\left( \mathbf{x} + \displaystyle \frac{5}{2}\right)\left( \mathbf{x} + \displaystyle \frac{3}{2}\right)}{-2}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \:  \frac{ \mathbf{x}^2 + \mathbf{x} \displaystyle -\frac{3}{4} 
++
+ \mathbf{x}^2 + \displaystyle 2 \mathbf{x} -\displaystyle \frac{5}{4} 
++ 
+\mathbf{x}^2 + \displaystyle 4\mathbf{x} +\displaystyle \frac{15}{4} }{-2}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_2(\mathbf{x}) \: = \:  \frac{ 3\mathbf{x}^2 +7 \mathbf{x} +\displaystyle \frac{7}{4}} {-2}
+\end{flalign*}
+
+\begin{equation}
+L'_2(\mathbf{x}) \: = \:  -\frac{ 3\mathbf{x}^2}{2} -
+ \frac{ 7\mathbf{x}}{2} -\frac{7}{8} 
+\end{equation}
+
+
+\subsection{Cálculo de $L'_3(\mathbf{x})$}
+\vspace{10pt}
+
+\noindent De la página 35 y de la ecuación tenemos:
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \: \frac{(\mathbf{x} - x_{i-1.5}) (\mathbf{x} - x_{i-0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-0.5}) + (\mathbf{x} - x_{i-2.5})(\mathbf{x} - x_{i-1.5})}{6(\Delta x)^{3}}&&
+\end{flalign*}
+
+\noindent Considerando que \: $x_{i-2.5} = \displaystyle -\frac{5}{2} \: , \quad x_{i-1.5} = \displaystyle -\frac{3}{2} \: , \quad x_{i-0.5} = \displaystyle -\frac{1}{2} \: , \quad x_{i+0.5} = \displaystyle \frac{1}{6} \: , \quad $ $\Delta x\, = 1$ \: se tiene que
+
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \:  \frac{ \left( \mathbf{x} + \displaystyle \frac{3}{2}\right)\left( \mathbf{x} + \displaystyle \frac{1}{2}\right)
++
+\left( \mathbf{x} + \displaystyle \frac{5}{2}\right)\left( \mathbf{x} +\displaystyle \frac{1}{2}\right) 
++ 
+\left( \mathbf{x} + \displaystyle \frac{5}{2}\right)\left( \mathbf{x} + \displaystyle \frac{3}{2}\right)}{6}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \:  \frac{ \mathbf{x}^2 + 2\mathbf{x} \displaystyle +\frac{3}{4} 
++
+ \mathbf{x}^2 + \displaystyle 3 \mathbf{x} +\displaystyle \frac{5}{4} 
++ 
+\mathbf{x}^2 + \displaystyle 4\mathbf{x} +\displaystyle \frac{15}{4} }{6}&&
+\end{flalign*}
+
+\begin{flalign*}
+L'_3(\mathbf{x}) \: = \:  \frac{ 3\mathbf{x}^2 +9 \mathbf{x} +\displaystyle \frac{23}{4}} {6}
+\end{flalign*}
+
+\begin{equation}
+L'_3(\mathbf{x}) \: = \:  \frac{ \mathbf{x}^2}{2} +
+ \frac{ 3\mathbf{x}}{2} +\frac{23}{24} 
+\end{equation}
+
+
+
+
+
+
+
+\subsection{Paso 4: Obtención del polinomio de reconstrucción \(p(\mathbf{x}) = P'(\mathbf{x})\)}
+
+\noindent Usando la expresión de \(P(x)\) y derivando término a término:
+
+\[
+p(\mathbf{x}) = P'(\mathbf{x}) = \overline{u}_{i-2} L_1'(\mathbf{x}) + (\overline{u}_{i-2} + \overline{u}_{i-1}) L_2'(\mathbf{x}) + (\overline{u}_{i-2} + \overline{u}_{i-1} + \overline{u}_i) L_3'(\mathbf{x}).
+\]
+
+\noindent Sustituimos 
+
+\[
+\begin{aligned}
+p(\mathbf{x}) =  \overline{u}_{i-2} \displaystyle\left( \frac{ 3\mathbf{x}^2}{2} +
+ \frac{ 5\mathbf{x}}{2} -\frac{1}{8}  \right) 
++ 
+(\overline{u}_{i-2} + \overline{u}_{i-1}) \displaystyle\left(
+ -\frac{ 3\mathbf{x}^2}{2} - \frac{ 7\mathbf{x}}{2} -\frac{7}{8}  \right)
++ 
+(\overline{u}_{i-2} + \overline{u}_{i-1} + \overline{u}_i)    \displaystyle\left( \frac{ \mathbf{x}^2}{2} +\frac{ 3\mathbf{x}}{2} +\frac{23}{24} \right)
+\end{aligned}
+\]
+
+
+
+\noindent Agrupamos por potencias de \(x\). Para el coeficiente de \(x^2\):
+
+
+
+
+\begin{flalign*}
+P'(\mathbf{x}) &= \mathbf{x}^2 \displaystyle\left( \frac{3\overline{u}_{i-2} - 3 (\overline{u}_{i-2}+ \overline{u}_{i-1}) +(\overline{u}_{i-2} +\overline{u}_{i-1} +\overline{u}_{i} ) }{2} \right) 
++ 
+\mathbf{x} \displaystyle\left( \frac{ 5\overline{u}_{i-2} - 7 (\overline{u}_{i-2}+ \overline{u}_{i-1}) +3(\overline{u}_{i-2} +\overline{u}_{i-1} +\overline{u}_{i} )
+}{2}\right) \\[10pt]
+&+ 
+\displaystyle\left( \frac{-3\overline{u}_{i-2} - 21 (\overline{u}_{i-2}+ \overline{u}_{i-1}) +23(\overline{u}_{i-2} +\overline{u}_{i-1} +\overline{u}_{i} )}{24}\right) 
+\end{flalign*}
+
+
+
+\begin{flalign*}
+P'(\mathbf{x}) = \mathbf{x}^2 \displaystyle\left( \frac{\overline{u}_{i-2} - 2 \overline{u}_{i-1} + \overline{u}_{i} }{2} \right) 
++ 
+\mathbf{x} \displaystyle\left( \frac{\overline{u}_{i-2} -4
+\overline{u}_{i-1} + 3\overline{u}_{i}}{2}\right) 
++ 
+\displaystyle\left( \frac{2\overline{u}_{i-1} -
+\overline{u}_{i-2}  + 23\overline{u}_{i} }{24}\right) 
+\end{flalign*}
+
+
+
+
+\subsection{Paso 5: Cálculo del indicador de suavidad \(\beta_1\)}
+
+\noindent Ahora, como la celda objetivo ya está centrada (\(I_i = [-\frac{1}{2}, \frac{1}{2}]\)), podemos calcular el indicador de suavidad directamente integrando en ese intervalo sin ningún paso adicional. Las derivadas son:
+
+\[
+p'(x) = 2A x + B_1 \qquad p''(x) = 2A
+\]
+
+\noindent donde
+
+\[
+A = \frac{\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i}{2}, \qquad
+B_1 = \frac{\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i}{2}.
+\]
+
+\noindent El indicador de Jiang–Shu es:
+
+\[
+\beta_1 = \int_{-1/2}^{1/2} (p'(x))^2 dx + \int_{-1/2}^{1/2} (p''(x))^2 dx.
+\]
+
+\noindent Siguiendo exactamente los mismos pasos que en el desarrollo anterior, obtenemos:
+
+\[
+\beta_1 = \frac{13}{12}(\overline{u}_{i-2} - 2\overline{u}_{i-1} + \overline{u}_i)^2
++ \frac{1}{4}(\overline{u}_{i-2} - 4\overline{u}_{i-1} + 3\overline{u}_i)^2.
+\]
+
+
+
+\chapter{CODIGO MATLAB}
+
+
+\section{Implementacion del método WENO5 con TVD-RK3}
+
+\begin{lstlisting}[caption={Implementacion del método WENO5 con TVD-RK3},
+label={cod:weno}]
+
+% ===============================================================
+%  WENO5 + TVD-RK3
+%  Ecuacion de adveccion lineal: u_t + a u_x = 0
+% ===============================================================
+
+clear; clc; close all;
+
+%% ============================================================
+%  1. PARAMETROS 
+%% ============================================================
+
+xa = 0;
+xb = 2*pi;
+N = 200;
+CFL = 0.8;           
+tend = 2*pi;         
+a = 1;              
+k = 10;              
+
+% ============================================================
+%  2. MALLA
+% ============================================================
+
+h = (xb - xa)/N;
+X = xa:h:xb;                   
+Xc = (X(1:end-1) + X(2:end))/2; 
+
+% ============================================================
+%  3. CONDICION INICIAL 
+% ============================================================
+
+u0 = @(x) periodic_triangular_pulse(x, pi, k);
+
+%% ============================================================
+%  4. PROMEDIOS CELULARES (Cuadratura de Gauss-Legendre)
+%% ============================================================
+
+gp = [-sqrt(3/5), 0, sqrt(3/5)];
+gw = [5/9, 8/9, 5/9];
+
+u = zeros(1, N);
+for i = 1:N
+ 
+    xg = Xc(i) + (h/2) * gp;
+   
+    u(i) = 0.5 * sum(gw .* u0(xg));
+end
+
+% ============================================================
+%  5. INTEGRACION TEMPORAL (TVD-RK3)
+% ============================================================
+
+t = 0;
+while t < tend
+    dt = CFL * h / abs(a);
+    if t + dt > tend
+        dt = tend - t;
+    end
+    
+    % Etapa 1
+    u1 = u + dt * Lh(u, h, a);
+    
+    % Etapa 2
+    u2 = (3/4)*u + (1/4)*(u1 + dt * Lh(u1, h, a));
+    
+    % Etapa 3
+    u  = (1/3)*u + (2/3)*(u2 + dt * Lh(u2, h, a));
+    
+    t = t + dt;
+end
+
+% ============================================================
+%  6. SOLUCION EXACTA EN t = tend
+% ============================================================
+
+xexact = mod(Xc - a*t, 2*pi);
+uexact = u0(xexact);
+
+% ============================================================
+%  7. GRAFICA FINAL
+% ============================================================
+
+figure;
+hold on;
+plot(Xc, u, 'b-', 'LineWidth', 2.5);
+plot(Xc, uexact, 'r--', 'LineWidth', 2);
+plot(Xc, u0(Xc), 'k:', 'LineWidth', 1.5);
+hold off;
+
+xlabel('x', 'FontSize', 12);
+ylabel('u', 'FontSize', 12);
+title('Adveccion lineal - WENO5 + TVD-RK3', 'FontSize', 14);
+legend('WENO5 + TVD-RK3', 'Solucion exacta', 'Condicion inicial (referencia)', ...
+       'Location', 'best', 'FontSize', 11);
+grid on;
+xlim([0, 2*pi]);
+ylim([-0.1, 1.1]);
+
+% ============================================================
+%  8. FUNCIONES AUXILIARES
+% ============================================================
+
+% -------------------------------------------------------------
+% Funcion: Pulso triangular periodico
+% -------------------------------------------------------------
+function y = periodic_triangular_pulse(x, center, k)
+
+    x = mod(x, 2*pi);
+    
+    d = abs(x - center);
+    d = min(d, 2*pi - d);
+    
+    half_width = 1/k;
+    y = (d < half_width) .* (1 - k*d);
+end
+
+% -------------------------------------------------------------
+% Funcion: Operador espacial (WENO5 + Lax-Friedrichs)
+% -------------------------------------------------------------
+function dudt = Lh(u, h, a)
+    N = length(u);
+    
+    u_ext = [u(end-2:end), u, u(1:3)];
+    
+    u_minus = zeros(1, N+1);
+    u_plus = zeros(1, N+1);
+    
+    for i = 1:N+1
+        idx = i + 2;  
+
+        u_minus(i) = WENO5(u_ext(idx-2), u_ext(idx-1), u_ext(idx), ...
+                           u_ext(idx+1), u_ext(idx+2));
+        
+        u_plus(i) = WENO5(u_ext(idx+2), u_ext(idx+1), u_ext(idx), ...
+                          u_ext(idx-1), u_ext(idx-2));
+    end
+    
+    alpha = abs(a);
+    fminus = a * u_minus;
+    fplus = a * u_plus;
+    fhat = 0.5 * (fminus + fplus - alpha * (u_plus - u_minus));
+    
+    dudt = -(fhat(2:end) - fhat(1:end-1)) / h;
+end
+
+% -------------------------------------------------------------
+% Funcion: WENO5 (reconstruccion de quinto orden)
+% -------------------------------------------------------------
+function v = WENO5(a, b, c, d, e)
+    % a,b,c,d,e: valores en las celdas i-2, i-1, i, i+1, i+2
+    
+    % Polinomios candidatos (tercer orden en cada stencil)
+    v0 = (1/3)*a - (7/6)*b + (11/6)*c;  % stencil [i-2, i-1, i]
+    v1 = -(1/6)*b + (5/6)*c + (1/3)*d;  % stencil [i-1, i, i+1]
+    v2 = (1/3)*c + (5/6)*d - (1/6)*e;   % stencil [i, i+1, i+2]
+    
+    % Indicadores de suavidad
+    beta0 = (13/12)*(a - 2*b + c)^2 + (1/4)*(a - 4*b + 3*c)^2;
+    beta1 = (13/12)*(b - 2*c + d)^2 + (1/4)*(b - d)^2;
+    beta2 = (13/12)*(c - 2*d + e)^2 + (1/4)*(3*c - 4*d + e)^2;
+    
+    % Pesos lineales (para WENO5 en malla uniforme)
+    gamma0 = 1/10;
+    gamma1 = 3/5;
+    gamma2 = 3/10;
+    
+    % Parametro de regularizacion
+    eps = 1e-6;
+    
+    % Pesos no lineales
+    alpha0 = gamma0 / (eps + beta0)^2;
+    alpha1 = gamma1 / (eps + beta1)^2;
+    alpha2 = gamma2 / (eps + beta2)^2;
+    
+    S = alpha0 + alpha1 + alpha2;
+    w0 = alpha0 / S;
+    w1 = alpha1 / S;
+    w2 = alpha2 / S;
+    
+    % Reconstruccion final
+    v = w0*v0 + w1*v1 + w2*v2;
+end
+
+\end{lstlisting}
+
+
+
+\section{Implementacion del método WENO5 con RK4}
+\begin{lstlisting}[caption={Implementacion del metodo WENO5 con RK4},
+label={cod:weno}]
+
+% ===============================================================
+%  WENO5 + RK4
+%  Ecuacion de adveccion lineal: u_t + a u_x = 0
+% ===============================================================
+
+clear; clc; close all;
+
+% ============================================================
+%  1. PARAMETROS
+% ============================================================
+
+xa = 0;
+xb = 2*pi;
+N = 200;
+CFL = 0.8;
+tend = 2*pi;
+a = 1;
+k = 10;
+
+% ============================================================
+%  2. MALLA
+% ============================================================
+
+h = (xb - xa)/N;
+X = xa:h:xb;
+Xc = (X(1:end-1) + X(2:end))/2;
+
+% ============================================================
+%  3. CONDICION INICIAL 
+% ============================================================
+
+u0 = @(x) periodic_triangular_pulse(x, pi, k);
+
+% ============================================================
+%  4. PROMEDIOS CELULARES (Cuadratura de Gauss-Legendre)
+% ============================================================
+
+gp = [-sqrt(3/5), 0, sqrt(3/5)];
+gw = [5/9, 8/9, 5/9];
+
+u = zeros(1, N);
+for i = 1:N
+    xg = Xc(i) + (h/2) * gp;
+    u(i) = 0.5 * sum(gw .* u0(xg));
+end
+
+% ============================================================
+%  5. INTEGRACION TEMPORAL (RK4)
+% ============================================================
+
+t = 0;
+while t < tend
+    dt = CFL * h / abs(a);
+    if t + dt > tend
+        dt = tend - t;
+    end
+    
+    % Etapas RK4
+    k1 = Lh(u, h, a);
+    k2 = Lh(u + 0.5*dt*k1, h, a);
+    k3 = Lh(u + 0.5*dt*k2, h, a);
+    k4 = Lh(u + dt*k3, h, a);
+    
+    % Actualizacion
+    u = u + (dt/6)*(k1 + 2*k2 + 2*k3 + k4);
+    
+    t = t + dt;
+end
+
+% ============================================================
+%  6. SOLUCION EXACTA EN t = tend
+% ============================================================
+
+xexact = mod(Xc - a*t, 2*pi);
+uexact = u0(xexact);
+
+% ============================================================
+%  7. GRAFICA: WENO5 + RK4 vs Solucion exacta
+% ============================================================
+
+figure;
+hold on;
+plot(Xc, u, 'b-', 'LineWidth', 2.5);
+plot(Xc, uexact, 'r--', 'LineWidth', 2);
+plot(Xc, u0(Xc), 'k:', 'LineWidth', 1.5);
+hold off;
+
+xlabel('x', 'FontSize', 12);
+ylabel('u', 'FontSize', 12);
+title('WENO5 + RK4 - Adveccion lineal', 'FontSize', 14);
+legend('WENO5 + RK4', 'Solucion exacta', 'Condicion inicial (referencia)', ...
+       'Location', 'best', 'FontSize', 11);
+grid on;
+xlim([0, 2*pi]);
+ylim([-0.1, 1.1]);
+
+
+%% ============================================================
+%  8. FUNCIONES AUXILIARES
+%% ============================================================
+
+% -------------------------------------------------------------
+% Funcion: Pulso triangular periodico
+% -------------------------------------------------------------
+function y = periodic_triangular_pulse(x, center, k)
+    x = mod(x, 2*pi);
+    d = abs(x - center);
+    d = min(d, 2*pi - d);
+    half_width = 1/k;
+    y = (d < half_width) .* (1 - k*d);
+end
+
+% -------------------------------------------------------------
+% Funcion: Operador espacial (WENO5 + Lax-Friedrichs)
+% -------------------------------------------------------------
+function dudt = Lh(u, h, a)
+    N = length(u);
+    
+    u_ext = [u(end-2:end), u, u(1:3)];
+    
+    u_minus = zeros(1, N+1);
+    u_plus = zeros(1, N+1);
+    
+    for i = 1:N+1
+        idx = i + 2;
+        
+        u_minus(i) = WENO5(u_ext(idx-2), u_ext(idx-1), u_ext(idx), ...
+                           u_ext(idx+1), u_ext(idx+2));
+        
+        u_plus(i) = WENO5(u_ext(idx+2), u_ext(idx+1), u_ext(idx), ...
+                          u_ext(idx-1), u_ext(idx-2));
+    end
+    
+    alpha = abs(a);
+    fminus = a * u_minus;
+    fplus = a * u_plus;
+    fhat = 0.5 * (fminus + fplus - alpha * (u_plus - u_minus));
+    
+    dudt = -(fhat(2:end) - fhat(1:end-1)) / h;
+end
+
+% -------------------------------------------------------------
+% Funcion: WENO5 (reconstruccion de quinto orden)
+% -------------------------------------------------------------
+function v = WENO5(a, b, c, d, e)
+    % Polinomios candidatos
+    v0 = (1/3)*a - (7/6)*b + (11/6)*c;
+    v1 = -(1/6)*b + (5/6)*c + (1/3)*d;
+    v2 = (1/3)*c + (5/6)*d - (1/6)*e;
+    
+    % Indicadores de suavidad
+    beta0 = (13/12)*(a - 2*b + c)^2 + (1/4)*(a - 4*b + 3*c)^2;
+    beta1 = (13/12)*(b - 2*c + d)^2 + (1/4)*(b - d)^2;
+    beta2 = (13/12)*(c - 2*d + e)^2 + (1/4)*(3*c - 4*d + e)^2;
+    
+    % Pesos lineales
+    gamma0 = 1/10;
+    gamma1 = 3/5;
+    gamma2 = 3/10;
+    
+    eps = 1e-6;
+    
+    % Pesos no lineales
+    alpha0 = gamma0 / (eps + beta0)^2;
+    alpha1 = gamma1 / (eps + beta1)^2;
+    alpha2 = gamma2 / (eps + beta2)^2;
+    
+    S = alpha0 + alpha1 + alpha2;
+    w0 = alpha0 / S;
+    w1 = alpha1 / S;
+    w2 = alpha2 / S;
+    
+    % Reconstruccion final
+    v = w0*v0 + w1*v1 + w2*v2;
+end
+
+\end{lstlisting}
+
+
+
+\section{Implementacion del método WENO5 RK3 VS WENO5 RK4}
+\begin{lstlisting}[caption={Implementacion del metodo WENO5 RK3 VS WENO5 RK4},
+label={cod:weno}]
+
+%% ===============================================================
+%  COMPARACION: WENO5 + TVD-RK3 vs WENO5 + RK4
+%  Ecuacion de adveccion lineal: u_t + a u_x = 0
+% ===============================================================
+
+clear; clc; close all;
+
+%% ============================================================
+%  1. PARAMETROS
+%% ============================================================
+
+xa = 0;
+xb = 2*pi;
+N = 200;
+CFL = 0.8;
+tend = 2*pi;
+a = 1;
+k = 10;
+
+%% ============================================================
+%  2. MALLA
+%% ============================================================
+
+h = (xb - xa)/N;
+X = xa:h:xb;
+Xc = (X(1:end-1) + X(2:end))/2;
+
+%% ============================================================
+%  3. CONDICION INICIAL (Pulso triangular periodico)
+%% ============================================================
+
+u0 = @(x) periodic_triangular_pulse(x, pi, k);
+
+%% ============================================================
+%  4. PROMEDIOS CELULARES (Cuadratura de Gauss-Legendre)
+%% ============================================================
+
+gp = [-sqrt(3/5), 0, sqrt(3/5)];
+gw = [5/9, 8/9, 5/9];
+
+% Inicializar ambos vectores
+u_RK3 = zeros(1, N);
+u_RK4 = zeros(1, N);
+
+for i = 1:N
+    xg = Xc(i) + (h/2) * gp;
+    u_RK3(i) = 0.5 * sum(gw .* u0(xg));
+    u_RK4(i) = u_RK3(i);  % Ambos comienzan igual
+end
+
+%% ============================================================
+%  5. INTEGRACION TEMPORAL: TVD-RK3
+%% ============================================================
+
+u = u_RK3;
+t = 0;
+while t < tend
+    dt = CFL * h / abs(a);
+    if t + dt > tend
+        dt = tend - t;
+    end
+    
+    u1 = u + dt * Lh(u, h, a);
+    u2 = (3/4)*u + (1/4)*(u1 + dt * Lh(u1, h, a));
+    u  = (1/3)*u + (2/3)*(u2 + dt * Lh(u2, h, a));
+    
+    t = t + dt;
+end
+u_RK3 = u;
+
+%% ============================================================
+%  6. INTEGRACION TEMPORAL: RK4
+%% ============================================================
+
+u = u_RK4;
+t = 0;
+while t < tend
+    dt = CFL * h / abs(a);
+    if t + dt > tend
+        dt = tend - t;
+    end
+    
+    k1 = Lh(u, h, a);
+    k2 = Lh(u + 0.5*dt*k1, h, a);
+    k3 = Lh(u + 0.5*dt*k2, h, a);
+    k4 = Lh(u + dt*k3, h, a);
+    u = u + (dt/6)*(k1 + 2*k2 + 2*k3 + k4);
+    
+    t = t + dt;
+end
+u_RK4 = u;
+
+%% ============================================================
+%  7. SOLUCION EXACTA EN t = tend
+%% ============================================================
+
+xexact = mod(Xc - a*tend, 2*pi);  % Usamos tend directamente
+uexact = u0(xexact);
+
+%% ============================================================
+%  8. GRAFICA DE COMPARACION
+%% ============================================================
+
+% Figura 1: Vista completa
+figure('Position', [100, 100, 900, 500]);
+hold on;
+plot(Xc, u_RK3, 'b-', 'LineWidth', 2.5);
+plot(Xc, u_RK4, 'g-', 'LineWidth', 2);
+plot(Xc, uexact, 'r--', 'LineWidth', 2);
+plot(Xc, u0(Xc), 'k:', 'LineWidth', 1.5);
+hold off;
+
+xlabel('x', 'FontSize', 12);
+ylabel('u', 'FontSize', 12);
+title('Comparacion: TVD-RK3 vs RK4 (WENO5)', 'FontSize', 14);
+legend('WENO5 + TVD-RK3', 'WENO5 + RK4', 'Solucion exacta', 'Condicion inicial', ...
+       'Location', 'best', 'FontSize', 11);
+grid on;
+xlim([0, 2*pi]);
+ylim([-0.1, 1.1]);
+
+% Figura 2: Zoom en el pulso (para ver diferencias)
+figure('Position', [100, 100, 900, 500]);
+hold on;
+plot(Xc, u_RK3, 'b-', 'LineWidth', 2.5);
+plot(Xc, u_RK4, 'g-', 'LineWidth', 2);
+plot(Xc, uexact, 'r--', 'LineWidth', 2);
+plot(Xc, u0(Xc), 'k:', 'LineWidth', 1.5);
+hold off;
+
+xlim([pi - 0.3, pi + 0.3]);
+xlabel('x', 'FontSize', 12);
+ylabel('u', 'FontSize', 12);
+title('Detalle: TVD-RK3 vs RK4 cerca del pulso', 'FontSize', 14);
+legend('WENO5 + TVD-RK3', 'WENO5 + RK4', 'Solucion exacta', 'Condicion inicial', ...
+       'Location', 'best', 'FontSize', 11);
+grid on;
+
+%% ============================================================
+%  9. ESTADISTICAS DE ERROR
+%% ============================================================
+
+error_RK3 = norm(u_RK3 - uexact, inf);
+error_RK4 = norm(u_RK4 - uexact, inf);
+
+fprintf('==================================================\n');
+fprintf('COMPARACION DE ERRORES (norma infinita)\n');
+fprintf('==================================================\n');
+fprintf('  TVD-RK3: %e\n', error_RK3);
+fprintf('  RK4:     %e\n', error_RK4);
+fprintf('==================================================\n');
+
+if error_RK3 < error_RK4
+    fprintf(' TVD-RK3 es mas preciso que RK4\n');
+    fprintf('  Diferencia: %e\n', error_RK4 - error_RK3);
+elseif error_RK3 > error_RK4
+    fprintf(' RK4 es mas preciso que TVD-RK3\n');
+    fprintf('  Diferencia: %e\n', error_RK3 - error_RK4);
+else
+    fprintf(' Ambos metodos tienen la misma precision\n');
+end
+fprintf('==================================================\n');
+
+%% ============================================================
+%  10. FUNCIONES AUXILIARES
+%% ============================================================
+
+% -------------------------------------------------------------
+% Funcion: Pulso triangular periodico
+% -------------------------------------------------------------
+function y = periodic_triangular_pulse(x, center, k)
+    x = mod(x, 2*pi);
+    d = abs(x - center);
+    d = min(d, 2*pi - d);
+    half_width = 1/k;
+    y = (d < half_width) .* (1 - k*d);
+end
+
+% -------------------------------------------------------------
+% Funcion: Operador espacial (WENO5 + Lax-Friedrichs)
+% -------------------------------------------------------------
+function dudt = Lh(u, h, a)
+    N = length(u);
+    
+    u_ext = [u(end-2:end), u, u(1:3)];
+    
+    u_minus = zeros(1, N+1);
+    u_plus = zeros(1, N+1);
+    
+    for i = 1:N+1
+        idx = i + 2;
+        
+        u_minus(i) = WENO5(u_ext(idx-2), u_ext(idx-1), u_ext(idx), ...
+                           u_ext(idx+1), u_ext(idx+2));
+        
+        u_plus(i) = WENO5(u_ext(idx+2), u_ext(idx+1), u_ext(idx), ...
+                          u_ext(idx-1), u_ext(idx-2));
+    end
+    
+    alpha = abs(a);
+    fminus = a * u_minus;
+    fplus = a * u_plus;
+    fhat = 0.5 * (fminus + fplus - alpha * (u_plus - u_minus));
+    
+    dudt = -(fhat(2:end) - fhat(1:end-1)) / h;
+end
+
+% -------------------------------------------------------------
+% Funcion: WENO5 (reconstruccion de quinto orden)
+% -------------------------------------------------------------
+function v = WENO5(a, b, c, d, e)
+    % Polinomios candidatos
+    v0 = (1/3)*a - (7/6)*b + (11/6)*c;
+    v1 = -(1/6)*b + (5/6)*c + (1/3)*d;
+    v2 = (1/3)*c + (5/6)*d - (1/6)*e;
+    
+    % Indicadores de suavidad
+    beta0 = (13/12)*(a - 2*b + c)^2 + (1/4)*(a - 4*b + 3*c)^2;
+    beta1 = (13/12)*(b - 2*c + d)^2 + (1/4)*(b - d)^2;
+    beta2 = (13/12)*(c - 2*d + e)^2 + (1/4)*(3*c - 4*d + e)^2;
+    
+    % Pesos lineales
+    gamma0 = 1/10;
+    gamma1 = 3/5;
+    gamma2 = 3/10;
+    
+    eps = 1e-6;
+    
+    % Pesos no lineales
+    alpha0 = gamma0 / (eps + beta0)^2;
+    alpha1 = gamma1 / (eps + beta1)^2;
+    alpha2 = gamma2 / (eps + beta2)^2;
+    
+    S = alpha0 + alpha1 + alpha2;
+    w0 = alpha0 / S;
+    w1 = alpha1 / S;
+    w2 = alpha2 / S;
+    
+    % Reconstruccion final
+    v = w0*v0 + w1*v1 + w2*v2;
+
+end
+
+\end{lstlisting}
+
+
+\section{CONVERGENCIA DE WENO5 + TVD-RK3}
+\begin{lstlisting}[caption={CONVERGENCIA DE WENO5 + TVD-RK3},
+label={cod:weno}]
+
+
+% ===============================================================
+%  ESTUDIO DE CONVERGENCIA - WENO5 + TVD-RK3
+%  Ecuacion de adveccion lineal: u_t + a u_x = 0
+%  Solucion suave: u(x,0) = sin(x)
+% ===============================================================
+
+clear; clc; close all;
+
+%% ============================================================
+%  1. PARAMETROS
+%% ============================================================
+
+xa = 0;
+xb = 2*pi;
+CFL = 0.4;           % CFL mas bajo para precision en convergencia
+tend = 2*pi;         % T = 2*pi (una vuelta completa)
+a = 1;               % velocidad
+
+% Solucion suave (onda senoidal)
+u0 = @(x) sin(x);
+
+% Solucion exacta en t (por periodicidad, sin(x - a*t))
+u_exacta = @(x, t) sin(mod(x - a*t, 2*pi));
+
+%% ============================================================
+%  2. ESTUDIO DE CONVERGENCIA
+%% ============================================================
+
+% Lista de refinamientos
+N_list = [50, 100, 200, 400, 800, 1600];
+
+% Preallocar vectores de errores
+err_L1 = zeros(length(N_list), 1);
+err_L2 = zeros(length(N_list), 1);
+err_Linf = zeros(length(N_list), 1);
+h_list = zeros(length(N_list), 1);
+
+fprintf('============================================================\n');
+fprintf('ESTUDIO DE CONVERGENCIA - WENO5 + TVD-RK3\n');
+fprintf('============================================================\n');
+fprintf('   N        h         Error L1     Orden L1    Error L2     Orden L2    Error Linf    Orden Linf\n');
+fprintf('------------------------------------------------------------------------------------------------\n');
+
+for idx = 1:length(N_list)
+    
+    N = N_list(idx);
+    h = (xb - xa)/N;
+    h_list(idx) = h;
+    
+    % Malla
+    X = xa:h:xb;
+    Xc = (X(1:end-1) + X(2:end))/2;
+    
+    % Promedios celulares mediante cuadratura de Gauss-Legendre
+    gp = [-sqrt(3/5), 0, sqrt(3/5)];
+    gw = [5/9, 8/9, 5/9];
+    
+    u = zeros(1, N);
+    for i = 1:N
+        xg = Xc(i) + (h/2) * gp;
+        u(i) = 0.5 * sum(gw .* u0(xg));
+    end
+    
+    % Integracion temporal con TVD-RK3
+    t = 0;
+    while t < tend
+        dt = CFL * h / abs(a);
+        if t + dt > tend
+            dt = tend - t;
+        end
+        
+        u1 = u + dt * Lh_suave(u, h, a);
+        u2 = (3/4)*u + (1/4)*(u1 + dt * Lh_suave(u1, h, a));
+        u  = (1/3)*u + (2/3)*(u2 + dt * Lh_suave(u2, h, a));
+        
+        t = t + dt;
+    end
+    
+    % Solucion exacta en t = tend
+    uexact = u_exacta(Xc, tend);
+    
+    % Calculo de errores
+    err_L1(idx) = sum(abs(u - uexact)) * h;
+    err_L2(idx) = sqrt(sum((u - uexact).^2) * h);
+    err_Linf(idx) = max(abs(u - uexact));
+    
+    % Calculo de ordenes de convergencia (a partir del segundo refinamiento)
+    if idx == 1
+        orden_L1 = NaN;
+        orden_L2 = NaN;
+        orden_Linf = NaN;
+    else
+        orden_L1 = log(err_L1(idx-1) / err_L1(idx)) / log(2);
+        orden_L2 = log(err_L2(idx-1) / err_L2(idx)) / log(2);
+        orden_Linf = log(err_Linf(idx-1) / err_Linf(idx)) / log(2);
+    end
+    
+    % Imprimir resultados
+    fprintf('  %4d   %8.2e   %8.2e   %8.2f   %8.2e   %8.2f   %8.2e   %8.2f\n', ...
+            N, h, err_L1(idx), orden_L1, err_L2(idx), orden_L2, err_Linf(idx), orden_Linf);
+end
+
+
+%% ============================================================
+%  3. GRAFICA DE CONVERGENCIA (log-log)
+%% ============================================================
+
+figure('Position', [100, 100, 900, 600]);
+
+% Grafica de errores vs h en escala log-log
+loglog(h_list, err_L1, 'bo-', 'LineWidth', 2, 'MarkerSize', 8); hold on;
+loglog(h_list, err_L2, 'rs-', 'LineWidth', 2, 'MarkerSize', 8);
+loglog(h_list, err_Linf, 'gd-', 'LineWidth', 2, 'MarkerSize', 8);
+
+% Lineas de referencia (orden 5)
+h_ref = [h_list(1), h_list(end)];
+orden5 = h_ref.^5 * (err_L1(1) / h_list(1)^5);
+loglog(h_ref, orden5, 'k--', 'LineWidth', 1.5);
+
+xlabel('h (tamano de malla)', 'FontSize', 12);
+ylabel('Error', 'FontSize', 12);
+title('Convergencia de WENO5 + TVD-RK3 (solucion suave)', 'FontSize', 14);
+legend('Error L1', 'Error L2', 'Error L\infty', 'Orden 5 (referencia)', ...
+       'Location', 'southeast', 'FontSize', 11);
+grid on;
+
+%% ============================================================
+%  4. GRAFICA DE LA SOLUCION PARA N = 200 
+%% ============================================================
+
+N_plot = 200;
+h_plot = (xb - xa)/N_plot;
+X_plot = xa:h_plot:xb;
+Xc_plot = (X_plot(1:end-1) + X_plot(2:end))/2;
+
+% Promedios celulares
+u_plot = zeros(1, N_plot);
+for i = 1:N_plot
+    xg = Xc_plot(i) + (h_plot/2) * gp;
+    u_plot(i) = 0.5 * sum(gw .* u0(xg));
+end
+
+% Integracion
+t = 0;
+while t < tend
+    dt = CFL * h_plot / abs(a);
+    if t + dt > tend
+        dt = tend - t;
+    end
+    
+    u1 = u_plot + dt * Lh_suave(u_plot, h_plot, a);
+    u2 = (3/4)*u_plot + (1/4)*(u1 + dt * Lh_suave(u1, h_plot, a));
+    u_plot = (1/3)*u_plot + (2/3)*(u2 + dt * Lh_suave(u2, h_plot, a));
+    
+    t = t + dt;
+end
+
+uexact_plot = u_exacta(Xc_plot, tend);
+
+figure('Position', [100, 100, 900, 500]);
+hold on;
+plot(Xc_plot, u_plot, 'b-', 'LineWidth', 2.5);
+plot(Xc_plot, uexact_plot, 'r--', 'LineWidth', 2);
+hold off;
+
+xlabel('x', 'FontSize', 12);
+ylabel('u', 'FontSize', 12);
+title('Solucion suave: WENO5 + TVD-RK3 (N = 200)', 'FontSize', 14);
+legend('WENO5 + TVD-RK3', 'Solucion exacta', 'Location', 'best', 'FontSize', 11);
+grid on;
+xlim([0, 2*pi]);
+ylim([-1.2, 1.2]);
+
+%% ============================================================
+%  5. FUNCIONES AUXILIARES (para solucion suave)
+%% ============================================================
+
+% -------------------------------------------------------------
+% Funcion: Operador espacial (WENO5 + Lax-Friedrichs)
+% -------------------------------------------------------------
+function dudt = Lh_suave(u, h, a)
+    N = length(u);
+    
+    u_ext = [u(end-2:end), u, u(1:3)];
+    
+    u_minus = zeros(1, N+1);
+    u_plus = zeros(1, N+1);
+    
+    for i = 1:N+1
+        idx = i + 2;
+        
+        u_minus(i) = WENO5(u_ext(idx-2), u_ext(idx-1), u_ext(idx), ...
+                           u_ext(idx+1), u_ext(idx+2));
+        
+        u_plus(i) = WENO5(u_ext(idx+2), u_ext(idx+1), u_ext(idx), ...
+                          u_ext(idx-1), u_ext(idx-2));
+    end
+    
+    alpha = abs(a);
+    fminus = a * u_minus;
+    fplus = a * u_plus;
+    fhat = 0.5 * (fminus + fplus - alpha * (u_plus - u_minus));
+    
+    dudt = -(fhat(2:end) - fhat(1:end-1)) / h;
+end
+
+% -------------------------------------------------------------
+% Funcion: WENO5 (reconstruccion de quinto orden)
+% -------------------------------------------------------------
+function v = WENO5(a, b, c, d, e)
+    % Polinomios candidatos
+    v0 = (1/3)*a - (7/6)*b + (11/6)*c;
+    v1 = -(1/6)*b + (5/6)*c + (1/3)*d;
+    v2 = (1/3)*c + (5/6)*d - (1/6)*e;
+    
+    % Indicadores de suavidad
+    beta0 = (13/12)*(a - 2*b + c)^2 + (1/4)*(a - 4*b + 3*c)^2;
+    beta1 = (13/12)*(b - 2*c + d)^2 + (1/4)*(b - d)^2;
+    beta2 = (13/12)*(c - 2*d + e)^2 + (1/4)*(3*c - 4*d + e)^2;
+    
+    % Pesos lineales
+    gamma0 = 1/10;
+    gamma1 = 3/5;
+    gamma2 = 3/10;
+    
+    eps = 1e-6;
+    
+    % Pesos no lineales
+    alpha0 = gamma0 / (eps + beta0)^2;
+    alpha1 = gamma1 / (eps + beta1)^2;
+    alpha2 = gamma2 / (eps + beta2)^2;
+    
+    S = alpha0 + alpha1 + alpha2;
+    w0 = alpha0 / S;
+    w1 = alpha1 / S;
+    w2 = alpha2 / S;
+    
+    % Reconstruccion final
+    v = w0*v0 + w1*v1 + w2*v2;
+end
+
+
+\end{lstlisting}
+
+
+
+\section{ BURGERS}
+\begin{lstlisting}[caption={ BURGERS},
+label={cod:weno}]
+
+
+%% ===============================================================
+%  BURGERS 
+%  u_t + (u^2/2)_x = 0
+%  u0(x) = 0.5 + sin(x)
+%  
+%% 
+%  SOLUCION EXACTA: u(x,t) = u0(xi), donde xi = x - t*u0(xi)
+% ===============================================================
+
+clear; clc; close all;
+
+%% ============================================================
+%  1. PARAMETROS
+%% ============================================================
+
+xa = 0;
+xb = 2*pi;
+N = 200;
+CFL = 0.5;
+tend = 0.5;          % Antes del choque (t = 1.0 es el tiempo de rotura)
+
+%% ============================================================
+%  2. MALLA
+%% ============================================================
+
+h = (xb - xa)/N;
+X = xa:h:xb;
+Xc = (X(1:end-1) + X(2:end))/2;
+
+%% ============================================================
+%  3. CONDICION INICIAL (u0(x) = 0.5 + sin(x))
+%% ============================================================
+
+u0 = @(x) 0.5 + sin(x);
+
+%% ============================================================
+%  4. SOLUCION EXACTA (Metodo de las caracteristicas)
+%% ============================================================
+
+function u_exact = u_exacta_burgers(x, t)
+    % Solucion exacta de Burgers via metodo de Newton
+    % u(x,t) = u0(xi), donde xi = x - t*u0(xi)
+    
+    u_exact = zeros(size(x));
+    
+    for i = 1:length(x)
+        xi = x(i);  % Valor inicial para Newton
+        
+        % Newton para resolver xi = x - t*(0.5 + sin(xi))
+        for iter = 1:20
+            F = xi + t*(0.5 + sin(xi)) - x(i);
+            dF = 1 + t*cos(xi);
+            xi_new = xi - F/dF;
+            if abs(xi_new - xi) < 1e-12
+                break;
+            end
+            xi = xi_new;
+        end
+        
+        u_exact(i) = 0.5 + sin(xi);
+    end
+end
+
+%% ============================================================
+%  5. PROMEDIOS CELULARES (Cuadratura de Gauss-Legendre)
+%% ============================================================
+
+gp = [-sqrt(3/5), 0, sqrt(3/5)];
+gw = [5/9, 8/9, 5/9];
+
+u = zeros(1, N);
+for i = 1:N
+    xg = Xc(i) + (h/2) * gp;
+    u(i) = 0.5 * sum(gw .* u0(xg));
+end
+
+%% ============================================================
+%  6. INTEGRACION TEMPORAL (TVD-RK3)
+%% ============================================================
+
+t = 0;
+while t < tend
+    dt = CFL * h / max(abs(u));
+    if t + dt > tend
+        dt = tend - t;
+    end
+    
+    % Etapa 1
+    u1 = u + dt * Lh_Burgers(u, h);
+    
+    % Etapa 2
+    u2 = (3/4)*u + (1/4)*(u1 + dt * Lh_Burgers(u1, h));
+    
+    % Etapa 3
+    u  = (1/3)*u + (2/3)*(u2 + dt * Lh_Burgers(u2, h));
+    
+    t = t + dt;
+end
+
+%% ============================================================
+%  7. SOLUCION EXACTA EN t = tend
+%% ============================================================
+
+uexact = u_exacta_burgers(Xc, tend);
+
+%% ============================================================
+%  8. GRAFICA
+%% ============================================================
+
+figure('Position', [100, 100, 900, 500]);
+hold on;
+plot(Xc, u, 'b-', 'LineWidth', 2.5);
+plot(Xc, uexact, 'r--', 'LineWidth', 2);
+hold off;
+
+xlabel('x', 'FontSize', 12);
+ylabel('u', 'FontSize', 12);
+title(sprintf('Burgers - WENO5 + TVD-RK3 (N = %d, t = %.2f)', N, tend), 'FontSize', 14);
+legend('WENO5 + TVD-RK3', 'Solucion exacta', 'Location', 'best', 'FontSize', 11);
+grid on;
+xlim([0, 2*pi]);
+ylim([-0.2, 1.2]);
+
+%% ============================================================
+%  9. ESTUDIO DE CONVERGENCIA
+%% ============================================================
+
+fprintf('\n============================================================\n');
+fprintf('ESTUDIO DE CONVERGENCIA - BURGERS (t = %.2f)\n', tend);
+fprintf('============================================================\n');
+
+N_list = [50, 100, 200, 400];
+err_L1 = zeros(length(N_list), 1);
+err_L2 = zeros(length(N_list), 1);
+err_Linf = zeros(length(N_list), 1);
+h_list = zeros(length(N_list), 1);
+
+for idx = 1:length(N_list)
+    
+    N_conv = N_list(idx);
+    h_conv = (xb - xa)/N_conv;
+    h_list(idx) = h_conv;
+    Xc_conv = linspace(xa + h_conv/2, xb - h_conv/2, N_conv);
+    
+    u_conv = zeros(1, N_conv);
+    for i = 1:N_conv
+        xg = Xc_conv(i) + (h_conv/2) * gp;
+        u_conv(i) = 0.5 * sum(gw .* u0(xg));
+    end
+    
+    t_conv = 0;
+    while t_conv < tend
+        dt_conv = CFL * h_conv / max(abs(u_conv));
+        if t_conv + dt_conv > tend
+            dt_conv = tend - t_conv;
+        end
+        
+        u1 = u_conv + dt_conv * Lh_Burgers(u_conv, h_conv);
+        u2 = (3/4)*u_conv + (1/4)*(u1 + dt_conv * Lh_Burgers(u1, h_conv));
+        u_conv = (1/3)*u_conv + (2/3)*(u2 + dt_conv * Lh_Burgers(u2, h_conv));
+        
+        t_conv = t_conv + dt_conv;
+    end
+    
+    uexact_conv = u_exacta_burgers(Xc_conv, tend);
+    
+    err_L1(idx) = sum(abs(u_conv - uexact_conv)) * h_conv;
+    err_L2(idx) = sqrt(sum((u_conv - uexact_conv).^2) * h_conv);
+    err_Linf(idx) = max(abs(u_conv - uexact_conv));
+    
+    if idx == 1
+        orden_L1 = NaN; orden_L2 = NaN; orden_Linf = NaN;
+    else
+        orden_L1 = log(err_L1(idx-1) / err_L1(idx)) / log(2);
+        orden_L2 = log(err_L2(idx-1) / err_L2(idx)) / log(2);
+        orden_Linf = log(err_Linf(idx-1) / err_Linf(idx)) / log(2);
+    end
+    
+    fprintf('N = %3d  h = %8.2e  Error L1 = %8.2e  (orden = %5.2f)\n', ...
+            N_conv, h_conv, err_L1(idx), orden_L1);
+    fprintf('                      Error L2 = %8.2e  (orden = %5.2f)\n', ...
+            err_L2(idx), orden_L2);
+    fprintf('                      Error L = %8.2e  (orden = %5.2f)\n', ...
+            err_Linf(idx), orden_Linf);
+end
+
+%% ============================================================
+%  10. GRAFICA DE CONVERGENCIA
+%% ============================================================
+
+figure('Position', [100, 100, 900, 500]);
+loglog(h_list, err_L1, 'bo-', 'LineWidth', 2, 'MarkerSize', 8); hold on;
+loglog(h_list, err_L2, 'rs-', 'LineWidth', 2, 'MarkerSize', 8);
+loglog(h_list, err_Linf, 'gd-', 'LineWidth', 2, 'MarkerSize', 8);
+
+% Linea de referencia orden 5
+h_ref = [h_list(1), h_list(end)];
+orden5 = h_ref.^5 * (err_L1(1) / h_list(1)^5);
+loglog(h_ref, orden5, 'k--', 'LineWidth', 2);
+
+xlabel('h', 'FontSize', 12);
+ylabel('Error', 'FontSize', 12);
+title(sprintf('Convergencia - Burgers (t = %.2f)', tend), 'FontSize', 14);
+legend('Error L1', 'Error L2', 'Error L', 'Orden 5 (ref.)', ...
+       'Location', 'southeast', 'FontSize', 11);
+grid on;
+
+%% ============================================================
+%  11. FUNCIONES AUXILIARES
+%% ============================================================
+
+% -------------------------------------------------------------
+% Funcion: Operador espacial para Burgers (WENO5 + Lax-Friedrichs)
+% -------------------------------------------------------------
+function dudt = Lh_Burgers(u, h)
+    N = length(u);
+    u_ext = [u(end-2:end), u, u(1:3)];
+    
+    u_minus = zeros(1, N+1);
+    u_plus  = zeros(1, N+1);
+    
+    for i = 1:N+1
+        idx = i + 2;
+        u_minus(i) = WENO5(u_ext(idx-2), u_ext(idx-1), u_ext(idx), ...
+                           u_ext(idx+1), u_ext(idx+2));
+        u_plus(i)  = WENO5(u_ext(idx+2), u_ext(idx+1), u_ext(idx), ...
+                           u_ext(idx-1), u_ext(idx-2));
+    end
+    
+    % Flujo fisico para Burgers: f(u) = u^2/2
+    fminus = 0.5 * u_minus.^2;
+    fplus  = 0.5 * u_plus.^2;
+    
+    % Lax-Friedrichs (alpha = max|f'(u)| = max|u|)
+    alpha = max(abs(u));
+    if alpha < 1e-12
+        alpha = 1.0;
+    end
+    
+    fhat = 0.5 * (fminus + fplus - alpha * (u_plus - u_minus));
+    dudt = -(fhat(2:end) - fhat(1:end-1)) / h;
+end
+
+% -------------------------------------------------------------
+% Funcion: WENO5 (reconstruccion de quinto orden)
+% -------------------------------------------------------------
+function v = WENO5(a, b, c, d, e)
+    % Polinomios candidatos
+    v0 = (1/3)*a - (7/6)*b + (11/6)*c;
+    v1 = -(1/6)*b + (5/6)*c + (1/3)*d;
+    v2 = (1/3)*c + (5/6)*d - (1/6)*e;
+    
+    % Indicadores de suavidad
+    beta0 = (13/12)*(a - 2*b + c)^2 + (1/4)*(a - 4*b + 3*c)^2;
+    beta1 = (13/12)*(b - 2*c + d)^2 + (1/4)*(b - d)^2;
+    beta2 = (13/12)*(c - 2*d + e)^2 + (1/4)*(3*c - 4*d + e)^2;
+    
+    % Pesos lineales
+    gamma0 = 1/10;
+    gamma1 = 3/5;
+    gamma2 = 3/10;
+    
+    eps = 1e-6;
+    
+    % Pesos no lineales
+    alpha0 = gamma0 / (eps + beta0)^2;
+    alpha1 = gamma1 / (eps + beta1)^2;
+    alpha2 = gamma2 / (eps + beta2)^2;
+    
+    S = alpha0 + alpha1 + alpha2;
+    w0 = alpha0 / S;
+    w1 = alpha1 / S;
+    w2 = alpha2 / S;
+    
+    % Reconstruccion final
+    v = w0*v0 + w1*v1 + w2*v2;
+end
+
+
+\end{lstlisting}

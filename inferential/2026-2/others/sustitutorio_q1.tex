@@ -1,0 +1,121 @@
+\question
+
+El tiempo de realización $X$ (en \unit{\minute}) de una tarea técnica
+en un proceso industrial tiene función de densidad de probabilidad
+\begin{equation*}
+	f\left(x;\theta\right)=
+	\frac{x}{\theta^{2}}
+	e^{-\frac{x}{\theta}},\quad
+	x>0,\text{ con }
+	\theta>0.
+\end{equation*}
+
+\begin{parts}
+	\part[1]
+
+	Determine el estimador de máxima verosimilitud de $\theta$ para una muestra aleatoria simple $X_1, \dots, X_n$.
+
+	\part[1]
+
+	Obtenga el estimador de máxima verosimilitud del tiempo medio $\mathbb{E}[X]$ para dicha muestra.
+
+	\part[1]
+
+	A partir de la siguiente muestra de $15$ observaciones:
+	\begin{table}[ht!]
+		\centering
+		\begin{tabular}{cccccccc}
+			5.56  & 2.23 & 0.58 & 1.37 & 0.21 & 1.98 & 2.44 & 2.71 \\
+			10.12 & 4.69 & 3.47 & 1.73 & 3.51 & 1.19 & 0.97 &      \\
+		\end{tabular}
+	\end{table}
+	calcule la estimación de máxima verosimilitud del tiempo medio de realización.
+
+	\part[2]
+
+	Aproxime la varianza asintótica del estimador de máxima verosimilitud de $\theta$ a partir de la Información de Fisher.
+\end{parts}
+
+\noindent\textit{Sugerencia:}
+Identifique que $X \sim \operatorname{Gamma}(2, \theta)$ con $\mathbb{E}[X] = 2\theta$ y $\operatorname{Var}(X) = 2\theta^2$. Utilice la invarianza funcional del EMV y la cota inferior de Cramér--Rao.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{sustitutorio_assets/sustitutorio_q1_gamma.pdf}
+	\end{center}
+
+	\begin{parts}
+		\part
+
+		Dada la muestra aleatoria simple $X_1, \dots, X_n$, la función de
+		verosimilitud es
+		\[
+			L(\theta)=
+			\prod_{i=1}^n
+			f(X_i; \theta)=
+			\prod_{i=1}^n \left( \frac{X_i}{\theta^2} e^{-X_i/\theta} \right)=
+			\left( \prod_{i=1}^n X_i \right) \theta^{-2n} \exp\left( -\frac{1}{\theta}\sum_{i=1}^n X_i \right).
+		\]
+		Tomando logaritmo neperiano:
+		\[
+			\ln L(\theta)=
+			\sum_{i=1}^n
+			\ln(X_i)-
+			2n\ln(\theta)-
+			\frac{1}{\theta}
+			\sum_{i=1}^n X_i.
+		\]
+		Derivando respecto a $\theta$ e igualando a cero:
+		\[
+			\diff{\ln L(\theta)}{\theta} = -\frac{2n}{\theta} + \frac{1}{\theta^2}\sum_{i=1}^n X_i = 0 \implies \frac{2n}{\theta}=\frac{1}{\theta^2}\sum_{i=1}^n X_i \implies \hat{\theta}_{\text{MV}} = \frac{1}{2n}\sum_{i=1}^n X_i = \frac{\bar{X}}{2}.
+		\]
+		La segunda derivada evaluada en $\hat{\theta}$:
+		\[
+			\diff[2]{\ln L(\theta)}{\theta} = \frac{2n}{\theta^2} - \frac{2}{\theta^3}\sum_{i=1}^n X_i \implies \left. \diff[2]{\ln L(\theta)}{\theta} \right|_{\theta = \hat{\theta}} = \frac{2n}{\hat{\theta}^2} - \frac{2(2n\hat{\theta})}{\hat{\theta}^3} = -\frac{2n}{\hat{\theta}^2} < 0,
+		\]
+		lo que confirma que $\hat{\theta}_{\text{MV}} = \frac{\bar{X}}{2}$ es el único punto de máximo global.
+
+		\part
+		La variable $X \sim \operatorname{Gamma}(2, \theta)$ posee esperanza matemática:
+		\[
+			\mathbb{E}[X] = \int_0^\infty x \left( \frac{x}{\theta^2} e^{-x/\theta} \right) \dl x = \frac{1}{\theta^2} \int_0^\infty x^2 e^{-x/\theta} \dl x = \frac{\Gamma(3)\theta^3}{\theta^2} = 2\theta.
+		\]
+		Definiendo $g(\theta) = \mathbb{E}[X] = 2\theta$, por el Principio de Invarianza de Zehna para estimadores de máxima verosimilitud:
+		\[
+			\widehat{\mathbb{E}[X]}_{\text{MV}} = g(\hat{\theta}_{\text{MV}}) = 2 \hat{\theta}_{\text{MV}} = 2 \left( \frac{\bar{X}}{2} \right) = \bar{X}.
+		\]
+
+		\part
+		Para los $n = 15$ registros de la muestra, la suma y la media aritmética son:
+		\[
+			\sum_{i=1}^{15} x_i = 42.76 \implies \bar{x} = \frac{42.76}{15} \approx \qty{2.8507}{\minute}.
+		\]
+		Por tanto, la estimación de máxima verosimilitud del parámetro de escala es:
+		\[
+			\hat{\theta} = \frac{2.8507}{2} = \qty{1.4253}{\minute},
+		\]
+		y la estimación puntual del tiempo medio de ejecución del proceso industrial es:
+		\[
+			\widehat{\mathbb{E}[X]} = \bar{x} = \qty{2.8507}{\minute}.
+		\]
+
+		\part
+		La Información de Fisher para la muestra de tamaño $n$ resulta:
+		\begin{align*}
+			I_n(\theta) & = -\mathbb{E}\left[ \diff[2]{\ln L(\theta)}{\theta} \right] = -\mathbb{E}\left[ \frac{2n}{\theta^2} - \frac{2}{\theta^3}\sum_{i=1}^n X_i \right] \\
+			            & = -\frac{2n}{\theta^2} + \frac{2n}{\theta^3}\mathbb{E}[X] = -\frac{2n}{\theta^2} + \frac{2n(2\theta)}{\theta^3} = \frac{2n}{\theta^2}.
+		\end{align*}
+		En virtud de las propiedades asintóticas de los estimadores de máxima verosimilitud, $\hat{\theta}_n$ es asintóticamente normal y eficiente, alcanzando la cota inferior de Cramér--Rao:
+		\[
+			\operatorname{Var}_{\text{asint}}(\hat{\theta}) = \frac{1}{I_n(\theta)} = \frac{\theta^2}{2n}.
+		\]
+		Sustituyendo la estimación $\hat{\theta} = \qty{1.4253}{\minute}$ con $n = 15$:
+		\[
+			\widehat{\operatorname{Var}}_{\text{asint}}(\hat{\theta}) = \frac{(1.4253)^2}{2 \times 15} = \frac{2.0315}{30} \approx \qty{0.067718}{\minute\squared},
+		\]
+		cuyo error estándar asintótico asociado es $\operatorname{EE}(\hat{\theta}) \approx \sqrt{0.067718} = \qty{0.2602}{\minute}$.
+	\end{parts}
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{sustitutorio_assets/sustitutorio_q1.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{sustitutorio_assets/sustitutorio_q1.txt}
+\end{solution}

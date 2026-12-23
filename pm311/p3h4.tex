@@ -1,0 +1,202 @@
+\question
+
+A partir de los siguientes datos batimétricos transversales de campo
+$\left(x_{k},y_{k}\right)$ expresados en unidades métricas (u.m.).
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{cccccccccccccccc}
+		\hline
+		$x_{k}$ & \num{1.0} & \num{1.5} & \num{2.0} & \num{2.5} & \num{3.0} & \num{3.5} & \num{4.0} & \num{4.5} & \num{5.0} & \num{5.5} & \num{6.0} & \num{6.5} & \num{7.0} & \num{7.5} & \num{8.0} \\ \hline
+		$y_{k}$ & \num{10}  & \num{12}  & \num{5}   & \num{10}  & \num{14}  & \num{16}  & \num{11}  & \num{9}   & \num{6}   & \num{10}  & \num{11}  & \num{13}  & \num{9}   & \num{6}   & \num{10}  \\ \hline
+	\end{tabular}
+\end{table}
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[scale=1.0, >=latex]
+		\draw[->, thick, color=black!70] (0.5, 0) -- (8.6, 0) node[right] {\small $x$};
+		\draw[->, thick, color=black!70] (0.5, 0) -- (0.5, 3.6) node[above] {\small $y$};
+		\fill[cyan!15] (1, 0) -- (1, 2.0) -- (1.5, 2.4) -- (2.0, 1.0) -- (2.5, 2.0) -- (3.0, 2.8)
+		-- (3.5, 3.2) -- (4.0, 2.2) -- (4.5, 1.8) -- (5.0, 1.2) -- (5.5, 2.0) -- (6.0, 2.2)
+		-- (6.5, 2.6) -- (7.0, 1.8) -- (7.5, 1.2) -- (8.0, 2.0) -- (8.0, 0) -- cycle;
+		\foreach \x/\y in {
+				1/2.0, 1.5/2.4, 2.0/1.0, 2.5/2.0, 3.0/2.8, 3.5/3.2, 4.0/2.2,
+				4.5/1.8, 5.0/1.2, 5.5/2.0, 6.0/2.2, 6.5/2.6, 7.0/1.8, 7.5/1.2, 8.0/2.0
+			} {
+				\draw[cyan!60!black, dotted, thin] (\x, 0) -- (\x, \y);
+				\filldraw[fill=blue!40, draw=blue!80] (\x, \y) circle (1.8pt);
+			}
+		\draw[blue!80!black, thick] (1, 2.0) -- (1.5, 2.4) -- (2.0, 1.0) -- (2.5, 2.0) -- (3.0, 2.8)
+		-- (3.5, 3.2) -- (4.0, 2.2) -- (4.5, 1.8) -- (5.0, 1.2) -- (5.5, 2.0) -- (6.0, 2.2)
+		-- (6.5, 2.6) -- (7.0, 1.8) -- (7.5, 1.2) -- (8.0, 2.0);
+		\node[below] at (1, 0) {\footnotesize $1$};
+		\node[below] at (8, 0) {\footnotesize $8$};
+		\node[left] at (0.5, 2.0) {\footnotesize $10$};
+		\node[left] at (0.5, 3.2) {\footnotesize $16$};
+		% \node[align=center, fill=white, draw=cyan!60, rounded corners, inner sep=2.5pt] at (4.5, 0.9)
+		% {\scriptsize $I = \int_1^8 y\,\dl x$};
+	\end{tikzpicture}
+\end{figure}
+
+\begin{parts}
+	\part[1]
+
+	Calcule el área de la sección transversal
+	$I=\int_{1}^{8}y\left(x\right)\dl x$ empleando las reglas
+	compuestas del trapecio y de Simpson $\frac{1}{3}$.
+	Justifique la aplicabilidad directa de Simpson analizando la
+	paridad del número de subintervalos $n$.
+
+	\part[1]
+
+	Analice la aplicabilidad del método de Romberg sobre la tabla de
+	datos.
+	\begin{enumerate}[(i)]
+		\item
+
+		      Explique por qué la condición diádica $n=2^{k}$ impide
+		      aplicar directamente la tabla de Romberg clásica completa.
+
+		\item
+
+		      Construya las aproximaciones trapezoidales con pasos
+		      admisibles $h_{1}=1.0$ y $h_{2}=0.5$, y aplique la
+		      extrapolación de Richardson para estimar la integral con
+		      orden $\mathcal{O}\left(h^{4}\right)$ y su error
+		      respectivo.
+	\end{enumerate}
+
+	\part[1]
+
+	Estime las cotas de error asociadas a los métodos calculados en el ítem (a).
+
+	\part[1]
+
+	Compare los caudales volumétricos $Q=I\cdot\bar{v}$ para una velocidad media
+	$\bar{v}=\qty{2.5}{\metre\per\second}$ y concluya cuál estimación
+	es hidráulicamente más segura.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part
+
+		En $\left[1,8\right]$, con $N=15$ puntos tabulados: $n=14$
+		subintervalos y paso $h=0.5$.
+
+		\begin{description}
+			\item[Trapecio compuesto ($h = 0.5$)]
+
+			      \begin{equation*}
+				      I_{\text{Trap}}=
+				      \frac{0.5}{2}
+				      \left[10+2\sum_{k=1}^{13}y_k+10\right]=
+				      0.25
+				      \left[10+2(132)+10\right]=
+				      71.0000\text{u.m.}^{2}.
+			      \end{equation*}
+
+			\item[Simpson $\frac{1}{3}$ compuesto ($n=14$, par)]
+
+			      Es aplicable directamente sin reglas auxiliares:
+			      \begin{align*}
+				      \sum y_{\text{impar}} & =
+				      12+10+16+9+10+13+6=
+				      76.                       \\
+				      \sum y_{\text{par}}   & =
+				      5+14+11+6+11+9=
+				      56.                       \\
+				      I_{\text{Simpson}}    & =
+				      \frac{0.5}{3}
+				      \left[
+					      10+4(76)+2(56)+10
+					      \right]=
+				      \frac{0.5}{3}(436)\approx
+				      72.6667\text{u.m.}^{2}.
+			      \end{align*}
+		\end{description}
+
+		\part
+		\begin{enumerate}[(i)]
+			\item
+
+			      El método de Romberg clásico requiere una jerarquía de
+			      mallas con $n=2^{k}$ subintervalos ($n\in\{1, 2, 4, 8, 16\}$).
+			      Al tener $n=14=2\times 7$, no es potencia de 2, por lo
+			      que no puede formarse la secuencia completa de
+			      refinamiento diádico sin interpolar nodos intermedios.
+
+			\item
+
+			      Submuestreando la tabla para pasos admisibles:
+			      \begin{itemize}
+				      \item
+
+				            Malla con paso $h_{1}=1.0$ ($n_{1}=7$, nodos
+				            $x\in\left\{1,2,\dotsc,8\right\}$):
+				            \begin{equation*}
+					            I\left(h_{1}\right)=
+					            \frac{1.0}{2}
+					            \left[10+2\left(56\right)+10\right]=
+					            66.0000\text{u.m.}^{2}.
+				            \end{equation*}
+
+				      \item
+
+				            Malla con paso $h_2 = 0.5$ ($n_2 = 14$):
+				            $I\left(h_{2}\right)=71.0000\text{u.m.}^{2}$.
+			      \end{itemize}
+			      Con $\frac{h_{1}}{h_{2}}=2$, la extrapolación de Richardson produce
+			      \begin{equation*}
+				      I_{\text{Rich}}=
+				      I_{2}+
+				      \frac{I_{2}-I_{1}}{2^{2}-1}=
+				      71.0000+
+				      \frac{71.0000-66.0000}{3}=
+				      72.6667\text{u.m.}^2,
+			      \end{equation*}
+			      con error estimado de truncamiento
+			      \begin{math}
+				      E_{\text{est}}\approx
+				      \frac{\left|71-66\right|}{3}\approx
+				      1.6667\text{u.m.}^{2}
+			      \end{math}.
+		\end{enumerate}
+
+		\part
+
+		Tomando como referencia de orden superior
+		$I^{\ast}\approx 72.6667\text{u.m.}^{2}$:
+		\begin{equation*}
+			E_{\text{Trap}}\approx
+			\left|72.6667-71.0000\right|=
+			1.6667\text{u.m.}^2\quad
+			\left(2.29\%\right).
+		\end{equation*}
+		El error intrínseco de Simpson $\frac{1}{3}$ es de orden
+		\begin{math}
+			\mathcal{O}\left(h^4\right)=
+			\mathcal{O}\left(0.5^4\right)\approx
+			0.0625
+		\end{math}.
+		lo que representa un orden de magnitud mayor en precisión.
+
+		\part
+
+		Con $\bar{v}=\qty{2.5}{\metre\per\second}$:
+		\begin{align*}
+			Q_{\text{Trap}} & =
+			71.0\times 2.5=
+			\qty{177.50}{\metre\cubed\per\second}. \\
+			Q_{\text{Simp}} & =
+			72.6667\times 2.5=
+			\qty{181.67}{\metre\cubed\per\second}.
+		\end{align*}
+		La diferencia es de $\qty{4.17}{\metre\cubed\per\second}$ ($2.35\%$).
+		En diseño de aliviaderos y defensas ribereñas, la regla de
+		Simpson modela con fidelidad la curvatura del lecho y evita
+		subdimensionar la sección en crecidas.
+		Se recomienda $Q = \qty{181.67}{\metre\cubed\per\second}$.
+	\end{parts}
+\end{solution}

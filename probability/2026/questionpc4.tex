@@ -1,0 +1,404 @@
+\question
+
+Sea $X$ una variable aleatoria discreta con valores en
+$\left\{0,1,2,\dotsc\right\}$ y $k\in\mathbb{R}$.
+Su función generadora de momentos es
+
+\begin{equation*}
+	M_{X}\left(t\right)\coloneqq
+	k\frac{
+		1+2\exp\left(t\right)+\exp\left(2t\right)
+	}{4-\exp\left(t\right)}.
+\end{equation*}
+
+\begin{parts}
+	\part[2]
+
+	Calcule el valor esperado $\mathbb{E}\left[X\right]$.
+
+	\part[2]
+
+	Calcule $p_{X}\left(1\right)$.
+\end{parts}
+
+\textit{Sugerencia}:
+\begin{math}\displaystyle
+	\frac{1}{4-\exp\left(t\right)}=
+	\frac{1}{4}
+	\left[
+		1+
+		\frac{\exp\left(t\right)}{4}+
+		\frac{\exp\left(2t\right)}{16}+\cdots
+		\right]
+\end{math}.
+
+\begin{solutionordottedlines}
+	\begin{parts}
+		\part
+
+		Sabemos que se debe cumplir $M_{X}\left(0\right)=1$:
+		\begin{equation*}
+			M_{X}\left(0\right)=
+			k\frac{1+2(1)+1}{4-1}=
+			k\frac{4}{3}.
+		\end{equation*}
+		Igualando a $1$ obtenemos $k\frac{4}{3}=1\implies k=\frac{3}{4}$.
+		\begin{equation*}
+			\therefore M_{X}\left(t\right)=
+			\frac{3}{4}
+			\left[
+				\frac{1+2\exp\left(t\right)+\exp\left(2t\right)}{4-\exp\left(t\right)}
+				\right]
+		\end{equation*}
+		Sabemos que $\mathbb{E}\left(X\right)=\diff{M_{X}\left(0\right)}{t}$.
+		Definimos el numerador $u\left(t\right)=1+2\exp\left(t\right)+\exp\left(2t\right)$
+		y el denominador $v\left(t\right)=4-\exp\left(t\right)$.
+		Evaluamos sus valores y sus derivadas directamente en $t=0$:
+		\begin{align*}
+			u\left(0\right) & =
+			1 + 2 + 1 = 4   &   &
+			u'\left(t\right)=
+			2\exp\left(t\right)+2\exp\left(2t\right)\implies u'\left(0\right) = 2 + 2 = 4. \\
+			v\left(0\right) & =
+			4 - 1 = 3       &   &
+			v'\left(t\right)=
+			-\exp\left(t\right)\implies v'\left(0\right) = -1.
+		\end{align*}
+		Entonces, calculando $ M_{X}'\left(0\right)=\frac{4}{3}$.
+
+		Expandimos MGF sustituyendo el denominador por la sugerencia dada en el enunciado:
+		\[
+			M_{X}\left(t\right)=
+			\frac{3}{4}
+			\left(1+2\exp\left(t\right)+\exp\left(2t\right)\right)
+			\left(
+			\frac{1}{4}+\frac{\exp\left(t\right)}{16}+\frac{\exp\left(2t\right)}{64}+\cdots
+			\right)
+		\]
+
+		\part
+
+		Por definición de la MGF para variables discretas,
+		$p_{X}\left(1\right)$ corresponde de forma exacta al coeficiente
+		que acompaña al término lineal $\exp\left(t\right)$.
+		Al distribuir el primer polinomio sobre la serie, las únicas
+		combinaciones que producen un término con $\exp\left(t\right)$
+		son:
+		\[
+			\text{Término con }\exp\left(t\right)=
+			\frac{3}{4}
+			\left[1\cdot\frac{e^t}{16}+2\exp\left(t\right)\cdot\frac{1}{4}\right]
+		\]
+		\[
+			\text{Término con }\exp\left(t\right)=
+			\frac{3}{4}\left[\frac{1}{16}+\frac{8}{16}\right]\exp\left(t\right)=
+			\frac{3}{4} \left[ \frac{9}{16} \right]
+			\exp\left(t\right)=
+			\frac{27}{64}\exp\left(t\right)
+		\]
+
+		\[
+			\therefore p_{X}\left(1\right)=\frac{27}{64}.
+		\]
+	\end{parts}
+\end{solutionordottedlines}
+
+\question
+
+En una encuesta a $100$ personas se obtuvo la siguiente tabla de frecuencia conjunta
+según el género~($G$) y la bebida favorita~($B$):
+
+\begin{table}[ht!]
+	\centering
+	\begin{tabular}{|l|c|c|c|}
+		\hline
+		$G\,\backslash\, B$ & Café & Té & Total \\
+		\hline
+		Varón               & 30   & 20 & 50    \\
+		\hline
+		Mujer               & 40   & 10 & 50    \\
+		\hline
+		Total               & 70   & 30 & 100   \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Se elige una persona al azar.
+\begin{parts}
+	\part[2]
+
+	Calcule la distribución de probabilidad marginal de $B$.
+
+	\part[2]
+
+	Calcule la distribución de probabilidad condicional de $B$ dado que la persona es varón.
+
+	\part[2]
+
+	Calcule la distribución de probabilidad condicional de $G$ dado que la persona prefiere té.
+\end{parts}
+
+\begin{solutionordottedlines}
+	\begin{parts}
+		\part Dividimos cada total de columna entre el total global (100):
+		$$P(B=\text{Café})=\frac{70}{100}=0{.}7 \quad,\quad P(B=\text{Té})=\frac{30}{100}=0{.}3$$
+		entonces
+		$$P_B(b)=
+			\begin{cases}
+				0{.}7 & \text{si} ~ b=\text{Café} \\
+				0{.}3 & \text{si} ~ b=\text{Té}
+			\end{cases}$$
+
+		\part La fórmula es:
+		$$P(B=b ~|~ G=\text{Hombre})=\frac{P(B=b\cap G=\text{Hombre})}{P(G=\text{Hombre})}$$
+		La probabilidad de ser Hombre es $P(G=\text{Hombre})=\frac{50}{100}=0{.}5$
+
+		Ahora calculamos para cada bebida:
+		\begin{itemize}
+			\item Para Café: $$P(\text{Café}\cap\text{Hombre})=\frac{30}{100}=0{.}3\quad,\quad
+				      P(\text{Café} ~|~ \text{Hombre})=\frac{0{.}3}{0{.}5}=0{.}6$$
+			\item Para Té: $$P(\text{Té}\cap\text{Hombre})=\frac{20}{100}=0{.}2\quad,\quad
+				      P(\text{Té} ~|~ \text{Hombre})=\frac{0{.}2}{0{.}5}=0{.}4$$
+		\end{itemize}
+
+		Por lo tanto, la distribución condicional es:
+		$$P(B | G=\text{Hombre})=
+			\begin{cases}
+				0{.}6 & \text{si} ~ b=\text{Café} \\
+				0{.}4 & \text{si} ~ b=\text{Té}
+			\end{cases}$$
+
+		\part La fórmula es:
+		$$P(G=g ~|~ B=\text{Té})=\frac{P(G=g\cap B=\text{Té})}{P(B=\text{Té})}$$
+		La probabilidad de prefiera Té es $P(B=\text{Té})=\frac{30}{100}=0{.}3$
+
+		Calculamos para cada género:
+		\begin{itemize}
+			\item Para Hombre: $$P(\text{Hombre}\cap\text{Té})=\frac{20}{100}=0{.}2\quad,\quad
+				      P(\text{Hombre} ~|~ \text{Té})=\frac{0{.}2}{0{.}3}=\frac{2}{3}\approx0{.}6667$$
+			\item Para Mujer: $$P(\text{Mujer}\cap\text{Té})=\frac{10}{100}=0{.}1\quad,\quad
+				      P(\text{Mujer} ~|~ \text{Té})=\frac{0{.}1}{0{.}3}=\frac{1}{3}\approx0{.}3333$$
+		\end{itemize}
+
+		Por lo tanto, la distribución condicional es:
+		$$P(G | B=\text{Té})=
+			\begin{cases}
+				\frac{2}{3} & \text{si} ~ g=\text{Hombre} \\
+				            &                             \\
+				\frac{1}{3} & \text{si} ~ g=\text{Mujer}
+			\end{cases}$$
+	\end{parts}
+\end{solutionordottedlines}
+
+\question[4]
+
+Dada la definición de valor esperado condicional:
+
+\begin{equation*}
+	\mathbb{E}\left[X\mid Y=y\right]\coloneqq
+	\sum_{x\in R_{X}}
+	x\mathbb{P}\left[X=x\mid Y=y\right],
+\end{equation*}
+y el teorema
+
+\begin{equation*}
+	\forall\left(x,y\right)\in R_{X}\times R_{Y}:
+	\mathbb{E}\left[H\left(X,Y\right)\mid Y=y\right]=
+	\sum_{x\in R_X}
+	H\left(x,y\right)
+	\mathbb{P}\left[X=x\mid Y=y\right],
+\end{equation*}
+
+donde $H\colon\mathbb{R}^{2}\to\mathbb{R}$ es continua y
+$X$ e $Y$ son variables aleatorias discretas.
+Demuestre que:
+\begin{equation*}
+	\forall y\in R_{Y},\mathbb{P}\left[Y=y\right]>0:
+	\mathbb{E}
+	\left[aX+b\mid Y=y\right]=
+	a\mathbb{E}\left[X\mid Y=y\right]+b.
+\end{equation*}
+
+\begin{solutionordottedlines}
+	Para ello, utilizaremos las dos herramientas que nos proporciona el enunciado:
+	\begin{itemize}
+		\item \textbf{Definición de valor esperado condicional:}
+		$\mathbb{E}\left[X\mid Y=y\right]=
+		\sum_{x\in R_{X}} x\,\mathbb{P}\left[X=x\mid Y=y\right]$.
+		\item \textbf{Teorema de la esperanza de una función:}
+		$\mathbb{E}\left[H(X,Y)\mid Y=y\right]=
+		\sum_{x\in R_{X}} H(x,y)\,\mathbb{P}\left[X=x\mid Y=y\right]$.
+	\end{itemize}
+
+	\textbf{Paso a paso de la demostración:}
+
+	\begin{enumerate}
+		\item \textbf{Definir la función $H$:}\\
+		Sea la función continua $H(X,Y)=aX+b$.
+
+		\item \textbf{Aplicar el teorema dado:}\\
+		Sustituimos nuestra función $H(X,Y)$ en la fórmula del teorema:
+		\begin{equation*}
+			\mathbb{E}\left[aX+b\mid Y=y\right]=
+			\sum_{x\in R_{X}}(ax+b)\,\mathbb{P}\left[X=x\mid Y=y\right].
+		\end{equation*}
+
+		\item \textbf{Distribuir el término dentro de la sumatoria:}\\
+		Multiplicamos la probabilidad condicional por cada uno de los términos dentro del paréntesis:
+		\begin{equation*}
+			\mathbb{E}\left[aX+b\mid Y=y\right]=
+			\sum_{x\in R_{X}}
+			\Bigl(ax\,\mathbb{P}\left[X=x\mid Y=y\right]+b\,\mathbb{P}\left[X=x\mid Y=y\right]\Bigr).
+		\end{equation*}
+
+		\item \textbf{Separar la sumatoria y extraer las constantes:}\\
+		Por las propiedades algebraicas de las sumatorias, podemos dividir la expresión en dos
+		sumas independientes. Además, dado que $a$ y $b$ son constantes y no dependen de la
+		variable de iteración $x$, podemos sacarlas fuera de las sumatorias:
+		\begin{equation*}
+			\mathbb{E}\left[aX+b\mid Y=y\right]=
+			a\sum_{x\in R_{X}} x\,\mathbb{P}\left[X=x\mid Y=y\right]
+			+b\sum_{x\in R_{X}} \mathbb{P}\left[X=x\mid Y=y\right].
+		\end{equation*}
+
+		\item \textbf{Reemplazar con los axiomas y definiciones conocidas:}
+		\begin{itemize}
+			\item Observamos que la sumatoria del primer término es exactamente la definición de
+			valor esperado condicional que nos dio el problema, es decir,
+			$\sum_{x\in R_{X}} x\,\mathbb{P}\left[X=x\mid Y=y\right]=\mathbb{E}\left[X\mid Y=y\right]$.
+			\item Por otro lado, la suma de todas las probabilidades de $X$ dado un mismo evento
+			$Y=y$ sobre todo el rango $R_{X}$ siempre debe ser igual a $1$ (por el axioma
+			fundamental de la probabilidad, ya que abarca todo el espacio muestral posible para
+			esa condición): $\sum_{x\in R_{X}}\mathbb{P}\left[X=x\mid Y=y\right]=1$.
+		\end{itemize}
+
+		\item \textbf{Sustitución final:}\\
+		Reemplazando estos dos conceptos en la ecuación obtenida en el paso~4, nos queda:
+		\begin{equation*}
+			\mathbb{E}\left[aX+b\mid Y=y\right]=
+			a\,\mathbb{E}\left[X\mid Y=y\right]+b\cdot 1
+			=a\,\mathbb{E}\left[X\mid Y=y\right]+b.
+		\end{equation*}
+	\end{enumerate}
+
+	Con esto concluimos la demostración matemática formalizada. $\blacksquare$
+\end{solutionordottedlines}
+
+\question
+
+Una empresa desea determinar la cantidad $K$~(kg) a adquirir al inicio de cada mes para satisfacer la demanda.
+Cada kilogramo cuesta $S/7$, se vende a $S/13$ y el excedente se remata a $S/5$.
+La demanda mensual $X$~(kg) sigue una distribución normal de media $240$~kg, y $\mathbb{P}[X>565]=62/10000$.
+(\textit{Sug.} $Z \sim N(0,1)$: $F_Z(2{,}75)=0{,}9970$; $F_Z(2{,}50)=0{,}9938$; $F_Z(0{,}675)=0{,}750$; $F_Z(0{,}575)=0{,}717$.)
+
+\begin{parts}
+	\part[1\half] Determine los parámetros de $X$.
+	\part[1\half] Halle la variable aleatoria utilidad $U$ en función de $X$ y $K$.
+	\part[1\half] Halle la utilidad esperada en función de $K$. (\textit{Sug.} Use la linealidad de $\mathbb{E}[\,\cdot\,]$.)
+	\part[1\half] Halle la utilidad máxima esperada.
+\end{parts}
+
+\begin{solutionordottedlines}
+	\begin{parts}
+		\part
+
+		\textbf{Determinar los parámetros de $X$.}\\
+		La demanda mensual $X$ es una variable aleatoria con distribución normal de media
+		$\mu=240$~kg.
+		Para hallar la desviación estándar~$\sigma$, usamos el dato de que la demanda supera
+		los $565$~kg en $62$ de $10{,}000$ casos:
+		\begin{equation*}
+			\mathbb{P}\left[X>565\right]=\frac{62}{10000}=0{.}0062.
+		\end{equation*}
+		Estandarizando la variable con $Z=\dfrac{X-\mu}{\sigma}$:
+		\begin{equation*}
+			\mathbb{P}\!\left[Z>\frac{565-240}{\sigma}\right]=0{.}0062
+			\implies
+			1-F_{Z}\!\left(\frac{325}{\sigma}\right)=0{.}0062
+			\implies
+			F_{Z}\!\left(\frac{325}{\sigma}\right)=0{.}9938.
+		\end{equation*}
+		Según las sugerencias del problema, $F_{Z}(2{.}50)=0{.}9938$, por lo tanto:
+		\begin{equation*}
+			\frac{325}{\sigma}=2{.}50
+			\implies \sigma=130.
+		\end{equation*}
+		\textbf{Respuesta:} Los parámetros son $\mu=240$~kg y $\sigma=130$~kg.
+
+		\part
+
+		\textbf{Variable aleatoria utilidad $U$ en función de $X$ y $K$.}\\
+		Analizamos los ingresos y costos basados en la cantidad $K$~kg adquirida y la
+		demanda real $X$:
+		\begin{itemize}
+			\item \textbf{Costo de compra:} Cada kilo cuesta S/$7$, el costo fijo inicial es $7K$.
+			\item \textbf{Caso~1 (Sobran papas, $X<K$):} Se venden $X$ kilos a S/$13$ y los $K-X$
+			      kilos sobrantes se rematan a S/$5$:
+			      \begin{equation*}
+			      	U(X,K)=13X+5(K-X)-7K=8X-2K.
+			      \end{equation*}
+			\item \textbf{Caso~2 (Faltan papas o es exacto, $X\geq K$):} Se venden todos los $K$
+			      kilos al precio normal de S/$13$:
+			      \begin{equation*}
+			      	U(X,K)=13K-7K=6K.
+			      \end{equation*}
+		\end{itemize}
+		\textbf{Respuesta:}
+		\begin{equation*}
+			U(X,K)=
+			\begin{cases}
+				8X-2K, & \text{si }X<K, \\
+				6K,    & \text{si }X\geq K.
+			\end{cases}
+		\end{equation*}
+
+		\part
+
+		\textbf{Utilidad esperada en función de $K$.}\\
+		Utilizamos la linealidad de la esperanza e integramos sobre la densidad $f(x)$
+		de la demanda:
+		\begin{equation*}
+			\mathbb{E}\left[U(X,K)\right]=
+			\int_{-\infty}^{K}(8x-2K)f(x)\,\mathrm{d}x
+			+\int_{K}^{\infty}6K\,f(x)\,\mathrm{d}x.
+		\end{equation*}
+
+		\part
+
+		\textbf{Utilidad máxima esperada.}\\
+		Para encontrar el valor de $K$ que maximiza la utilidad, derivamos
+		$\mathbb{E}\left[U\right]$ respecto a $K$ usando la regla de Leibniz:
+		\begin{align*}
+			\frac{d\,\mathbb{E}[U]}{dK}
+			&=
+			\Bigl(6Kf(K)-2\int_{-\infty}^{K}f(x)\,\mathrm{d}x-6Kf(K)\Bigr)
+			+6\int_{K}^{\infty}f(x)\,\mathrm{d}x \\
+			&= -2F_{X}(K)+6\bigl(1-F_{X}(K)\bigr)
+			= 6-8F_{X}(K).
+		\end{align*}
+		Igualando a cero para maximizar:
+		\begin{equation*}
+			6-8F_{X}(K)=0
+			\implies F_{X}(K)=0{.}75.
+		\end{equation*}
+		Buscamos el valor de $K$ estandarizado que dé una probabilidad acumulada de $0{.}75$:
+		\begin{equation*}
+			F_{Z}\!\left(\frac{K-240}{130}\right)=0{.}75.
+		\end{equation*}
+		El problema sugiere $F_{Z}(0{.}675)=0{.}750$, por lo tanto:
+		\begin{equation*}
+			\frac{K-240}{130}=0{.}675
+			\implies K=240+130(0{.}675)=327{.}75\text{ kg}.
+		\end{equation*}
+		La utilidad máxima esperada se evalúa con la fórmula simplificada
+		$\mathbb{E}[U_{\max}]=6\mu-8\sigma\phi(z)$,
+		donde $z=0{.}675$ y $\phi(0{.}675)\approx0{.}3177$:
+		\begin{equation*}
+			\mathbb{E}[U_{\max}]=6(240)-8(130)(0{.}3177)
+			\approx 1440-330{.}41
+			\approx 1109{.}59.
+		\end{equation*}
+		\textbf{Respuesta:} Se deben comprar $327{.}75$~kg de papas para obtener una
+		utilidad máxima esperada de aproximadamente S/$1109{.}59$.
+	\end{parts}
+\end{solutionordottedlines}

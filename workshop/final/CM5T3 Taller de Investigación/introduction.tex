@@ -1,15 +1,11 @@
 \chapter*{Introducción}\addcontentsline{toc}{chapter}{Introducción}
 
-El ánimo de esta tesis es presentar resultados que mejoran y amplían
-la aplicabilidad del método de volúmenes finitos a un sistema
-hiperbólico de leyes de conservación con un término fuente.
-Los matemáticos aplicados realizan experimentos computacionales a
-gran escala a diario.
-Sin embargo, la mayoría de estos experimentos son improvisados y se
-mantienen registros deficientes (o nulos) al respecto.
-Parte de este problema radica en que los físicos y químicos reciben
-formación rutinaria en la tarea de realizar experimentos exhaustivos,
-bien documentados y reproducibles, mientras que los matemáticos
-aplicados no.
-Me gustaría sugerir las siguientes pautas que he intentado seguir en
-mi trabajo de esta tesis.
+Las leyes de conservación hiperbólicas son fundamentales en la modelización matemática de una vasta gama de fenómenos físicos dominados por la propagación de ondas. Estas ecuaciones diferenciales parciales (EDP) describen cómo una cantidad conservada, como la masa, el momento o la energía, evoluciona en el tiempo y el espacio. Su aplicabilidad se extiende a campos tan diversos como la dinámica de fluidos, la geofísica, la astrofísica y la ingeniería. Un ejemplo paradigmático, que constituye el núcleo de este trabajo, es la propagación de ondas acústicas, un proceso lineal que sienta las bases para comprender sistemas más complejos y no lineales.
+
+La resolución numérica de sistemas hiperbólicos presenta desafíos significativos, especialmente cuando las soluciones desarrollan discontinuidades, como ondas de choque. Los métodos numéricos clásicos, como los de diferencias finitas, a menudo introducen oscilaciones no físicas o una excesiva difusión numérica en estas situaciones. Los métodos de volúmenes finitos han surgido como una alternativa robusta y precisa, destacando por su capacidad para capturar frentes de onda agudos y garantizar la conservación de las cantidades físicas a nivel discreto.
+
+Este trabajo se apoya en \texttt{CLAWPACK} (Conservation Laws Package), un ecosistema de software de código abierto de reconocido prestigio, diseñado específicamente para resolver leyes de conservación hiperbólicas mediante esquemas de volúmenes finitos de alta resolución. La filosofía de \texttt{CLAWPACK} se centra en la descomposición de la solución en ondas, basándose en la solución de problemas de Riemann en las interfaces de las celdas, lo que permite una modelización física precisa del flujo de información.
+
+El objetivo de esta tesis es doble. Primero, se busca realizar un análisis detallado de la propagación de ondas acústicas en una y dos dimensiones con simetría radial, utilizando las herramientas proporcionadas por \texttt{CLAWPACK}. Segundo, se pretende que este análisis sirva como una base sólida para la comprensión y futura aplicación de estos métodos numéricos a sistemas de ecuaciones más complejos, como las ecuaciones de Euler para el flujo de gas compresible.
+
+La estructura de la tesis es la siguiente. En el Capítulo I, se presenta el modelo físico de la acústica lineal, derivando el sistema de ecuaciones diferenciales parciales que gobierna el fenómeno. El Capítulo II detalla el método numérico de volúmenes finitos implementado en \texttt{CLAWPACK}, explicando los conceptos de solucionadores de Riemann, correcciones de alta resolución y el tratamiento de términos fuente. El Capítulo III presenta y analiza los resultados de las simulaciones numéricas para diferentes condiciones iniciales, validando la correcta propagación de las ondas y la precisión del esquema. Finalmente, el Capítulo IV delinea una propuesta para trabajos futuros, enfocada en la extensión del análisis a problemas no lineales. El trabajo concluye con un resumen de los hallazgos y las conclusiones derivadas del estudio.

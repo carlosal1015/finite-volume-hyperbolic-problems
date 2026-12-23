@@ -1,0 +1,212 @@
+\question
+
+La distribución de temperatura $T$ en grados Celsius
+(\unit{\degreeCelsius}) dentro de una cámara industrial de secado
+satisface la ecuación de transferencia de calor en estado
+estacionario con disipación volumétrica interna uniforme
+$\dot{q}_{v}$:
+\begin{equation*}
+	\nabla\cdot
+	\left(
+	\mathbf{K}\cdot
+	\nabla T
+	\right)+
+	\dot{q}_{v}=
+	0
+\end{equation*}
+donde
+$\mathbf{K}=\operatorname{diag}\left(k_{x},k_{y},k_{z}\right)$
+representa el tensor de conductividad térmica efectiva del recinto.
+
+\begin{figure}[ht!]
+	\centering
+	\begin{tikzpicture}[
+			scale=0.85, transform shape, >=stealth
+		]
+		% Estructura externa de la cámara (Chasis industrial reforzado)
+		\draw[line width=1.4pt, color=gray!85!black, fill=gray!8] (-3.4, -1.9) rectangle (3.4, 3.3); % Pared frontal
+		\draw[thick, color=gray!70!black, fill=gray!18] (3.4, -1.9) -- (4.7, -0.6) -- (4.7, 4.6) -- (3.4, 3.3) -- cycle; % Pared lateral derecha
+		\draw[thick, color=gray!70!black, fill=gray!28] (-3.4, 3.3) -- (-2.1, 4.6) -- (4.7, 4.6) -- (3.4, 3.3) -- cycle; % Techo superior
+
+		% Marco interior aislante y perfil de puerta
+		\draw[thick, color=gray!60!black] (-3.1, -1.6) rectangle (3.1, 3.0);
+
+		% --- CAMPO DE TEMPERATURAS TERMO-GRAFADO (MAPA CROMÁTICO DE ISOTERMAS) ---
+		% Foco térmico central T(0,0,0) = 150 °C
+		\shade[inner color=red!95!yellow!95, outer color=orange!85!yellow!50, opacity=0.88] (0, 0.6) circle (1.4cm);
+		\shade[inner color=orange!85!yellow!50, outer color=blue!65!cyan!35, opacity=0.65] (0, 0.6) circle (2.5cm);
+
+		% Superficies Isotérmicas T = constante (Graduadas)
+		\draw[thin, color=red!85!black, dashed] (0, 0.6) ellipse (0.85cm and 0.55cm);
+		\draw[thin, color=orange!95!black, dashed] (0, 0.6) ellipse (1.65cm and 1.05cm);
+		\draw[thin, color=blue!75!black, dashed] (0, 0.6) ellipse (2.55cm and 1.65cm);
+
+		% --- EJES ESPACIALES TRIDIMENSIONALES (ORIGEN EN EL CENTRO) ---
+		\draw[->, line width=0.8pt, color=black!85] (0, 0.6) -- (2.7, 0.6) node[right, font=\sffamily\small\bfseries] {$x$};
+		\draw[->, line width=0.8pt, color=black!85] (0, 0.6) -- (1.3, 1.9) node[above right, font=\sffamily\small\bfseries] {$y$};
+		\draw[->, line width=0.8pt, color=black!85] (0, 0.6) -- (0, 2.8) node[above, font=\sffamily\small\bfseries] {$z$};
+
+		% --- SENSOR TÉRMICO EN P(2,1,3) Y VECTOR GRADIENTE \nabla T(P) ---
+		\coordinate (P) at (1.65, 1.55);
+		\coordinate (Q) at (2.45, 1.05);
+
+		% Proyecciones cartesianas de P
+		\draw[dotted, thick, color=black!60] (0, 0.6) -- (1.65, 0.6) -- (P);
+		\draw[dotted, thick, color=black!60] (1.65, 0.6) -- (2.25, 1.25);
+
+		% Vector Gradiente \nabla T(P) apuntando al foco central caliente
+		\draw[->, thick, color=red!95!black] (P) -- ++(-1.15, -0.75) node[midway, above=-1pt, font=\sffamily\scriptsize, color=red!95!black] {$\nabla T\left(P\right)$};
+
+		% Vector desplazamiento dr hacia Q (Más largo y visualmente apreciable)
+		\draw[->, line width=1.2pt, color=blue!90!black] (P) -- (Q) node[midway, above right=-1pt, font=\sffamily\scriptsize, color=blue!90!black] {$\dl{\mathbf{r}}$};
+
+		% Nodos P y Q
+		\filldraw[color=red!95!black] (P) circle (2pt) node[above left=1pt, font=\sffamily\scriptsize] {}; % $P$
+		\filldraw[color=blue!90!black] (Q) circle (2pt) node[below right=1pt, font=\sffamily\scriptsize] {$Q$};
+
+		% --- BARRA DE ESCALA TERMODINÁMICA MOVIDA MÁS A LA DERECHA Y LIGERAMENTE ARRIBA (shift={(5.6, -0.8)}) ---
+		\begin{scope}[shift={(5.6, -0.8)}]
+			\shade[top color=red!90!yellow, bottom color=blue!60!cyan!80] (0,0) rectangle (0.35, 3.8);
+			\draw[thick, color=black!80] (0,0) rectangle (0.35, 3.8);
+			\node[right, font=\tiny\sffamily] at (0.4, 3.7) {\qty{150}{\degreeCelsius} (Centro)};
+			\node[right, font=\tiny\sffamily] at (0.4, 1.9) {\qty{120}{\degreeCelsius}};
+			\node[right, font=\tiny\sffamily] at (0.4, 0.1) {\qty{90}{\degreeCelsius} (Paredes)};
+			\node[anchor=south, font=\tiny\sffamily, rotate=90] at (-0.18, 1.9) {Temperatura (\unit{\degreeCelsius})};
+		\end{scope}
+	\end{tikzpicture}
+	% \caption{Distribución cromática del campo térmico en el interior de la cámara de secado industrial, superficies isotérmicas, vector gradiente $\nabla T(P)$ y vector desplazamiento del sensor $\mathrm{d}\mathbf{r}$.}
+\end{figure}
+La solución de este campo térmico continuo en el recinto viene dada
+por la expresión cuasi-estacionaria:
+\begin{equation*}
+	T\left(x,y,z\right)=
+	150-
+	3x^{2}-
+	2y^{2}-
+	z^{2}
+\end{equation*}
+donde $x$, $y$ y $z$ son las coordenadas espaciales en metros
+(\unit{\metre}) medidas respecto al centro geométrico del equipo.
+Un sensor térmico de precisión se ubica inicialmente en el punto
+$P\left(2,1,3\right)$.
+
+\begin{parts}
+	\part[1]
+
+	Obtener el vector gradiente de la temperatura en la posición del
+	sensor $P=\left(2,1,3\right)$.
+
+	\part[2]
+
+	Estimar la variación de la temperatura $\Delta T$ mediante la
+	diferencial total $\dl T$ cuando el sensor experimenta una pequeña
+	vibración que lo desplaza al punto $Q=\left(2.01,0.98,3.03\right)$.
+
+	\part[2]
+
+	Determinar la dirección de mayor calentamiento y la tasa máxima de
+	aumento de temperatura desde el punto $P$.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part
+
+		Dado que
+		\begin{math}
+			T\in
+			\mathcal{C}^{1}\left(\mathbb{R}^{3}\right)
+		\end{math},
+		entonces
+		\begin{math}
+			\nabla T\stackrel{\operatorname{def}}{=}
+			\left(
+			\diffp{T}{x},
+			\diffp{T}{y},
+			\diffp{T}{z}
+			\right)=
+			\left(
+			-6x,
+			-4y,
+			-2z
+			\right).
+		\end{math}
+		En $P=\left(2,1,3\right)$:
+		\begin{equation*}
+			\nabla
+			T\left(P\right)=
+			\left(-12,-4,-6\right)
+			\unit{\degreeCelsius\per\metre}.
+		\end{equation*}
+		Apunta al centro térmico $\left(0,0,0\right)$, normal a la
+		isoterma $3x^{2}+2y^{2}+z^{2}$.
+
+		\part
+
+		Dado
+		\begin{math}
+			\dl{\mathbf{r}}=
+			Q-
+			P=
+			\left(
+			0.01,
+			-0.02,
+			0.03
+			\right)
+			\unit{\metre}
+		\end{math},
+		entonces
+		\begin{align*}
+			\dl T & =
+			\nabla
+			T\left(P\right)\cdot
+			\dl{\mathbf{r}}=
+			\diffp{T}{x}\dl x+
+			\diffp{T}{y}\dl y+
+			\diffp{T}{z}\dl z=
+			\left(-12\right)
+			\left(0.01\right)+
+			\left(-4\right)
+			\left(-0.02\right)+
+			\left(-6\right)
+			\left(0.03\right). \\
+			\dl T & =
+			-0.12+
+			0.08-
+			0.18=
+			\qty{-0.22}{\degreeCelsius}.
+		\end{align*}
+		Así,
+		\begin{math}
+			\Delta T=
+			T\left(Q\right)-
+			T\left(P\right)\approx
+			\dl T=
+			\qty{-0.22}{\degreeCelsius}
+		\end{math}
+		(enfriamiento).
+		El valor exacto es
+		$\Delta T=\qty{-0.2209}{\degreeCelsius}$ y el error
+		$\mathcal{O}\left(\left\|\dl{\mathbf{r}}\right\|\right)$.
+
+		\part
+
+		La máxima tasa de crecimiento de $T$ en $P$ es en la dirección de
+		$\nabla T\left(P\right)$,
+		\begin{equation*}
+			\mathbf{u}_{\max}=
+			\frac{\nabla T\left(P\right)}{\left\|\nabla T\left(P\right)\right\|}=
+			\frac{\left(-12,-4,-6\right)}{14}=
+			\left(-\tfrac67,-\tfrac27,-\tfrac37\right),\quad
+			D_{\mathbf{u}_{\max}}T(P)=\left\|\nabla T(P)\right\|=\qty{14}{\degreeCelsius\per\metre}.
+		\end{equation*}
+		La máxima tasa de decrecimiento es
+		\begin{math}
+			-\left\|\nabla T\left(P\right)\right\|=
+			\qty{-14}{\degreeCelsius\per\metre}
+		\end{math}
+		en $-\mathbf{u}_{\max}$.
+		Geométricamente $\nabla T\left(P\right)$ es ortogonal a la
+		elipsoide isoterma por $P$ y apunta hacia el foco caliente.
+	\end{parts}
+\end{solution}

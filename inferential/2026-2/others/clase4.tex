@@ -1,0 +1,627 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'pdf', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'fls', 'log', 'nav',
+% arara: --> 'out', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+\input{preambleclases}
+
+\title{Estadística Inferencial~CM 2H2 A}
+\subtitle{Prueba de Hipótesis\\[.5\baselineskip]\small\url{https://fidel-jara.github.io/CM2H2.github.io}}
+\author{Prof.~Fidel Jara Huanca}
+\institute{Facultad de Ciencias, Universidad Nacional de Ingeniería}
+\date{Lunes, 26 de octubre de 2026}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}[label=toc]\transblindsvertical
+	\frametitle{\contentsname}
+	\begin{columns}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={1-3}]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={4-5}]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Introducción a las Pruebas de Hipótesis}
+
+\begin{frame}
+	\frametitle{Ejemplo: Consumo de Nafta de Motores}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			Supongamos que el consumo promedio de nafta de los motores de un
+			modelo automotriz es de $10$ litros cada $100$ km. Se presenta un
+			proyecto de mejora que reduciría el consumo, pero solo es viable si
+			lo lleva a un valor menor de $9$ litros cada $100$ km.
+
+			Se aplica la mejora a una muestra de $n=25$ motores en igualdad de
+			condiciones. El consumo promedio observado es
+			\begin{equation*}
+				\overline{X}=8.9 \text{ litros cada }100\text{ km}.
+			\end{equation*}
+			Provee este dato evidencia de incorporar la mejora, o se debe al
+			azar?
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Supuestos del ejemplo}
+				El consumo $X$ es normal con varianza conocida $\sigma^{2}=1$ y
+				la muestra es aleatoria:
+				\begin{equation*}
+					X_{1},\dotsc,X_{25}\ \text{i.i.d.}\sim \mathcal{N}\left(\mu,1\right),
+					\qquad
+					\overline{X}\sim\mathcal{N}\left(\mu,\frac{1}{25}\right).
+				\end{equation*}
+				\textbf{Nota:} en la práctica $\sigma^{2}$ se desconoce y se usa
+				el test $t$ de Student (véase más adelante).
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Hipótesis Nula y Alternativa}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}
+				\textbf{Hipótesis Nula $H_{0}$:} Hipótesis de
+				\emph{status quo} o "no cambio". En el ejemplo:
+				\begin{equation*}
+					H_{0}:\ \mu=9 \text{ litros cada }100\text{ km}.
+				\end{equation*}
+				Si se cumple, no se implementa la mejora.
+			\end{definition}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}
+				\textbf{Hipótesis Alternativa $H_{1}$:} Hipótesis del
+				investigador. En el ejemplo:
+				\begin{equation*}
+					H_{1}:\ \mu<9 \text{ litros cada }100\text{ km}.
+				\end{equation*}
+				Si se cumple, conviene implementar la mejora.
+			\end{definition}
+		\end{column}
+	\end{columns}
+
+	\begin{center}
+		\begin{equation*}
+			\boxed{H_{0}:\ \mu=9 \qquad\text{vs}\qquad H_{1}:\ \mu<9}
+		\end{equation*}
+	\end{center}
+
+	\begin{alertblock}{¿Por qué unilateral?}
+		La mejora solo interesa si \emph{reduce} el consumo. Si el consumo
+		aumenta, la mejora se descarta sin importar cuánto. Por eso $H_{1}$ va
+		hacia la izquierda ($\mu<9$), no es bilateral ($\mu\neq9$).
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Qué es un Test de Hipótesis}
+	\begin{definition}
+		Un \textbf{test} es una regla de decisión basada en un estadístico de la
+		muestra (en el ejemplo, $\overline{X}$) y en una \textbf{zona de rechazo},
+		es decir, un conjunto de valores para los cuales se rechaza $H_{0}$.
+	\end{definition}
+
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Bajo $H_{0}$ verdadera}
+				El estadístico estandarizado es
+				\begin{equation*}
+					Z=\frac{\overline{X}-9}{1/5}\sim\mathcal{N}\left(0,1\right).
+				\end{equation*}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{alertblock}{Decisión}
+				Si $\overline{X}$ cae en la zona de rechazo $\Rightarrow$ se rechaza
+				$H_{0}$ (a favor de $H_{1}$). En caso contrario, no hay evidencia
+				suficiente para rechazar $H_{0}$.
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Error Tipo I, Error Tipo II y Nivel de Significación}
+
+\begin{frame}
+	\frametitle{Error Tipo I y Error Tipo II}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			Debido a la variabilidad muestral, no se puede garantizar una decisión
+			correcta al $100\%$. Al tomar una decisión sobre $H_{0}$ pueden
+			cometerse dos tipos de error:
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{table}
+				\centering
+				\renewcommand{\arraystretch}{1.5}
+				\caption{Posibles errores en una prueba de hipótesis.}
+				\begin{tabular}{@{}cc|c|c@{}}
+					\toprule
+					               &  & \textbf{No se rechaza $H_{0}$} & \textbf{Se rechaza $H_{0}$} \\
+					\midrule
+					$H_{0}$ cierta &  & OK                             & Error Tipo I                \\
+					$H_{0}$ falsa  &  & Error Tipo II                  & OK                          \\
+					\bottomrule
+				\end{tabular}
+			\end{table}
+		\end{column}
+	\end{columns}
+
+	\begin{definition}
+		\textbf{Error Tipo I:} rechazar $H_{0}$ cuando es verdadera. Su probabilidad
+		se denota
+		\begin{equation*}
+			\alpha=\mathbb{P}\left(\text{rechazar }H_{0}\mid H_{0}\text{ verdadera}\right).
+		\end{equation*}
+	\end{definition}
+
+	\begin{definition}
+		\textbf{Error Tipo II:} no rechazar $H_{0}$ cuando es falsa. Su probabilidad
+		se denota
+		\begin{equation*}
+			\beta=\mathbb{P}\left(\text{no rechazar }H_{0}\mid H_{0}\text{ falsa}\right).
+		\end{equation*}
+	\end{definition}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Nivel de Significación y Zona de Rechazo}
+	\begin{definition}
+		\textbf{Nivel de significación $\alpha$:} es la probabilidad máxima de error
+		Tipo I que se permite. Elige la zona de rechazo de modo que
+		\begin{equation*}
+			\alpha=\mathbb{P}\left(\text{error Tipo I}\right).
+		\end{equation*}
+		Lo controlable es el error Tipo I, pues el estadístico se construye bajo
+		$H_{0}$ verdadera.
+	\end{definition}
+
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			Para el ejemplo del motor, si se quiere $\alpha=0.05$, la zona de rechazo
+			es
+			\begin{equation*}
+				\frac{\overline{X}-9}{1/5}\leq -1.64.
+			\end{equation*}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			Si se observa $\overline{X}=8.9$:
+			\begin{equation*}
+				Z=\frac{8.9-9}{1/5}=-0.5 \not\leq -1.64
+				\quad\Rightarrow\quad \text{no se rechaza }H_{0}.
+			\end{equation*}
+			Si se observa $\overline{X}=8.6$:
+			\begin{equation*}
+				Z=\frac{8.6-9}{1/5}=-2 \leq -1.64
+				\quad\Rightarrow\quad \text{se rechaza }H_{0}.
+			\end{equation*}
+		\end{column}
+	\end{columns}
+
+	\begin{alertblock}{Compensación}
+		Reducir $\alpha$ (menos error Tipo I) hace más difícil rechazar $H_{0}$,
+		lo que \emph{aumenta} $\beta$ (más error Tipo II). No se pueden minimizar
+		ambos simultáneamente sin aumentar $n$.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Diagrama de la Zona de Rechazo}
+	\begin{center}
+		\includegraphics[width=0.85\textwidth]{zona_rechazo.pdf}
+	\end{center}
+
+	\begin{alertblock}{Regla de decisión}
+		Se rechaza $H_{0}$ si el estadístico cae en la zona de rechazo, es decir,
+		si $Z\leq -1.64$ para $\alpha=0.05$.
+	\end{alertblock}
+\end{frame}
+
+\section{p-valor, Error Tipo II y Función de Potencia}
+
+\begin{frame}
+	\frametitle{p-valor}
+	\begin{definition}
+		\textbf{p-valor:} probabilidad, bajo $H_{0}$, de observar un valor del
+		estadístico igual o más alejado de lo esperado que el observado, en dirección
+		de $H_{1}$.
+	\end{definition}
+
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			Para $\overline{X}=8.9$:
+			\begin{align*}
+				\mathbb{P}\left(\overline{X}\leq 8.9\right)
+				 & =\mathbb{P}\left(
+				Z\leq\frac{8.9-9}{1/5}
+				\right)                                                       \\
+				 & =\mathbb{P}\left(Z\leq-0.5\right)=\Phi(-0.5)\approx 0.309.
+			\end{align*}
+			El p-valor es moderado: evidencia débil contra $H_{0}$.
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			Para $\overline{X}=8.6$:
+			\begin{align*}
+				\mathbb{P}\left(\overline{X}\leq 8.6\right)
+				 & =\mathbb{P}\left(
+				Z\leq\frac{8.6-9}{1/5}
+				\right)                                                   \\
+				 & =\mathbb{P}\left(Z\leq-2\right)=\Phi(-2)\approx 0.023.
+			\end{align*}
+			El p-valor es pequeño: evidencia fuerte contra $H_{0}$.
+		\end{column}
+	\end{columns}
+
+	\begin{alertblock}{Matiz importante}
+		El p-valor mide evidencia \emph{continua}, no es un interruptor
+		``significante / no significante''. Un p-valor de $0.06$ no es
+		fundamentalmente distinto de uno de $0.04$; ambos deben interpretarse en
+		contexto, junto con el tamaño del efecto.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{p-valor: Comparación de Dos Casos}
+	\begin{center}
+		\includegraphics[width=0.85\textwidth]{p_valor.pdf}
+	\end{center}
+
+	\begin{alertblock}{Regla de decisión}
+		Se rechaza $H_{0}$ si p-valor $\leq\alpha$. En el primer caso
+		($0.309>0.05$) no se rechaza; en el segundo ($0.023<0.05$) sí se rechaza.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Error Tipo II: un ejemplo numérico}
+	\begin{example}
+		Trabajando con el test de nivel $\alpha=0.05$ (zona de rechazo
+		$Z\leq-1.64$) y observando $\overline{X}=8.9$, no se rechaza $H_{0}$. Si la
+		mejora fuera real y redujera el consumo a $\mu=8.5$, cuál es la probabilidad
+		de error Tipo II?
+	\end{example}
+
+	\begin{solution}
+		\begin{align*}
+			\beta
+			 & =\mathbb{P}_{\mu=8.5}\left(\frac{\overline{X}-9}{1/5}>-1.64\right) \\
+			 & =\mathbb{P}_{\mu=8.5}\left(
+			\overline{X}>9-1.64\cdot\frac{1}{5}
+			\right)                                                               \\
+			 & =\mathbb{P}_{\mu=8.5}\left(
+			\frac{\overline{X}-8.5}{1/5}>
+			\frac{8.672-8.5}{1/5}
+			\right)                                                               \\
+			 & =\mathbb{P}\left(Z>0.86\right)
+			=1-\Phi(0.86)\approx 1-0.805=0.195.
+		\end{align*}
+		Por lo tanto, $\beta\approx 0.20$.
+	\end{solution}
+
+	\begin{alertblock}{Interpretación}
+		Hay un $20\%$ de probabilidad de no detectar una mejora real que reduzca
+		el consumo a $8.5$ L/100 km. La potencia del test es $1-\beta\approx0.80$.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Función de Potencia}
+	\begin{definition}
+		\textbf{Función de potencia $\pi(\mu)$:} es la probabilidad de rechazar
+		$H_{0}$ cuando el valor verdadero del parámetro es $\mu$:
+		\begin{equation*}
+			\pi(\mu)=
+			\begin{cases}
+				\alpha(\mu),  & \text{si }\mu\in H_{0}, \\[2pt]
+				1-\beta(\mu), & \text{si }\mu\in H_{1}.
+			\end{cases}
+		\end{equation*}
+		donde $\alpha(\mu)$ y $\beta(\mu)$ son las probabilidades de error Tipo I y
+		Tipo II, respectivamente, cuando el valor verdadero es $\mu$.
+	\end{definition}
+
+	Para el test Z de cola izquierda con $\sigma$ conocido:
+	\begin{equation*}
+		\pi(\mu)=\Phi\!\left(\frac{\mu_{0}-\mu}{\sigma/\sqrt{n}}+z_{\alpha}\right),
+		\qquad \mu<\mu_{0},
+	\end{equation*}
+	donde $z_{\alpha}<0$ es el valor crítico (ej. $z_{0.05}=-1.64$).
+
+	\begin{alertblock}{Propiedades}
+		A mayor tamaño muestral $n$, la potencia crece. Cuando $\mu$ se aleja de
+		$\mu_{0}$ en dirección de $H_{1}$, $\pi(\mu)\to1$.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Gráfico de la Función de Potencia}
+	\begin{center}
+		\includegraphics[width=0.85\textwidth]{funcion_potencia_real.pdf}
+	\end{center}
+
+	\begin{block}{Lectura del gráfico}
+		Con $n=25$ y $\sigma=1$, la potencia para detectar $\mu=8.5$ es
+		prácticamente $1$. Para diferencias más pequeñas (ej. $\mu=8.8$), la
+		potencia decae rápidamente.
+	\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Tamaño Muestral para Potencia Deseada}
+	\begin{center}
+		\includegraphics[width=0.75\textwidth]{tamano_muestral.pdf}
+	\end{center}
+
+	\begin{block}{Fórmula}
+		Para detectar una diferencia $\Delta=\mu_{0}-\mu_{1}$ con potencia
+		$1-\beta$ y nivel $\alpha$ (cola izquierda):
+		\begin{math}
+			n=\left(\frac{(z_{\alpha}+z_{\beta})\sigma}{\Delta}\right)^{2}
+		\end{math}.
+	\end{block}
+
+	\begin{example}
+		Para detectar $\Delta=0.5$ L/100 km con potencia $0.80$ y $\alpha=0.05$:
+		$n\approx 25$.
+		Para potencia $0.90$ se necesitarían $n\approx34$ motores.
+	\end{example}
+\end{frame}
+
+\section{Extensiones: Varianza Desconocida e Intervalos de Confianza}
+
+\begin{frame}
+	\frametitle{Test $t$ de Student ($\sigma^{2}$ Desconocida)}
+	\begin{definition}
+		Cuando la varianza poblacional $\sigma^{2}$ no se conoce, se estima por
+		la cuasivarianza muestral $S_{n-1}^{2}$ y el estadístico es
+		\begin{equation*}
+			T=\frac{\overline{X}-\mu_{0}}{S_{n-1}/\sqrt{n}}\sim t_{n-1}
+			\qquad\text{bajo }H_{0}.
+		\end{equation*}
+	\end{definition}
+
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Diferencia con el test Z}
+				La distribución de $T$ tiene colas más pesadas que la normal, por
+				lo que el valor crítico es mayor en valor absoluto (ej. con
+				$n=25$, $t_{0.05,24}\approx-1.71$ vs $z_{0.05}=-1.64$).
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{alertblock}{Cuándo usar cada uno}
+				\begin{itemize}
+					\item $\sigma^{2}$ conocida $\rightarrow$ test $Z$.
+					\item $\sigma^{2}$ desconocida $\rightarrow$ test $t$.
+					\item Para $n$ grande ($n\geq30$), $t_{n-1}\approx\mathcal{N}(0,1)$.
+				\end{itemize}
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Test $t$ de Student: Ejemplo Resuelto}
+	\begin{example}
+		Se mide el consumo de nafta de $n=16$ motores mejorados. Se obtiene
+		$\overline{x}=8.7$ L/100 km y $s=0.6$ L/100 km. ¿Hay evidencia al nivel
+		$\alpha=0.05$ de que el consumo medio es menor a $9$ L/100 km?
+	\end{example}
+
+	\begin{solution}
+		\begin{equation*}
+			T=\frac{\overline{X}-\mu_{0}}{S/\sqrt{n}}
+			=\frac{8.7-9}{0.6/\sqrt{16}}
+			=\frac{-0.3}{0.15}=-2.00.
+		\end{equation*}
+		Con $n-1=15$ grados de libertad, el valor crítico unilateral es
+		$t_{0.05,15}\approx-1.753$. Como $-2.00<-1.753$, se rechaza $H_{0}$.
+
+		\textbf{p-valor:} $P(t_{15}\leq-2.00)\approx 0.032<0.05$.
+	\end{solution}
+
+	\begin{alertblock}{Conclusión}
+		Hay evidencia estadística al nivel $5\%$ de que el consumo medio es menor
+		a $9$ L/100 km.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Intervalos de Confianza y Pruebas de Hipótesis}
+	\begin{center}
+		\includegraphics[width=0.7\textwidth]{intervalo_confianza.pdf}
+	\end{center}
+
+	\begin{block}{Relación}
+		Un intervalo de confianza del $100(1-\alpha)\%$ para $\mu$ contiene todos
+		los valores $\mu_{0}$ para los cuales una prueba bilateral de nivel
+		$\alpha$ \emph{no rechaza} $H_{0}:\mu=\mu_{0}$.
+	\end{block}
+
+	\begin{alertblock}{Ventaja del intervalo}
+		El intervalo da información sobre el \emph{tamaño} del efecto, no solo
+		sobre si rechazar $H_{0}$. Aquí, $\mu_{0}=9$ cae dentro del IC $95\%$
+		$(8.51, 9.29)$, por lo que no hay evidencia para rechazar $H_{0}$.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Significancia Estadística vs. Importancia Práctica}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Significancia estadística}
+				Un resultado es estadísticamente significativo si el p-valor es
+				menor que $\alpha$. Esto indica que el efecto observado es poco
+				probable bajo $H_{0}$, pero \emph{no dice nada sobre su tamaño}.
+			\end{block}
+
+			\begin{example}
+				Con $n=10{,}000$, una reducción de $0.01$ L/100 km puede ser
+				estadísticamente significativa (p-valor $<0.05$), pero es
+				irrelevante prácticamente para el consumidor.
+			\end{example}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Importancia práctica}
+				Se evalúa mediante el \emph{tamaño del efecto} (ej. diferencia
+				estándar de Cohen) o mediante el análisis costo-beneficio.
+				Una diferencia estadísticamente significativa puede ser
+				prácticamente insignificante, y viceversa.
+			\end{block}
+
+			\begin{alertblock}{Recomendación}
+				Siempre reporte el p-valor \emph{y} el tamaño del efecto, junto
+				con un intervalo de confianza para el parámetro de interés.
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Supuestos y Limitaciones}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Supuestos del test Z}
+				\begin{itemize}
+					\item Muestra aleatoria (independencia).
+					\item Población normal (o $n$ grande por el TLC).
+					\item $\sigma^{2}$ conocida (raro en la práctica).
+				\end{itemize}
+			\end{block}
+
+			\begin{block}{Si fallan los supuestos}
+				\begin{itemize}
+					\item No normalidad: usar pruebas no paramétricas o transformar.
+					\item Dependencia: usar métodos para datos correlacionados.
+					\item $\sigma^{2}$ desconocida: usar test $t$.
+				\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Errores comunes}
+				\begin{itemize}
+					\item ``Aceptar $H_{0}$'' $\rightarrow$ incorrecto; solo se
+					      ``no rechaza''.
+					\item p-valor como probabilidad de que $H_{0}$ sea cierta $\rightarrow$
+					      falso; es $P(\text{datos}\mid H_{0})$.
+					\item Elegir unilateral después de ver los datos $\rightarrow$
+					      sesgo de selección.
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Tipos de Hipótesis y Ejercicios Resueltos}
+
+\begin{frame}
+	\frametitle{Tipos de Hipótesis a Testear}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}
+				\textbf{Hipótesis unilaterales:} la zona de rechazo está en una
+				sola cola.
+				\begin{align*}
+					H_{0}:\ \theta=\theta_{0}\ (\text{o }\theta\leq\theta_{0})
+					 & \quad\text{vs}\quad H_{1}:\ \theta>\theta_{0}, \\
+					H_{0}:\ \theta=\theta_{0}\ (\text{o }\theta\geq\theta_{0})
+					 & \quad\text{vs}\quad H_{1}:\ \theta<\theta_{0}.
+				\end{align*}
+			\end{definition}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{definition}
+				\textbf{Hipótesis bilaterales:} la zona de rechazo está en
+				ambas colas.
+				\begin{equation*}
+					H_{0}:\ \theta=\theta_{0}
+					\qquad\text{vs}\qquad
+					H_{1}:\ \theta\neq\theta_{0}.
+				\end{equation*}
+			\end{definition}
+		\end{column}
+	\end{columns}
+
+	\begin{example}
+		En el ejemplo del motor las hipótesis son unilaterales a la izquierda
+		porque solo interesa detectar una \emph{reducción} del consumo:
+		\begin{equation*}
+			H_{0}:\ \mu=9 \qquad\text{vs}\qquad H_{1}:\ \mu<9.
+		\end{equation*}
+	\end{example}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Ejercicio Resuelto — Nivel de Significación}
+	\begin{example}
+		Para el motor del ejemplo, con $n=25$ y $\sigma^{2}=1$, determinar la zona
+		de rechazo para un test de nivel $\alpha=0.10$ contra
+		$H_{1}:\ \mu<9$.
+	\end{example}
+
+	\begin{solution}
+		Bajo $H_{0}$,
+		\begin{equation*}
+			Z=\frac{\overline{X}-9}{1/5}\sim\mathcal{N}\left(0,1\right).
+		\end{equation*}
+		Para $\alpha=0.10$ en la cola izquierda, el valor crítico es
+		$z_{0.10}=-1.28$. La zona de rechazo es
+		\begin{equation*}
+			\frac{\overline{X}-9}{1/5}\leq -1.28.
+		\end{equation*}
+		Si se observa $\overline{X}=8.6$, entonces $Z=-2\leq-1.28$, por lo que se
+		rechaza $H_{0}$ al nivel $10\%$.
+	\end{solution}
+
+	\begin{alertblock}{Observación}
+		Al aumentar $\alpha$ de $0.05$ a $0.10$, la zona de rechazo se amplía (de
+		$-1.64$ a $-1.28$), lo que facilita rechazar $H_{0}$ pero aumenta la
+		probabilidad de error Tipo I.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Referencias}
+	\begin{itemize}
+		\item Bianco, A.~M. y Martínez, E.~J. \emph{Probabilidades y Estadística
+			      (Computación)}. Facultad de Ciencias Exactas y Naturales, Universidad de
+		      Buenos Aires, 2004. Cap.~Tests de hipótesis.
+		\item Walpole, Myers \& Myers. \emph{Probability \& Statistics for Engineers
+			      and Scientists}. Cap.~Pruebas de hipótesis.
+		\item Casella, G. y Berger, R.~L. \emph{Statistical Inference}. Cap.~Pruebas
+		      de hipótesis y potencia.
+	\end{itemize}
+\end{frame}
+
+\end{document}
+opencode -s ses_e81cec6a1ffeQq8JV5m42OmuaG

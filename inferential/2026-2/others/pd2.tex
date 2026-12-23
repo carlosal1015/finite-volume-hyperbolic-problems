@@ -1,0 +1,1818 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: no,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+
+\noindent\parbox[c]{.18\textwidth}{\includegraphics[width=2.8cm]{logouni}}\hfill
+\parbox[c]{1\textwidth}{\raggedright%
+	{\large\textbf{Universidad Nacional de Ingeniería} \par\smallskip}
+	{\large\textbf{Facultad de Ciencias} \par\smallskip}
+	{\large\textbf{Escuela Profesional de Matemática}\hfil\qquad\qquad\qquad\textbf{Ciclo 2026-II}}
+}
+
+\begin{center}\bfseries\large
+	Práctica Dirigida N$^{\circ}$2 de Estadística Inferencial (CM 2H2)
+\end{center}
+
+\vspace{-0.5cm}
+
+\hrulefill
+\vspace{-2.5mm}
+
+\rule{16.5cm}{0.8mm}
+
+\begin{questions}
+	% \section{Estimadores insesgados, eficiencia y consistencia}
+
+	\question % fotos/1.jpg — ejercicio 1
+
+	Sea $X\sim\operatorname{Poisson}\left(\theta\right)$ y
+	$q\left(\theta\right)=\exp\left(-3\theta\right)$.
+	Demuestre que $T\left(X\right)=\left(-2\right)^{X}$ es insesgado
+	pero absurdo para $q\left(\theta\right)$.
+
+	\begin{solution}
+		Para verificar si $T(X)=(-2)^X$ es un estimador insesgado de $q(\theta)$, calculamos su valor esperado empleando la función de probabilidad de la distribución Poisson($\theta$):
+		\begin{align*}
+			\mathbb{E}\left[T\left(X\right)\right]
+			& = \sum_{x=0}^{\infty} (-2)^{x} \mathbb{P}\left(X=x\right) \\
+			& = \sum_{x=0}^{\infty} (-2)^{x} \frac{\mathrm{e}^{-\theta}\theta^{x}}{x!} \\
+			& = \mathrm{e}^{-\theta} \sum_{x=0}^{\infty} \frac{\left(-2\theta\right)^{x}}{x!}.
+		\end{align*}
+		Reconociendo el desarrollo en serie de Maclaurin de la función exponencial $\sum_{x=0}^{\infty} \frac{z^{x}}{x!} = \mathrm{e}^{z}$ con $z = -2\theta$:
+		\[
+			\mathbb{E}\left[T\left(X\right)\right] = \mathrm{e}^{-\theta} \mathrm{e}^{-2\theta} = \mathrm{e}^{-3\theta} = q\left(\theta\right).
+		\]
+		Dado que $\mathbb{E}[T(X)] = q(\theta)$, se demuestra que $T(X)$ es un estimador \textbf{insesgado} de $q(\theta)$.
+
+		\textbf{¿Por qué es absurdo?}
+		El parámetro objetivo $q(\theta) = \mathrm{e}^{-3\theta}$ representa una cantidad estrictamente positiva comprendida en $(0,1)$ (para $\theta > 0$). Sin embargo, para cualquier observación impar de $X$ (por ejemplo, $X=1$), el estimador toma un valor negativo:
+		\[
+			T(1) = (-2)^1 = -2 < 0,
+		\]
+		y para observaciones pares toma valores fuera del rango $(0,1)$, por ejemplo $T(2) = 4 > 1$. Estimar un parámetro estrictamente positivo con un estadístico que puede arrojar valores negativos y mayores a 1 carece por completo de sentido práctico y coherencia probabilística.
+	\end{solution}
+
+	\question % fotos/1.jpg — ejercicio 2
+
+	Si $X_{1},\dotsc,X_{4}$ es una muestra aleatoria de una distribución
+	$\operatorname{Binomial}\left(1,p\right)$, ¿es
+	$\widehat{\theta}=\left(-2\right)^{T}$, donde $T=\sum_{i=1}^{4}X_{i}$, un
+	estimador insesgado de $\theta=\left(1-3p\right)^{4}$?
+	Justifique su respuesta.
+
+	\begin{solution}
+		Dado que $X_{1},\dotsc,X_{4}$ son variables aleatorias independientes e idénticamente distribuidas con $X_{i} \sim \operatorname{Binomial}(1,p)$, la suma $T = \sum_{i=1}^{4} X_{i}$ sigue una distribución binomial:
+		\[
+			T \sim \operatorname{Binomial}(4, p).
+		\]
+		Calculamos el valor esperado del estimador $\widehat{\theta} = (-2)^{T}$ mediante la ley del estadístico inconsciente:
+		\[
+			\mathbb{E}\left[\widehat{\theta}\right] = \mathbb{E}\left[(-2)^{T}\right] = \sum_{t=0}^{4} (-2)^{t} \binom{4}{t} p^{t} (1-p)^{4-t}.
+		\]
+		Reagrupando los términos:
+		\[
+			\mathbb{E}\left[\widehat{\theta}\right] = \sum_{t=0}^{4} \binom{4}{t} (-2p)^{t} (1-p)^{4-t}.
+		\]
+		Por el teorema del binomio de Newton, $(a+b)^{n} = \sum_{t=0}^{n} \binom{n}{t} a^{t} b^{n-t}$, identificando $a = -2p$, $b = 1-p$ y $n=4$:
+		\[
+			\mathbb{E}\left[\widehat{\theta}\right] = \left(-2p + (1-p)\right)^{4} = (1-3p)^{4} = \theta.
+		\]
+		Por lo tanto, $\widehat{\theta} = (-2)^{T}$ \textbf{sí es un estimador insesgado} de $\theta = (1-3p)^{4}$.
+	\end{solution}
+
+	\question % fotos/1.jpg — ejercicio 3
+
+	Si $X\sim\operatorname{Poisson}\left(\theta\right)\implies\overline{X}$
+	y $S^{2}$ son estimadores insesgados de $\theta$, demuestre que
+	$T\left(X_{1},\dotsc,X_{n}\right)=\alpha\overline{X}+\left(1-\alpha\right)S^{2}$
+	es un estimador insesgado de $\theta$.
+	($\alpha\in\mathbb{R}$).
+
+	\begin{solution}
+		Para una muestra aleatoria proveniente de una distribución $\operatorname{Poisson}(\theta)$, la media poblacional es $\mathbb{E}[X] = \theta$ y la varianza poblacional es $\operatorname{Var}(X) = \theta$.
+		En consecuencia, la media muestral $\overline{X}$ y la varianza muestral insesgada $S^{2}$ satisfacen:
+		\[
+			\mathbb{E}\left[\overline{X}\right] = \theta \quad\text{y}\quad \mathbb{E}\left[S^{2}\right] = \theta.
+		\]
+		Aplicando la propiedad de linealidad del operador esperanza matemática para el estimador $T$:
+		\begin{align*}
+			\mathbb{E}\left[T\left(X_{1},\dotsc,X_{n}\right)\right]
+			& = \mathbb{E}\left[\alpha\overline{X} + (1-\alpha)S^{2}\right] \\
+			& = \alpha \mathbb{E}\left[\overline{X}\right] + (1-\alpha) \mathbb{E}\left[S^{2}\right] \\
+			& = \alpha \theta + (1-\alpha) \theta \\
+			& = \theta(\alpha + 1 - \alpha) = \theta.
+		\end{align*}
+		Como $\mathbb{E}[T] = \theta$ para cualquier valor real $\alpha \in \mathbb{R}$, queda demostrado que $T$ es un estimador insesgado de $\theta$.
+	\end{solution}
+
+	\question % fotos/1.jpg — ejercicio 4
+
+	Suponga que al medir el radio de un círculo, el error es
+	$\mathcal{N}\left(0,\sigma^{2}\right)$.
+	Si se hacen $n$ medidas independientes, halle un estimador
+	insesgado del área del círculo.
+
+	\begin{solution}
+		Sea $r$ el verdadero radio del círculo (constante desconocida). Cada medición realizada $R_{i}$ es el radio verdadero más un error aleatorio con distribución normal de media 0 y varianza $\sigma^{2}$:
+		\[
+			R_{i} = r + \varepsilon_{i}, \quad \text{donde } \varepsilon_{i} \sim \mathcal{N}\left(0, \sigma^{2}\right) \implies R_{i} \sim \mathcal{N}\left(r, \sigma^{2}\right), \quad i=1,\dotsc,n.
+		\]
+		El área verdadera del círculo que se desea estimar es $A = \pi r^{2}$.
+
+		Consideremos la media muestral $\overline{R} = \frac{1}{n}\sum_{i=1}^{n} R_{i}$. Se tiene:
+		\[
+			\mathbb{E}\left[\overline{R}\right] = r \quad\text{y}\quad \operatorname{Var}\left(\overline{R}\right) = \frac{\sigma^{2}}{n}.
+		\]
+		Utilizando la relación fundamental entre varianza y segundo momento, $\operatorname{Var}(\overline{R}) = \mathbb{E}[\overline{R}^{2}] - (\mathbb{E}[\overline{R}])^{2}$:
+		\[
+			\mathbb{E}\left[\overline{R}^{2}\right] = \operatorname{Var}\left(\overline{R}\right) + \left(\mathbb{E}\left[\overline{R}\right]\right)^{2} = \frac{\sigma^{2}}{n} + r^{2}.
+		\]
+		Multiplicando por $\pi$:
+		\[
+			\mathbb{E}\left[\pi \overline{R}^{2}\right] = \pi r^{2} + \pi \frac{\sigma^{2}}{n}.
+		\]
+		El estimador ingenuo $\pi\overline{R}^{2}$ presenta un sesgo positivo igual a $\frac{\pi\sigma^{2}}{n}$. Puesto que la varianza del error $\sigma^{2}$ es desconocida, empleamos la varianza muestral $S^{2} = \frac{1}{n-1}\sum_{i=1}^{n}(R_{i}-\overline{R})^{2}$, la cual cumple $\mathbb{E}[S^{2}] = \sigma^{2}$.
+
+		Restando la cantidad no sesgada correspondiente, definimos el estimador:
+		\[
+			\widehat{A} = \pi \left(\overline{R}^{2} - \frac{S^{2}}{n}\right).
+		\]
+		Verificamos su insesgadez:
+		\[
+			\mathbb{E}\left[\widehat{A}\right] = \pi \left(\mathbb{E}\left[\overline{R}^{2}\right] - \frac{\mathbb{E}\left[S^{2}\right]}{n}\right) = \pi \left(r^{2} + \frac{\sigma^{2}}{n} - \frac{\sigma^{2}}{n}\right) = \pi r^{2} = A.
+		\]
+		Por lo tanto, el estimador insesgado del área del círculo es:
+		\[
+			\widehat{A} = \pi \left(\overline{R}^{2} - \frac{S^{2}}{n}\right).
+		\]
+	\end{solution}
+
+	\question % fotos/2.jpg — ejercicio 5
+
+	Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de una distribución
+	$\operatorname{Unif}\left(0,\theta\right)$ y $Y_{1},\dotsc,Y_{n}$
+	las correspondientes estadísticas de orden.
+	Si $n=6$, halle el esperado de $Y_{5}$ y determine un estimador
+	insesgado de $\frac{1}{\theta^{2}}$.
+
+	\begin{solution}
+		Para una muestra aleatoria $X_{1},\dotsc,X_{n} \sim \operatorname{Unif}(0,\theta)$, la función de densidad de la $k$-ésima estadística de orden $Y_{k}$ (donde $Y_{1} \le Y_{2} \le \dotsb \le Y_{n}$) está dada por:
+		\[
+			f_{Y_{k}}(y) = \frac{n!}{(k-1)!(n-k)!} \frac{1}{\theta^{n}} y^{k-1}(\theta - y)^{n-k}, \quad 0 < y < \theta.
+		\]
+		El valor esperado de cualquier estadística de orden en una distribución uniforme estándar escalada es:
+		\[
+			\mathbb{E}\left[Y_{k}\right] = \frac{k}{n+1}\theta.
+		\]
+		Para $n=6$ y $k=5$:
+		\[
+			\mathbb{E}\left[Y_{5}\right] = \frac{5}{6+1}\theta = \frac{5}{7}\theta.
+		\]
+		Para determinar un estimador insesgado de $\frac{1}{\theta^{2}}$, empleamos la estadística de orden máximo $Y_{n} = Y_{6}$. Su función de densidad es:
+		\[
+			f_{Y_{6}}(y) = \frac{6}{\theta^{6}} y^{5}, \quad 0 < y < \theta.
+		\]
+		Calculamos la esperanza de $Y_{6}^{-2}$:
+		\[
+			\mathbb{E}\left[Y_{6}^{-2}\right] = \int_{0}^{\theta} y^{-2} \left(\frac{6}{\theta^{6}} y^{5}\right) \mathrm{d}y = \frac{6}{\theta^{6}} \int_{0}^{\theta} y^{3} \mathrm{d}y = \frac{6}{\theta^{6}} \left[\frac{y^{4}}{4}\right]_{0}^{\theta} = \frac{6}{4\theta^{2}} = \frac{3}{2\theta^{2}}.
+		\]
+		Multiplicando por la constante recíproca $\frac{2}{3}$:
+		\[
+			\mathbb{E}\left[\frac{2}{3} Y_{6}^{-2}\right] = \frac{2}{3} \cdot \frac{3}{2\theta^{2}} = \frac{1}{\theta^{2}}.
+		\]
+		Por consiguiente, un estimador insesgado de $\frac{1}{\theta^{2}}$ es:
+		\[
+			\widehat{\left(\frac{1}{\theta^{2}}\right)} = \frac{2}{3} Y_{6}^{-2} = \frac{2}{3 Y_{6}^{2}}.
+		\]
+	\end{solution}
+
+	% \question % fotos/2.jpg — ejercicio 6
+
+	% Sean $X_{1},\dotsc,X_{n}$ observaciones independientes e
+	% idénticamente distribuidas con densidad
+	% $f(x\mid\theta)=\theta x^{\theta-1}$, $0\leq x\leq 1$,
+	% $0<\theta<\infty$.
+	% Si se sabe que
+	% $\widehat{\theta}=\left(-\frac{1}{n}\sum_{i=1}^{n}\log x_{i}\right)^{-1}$,
+	% ¿es $\widehat{\theta}$ un estimador insesgado de $\theta$?
+	% Sabiendo que $-\sum_{i=1}^{n}\log x_{i}\sim\text{Gamma}(n,1/\theta)$,
+	% indique el sesgo de $\widehat{\theta}$.
+
+	\question % fotos/2.jpg — ejercicio 7
+
+	Suponga que $X_{1},\dotsc,X_{n}$ es una muestra aleatoria de una
+	distribución $\mathcal{N}\left(\mu,\sigma^{2}\right)$.
+	Alguien afirma que bajo estas condiciones $S^{2}$ es un estimador
+	insesgado de $\sigma^{2}$, por lo tanto $S$ es un estimador
+	insesgado de $\sigma$.
+	¿Está usted de acuerdo con esta afirmación?
+	Justifique su respuesta.
+
+	\begin{solution}
+		\textbf{No estoy de acuerdo con la afirmación.}
+
+		Si bien es cierto que la varianza muestral $S^{2}$ es un estimador insesgado de $\sigma^{2}$ ($\mathbb{E}[S^{2}] = \sigma^{2}$), la desviación estándar muestral $S = \sqrt{S^{2}}$ es un estimador \textbf{sesgado} de $\sigma$.
+
+		\textbf{Justificación matemática:}
+		Como $S$ es una variable aleatoria no degenerada (no constante), su varianza es estrictamente positiva:
+		\[
+			\operatorname{Var}\left(S\right) = \mathbb{E}\left[S^{2}\right] - \left(\mathbb{E}\left[S\right]\right)^{2} > 0.
+		\]
+		Sustituyendo $\mathbb{E}[S^{2}] = \sigma^{2}$:
+		\[
+			\sigma^{2} - \left(\mathbb{E}\left[S\right]\right)^{2} > 0 \implies \left(\mathbb{E}\left[S\right]\right)^{2} < \sigma^{2} \implies \mathbb{E}\left[S\right] < \sigma.
+		\]
+		(Alternativamente, por la desigualdad de Jensen, como la función raíz cuadrada $g(u) = \sqrt{u}$ es estrictamente cóncava para $u > 0$, se cumple que $\mathbb{E}[\sqrt{S^{2}}] < \sqrt{\mathbb{E}[S^{2}]} = \sigma$).
+
+		Bajo una distribución normal, se puede calcular exactamente la esperanza de $S$:
+		\[
+			\mathbb{E}\left[S\right] = \sqrt{\frac{2}{n-1}}\,\frac{\Gamma\left(n/2\right)}{\Gamma\left((n-1)/2\right)}\,\sigma < \sigma.
+		\]
+		En conclusión, $S$ subestima sistemáticamente a $\sigma$ y, por lo tanto, es un estimador sesgado.
+	\end{solution}
+
+	\question % fotos/2.jpg — ejercicio 8
+
+	Sean $X$ e $Y$ variables aleatorias independientes con $\mathbb{E}\left(X\right)=1$,
+	$\mathbb{E}\left(Y\right)=2$ y $\operatorname{Var}\left(X\right)=\operatorname{Var}\left(Y\right)=\sigma^{2}$.
+	Halle $k$ tal que $k\left(X^{2}-Y^{2}\right)+Y^{2}$ sea un estimador
+	insesgado de $\sigma^{2}$.
+
+	\begin{solution}
+		A partir de la definición de varianza, calculamos los segundos momentos no centrados de $X$ e $Y$:
+		\begin{align*}
+			\mathbb{E}\left[X^{2}\right] & = \operatorname{Var}\left(X\right) + \left(\mathbb{E}\left[X\right]\right)^{2} = \sigma^{2} + 1^{2} = \sigma^{2} + 1, \\
+			\mathbb{E}\left[Y^{2}\right] & = \operatorname{Var}\left(Y\right) + \left(\mathbb{E}\left[Y\right]\right)^{2} = \sigma^{2} + 2^{2} = \sigma^{2} + 4.
+		\end{align*}
+		El estimador propuesto es $T = k(X^{2}-Y^{2}) + Y^{2}$. Aplicamos la linealidad de la esperanza:
+		\begin{align*}
+			\mathbb{E}\left[T\right]
+			& = k\left(\mathbb{E}\left[X^{2}\right] - \mathbb{E}\left[Y^{2}\right]\right) + \mathbb{E}\left[Y^{2}\right] \\
+			& = k\left((\sigma^{2}+1) - (\sigma^{2}+4)\right) + (\sigma^{2}+4) \\
+			& = k(-3) + \sigma^{2} + 4 \\
+			& = \sigma^{2} - 3k + 4.
+		\end{align*}
+		Para que $T$ sea un estimador insesgado de $\sigma^{2}$, se debe cumplir que $\mathbb{E}[T] = \sigma^{2}$:
+		\[
+			\sigma^{2} - 3k + 4 = \sigma^{2} \iff -3k + 4 = 0 \implies k = \frac{4}{3}.
+		\]
+		Por tanto, el valor requerido es $k = \frac{4}{3}$.
+	\end{solution}
+
+	\question % fotos/2.jpg — ejercicio 9
+
+	Suponga que $X_{1}$, $X_{2}$ es una muestra aleatoria de
+	$\operatorname{Binomial}\left(1,p\right)$.
+	Sea $T=X_{1}+X_{2}$.
+	En los siguientes casos, demuestre que $\widehat{\theta}$ es un
+	estimador insesgado de $\theta=q\left(p\right)$:
+
+	\begin{parts}
+		\part
+
+		$\theta=q\left(p\right)=2000-p$;
+		$\widehat{\theta}=2000-\frac{1}{2}T$.
+
+		\begin{solution}
+			Dado que $X_{1}, X_{2} \overset{\text{i.i.d.}}{\sim} \operatorname{Binomial}(1,p)$, la suma $T = X_{1} + X_{2}$ sigue una distribución $\operatorname{Binomial}(2,p)$ con $\mathbb{E}[T] = 2p$.
+			Calculamos la esperanza del estimador:
+			\[
+				\mathbb{E}\left[\widehat{\theta}\right] = \mathbb{E}\left[2000 - \frac{1}{2}T\right] = 2000 - \frac{1}{2}\mathbb{E}\left[T\right] = 2000 - \frac{1}{2}(2p) = 2000 - p = \theta.
+			\]
+			Queda demostrado que $\widehat{\theta}$ es insesgado para $\theta$.
+		\end{solution}
+
+		\part
+
+		$\theta=q\left(p\right)=\left(1-p\right)^{2}$;
+		$\widehat{\theta}=1$ si $T=0$ y $\widehat{\theta}=0$ de otro modo.
+
+		\begin{solution}
+			El estimador $\widehat{\theta}$ es una variable indicadora: $\widehat{\theta} = \mathbb{I}_{\{T=0\}}$. Por ende:
+			\[
+				\mathbb{E}\left[\widehat{\theta}\right] = 1 \cdot \mathbb{P}\left(T=0\right) + 0 \cdot \mathbb{P}\left(T \neq 0\right) = \mathbb{P}\left(T=0\right).
+			\]
+			Dado que $T \sim \operatorname{Binomial}(2,p)$, la probabilidad de no obtener éxitos en 2 ensayos es:
+			\[
+				\mathbb{P}\left(T=0\right) = \binom{2}{0} p^{0} (1-p)^{2} = (1-p)^{2}.
+			\]
+			Así, $\mathbb{E}[\widehat{\theta}] = (1-p)^{2} = \theta$, demostrando que es insesgado.
+		\end{solution}
+
+		\part
+
+		$\theta=\left(1-3p\right)^{2}$; $\widehat{\theta}=\left(-2\right)^{T}$.
+
+		\begin{solution}
+			Calculamos el valor esperado de $\widehat{\theta} = (-2)^{T}$ sobre la distribución $\operatorname{Binomial}(2,p)$:
+			\begin{align*}
+				\mathbb{E}\left[\widehat{\theta}\right] = \mathbb{E}\left[(-2)^{T}\right]
+				& = \sum_{t=0}^{2} (-2)^{t} \binom{2}{t} p^{t} (1-p)^{2-t} \\
+				& = (-2)^{0}\binom{2}{0}(1-p)^{2} + (-2)^{1}\binom{2}{1}p(1-p) + (-2)^{2}\binom{2}{2}p^{2} \\
+				& = 1 \cdot (1-2p+p^{2}) - 2 \cdot 2p(1-p) + 4p^{2} \\
+				& = 1 - 2p + p^{2} - 4p + 4p^{2} + 4p^{2} \\
+				& = 1 - 6p + 9p^{2} \\
+				& = (1-3p)^{2} = \theta.
+			\end{align*}
+			(Alternativamente, por el binomio de Newton: $\sum_{t=0}^{2} \binom{2}{t}(-2p)^{t}(1-p)^{2-t} = (-2p + 1 - p)^{2} = (1-3p)^{2}$).
+			Por tanto, queda demostrado que $\widehat{\theta}$ es insesgado para $\theta = (1-3p)^{2}$.
+		\end{solution}
+	\end{parts}
+
+	\question % fotos/2.jpg — ejercicio 10
+
+	Sean $X_{1},\dotsc,X_{n_{1}}$ y $Y_{1},\dotsc,Y_{n_{2}}$ dos muestras aleatorias
+	independientes extraídas de una población $\mathcal{N}\left(\mu,\sigma^{2}\right)$ con
+	medias muestrales $\overline{X}$ y $\overline{Y}$ respectivamente.
+	Un investigador pretende estimar la media poblacional $\mu$ y
+	propone como estimadores alternativos:
+	\begin{align*}
+		T_{1}                                & =
+		\frac{\overline{X}+\overline{Y}}{2}, &
+		T_{2}                                & =
+		\frac{n_{1}\overline{X}+n_{2}\overline{Y}}{n_{1}+n_{2}}.
+	\end{align*}
+	Comparar las propiedades de insesgamiento y eficiencia de estos
+	estimadores.
+
+	\begin{solution}
+		Para muestras aleatorias independientes de una población $\mathcal{N}(\mu, \sigma^{2})$, las medias muestrales cumplen:
+		\[
+			\mathbb{E}\left[\overline{X}\right] = \mu, \quad \operatorname{Var}\left(\overline{X}\right) = \frac{\sigma^{2}}{n_{1}} \quad\text{y}\quad \mathbb{E}\left[\overline{Y}\right] = \mu, \quad \operatorname{Var}\left(\overline{Y}\right) = \frac{\sigma^{2}}{n_{2}}.
+		\]
+		\textbf{1. Propiedad de Insesgamiento:}
+		\begin{align*}
+			\mathbb{E}\left[T_{1}\right] & = \mathbb{E}\left[\frac{\overline{X}+\overline{Y}}{2}\right] = \frac{\mathbb{E}\left[\overline{X}\right] + \mathbb{E}\left[\overline{Y}\right]}{2} = \frac{\mu+\mu}{2} = \mu, \\
+			\mathbb{E}\left[T_{2}\right] & = \mathbb{E}\left[\frac{n_{1}\overline{X}+n_{2}\overline{Y}}{n_{1}+n_{2}}\right] = \frac{n_{1}\mathbb{E}\left[\overline{X}\right] + n_{2}\mathbb{E}\left[\overline{Y}\right]}{n_{1}+n_{2}} = \frac{(n_{1}+n_{2})\mu}{n_{1}+n_{2}} = \mu.
+		\end{align*}
+		Por lo tanto, \textbf{ambos estimadores son insesgados} de $\mu$.
+
+		\textbf{2. Propiedad de Eficiencia (Comparación de Varianzas):}
+		Como las dos muestras son independientes, $\operatorname{Cov}(\overline{X},\overline{Y}) = 0$.
+		\begin{align*}
+			\operatorname{Var}\left(T_{1}\right)
+			& = \operatorname{Var}\left(\frac{\overline{X}+\overline{Y}}{2}\right) = \frac{1}{4}\left(\operatorname{Var}\left(\overline{X}\right) + \operatorname{Var}\left(\overline{Y}\right)\right) = \frac{1}{4}\left(\frac{\sigma^{2}}{n_{1}} + \frac{\sigma^{2}}{n_{2}}\right) = \frac{\sigma^{2}}{4}\left(\frac{n_{1}+n_{2}}{n_{1}n_{2}}\right), \\
+			\operatorname{Var}\left(T_{2}\right)
+			& = \frac{1}{(n_{1}+n_{2})^{2}}\left(n_{1}^{2}\operatorname{Var}\left(\overline{X}\right) + n_{2}^{2}\operatorname{Var}\left(\overline{Y}\right)\right) = \frac{1}{(n_{1}+n_{2})^{2}}\left(n_{1}^{2}\frac{\sigma^{2}}{n_{1}} + n_{2}^{2}\frac{\sigma^{2}}{n_{2}}\right) \\
+			& = \frac{n_{1}\sigma^{2} + n_{2}\sigma^{2}}{(n_{1}+n_{2})^{2}} = \frac{\sigma^{2}}{n_{1}+n_{2}}.
+		\end{align*}
+		Restando ambas varianzas para comparar:
+		\begin{align*}
+			\operatorname{Var}\left(T_{1}\right) - \operatorname{Var}\left(T_{2}\right)
+			& = \frac{\sigma^{2}(n_{1}+n_{2})}{4n_{1}n_{2}} - \frac{\sigma^{2}}{n_{1}+n_{2}} \\
+			& = \sigma^{2}\left[\frac{(n_{1}+n_{2})^{2} - 4n_{1}n_{2}}{4n_{1}n_{2}(n_{1}+n_{2})}\right] \\
+			& = \sigma^{2}\frac{(n_{1}-n_{2})^{2}}{4n_{1}n_{2}(n_{1}+n_{2})} \ge 0.
+		\end{align*}
+		\textbf{Conclusión:}
+		\begin{itemize}
+			\item Si $n_{1} = n_{2}$, entonces $\operatorname{Var}(T_{1}) = \operatorname{Var}(T_{2})$, por lo que ambos estimadores son igualmente eficientes.
+			\item Si $n_{1} \neq n_{2}$, entonces $(n_{1}-n_{2})^{2} > 0$, lo que implica que $\operatorname{Var}(T_{2}) < \operatorname{Var}(T_{1})$. En este caso, $T_{2}$ (la media ponderada o combinada) es \textbf{estrictamente más eficiente} que $T_{1}$.
+		\end{itemize}
+	\end{solution}
+
+	\question % fotos/2.jpg — ejercicio 11
+
+	Suponga que $X_{1},\dotsc,X_{5}$ es una muestra aleatoria de una
+	distribución $\operatorname{Binomial}\left(1,p\right)$.
+
+	\begin{parts}
+		\part
+
+		¿Es $\widehat{\theta}=(-3)^{T}$, donde $T=\sum_{i=1}^{5}X_{i}$,
+		un estimador insesgado de
+		$\theta=q\left(p\right)=\left(1-4p\right)^{5}$?
+		Comente su resultado.
+
+		\begin{solution}
+			Dado que $X_{1},\dotsc,X_{5} \overset{\text{i.i.d.}}{\sim} \operatorname{Binomial}(1,p)$, la suma $T = \sum_{i=1}^{5} X_{i}$ se distribuye como $\operatorname{Binomial}(5,p)$.
+			Calculamos el valor esperado de $\widehat{\theta} = (-3)^{T}$:
+			\[
+				\mathbb{E}\left[\widehat{\theta}\right] = \mathbb{E}\left[(-3)^{T}\right] = \sum_{t=0}^{5} (-3)^{t} \binom{5}{t} p^{t}(1-p)^{5-t} = \sum_{t=0}^{5} \binom{5}{t} (-3p)^{t}(1-p)^{5-t}.
+			\]
+			Por el teorema del binomio de Newton con $a = -3p$ y $b = 1-p$:
+			\[
+				\mathbb{E}\left[\widehat{\theta}\right] = (-3p + 1 - p)^{5} = (1-4p)^{5} = \theta.
+			\]
+			\textbf{Respuesta:} Sí, $\widehat{\theta}$ es un estimador insesgado de $\theta = (1-4p)^{5}$.
+
+			\textbf{Comentario:} Aunque es matemáticamente insesgado, el estimador es absurdo desde el punto de vista práctico, ya que cuando $T$ es impar (por ejemplo, si $T=1$), toma valores negativos como $\widehat{\theta} = (-3)^{1} = -3 < 0$, y cuando $T$ es par puede tomar valores muy superiores a 1 (por ejemplo, $(-3)^{2}=9$), a pesar de que el parámetro estimado $\theta = (1-4p)^{5}$ proviene de un contexto probabilístico en el que los valores fuera de rango carecen de sentido práctico.
+		\end{solution}
+
+		\part
+
+		¿Es $T_{a}=\sum_{i=1}^{3}X_{i}$ más eficiente que
+		$T_{b}=\frac{5}{4}\sum_{i=1}^{4}X_{i}$ para estimar la media de la suma total $\mu = \mathbb{E}[\sum_{i=1}^{5} X_{i}] = 5p$?
+		Justifique.
+
+		\begin{solution}
+			Evaluamos ambos estimadores para el parámetro $\theta = 5p$:
+			\begin{align*}
+				\mathbb{E}\left[T_{a}\right] & = \mathbb{E}\left[\sum_{i=1}^{3} X_{i}\right] = 3p \neq 5p \implies \text{Sesgo}(T_{a}) = 3p - 5p = -2p, \\
+				\mathbb{E}\left[T_{b}\right] & = \frac{5}{4} \mathbb{E}\left[\sum_{i=1}^{4} X_{i}\right] = \frac{5}{4}(4p) = 5p \implies T_{b} \text{ es insesgado}.
+			\end{align*}
+			Calculamos sus varianzas:
+			\begin{align*}
+				\operatorname{Var}\left(T_{a}\right) & = 3p(1-p), \\
+				\operatorname{Var}\left(T_{b}\right) & = \left(\frac{5}{4}\right)^{2} \operatorname{Var}\left(\sum_{i=1}^{4} X_{i}\right) = \frac{25}{16} \cdot 4p(1-p) = \frac{25}{4}p(1-p) = 6.25 p(1-p).
+			\end{align*}
+			Calculamos el Error Cuadrático Medio ($\operatorname{ECM} = \operatorname{Var} + \text{Sesgo}^{2}$):
+			\begin{align*}
+				\operatorname{ECM}\left(T_{a}\right) & = \operatorname{Var}\left(T_{a}\right) + \left(-2p\right)^{2} = 3p(1-p) + 4p^{2} = 3p + p^{2}, \\
+				\operatorname{ECM}\left(T_{b}\right) & = \operatorname{Var}\left(T_{b}\right) + 0^{2} = 6.25p(1-p).
+			\end{align*}
+			Aunque $\operatorname{Var}(T_{a}) < \operatorname{Var}(T_{b})$, $T_{a}$ no es un estimador admisible ni consistente del total poblacional de 5 observaciones porque ignora sistemáticamente el tamaño total (sesgo constante proporcional a $p$). Por lo tanto, $T_{b}$ es el estimador insesgado adecuado.
+		\end{solution}
+	\end{parts}
+
+	\question % fotos/3.jpg — ejercicio 13
+
+	Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de una distribución
+	$\operatorname{Unif}\left(0,\theta\right)$ y $Y_{1},\dotsc,Y_{n}$ las correspondientes
+	estadísticas de orden.
+	¿Es $T_{1}=\frac{n+1}{n-1}R$, donde $R=Y_{n}-Y_{1}$, un estimador
+	de $\theta$ más eficiente que $T_{2}=\frac{n+1}{n}Y_{n}$?
+
+	\begin{solution}
+		Para una muestra $X_{1},\dotsc,X_{n} \sim \operatorname{Unif}(0,\theta)$, el rango muestral es $R = Y_{n} - Y_{1}$ y el máximo muestral es $Y_{n}$.
+		Las propiedades conocidas de las estadísticas de orden de la uniforme uniforme indican:
+		\[
+			\mathbb{E}\left[Y_{n}\right] = \frac{n}{n+1}\theta \implies \mathbb{E}\left[T_{2}\right] = \frac{n+1}{n}\left(\frac{n}{n+1}\theta\right) = \theta \quad\text{(insesgado)},
+		\]
+		\[
+			\mathbb{E}\left[R\right] = \mathbb{E}\left[Y_{n}-Y_{1}\right] = \frac{n-1}{n+1}\theta \implies \mathbb{E}\left[T_{1}\right] = \frac{n+1}{n-1}\left(\frac{n-1}{n+1}\theta\right) = \theta \quad\text{(insesgado)}.
+		\]
+		Calculamos las varianzas de ambos estimadores insesgados:
+		\begin{align*}
+			\operatorname{Var}\left(Y_{n}\right) & = \frac{n}{(n+1)^{2}(n+2)}\theta^{2} \\
+			\implies \operatorname{Var}\left(T_{2}\right) & = \left(\frac{n+1}{n}\right)^{2} \operatorname{Var}\left(Y_{n}\right) = \frac{(n+1)^{2}}{n^{2}} \frac{n}{(n+1)^{2}(n+2)}\theta^{2} = \frac{\theta^{2}}{n(n+2)}.
+		\end{align*}
+		Para el rango $R = Y_{n}-Y_{1}$, la varianza es $\operatorname{Var}(R) = \frac{2(n-1)}{(n+1)^{2}(n+2)}\theta^{2}$:
+		\begin{align*}
+			\operatorname{Var}\left(T_{1}\right)
+			& = \left(\frac{n+1}{n-1}\right)^{2} \operatorname{Var}\left(R\right) = \frac{(n+1)^{2}}{(n-1)^{2}} \frac{2(n-1)}{(n+1)^{2}(n+2)}\theta^{2} = \frac{2\theta^{2}}{(n-1)(n+2)}.
+		\end{align*}
+		Comparamos las varianzas calculando su cociente:
+		\[
+			\frac{\operatorname{Var}\left(T_{2}\right)}{\operatorname{Var}\left(T_{1}\right)} = \frac{\frac{\theta^{2}}{n(n+2)}}{\frac{2\theta^{2}}{(n-1)(n+2)}} = \frac{n-1}{2n}.
+		\]
+		Dado que para todo $n > 1$ se cumple:
+		\[
+			\frac{n-1}{2n} < \frac{n}{2n} = \frac{1}{2} < 1 \implies \operatorname{Var}\left(T_{2}\right) < \operatorname{Var}\left(T_{1}\right).
+		\]
+		\textbf{Conclusión:} No, $T_{1}$ \textbf{no es más eficiente} que $T_{2}$; al contrario, $T_{2}$ es estrictamente más eficiente que $T_{1}$ puesto que posee menor varianza.
+	\end{solution}
+
+	\question % fotos/4.jpg — ejercicio 19
+
+	Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de
+	$\mathcal{N}\left(0,\sigma^{2}\right)$ y se
+	definen los siguientes estimadores de $\sigma^{2}$:
+	\begin{align*}
+		A                                    & =
+		\frac{1}{n-1}
+		\sum_{i=1}^{n}
+		\left(X_{i}-\overline{X}\right)^{2}, &
+		B=                                   &
+		\left(\frac{n-2}{n}\right)
+		S^{2}+
+		2\overline{X}^{2},                   &
+		C                                    & =
+		aA+\left(1-a\right)B,
+	\end{align*}
+	donde $a$ es una constante.
+
+	\begin{parts}
+		\part
+
+		Encuentre el valor de $a$ que minimice la
+		$\operatorname{Var}\left(C\right)$.
+
+		\begin{solution}
+			Dado que $X_{i} \sim \mathcal{N}(0,\sigma^{2})$, se tiene $\mu=0$.
+			Por el Teorema de Basu y las propiedades de la muestra normal:
+			\begin{itemize}
+				\item $A = S^{2}$ con $\mathbb{E}[S^{2}] = \sigma^{2}$ y $\operatorname{Var}(S^{2}) = \frac{2\sigma^{4}}{n-1}$.
+				\item $\overline{X} \sim \mathcal{N}(0, \frac{\sigma^{2}}{n})$, por lo que $\sqrt{n}\overline{X}/\sigma \sim \mathcal{N}(0,1)$. Entonces $\frac{n\overline{X}^{2}}{\sigma^{2}} \sim \chi^{2}(1)$, de donde $\mathbb{E}[\overline{X}^{2}] = \frac{\sigma^{2}}{n}$ y $\operatorname{Var}(\overline{X}^{2}) = \frac{2\sigma^{4}}{n^{2}}$.
+				\item $S^{2}$ y $\overline{X}$ son mutuamente independientes, y por tanto $S^{2}$ y $\overline{X}^{2}$ son independientes.
+			\end{itemize}
+			Calculamos la esperanza de $B$:
+			\[
+				\mathbb{E}\left[B\right] = \left(\frac{n-2}{n}\right)\mathbb{E}\left[S^{2}\right] + 2\mathbb{E}\left[\overline{X}^{2}\right] = \left(\frac{n-2}{n}\right)\sigma^{2} + 2\left(\frac{\sigma^{2}}{n}\right) = \left(\frac{n-2+2}{n}\right)\sigma^{2} = \sigma^{2}.
+			\]
+			Así, tanto $A$ como $B$ son estimadores insesgados de $\sigma^{2}$, lo que garantiza que $\mathbb{E}[C] = a\sigma^{2} + (1-a)\sigma^{2} = \sigma^{2}$ para todo $a$.
+
+			Calculamos la varianza de $B$:
+			\begin{align*}
+				\operatorname{Var}\left(B\right)
+				& = \left(\frac{n-2}{n}\right)^{2}\operatorname{Var}\left(S^{2}\right) + 4\operatorname{Var}\left(\overline{X}^{2}\right) \\
+				& = \left(\frac{n-2}{n}\right)^{2}\frac{2\sigma^{4}}{n-1} + 4\left(\frac{2\sigma^{4}}{n^{2}}\right) = \frac{2\sigma^{4}}{n^{2}}\left[\frac{(n-2)^{2}}{n-1} + 4\right] \\
+				& = \frac{2\sigma^{4}}{n^{2}}\left[\frac{n^{2}-4n+4+4n-4}{n-1}\right] = \frac{2\sigma^{4}}{n^{2}}\left[\frac{n^{2}}{n-1}\right] = \frac{2\sigma^{4}}{n-1}.
+			\end{align*}
+			Escribiendo $C$ en términos de las variables independientes $S^{2}$ y $\overline{X}^{2}$:
+			\begin{align*}
+				C & = aS^{2} + (1-a)\left[\left(\frac{n-2}{n}\right)S^{2} + 2\overline{X}^{2}\right] \\
+				  & = \left[a + (1-a)\frac{n-2}{n}\right]S^{2} + 2(1-a)\overline{X}^{2} \\
+				  & = \left[\frac{n-2+2a}{n}\right]S^{2} + 2(1-a)\overline{X}^{2}.
+			\end{align*}
+			Por la independencia entre $S^{2}$ y $\overline{X}^{2}$:
+			\begin{align*}
+				\operatorname{Var}\left(C\right)
+				& = \left(\frac{n-2+2a}{n}\right)^{2}\operatorname{Var}\left(S^{2}\right) + 4(1-a)^{2}\operatorname{Var}\left(\overline{X}^{2}\right) \\
+				& = \left(\frac{n-2+2a}{n}\right)^{2}\frac{2\sigma^{4}}{n-1} + 4(1-a)^{2}\frac{2\sigma^{4}}{n^{2}} \\
+				& = \frac{2\sigma^{4}}{n^{2}}\left[\frac{(n-2+2a)^{2}}{n-1} + 4(1-a)^{2}\right].
+			\end{align*}
+			Para minimizar $\operatorname{Var}(C)$, derivamos respecto a $a$ e igualamos a 0:
+			\[
+				\frac{\mathrm{d}}{\mathrm{d}a}\left[\frac{(n-2+2a)^{2}}{n-1} + 4(1-a)^{2}\right] = \frac{2(n-2+2a)\cdot 2}{n-1} - 8(1-a) = 0.
+			\]
+			Dividiendo entre 4:
+			\[
+				\frac{n-2+2a}{n-1} = 2(1-a) \iff n-2+2a = 2(1-a)(n-1).
+			\]
+			Desarrollando el lado derecho:
+			\[
+				n-2+2a = 2(n - 1 - an + a) = 2n - 2 - 2an + 2a.
+			\]
+			Cancelando $-2$ y $2a$ en ambos lados:
+			\[
+				n = 2n - 2an \iff 2an = n \implies a = \frac{1}{2}.
+			\]
+			Por lo tanto, el valor que minimiza la varianza es $a = \frac{1}{2}$.
+		\end{solution}
+
+		\part
+
+		¿Cuál de los tres estimadores es más eficiente?
+		\textit{Sugerencia}:
+		Para $C$ considere el valor de $a$ hallado en el inciso anterior.
+
+		\begin{solution}
+			Evaluamos la varianza mínima de $C$ sustituyendo $a = \frac{1}{2}$:
+			\[
+				n-2+2a = n-2+1 = n-1, \quad 1-a = \frac{1}{2}.
+			\]
+			Sustituyendo en la expresión de $\operatorname{Var}(C)$:
+			\[
+				\operatorname{Var}\left(C\right) = \frac{2\sigma^{4}}{n^{2}}\left[\frac{(n-1)^{2}}{n-1} + 4\left(\frac{1}{2}\right)^{2}\right] = \frac{2\sigma^{4}}{n^{2}}\left[(n-1) + 1\right] = \frac{2\sigma^{4}}{n^{2}}(n) = \frac{2\sigma^{4}}{n}.
+			\]
+			Comparando las varianzas de los tres estimadores insesgados:
+			\[
+				\operatorname{Var}\left(A\right) = \frac{2\sigma^{4}}{n-1}, \quad \operatorname{Var}\left(B\right) = \frac{2\sigma^{4}}{n-1}, \quad \operatorname{Var}\left(C\right) = \frac{2\sigma^{4}}{n}.
+			\]
+			Dado que para todo $n > 1$ se cumple que $\frac{2\sigma^{4}}{n} < \frac{2\sigma^{4}}{n-1}$, se deduce que:
+			\[
+				\operatorname{Var}\left(C\right) < \operatorname{Var}\left(A\right) = \operatorname{Var}\left(B\right).
+			\]
+			Por consiguiente, el estimador $C = \frac{1}{2}A + \frac{1}{2}B$ es el \textbf{más eficiente}.
+		\end{solution}
+	\end{parts}
+
+	\question % fotos/5.jpg — ejercicio 21
+
+	Si $X_{1},\dotsc,X_{n}$ es una muestra aleatoria de una
+	distribución cualquiera con varianza $\sigma^{2}$ y cuarto momento
+	poblacional en torno a la media finito, diga si los siguientes son consistentes de $\sigma^{2}$.
+	\begin{align*}
+		S^{2}                                  & =
+		\frac{1}{n-1}
+		\sum_{i=1}^{n}
+		\left((X_{i}-\overline{X})\right)^{2}, &
+		S_{1}^{2}                              & =
+		\frac{1}{n}
+		\sum_{i=1}^{n}
+		\left((X_{i}-\overline{X})\right)^{2}
+	\end{align*}
+	Justifique su respuesta con la definición de consistencia.
+	\textit{Sugerencia:}
+	\begin{math}
+		\operatorname{Var}\left(S^{2}\right)=
+		\dfrac{1}{n}
+		\left(
+		\mu_{4}-
+		\dfrac{n-3}{n-1}
+		\sigma^{4}
+		\right)
+	\end{math}.
+
+	\begin{solution}
+		\textbf{Definición de Consistencia:}
+		Una sucesión de estimadores $\widehat{\theta}_{n}$ es consistente para el parámetro $\theta$ si converge en probabilidad a $\theta$, es decir:
+		\[
+			\lim_{n\to\infty} \mathbb{P}\left(|\widehat{\theta}_{n} - \theta| < \varepsilon\right) = 1 \quad \forall \varepsilon > 0.
+		\]
+		Una condición suficiente para la consistencia en media cuadrática (y por tanto en probabilidad, vía la desigualdad de Chebyshev) es:
+		\begin{enumerate}[(i)]
+			\item $\lim_{n\to\infty} \mathbb{E}[\widehat{\theta}_{n}] = \theta$ (asintóticamente insesgado),
+			\item $\lim_{n\to\infty} \operatorname{Var}(\widehat{\theta}_{n}) = 0$.
+		\end{enumerate}
+
+		\textbf{1. Para $S^{2} = \frac{1}{n-1}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}$:}
+		\begin{itemize}
+			\item Esperanza: $\mathbb{E}[S^{2}] = \sigma^{2}$ para todo $n > 1$, luego $\lim_{n\to\infty} \mathbb{E}[S^{2}] = \sigma^{2}$.
+			\item Varianza: Utilizando la fórmula dada con $\mu_{4} < \infty$:
+			\[
+				\lim_{n\to\infty} \operatorname{Var}\left(S^{2}\right) = \lim_{n\to\infty} \frac{1}{n}\left(\mu_{4} - \frac{n-3}{n-1}\sigma^{4}\right) = 0 \cdot (\mu_{4} - 1\cdot\sigma^{4}) = 0.
+			\]
+		\end{itemize}
+		Por la desigualdad de Chebyshev:
+		\[
+			\mathbb{P}\left(|S^{2}-\sigma^{2}| \ge \varepsilon\right) \le \frac{\operatorname{Var}(S^{2})}{\varepsilon^{2}} \xrightarrow{n\to\infty} 0.
+		\]
+		Por lo tanto, $S^{2}$ \textbf{es un estimador consistente} de $\sigma^{2}$.
+
+		\textbf{2. Para $S_{1}^{2} = \frac{1}{n}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}$:}
+		Observamos la relación $S_{1}^{2} = \frac{n-1}{n}S^{2}$.
+		\begin{itemize}
+			\item Esperanza: $\mathbb{E}[S_{1}^{2}] = \frac{n-1}{n}\sigma^{2}$, de donde:
+			\[
+				\lim_{n\to\infty} \mathbb{E}\left[S_{1}^{2}\right] = \lim_{n\to\infty} \left(1 - \frac{1}{n}\right)\sigma^{2} = \sigma^{2}.
+			\]
+			\item Varianza:
+			\[
+				\operatorname{Var}\left(S_{1}^{2}\right) = \left(\frac{n-1}{n}\right)^{2} \operatorname{Var}\left(S^{2}\right) \xrightarrow{n\to\infty} 1^{2} \cdot 0 = 0.
+			\]
+		\end{itemize}
+		Al ser asintóticamente insesgado con varianza que tiende a 0, por Chebyshev concluimos que $S_{1}^{2}$ \textbf{también es un estimador consistente} de $\sigma^{2}$.
+	\end{solution}
+
+	\question % fotos/5.jpg — ejercicio 22
+
+	Suponga que $\theta_{1}$ y $\theta_{2}$ son estimadores del
+	parámetro $\theta>0$.
+	Se sabe que $\mathbb{E}\left(\theta_{1}\right)=\frac{\theta}{4}$,
+	$\mathbb{E}\left(\theta_{2}\right)=\frac{\theta}{3}$,
+	$\operatorname{Var}\left(\theta_{1}\right)=5$ y
+	$\operatorname{Var}\left(\theta_{2}\right)=6$.
+	¿Qué estimador es mejor?
+	Justifique su respuesta.
+
+	\begin{solution}
+		Para comparar estimadores que no son necesariamente insesgados, el criterio estándar de optimalidad es el \textbf{Error Cuadrático Medio} ($\operatorname{ECM}$), definido como:
+		\[
+			\operatorname{ECM}\left(\widehat{\theta}\right) = \mathbb{E}\left[(\widehat{\theta}-\theta)^{2}\right] = \operatorname{Var}\left(\widehat{\theta}\right) + \left[\operatorname{Sesgo}\left(\widehat{\theta}\right)\right]^{2},
+		\]
+		donde $\operatorname{Sesgo}(\widehat{\theta}) = \mathbb{E}[\widehat{\theta}] - \theta$.
+
+		Calculamos los sesgos respectivos:
+		\begin{align*}
+			\operatorname{Sesgo}\left(\theta_{1}\right) & = \frac{\theta}{4} - \theta = -\frac{3\theta}{4}, \\
+			\operatorname{Sesgo}\left(\theta_{2}\right) & = \frac{\theta}{3} - \theta = -\frac{2\theta}{3}.
+		\end{align*}
+		Calculamos el $\operatorname{ECM}$ de cada estimador:
+		\begin{align*}
+			\operatorname{ECM}\left(\theta_{1}\right) & = \operatorname{Var}\left(\theta_{1}\right) + \left(-\frac{3\theta}{4}\right)^{2} = 5 + \frac{9}{16}\theta^{2}, \\
+			\operatorname{ECM}\left(\theta_{2}\right) & = \operatorname{Var}\left(\theta_{2}\right) + \left(-\frac{2\theta}{3}\right)^{2} = 6 + \frac{4}{9}\theta^{2}.
+		\end{align*}
+		Comparamos $\operatorname{ECM}(\theta_{1})$ y $\operatorname{ECM}(\theta_{2})$ mediante su diferencia:
+		\[
+			\operatorname{ECM}\left(\theta_{1}\right) - \operatorname{ECM}\left(\theta_{2}\right) = \left(5 + \frac{9}{16}\theta^{2}\right) - \left(6 + \frac{4}{9}\theta^{2}\right) = -1 + \left(\frac{9}{16} - \frac{4}{9}\right)\theta^{2}.
+		\]
+		Simplificando el coeficiente cuadrático:
+		\[
+			\frac{9}{16} - \frac{4}{9} = \frac{81 - 64}{144} = \frac{17}{144}.
+		\]
+		Por lo tanto:
+		\[
+			\operatorname{ECM}\left(\theta_{1}\right) - \operatorname{ECM}\left(\theta_{2}\right) = \frac{17}{144}\theta^{2} - 1.
+		\]
+		Determinamos los intervalos según el valor de $\theta > 0$:
+		\begin{itemize}
+			\item Si $\frac{17}{144}\theta^{2} - 1 < 0 \iff \theta^{2} < \frac{144}{17} \iff 0 < \theta < \frac{12}{\sqrt{17}} \approx 2.91$:
+			\[
+				\operatorname{ECM}\left(\theta_{1}\right) < \operatorname{ECM}\left(\theta_{2}\right) \implies \theta_{1} \text{ es mejor}.
+			\]
+			\item Si $\theta = \frac{12}{\sqrt{17}} \approx 2.91$:
+			\[
+				\operatorname{ECM}\left(\theta_{1}\right) = \operatorname{ECM}\left(\theta_{2}\right) \implies \text{Ambos estimadores son equivalentes en ECM}.
+			\]
+			\item Si $\theta > \frac{12}{\sqrt{17}} \approx 2.91$:
+			\[
+				\operatorname{ECM}\left(\theta_{2}\right) < \operatorname{ECM}\left(\theta_{1}\right) \implies \theta_{2} \text{ es mejor}.
+			\]
+		\end{itemize}
+		\textbf{Conclusión:} Ninguno de los dos estimadores es uniformemente mejor para todo $\theta > 0$. Para valores pequeños de $\theta$ ($0 < \theta < 2.91$), $\theta_{1}$ es mejor debido a su menor varianza ($5 < 6$); mientras que para valores mayores de $\theta$ ($\theta > 2.91$), $\theta_{2}$ es mejor puesto que su sesgo cuadrático $\left(\frac{4}{9}\theta^{2} \approx 0.444\theta^{2}\right)$ crece más lentamente que el de $\theta_{1}$ $\left(\frac{9}{16}\theta^{2} \approx 0.5625\theta^{2}\right)$.
+	\end{solution}
+
+	\question % fotos/6.jpg — ejercicio 38
+
+	$X_{1},\dotsc,X_{n}$ es una muestra aleatoria de
+	$\operatorname{Binomial}\left(1,p\right)$.
+	Considere los siguientes estimadores de $p$:
+	\begin{align*}
+		\widehat{p}_{1} & =
+		X_{1},          &
+		\widehat{p}_{2} & =
+		\frac{1}{n}
+		\sum_{i=1}^{n-1}
+		X_{i},          &
+		\widehat{p}_{3} & =
+		\frac{1}{n}
+		\sum_{i=4}^{n}X_{i}.
+	\end{align*}
+
+	\begin{parts}
+		\part
+
+		¿Cuáles de estos estimadores es insesgado?
+
+		\begin{solution}
+			Calculamos el valor esperado de cada uno sabiendo que $\mathbb{E}[X_{i}] = p$ para todo $i$:
+			\begin{align*}
+				\mathbb{E}\left[\widehat{p}_{1}\right] & = \mathbb{E}\left[X_{1}\right] = p, \\
+				\mathbb{E}\left[\widehat{p}_{2}\right] & = \frac{1}{n}\sum_{i=1}^{n-1}\mathbb{E}\left[X_{i}\right] = \frac{n-1}{n}p \neq p, \\
+				\mathbb{E}\left[\widehat{p}_{3}\right] & = \frac{1}{n}\sum_{i=4}^{n}\mathbb{E}\left[X_{i}\right] = \frac{n-3}{n}p \neq p.
+			\end{align*}
+			Por consiguiente, el \textbf{único estimador insesgado} es $\widehat{p}_{1}$. Los estimadores $\widehat{p}_{2}$ y $\widehat{p}_{3}$ son sesgados para cualquier tamaño finito $n$.
+		\end{solution}
+
+		\part
+
+		¿Cuáles de estos estimadores es consistente?
+
+		\begin{solution}
+			Un estimador $\widehat{\theta}_{n}$ es consistente para $\theta$ si converge en probabilidad hacia $\theta$. Una condición suficiente es que sea asintóticamente insesgado ($\lim_{n\to\infty}\mathbb{E}[\widehat{\theta}_{n}] = \theta$) y su varianza tienda a cero ($\lim_{n\to\infty}\operatorname{Var}(\widehat{\theta}_{n}) = 0$).
+			\begin{itemize}
+				\item Para $\widehat{p}_{1} = X_{1}$: su varianza es $\operatorname{Var}(\widehat{p}_{1}) = \operatorname{Var}(X_{1}) = p(1-p)$, que no depende de $n$ y no converge a 0 al aumentar el tamaño muestral. Por tanto, $\widehat{p}_{1}$ \textbf{no es consistente}.
+				\item Para $\widehat{p}_{2} = \frac{1}{n}\sum_{i=1}^{n-1} X_{i}$:
+				\[
+					\lim_{n\to\infty}\mathbb{E}\left[\widehat{p}_{2}\right] = \lim_{n\to\infty}\left(1-\frac{1}{n}\right)p = p,
+				\]
+				\[
+					\operatorname{Var}\left(\widehat{p}_{2}\right) = \frac{1}{n^{2}}(n-1)p(1-p) = \frac{n-1}{n^{2}}p(1-p) \xrightarrow{n\to\infty} 0.
+				\]
+				Por la desigualdad de Chebyshev, $\widehat{p}_{2} \xrightarrow{\mathbb{P}} p$, por lo que $\widehat{p}_{2}$ \textbf{sí es consistente}.
+				\item Para $\widehat{p}_{3} = \frac{1}{n}\sum_{i=4}^{n} X_{i}$:
+				\[
+					\lim_{n\to\infty}\mathbb{E}\left[\widehat{p}_{3}\right] = \lim_{n\to\infty}\left(1-\frac{3}{n}\right)p = p,
+				\]
+				\[
+					\operatorname{Var}\left(\widehat{p}_{3}\right) = \frac{n-3}{n^{2}}p(1-p) \xrightarrow{n\to\infty} 0.
+				\]
+				Por ende, $\widehat{p}_{3}$ \textbf{sí es consistente}.
+			\end{itemize}
+			\textbf{Respuesta:} Los estimadores consistentes son $\widehat{p}_{2}$ y $\widehat{p}_{3}$.
+		\end{solution}
+
+		\part
+
+		Usando los resultados de incisos anterior,
+		modifique el estimador sesgado pero consistente para hacerlo
+		insesgado.
+
+		\begin{solution}
+			Los estimadores sesgados pero consistentes son $\widehat{p}_{2}$ y $\widehat{p}_{3}$. Multiplicando cada uno por el inverso del factor que genera el sesgo:
+			\begin{itemize}
+				\item Para $\widehat{p}_{2}$: como $\mathbb{E}[\widehat{p}_{2}] = \frac{n-1}{n}p$, definimos:
+				\[
+					\widehat{p}_{2}^{*} = \frac{n}{n-1}\widehat{p}_{2} = \frac{1}{n-1}\sum_{i=1}^{n-1} X_{i}.
+				\]
+				Entonces $\mathbb{E}[\widehat{p}_{2}^{*}] = \frac{n}{n-1}\left(\frac{n-1}{n}p\right) = p$.
+				\item Para $\widehat{p}_{3}$: como $\mathbb{E}[\widehat{p}_{3}] = \frac{n-3}{n}p$, definimos:
+				\[
+					\widehat{p}_{3}^{*} = \frac{n}{n-3}\widehat{p}_{3} = \frac{1}{n-3}\sum_{i=4}^{n} X_{i}.
+				\]
+				Entonces $\mathbb{E}[\widehat{p}_{3}^{*}] = \frac{n}{n-3}\left(\frac{n-3}{n}p\right) = p$.
+			\end{itemize}
+			Ambos estimadores modificados son insesgados y preservan la consistencia.
+		\end{solution}
+	\end{parts}
+
+	% \question % fotos/6.jpg — ejercicio 39
+
+	% Si $X_{1},\dotsc,X_{n}$ es una muestra aleatoria de una distribución
+	% exponencial con media $\theta$, ¿es
+	% $T=\frac{1}{n+2}\sum_{i=1}^{n}X_{i}$ un estimador consistente de
+	% $\theta$?
+	% Justifique.
+
+	\question % fotos/6.jpg — ejercicio 40
+
+	La longitud total en cm del lagarto blanco de cierta clase III tiene
+	distribución $\mathcal{N}\left(\mu_{1}=150,\sigma_{1}^{2}\right)$, y la
+	longitud total en cm del lagarto negro de cierta clase III tiene
+	distribución $\mathcal{N}\left(\mu_{2}=175,\sigma_{2}^{2}\right)$.
+	Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de la longitud total
+	en cm del lagarto blanco y $Y_{1},\dotsc,Y_{n}$ una muestra
+	aleatoria de la longitud total en cm del lagarto negro.
+	Suponga que ambas longitudes son independientes.
+
+	\begin{parts}
+		\part
+
+		Demuestre que
+		$T_{1}=\frac{1}{n}\sum_{i=1}^{n}\left(X_{i}-\overline{X}\right)^{2}$
+		es un estimador consistente de $\sigma_{1}^{2}$.
+
+		\begin{solution}
+			El estimador $T_{1}$ se relaciona con la cuasivarianza muestral $S_{1}^{2} = \frac{1}{n-1}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}$ mediante:
+			\[
+				T_{1} = \frac{n-1}{n}S_{1}^{2}.
+			\]
+			Puesto que $X_{i} \sim \mathcal{N}(\mu_{1}, \sigma_{1}^{2})$, la variable $\frac{(n-1)S_{1}^{2}}{\sigma_{1}^{2}} \sim \chi^{2}(n-1)$, por lo que:
+			\[
+				\mathbb{E}\left[S_{1}^{2}\right] = \sigma_{1}^{2} \quad\text{y}\quad \operatorname{Var}\left(S_{1}^{2}\right) = \frac{2\sigma_{1}^{4}}{n-1}.
+			\]
+			Calculamos la esperanza y varianza de $T_{1}$:
+			\[
+				\mathbb{E}\left[T_{1}\right] = \frac{n-1}{n}\mathbb{E}\left[S_{1}^{2}\right] = \left(1-\frac{1}{n}\right)\sigma_{1}^{2} \xrightarrow{n\to\infty} \sigma_{1}^{2},
+			\]
+			\[
+				\operatorname{Var}\left(T_{1}\right) = \left(\frac{n-1}{n}\right)^{2}\operatorname{Var}\left(S_{1}^{2}\right) = \left(\frac{n-1}{n}\right)^{2}\frac{2\sigma_{1}^{4}}{n-1} = \frac{2(n-1)\sigma_{1}^{4}}{n^{2}} \xrightarrow{n\to\infty} 0.
+			\]
+			Dado que el sesgo asintótico tiende a cero y la varianza tiende a cero cuando $n\to\infty$, por la desigualdad de Chebyshev:
+			\[
+				\lim_{n\to\infty} \mathbb{P}\left(|T_{1}-\sigma_{1}^{2}| \ge \varepsilon\right) \le \lim_{n\to\infty}\frac{\operatorname{Var}(T_{1}) + [\text{Sesgo}(T_{1})]^{2}}{\varepsilon^{2}} = 0.
+			\]
+			Por lo tanto, $T_{1} \xrightarrow{\mathbb{P}} \sigma_{1}^{2}$, demostrando que $T_{1}$ es un estimador consistente de $\sigma_{1}^{2}$.
+		\end{solution}
+
+		\part
+
+		¿Cuál de los siguientes estimadores de $\sigma_{1}^{2}$:
+		\begin{align*}
+			        & \frac{
+				\sum_{i=1}^{n}
+				\left(X_{i}-\overline{X}\right)^{2}
+			}{n-1}, &
+			        & \frac{
+				\sum_{i=1}^{n}
+				\left(X_{i}-\overline{X}\right)^{2}
+			}{n}
+		\end{align*}
+		es mejor?
+		Justifique su respuesta.
+
+		\begin{solution}
+			Denotemos $S^{2} = \frac{1}{n-1}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}$ y $S_{n}^{2} = \frac{1}{n}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}$.
+			Comparamos ambos estimadores a través del \textbf{Error Cuadrático Medio} ($\operatorname{ECM}$):
+			\begin{itemize}
+				\item Para $S^{2}$ (insesgado):
+				\[
+					\operatorname{ECM}\left(S^{2}\right) = \operatorname{Var}\left(S^{2}\right) = \frac{2\sigma_{1}^{4}}{n-1}.
+				\]
+				\item Para $S_{n}^{2}$: su sesgo es $\mathbb{E}[S_{n}^{2}]-\sigma_{1}^{2} = \frac{n-1}{n}\sigma_{1}^{2}-\sigma_{1}^{2} = -\frac{\sigma_{1}^{2}}{n}$. Su varianza es $\frac{2(n-1)\sigma_{1}^{4}}{n^{2}}$. Por ende:
+				\begin{align*}
+					\operatorname{ECM}\left(S_{n}^{2}\right)
+					& = \operatorname{Var}\left(S_{n}^{2}\right) + \left[\operatorname{Sesgo}\left(S_{n}^{2}\right)\right]^{2} \\
+					& = \frac{2(n-1)\sigma_{1}^{4}}{n^{2}} + \frac{\sigma_{1}^{4}}{n^{2}} = \frac{(2n-1)\sigma_{1}^{4}}{n^{2}}.
+				\end{align*}
+			\end{itemize}
+			Comparamos $\operatorname{ECM}(S^{2})$ y $\operatorname{ECM}(S_{n}^{2})$:
+			\[
+				\frac{\operatorname{ECM}\left(S_{n}^{2}\right)}{\sigma_{1}^{4}} = \frac{2n-1}{n^{2}}, \quad \frac{\operatorname{ECM}\left(S^{2}\right)}{\sigma_{1}^{4}} = \frac{2}{n-1}.
+			\]
+			Restando ambas expresiones:
+			\[
+				\frac{2}{n-1} - \frac{2n-1}{n^{2}} = \frac{2n^{2} - (n-1)(2n-1)}{n^{2}(n-1)} = \frac{2n^{2} - (2n^{2}-3n+1)}{n^{2}(n-1)} = \frac{3n-1}{n^{2}(n-1)} > 0 \quad \forall n > 1.
+			\]
+			Por lo tanto, $\operatorname{ECM}(S_{n}^{2}) < \operatorname{ECM}(S^{2})$.
+
+			\textbf{Conclusión:} Si el criterio de comparación es el Error Cuadrático Medio ($\operatorname{ECM}$), el estimador con divisor $n$, $\frac{\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}}{n}$, es \textbf{mejor} que el estimador insesgado con divisor $n-1$, pues la reducción en su varianza compensa con creces el pequeño sesgo introducido.
+		\end{solution}
+
+		\part
+
+		Halle el estimador consistente de
+		$\dfrac{\sigma_{1}^{2}}{\sigma_{1}^{2}+\sigma_{2}^{2}}$.
+
+		\begin{solution}
+			Sean $S_{X}^{2} = \frac{1}{n-1}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}$ y $S_{Y}^{2} = \frac{1}{n-1}\sum_{i=1}^{n}(Y_{i}-\overline{Y})^{2}$ las varianzas muestrales de los lagartos blancos y negros, respectivamente.
+			Sabemos que:
+			\[
+				S_{X}^{2} \xrightarrow{\mathbb{P}} \sigma_{1}^{2} \quad\text{y}\quad S_{Y}^{2} \xrightarrow{\mathbb{P}} \sigma_{2}^{2}.
+			\]
+			Definimos la función continua $g(u, v) = \frac{u}{u+v}$, bien definida para todo $u > 0, v > 0$.
+			Por el \textbf{Teorema del Mapeo Continuo} (o propiedades algebraicas de la convergencia en probabilidad / Teorema de Slutsky):
+			\[
+				g\left(S_{X}^{2}, S_{Y}^{2}\right) = \frac{S_{X}^{2}}{S_{X}^{2} + S_{Y}^{2}} \xrightarrow{\mathbb{P}} \frac{\sigma_{1}^{2}}{\sigma_{1}^{2} + \sigma_{2}^{2}}.
+			\]
+			Por lo tanto, el estimador consistente es:
+			\[
+				\widehat{\left(\frac{\sigma_{1}^{2}}{\sigma_{1}^{2}+\sigma_{2}^{2}}\right)} = \frac{S_{X}^{2}}{S_{X}^{2} + S_{Y}^{2}} \quad \left(\text{o equivalentemente } \frac{\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}}{\sum_{i=1}^{n}(X_{i}-\overline{X})^{2} + \sum_{i=1}^{n}(Y_{i}-\overline{Y})^{2}}\right).
+			\]
+		\end{solution}
+	\end{parts}
+
+	% ESTADÍSTICA SUFICIENTE
+
+	\question % fotos/7.jpg — ejercicio 1
+
+	Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de una distribución
+	$\operatorname{Binomial}\left(1,\theta\right)$.
+	¿Es $T=\sum_{i=1}^{n}X_{i}$ una estadística suficiente para
+	$\theta$?
+
+	\begin{solution}
+		Para una muestra aleatoria $X_{1},\dotsc,X_{n} \overset{\text{i.i.d.}}{\sim} \operatorname{Binomial}(1,\theta)$, donde $x_{i} \in \{0,1\}$, la función de verosimilitud (función de masa conjunta) es:
+		\[
+			f(x_{1},\dotsc,x_{n};\theta) = \prod_{i=1}^{n} \theta^{x_{i}}(1-\theta)^{1-x_{i}} = \theta^{\sum_{i=1}^{n} x_{i}} (1-\theta)^{n - \sum_{i=1}^{n} x_{i}}.
+		\]
+		Definiendo $T = \sum_{i=1}^{n} X_{i}$, podemos factorizar la función de masa conjunta como:
+		\[
+			f(x_{1},\dotsc,x_{n};\theta) = g(T(x);\theta) \cdot h(x),
+		\]
+		donde:
+		\[
+			g(T;\theta) = \theta^{T} (1-\theta)^{n-T} \quad\text{y}\quad h(x) = 1.
+		\]
+		Dado que la función $g$ depende de los datos únicamente a través de la estadística $T(x)$, y la función $h(x) = 1$ no depende del parámetro $\theta$, por el \textbf{Teorema de Factorización de Fisher-Neyman}, $T = \sum_{i=1}^{n} X_{i}$ \textbf{sí es una estadística suficiente} para $\theta$.
+	\end{solution}
+
+	\question % fotos/7.jpg — ejercicio 2
+
+	Sea $X_{1}$, $X_{2}$ una muestra aleatoria de una distribución
+	$\mathcal{N}\left(\theta,4\right)$.
+	¿Es $T=\frac{X_{1}+X_{2}}{2}$ una estadística suficiente para
+	$\theta$?
+
+	\begin{solution}
+		La función de densidad conjunta de $X_{1}$ y $X_{2}$ (independientes con varianza $\sigma^{2}=4$) es:
+		\begin{align*}
+			f(x_{1},x_{2};\theta)
+			& = \frac{1}{\sqrt{2\pi \cdot 4}} \exp\left(-\frac{(x_{1}-\theta)^{2}}{2 \cdot 4}\right) \frac{1}{\sqrt{2\pi \cdot 4}} \exp\left(-\frac{(x_{2}-\theta)^{2}}{2 \cdot 4}\right) \\
+			& = \frac{1}{8\pi} \exp\left(-\frac{1}{8}\left[(x_{1}-\theta)^{2} + (x_{2}-\theta)^{2}\right]\right).
+		\end{align*}
+		Desarrollando la suma de cuadrados en el exponente alrededor de la media muestral $\overline{x} = \frac{x_{1}+x_{2}}{2} = T$:
+		\[
+			(x_{1}-\theta)^{2} + (x_{2}-\theta)^{2} = (x_{1}-\overline{x})^{2} + (x_{2}-\overline{x})^{2} + 2(\overline{x}-\theta)^{2}.
+		\]
+		Por tanto:
+		\[
+			f(x_{1},x_{2};\theta) = \exp\left(-\frac{2(T-\theta)^{2}}{8}\right) \cdot \left[\frac{1}{8\pi} \exp\left(-\frac{(x_{1}-T)^{2}+(x_{2}-T)^{2}}{8}\right)\right].
+		\]
+		Observando que $(x_{1}-T)^{2}+(x_{2}-T)^{2} = \left(\frac{x_{1}-x_{2}}{2}\right)^{2} + \left(\frac{x_{2}-x_{1}}{2}\right)^{2} = \frac{(x_{1}-x_{2})^{2}}{2}$, identificamos:
+		\[
+			g(T;\theta) = \exp\left(-\frac{(T-\theta)^{2}}{4}\right), \quad h(x_{1},x_{2}) = \frac{1}{8\pi} \exp\left(-\frac{(x_{1}-x_{2})^{2}}{16}\right).
+		\]
+		Por el \textbf{Teorema de Factorización de Fisher-Neyman}, $T = \frac{X_{1}+X_{2}}{2}$ \textbf{sí es una estadística suficiente} para $\theta$.
+	\end{solution}
+
+	\question % fotos/7.jpg — ejercicio 3
+
+	Sea $X_{1}$, $X_{2}$ una muestra aleatoria de una distribución
+	$\mathcal{N}\left(\theta,4\right)$.
+	¿Es $T=2X_{2}$ una estadística suficiente para $\theta$?
+
+	\begin{solution}
+		\textbf{No es suficiente.}
+
+		\textbf{Demostración:}
+		Si $T = 2X_{2}$ fuera una estadística suficiente para $\theta$, entonces la distribución condicional de la muestra $(X_{1}, X_{2})$ dado $T = t$ debería ser completamente independiente de $\theta$.
+
+		Dado que conocer $T = t$ equivale a conocer exactamente $X_{2} = t/2$, la distribución condicional de $X_{1}$ dado $T=t$ es simplemente la distribución marginal de $X_{1}$ (pues $X_{1}$ y $X_{2}$ son variables aleatorias independientes):
+		\[
+			X_{1} \mid (T=t) \;\sim\; \mathcal{N}(\theta, 4).
+		\]
+		Esta distribución condicional depende explícitamente del parámetro desconocido $\theta$. Por lo tanto, por definición de estadística suficiente, $T = 2X_{2}$ \textbf{no es una estadística suficiente} para $\theta$ (la estadística $T$ ignora totalmente la información aportada por $X_{1}$ sobre $\theta$).
+	\end{solution}
+
+	\question % fotos/7.jpg — ejercicio 4
+
+	Demuestre que la estadística
+	$T=\frac{X_{1}+2X_{2}+3X_{3}}{6}$
+	no es suficiente para estimar el parámetro $\theta$ de la población
+	de Bernoulli con muestra $X_{1},X_{2},X_{3}$.
+
+	\begin{solution}
+		Para demostrar que $T$ no es una estadística suficiente, basta encontrar un valor $t$ en el rango de $T$ tal que la probabilidad condicional $\mathbb{P}(X_{1}=x_{1}, X_{2}=x_{2}, X_{3}=x_{3} \mid T=t)$ dependa del parámetro $\theta$.
+
+		Consideremos el valor $T = \frac{3}{6} = \frac{1}{2}$.
+		La ecuación $X_{1} + 2X_{2} + 3X_{3} = 3$, con $X_{i} \in \{0, 1\}$, tiene exactamente dos soluciones posibles para $(X_{1}, X_{2}, X_{3})$:
+		\begin{enumerate}
+			\item $(1, 1, 0)$, pues $1 + 2(1) + 3(0) = 3$. En este caso, $\sum_{i=1}^{3} X_{i} = 2$.
+			\item $(0, 0, 1)$, pues $0 + 2(0) + 3(1) = 3$. En este caso, $\sum_{i=1}^{3} X_{i} = 1$.
+		\end{enumerate}
+		Calculamos las probabilidades conjuntas de cada una bajo la distribución Bernoulli($\theta$):
+		\begin{align*}
+			\mathbb{P}\left(X_{1}=1, X_{2}=1, X_{3}=0\right) & = \theta \cdot \theta \cdot (1-\theta) = \theta^{2}(1-\theta), \\
+			\mathbb{P}\left(X_{1}=0, X_{2}=0, X_{3}=1\right) & = (1-\theta) \cdot (1-\theta) \cdot \theta = \theta(1-\theta)^{2}.
+		\end{align*}
+		Por lo tanto, la probabilidad total del evento $\{T = 1/2\}$ es:
+		\[
+			\mathbb{P}\left(T = \frac{1}{2}\right) = \theta^{2}(1-\theta) + \theta(1-\theta)^{2} = \theta(1-\theta)(\theta + 1 - \theta) = \theta(1-\theta).
+		\]
+		Ahora calculamos la probabilidad condicional de observar la muestra $(1,1,0)$ dado $T = 1/2$:
+		\[
+			\mathbb{P}\left((X_{1},X_{2},X_{3})=(1,1,0) \;\middle|\; T = \frac{1}{2}\right) = \frac{\theta^{2}(1-\theta)}{\theta(1-\theta)} = \theta.
+		\]
+		Como esta probabilidad condicional es igual a $\theta$ y depende explícitamente del parámetro, se demuestra rigurosamente que $T$ \textbf{no es una estadística suficiente} para $\theta$.
+	\end{solution}
+
+	\question % fotos/8.jpg — ejercicio 6
+
+	La variable que representa el número de encuestadas que respondieron
+	que sí hacen deporte tres o más veces por semana, considerando solo
+	una encuestada, tiene distribución $\operatorname{Binomial}\left(1,\beta\right)$.
+	Verifique si el estimador
+	$H=\frac{X_{1}+3X_{2}+4X_{3}}{8}$ es una estadística
+	suficiente de $\beta$.
+
+	\begin{solution}
+		Para una muestra $X_{1}, X_{2}, X_{3} \overset{\text{i.i.d.}}{\sim} \operatorname{Binomial}(1,\beta)$, la estadística suficiente mínima es la suma no ponderada $S = X_{1} + X_{2} + X_{3}$.
+
+		Consideremos el valor del estimador $H = \frac{4}{8} = \frac{1}{2}$, que equivale a la condición $X_{1} + 3X_{2} + 4X_{3} = 4$, con $X_{i} \in \{0, 1\}$.
+		Las posibles ternas que satisfacen esta igualdad son:
+		\begin{enumerate}
+			\item $(1, 1, 0)$, ya que $1 + 3(1) + 4(0) = 4$ (con $\sum X_{i} = 2$).
+			\item $(0, 0, 1)$, ya que $0 + 3(0) + 4(1) = 4$ (con $\sum X_{i} = 1$).
+		\end{enumerate}
+		Calculamos sus probabilidades bajo $\operatorname{Binomial}(1,\beta)$:
+		\[
+			\mathbb{P}\left(1, 1, 0\right) = \beta^{2}(1-\beta) \quad\text{y}\quad \mathbb{P}\left(0, 0, 1\right) = \beta(1-\beta)^{2}.
+		\]
+		La probabilidad de $\{H = 1/2\}$ es $\beta^{2}(1-\beta) + \beta(1-\beta)^{2} = \beta(1-\beta)$.
+		Calculamos la probabilidad condicional de observar $(1,1,0)$ dado $H = 1/2$:
+		\[
+			\mathbb{P}\left((X_{1},X_{2},X_{3})=(1,1,0) \;\middle|\; H = \frac{1}{2}\right) = \frac{\beta^{2}(1-\beta)}{\beta(1-\beta)} = \beta.
+		\]
+		Como la distribución condicional depende de $\beta$, el estimador $H$ \textbf{no es una estadística suficiente} de $\beta$.
+	\end{solution}
+
+	% \question % fotos/8.jpg — ejercicio 7
+
+	% Según los Psicólogos de la escuela B, el tiempo en segundos entre
+	% una expresión grotesca y otra en cierto programa ``cómico'' tiene
+	% densidad $f\left(X\right)=\frac{1}{2}I_{(\delta-2,\delta+1)}\left(X\right)$.
+	% Primero halle las estadísticas suficientes de $\delta$ y luego,
+	% considerando la muestra $19.6$, $30.4$, $20.8$, $25.2$, $18.4$ y
+	% $14.2$, halle los valores estimados correspondientes.
+
+	% \question % fotos/8.jpg — ejercicio 8
+
+	% Si $X$ es una variable aleatoria tal que $P(X=10)=2\beta$ y
+	% $P(X=12)=1-2\beta$ con $0<\beta<\frac{1}{2}$, y de esta
+	% distribución se extrae una m.a.\ de tamaño 3.
+
+	% \begin{parts}
+	% 	\part
+
+	% 	¿Es la media armónica muestral suficiente para $\beta$?
+
+	% 	\part
+
+	% 	¿Es el máximo de la muestra suficiente para $\beta$?
+	% \end{parts}
+
+	\question % fotos/8.jpg — ejercicio 9
+
+	Sean $X_{1}$ y $X_{2}$ variables aleatorias independientes con
+	$\mathbb{P}\left(X_{1}=1\right)=p=1-\mathbb{P}\left(X_{1}=0\right)$,
+	$\mathbb{P}\left(X_{2}=1\right)=4p=1-\mathbb{P}\left(X_{2}=0\right)$,
+	$0\leq p\leq\frac{1}{4}$.
+	¿Es $T=X_{1}+X_{2}$ suficiente para $p$?
+
+	\begin{solution}
+		Para verificar si $T = X_{1} + X_{2}$ es una estadística suficiente para $p$, analizamos la probabilidad condicional de la muestra dado un valor particular de $T$.
+
+		Consideremos el evento $\{T = 1\}$. Dicho valor puede originarse mediante dos sucesos disjuntos:
+		\[
+			(X_{1}=1, X_{2}=0) \quad\text{o}\quad (X_{1}=0, X_{2}=1).
+		\]
+		Dado que $X_{1}$ y $X_{2}$ son independientes:
+		\begin{align*}
+			\mathbb{P}\left(X_{1}=1, X_{2}=0\right) & = \mathbb{P}\left(X_{1}=1\right)\mathbb{P}\left(X_{2}=0\right) = p(1-4p), \\
+			\mathbb{P}\left(X_{1}=0, X_{2}=1\right) & = \mathbb{P}\left(X_{1}=0\right)\mathbb{P}\left(X_{2}=1\right) = (1-p)(4p).
+		\end{align*}
+		Por ende, la probabilidad total del evento $\{T=1\}$ es:
+		\[
+			\mathbb{P}\left(T=1\right) = p(1-4p) + 4p(1-p) = p - 4p^{2} + 4p - 4p^{2} = 5p - 8p^{2} = p(5-8p).
+		\]
+		Calculamos la probabilidad condicional de que $(X_{1}=1, X_{2}=0)$ dado que $T=1$:
+		\[
+			\mathbb{P}\left(X_{1}=1, X_{2}=0 \;\middle|\; T=1\right) = \frac{\mathbb{P}\left(X_{1}=1, X_{2}=0\right)}{\mathbb{P}\left(T=1\right)} = \frac{p(1-4p)}{p(5-8p)} = \frac{1-4p}{5-8p}.
+		\]
+		Esta probabilidad condicional depende explícitamente del parámetro $p$ para todo $p \in (0, 1/4)$ (por ejemplo, para $p=0.1$ vale $\frac{0.6}{4.2} = \frac{1}{7} \approx 0.1429$, mientras que para $p=0.2$ vale $\frac{0.2}{3.4} = \frac{1}{17} \approx 0.0588$).
+
+		\textbf{Conclusión:} Por la definición fundamental de estadística suficiente, $T = X_{1} + X_{2}$ \textbf{no es una estadística suficiente} para $p$.
+	\end{solution}
+
+	% \question % fotos/8.jpg — ejercicio 10
+
+	% En los siguientes casos, encuentre una estadística suficiente si
+	% $X_{1},\dotsc,X_{n}$ son v.a.s.\ independientes:
+
+	% \begin{parts}
+	% 	\part
+
+	% 	$f(x;\theta)=\exp\{\theta-x\}I_{(\theta,\infty)}\left(X\right)$.
+
+	% 	\part
+
+	% 	$f(x_{i};\theta)=\frac{1}{2i\theta}
+	% 		I_{[-i(\theta-1),i(\theta+1)]}(x_{i})$.
+	% \end{parts}
+
+	\question % fotos/8.jpg — ejercicio 11
+
+	Se estudia la variable $Y$ definida como el tiempo hasta que se
+	produce la primera falla de una Laptop.
+	Según un investigador
+	$f\left(Y\right)=\frac{1}{5}I_{\left[\theta-2,\theta+3\right]}\left(Y\right)$.
+	Halle el estimador suficiente de $\theta$ de dos maneras, y con la
+	muestra $5.2$, $6.8$, $4.6$, $7.8$ y $7.2$ estime de dos maneras
+	el rango de $Y$.
+
+	\begin{solution}
+		La variable aleatoria $Y$ sigue una distribución uniforme continua sobre el intervalo $[\theta-2, \theta+3]$, cuya longitud es $(\theta+3) - (\theta-2) = 5$, con función de densidad $f(y;\theta) = \frac{1}{5}\mathbb{I}_{[\theta-2, \theta+3]}(y)$.
+
+		Para una muestra aleatoria $Y_{1},\dotsc,Y_{n}$, la función de verosimilitud conjunta es:
+		\[
+			L\left(\theta\right) = \prod_{i=1}^{n} \frac{1}{5}\mathbb{I}_{\left[\theta-2,\theta+3\right]}(y_{i}) = \left(\frac{1}{5}\right)^{n} \mathbb{I}_{\{\theta-2 \le y_{(1)}\}} \mathbb{I}_{\{y_{(n)} \le \theta+3\}}.
+		\]
+		Esta condición sobre el soporte equivale a:
+		\[
+			y_{(n)} - 3 \le \theta \le y_{(1)} + 2.
+		\]
+		Por el \textbf{Teorema de Factorización de Fisher-Neyman}, la estadística suficiente conjunta para $\theta$ es el par formado por los estadísticos extremos $(Y_{(1)}, Y_{(n)})$.
+
+		A partir de los dos límites de este intervalo de verosimilitud máxima constante, se obtienen dos estimadores naturales de $\theta$:
+		\begin{enumerate}
+			\item \textbf{Primera forma (a partir del máximo muestral $Y_{(n)}$):}
+			\[
+				\widehat{\theta}_{1} = Y_{(n)} - 3.
+			\]
+			\item \textbf{Segunda forma (a partir del mínimo muestral $Y_{(1)}$):}
+			\[
+				\widehat{\theta}_{2} = Y_{(1)} + 2.
+			\]
+			(También se suele considerar el punto medio $\widehat{\theta}_{\text{medio}} = \frac{Y_{(1)}+Y_{(n)}-1}{2}$).
+		\end{enumerate}
+
+		\textbf{Estimación con los datos de la muestra:}
+		Los datos observados son: $5.2, 6.8, 4.6, 7.8, 7.2$, con tamaño $n=5$.
+		Ordenando la muestra:
+		\[
+			y_{(1)} = 4.6, \quad y_{(2)} = 5.2, \quad y_{(3)} = 6.8, \quad y_{(4)} = 7.2, \quad y_{(5)} = 7.8.
+		\]
+		Por lo tanto, $y_{(1)} = 4.6$ y $y_{(n)} = 7.8$.
+
+		\textbf{Cálculo de los dos estimadores de $\theta$:}
+		\begin{align*}
+			\widehat{\theta}_{1} & = y_{(n)} - 3 = 7.8 - 3 = 4.8, \\
+			\widehat{\theta}_{2} & = y_{(1)} + 2 = 4.6 + 2 = 6.6.
+		\end{align*}
+		(Nótese que cualquier valor en el intervalo $[4.8, 6.6]$ es un estimador de máxima verosimilitud).
+
+		\textbf{Estimación del rango de $Y$ ($[\theta-2, \theta+3]$):}
+		\begin{itemize}
+			\item \textbf{Primera manera (usando $\widehat{\theta}_{1} = 4.8$):}
+			\[
+				\text{Rango}_{1} = [4.8 - 2, \; 4.8 + 3] = [2.8, \; 7.8].
+			\]
+			\item \textbf{Segunda manera (usando $\widehat{\theta}_{2} = 6.6$):}
+			\[
+				\text{Rango}_{2} = [6.6 - 2, \; 6.6 + 3] = [4.6, \; 9.6].
+			\]
+		\end{itemize}
+	\end{solution}
+
+	% ESTIMACIÓN MÁXIMO VEROSÍMIL Y MÉTODO DE MOMENTOS
+
+	\question % fotos/9.jpg — ejercicio 2
+
+	En su trabajo de tesis la Bióloga María Callas halló que el
+	contenido de prolalina, en mg/L, en sandías de cierta variedad que
+	han recibido un déficit de irrigación severo, tiene densidad
+	\begin{math}
+		f\left(x\right)=
+		\dfrac{11x^{10}}{\rho^{11}}I_{\left(0,\rho\right)}\left(X\right)
+	\end{math}.
+	Con el método de momentos estime de dos formas al parámetro $\rho$.
+	Con la muestra $2300$, $2150$, $2240$ y $2220$ calcule los dos
+	valores estimados.
+
+	\begin{solution}
+		La variable aleatoria $X$ tiene densidad $f(x;\rho) = \frac{11x^{10}}{\rho^{11}}\mathbb{I}_{(0,\rho)}(x)$ con $\rho > 0$.
+		Calculamos el $k$-ésimo momento poblacional respecto al origen:
+		\[
+			\mu_{k} = \mathbb{E}\left[X^{k}\right] = \int_{0}^{\rho} x^{k} \frac{11x^{10}}{\rho^{11}} \mathrm{d}x = \frac{11}{\rho^{11}} \int_{0}^{\rho} x^{10+k}\mathrm{d}x = \frac{11}{\rho^{11}} \left[\frac{x^{11+k}}{11+k}\right]_{0}^{\rho} = \frac{11}{11+k}\rho^{k}.
+		\]
+		A partir de aquí, podemos estimar $\rho$ de dos formas utilizando momentos muestrales:
+
+		\textbf{1. Primera forma (utilizando el primer momento muestral $m_{1} = \overline{X}$):}
+		Para $k=1$:
+		\[
+			\mathbb{E}\left[X\right] = \frac{11}{12}\rho \implies \rho = \frac{12}{11}\mathbb{E}\left[X\right].
+		\]
+		Igualando el momento poblacional al momento muestral $\overline{X}$:
+		\[
+			\widehat{\rho}_{1} = \frac{12}{11}\overline{X}.
+		\]
+
+		\textbf{2. Segunda forma (utilizando el segundo momento no centrado $m_{2} = \frac{1}{n}\sum_{i=1}^{n} X_{i}^{2}$):}
+		Para $k=2$:
+		\[
+			\mathbb{E}\left[X^{2}\right] = \frac{11}{13}\rho^{2} \implies \rho = \sqrt{\frac{13}{11}\mathbb{E}\left[X^{2}\right]}.
+		\]
+		Igualando al momento muestral cuadrático:
+		\[
+			\widehat{\rho}_{2} = \sqrt{\frac{13}{11}\left(\frac{1}{n}\sum_{i=1}^{n} X_{i}^{2}\right)}.
+		\]
+
+		\textbf{Cálculo numérico con la muestra dada ($n=4$):}
+		Los datos son: $2300, 2150, 2240, 2220$.
+		\begin{align*}
+			\overline{x} & = \frac{2300 + 2150 + 2240 + 2220}{4} = \frac{8910}{4} = 2227.5, \\
+			m_{2} & = \frac{2300^{2} + 2150^{2} + 2240^{2} + 2220^{2}}{4} = \frac{5290000 + 4622500 + 5017600 + 4928400}{4} \\
+			      & = \frac{19858500}{4} = 4964625.
+		\end{align*}
+		Sustituyendo en cada estimador:
+		\begin{align*}
+			\widehat{\rho}_{1} & = \frac{12}{11}(2227.5) = 12 \cdot 202.5 = 2430.00\text{ mg/L}, \\
+			\widehat{\rho}_{2} & = \sqrt{\frac{13}{11}(4964625)} = \sqrt{5867284.091} \approx 2422.25\text{ mg/L}.
+		\end{align*}
+	\end{solution}
+
+	% \question % fotos/9.jpg — ejercicio 3
+
+	% En la reserva nacional B la longitud máxima $X$ en cm (incluida la
+	% cola) de las ardillas grandes, en 20 mediciones, tiene distribución
+	% del valor máximo tipo II de Fréchet.
+	% Si de $X\sim\text{FréchetII}(\mu,k=10)$ se extrae la muestra
+	% aleatoria $X_{1},\dotsc,X_{n}$, primero halle de dos maneras el
+	% estimador de momentos de $\mu$, y luego los valores estimados de
+	% estos estimadores con la muestra $42$, $44$, $41$, $43$ y $40$.
+	% \[
+	% 	f\left(x\right)=
+	% 	\frac{k}{\mu}
+	% 	{\left(\frac{\mu}{x}\right)}^{k+1}
+	% 	\exp\left(-\left(\frac{\mu}{x}\right)^{k}\right)
+	% 	I_{[0,\infty)}\left(x\right).
+	% 	\quad
+	% 	\text{Si }X\sim\text{FréchetII}(\mu,k)\;\Rightarrow\;
+	% 	E(X^{r})=\mu^{r}\Gamma\!\left(1-\frac{r}{k}\right).
+	% \]
+
+	\question % fotos/9.jpg — ejercicio 4
+
+	Sean $X_{1},\dotsc,X_{n}$ observaciones independientes e
+	idénticamente distribuidas con distribución
+	$f(x\mid\theta)=\theta x^{\theta-1}$, $x\in\left[0,1\right]$,
+	$\theta>0$.
+
+	\begin{parts}
+		\part
+
+		Encuentre el estimador de máxima verosimilitud de $\theta$.
+
+		\begin{solution}
+			La función de verosimilitud para la muestra $X_{1},\dotsc,X_{n}$ es:
+			\[
+				L(\theta) = \prod_{i=1}^{n} \theta x_{i}^{\theta-1} = \theta^{n} \left(\prod_{i=1}^{n} x_{i}\right)^{\theta-1}.
+			\]
+			Aplicando el logaritmo natural:
+			\[
+				\ln L(\theta) = n\ln\theta + (\theta-1)\sum_{i=1}^{n}\ln x_{i}.
+			\]
+			Derivando respecto a $\theta$ e igualando a cero:
+			\[
+				\frac{\partial \ln L(\theta)}{\partial \theta} = \frac{n}{\theta} + \sum_{i=1}^{n}\ln x_{i} = 0 \iff \frac{n}{\theta} = -\sum_{i=1}^{n}\ln x_{i}.
+			\]
+			Despejando $\theta$:
+			\[
+				\widehat{\theta}_{\text{EMV}} = \frac{n}{-\sum_{i=1}^{n}\ln X_{i}} = -\frac{1}{\frac{1}{n}\sum_{i=1}^{n}\ln X_{i}}.
+			\]
+			Verificamos que es un máximo evaluando la segunda derivada:
+			\[
+				\frac{\partial^{2}\ln L(\theta)}{\partial \theta^{2}} = -\frac{n}{\theta^{2}} < 0 \quad \forall \theta > 0.
+			\]
+			Por lo tanto, el estimador de máxima verosimilitud es $\widehat{\theta}_{\text{EMV}} = \frac{-n}{\sum_{i=1}^{n}\ln X_{i}}$.
+		\end{solution}
+
+		\part
+
+		Encuentre el estimador de $\theta$ por el método de momentos.
+
+		\begin{solution}
+			Calculamos la esperanza matemática poblacional:
+			\[
+				\mathbb{E}[X] = \int_{0}^{1} x \left(\theta x^{\theta-1}\right)\mathrm{d}x = \theta \int_{0}^{1} x^{\theta}\mathrm{d}x = \theta \left[\frac{x^{\theta+1}}{\theta+1}\right]_{0}^{1} = \frac{\theta}{\theta+1}.
+			\]
+			Igualando la esperanza poblacional a la media muestral $\overline{X}$:
+			\[
+				\frac{\theta}{\theta+1} = \overline{X} \iff \theta = \overline{X}(\theta+1) \iff \theta(1-\overline{X}) = \overline{X}.
+			\]
+			Despejando $\theta$:
+			\[
+				\widehat{\theta}_{\text{MoM}} = \frac{\overline{X}}{1-\overline{X}}.
+			\]
+		\end{solution}
+	\end{parts}
+
+	% \question % fotos/9.jpg — ejercicio 5
+
+	% Una v.a.\ $X\sim N(\mu,1)$.
+	% Se toman 50 observaciones de $X$, pero en vez de anotar su valor
+	% observado, sólo se anota si $X$ era positivo o no.
+	% Suponiendo que el suceso $(X>0)$ ocurrió exactamente 25 veces;
+	% utilice esta información para hallar un E.M.V.\ de $\mu$.
+
+	\question % fotos/9.jpg — ejercicio 6
+
+	En cierto país el número de muertes causadas por sicarios, en lapso
+	de 5 años, tiene distribución $\operatorname{Poisson}\left(\alpha\right)$.
+	Si se estudia el número de óbitos, debido a sicarios, que ocurren
+	en cada intervalo de $5$ años y se define la variable aleatoria $X$
+	como el número de intervalos de 5 años en los que se produce una
+	muerte a manos de sicarios, primero halle, en función de $X$ y $n$,
+	la ecuación que permite obtener el estimador de máxima verosimilitud
+	de $\alpha$; luego con $n=4$ y $X=1$ estime a $\alpha$.
+
+	\begin{solution}
+		Sea $Y$ el número de muertes por sicarios en un intervalo de 5 años, con $Y \sim \operatorname{Poisson}(\alpha)$.
+		La probabilidad de que ocurra al menos una muerte en un intervalo dado de 5 años es:
+		\[
+			p = \mathbb{P}\left(Y \ge 1\right) = 1 - \mathbb{P}\left(Y = 0\right) = 1 - \mathrm{e}^{-\alpha}.
+		\]
+		Al observar $n$ intervalos de 5 años independientes, la variable $X$ (número de intervalos con presencia de muertes) sigue una distribución binomial:
+		\[
+			X \sim \operatorname{Binomial}(n, p), \quad\text{donde } p = 1 - \mathrm{e}^{-\alpha}.
+		\]
+		La función de verosimilitud para la muestra de tamaño $n$ con $X$ éxitos es:
+		\[
+			L(p) = \binom{n}{X} p^{X}(1-p)^{n-X}.
+		\]
+		Es bien sabido que el estimador de máxima verosimilitud para la proporción binomial es:
+		\[
+			\widehat{p} = \frac{X}{n}.
+		\]
+		Por la propiedad de invarianza funcional de los estimadores de máxima verosimilitud, si $p = g(\alpha) = 1 - \mathrm{e}^{-\alpha}$, entonces $\widehat{p} = 1 - \mathrm{e}^{-\widehat{\alpha}}$. Igualando:
+		\[
+			1 - \mathrm{e}^{-\widehat{\alpha}} = \frac{X}{n} \iff \mathrm{e}^{-\widehat{\alpha}} = 1 - \frac{X}{n} = \frac{n-X}{n}.
+		\]
+		Tomando logaritmo natural en ambos lados y despejando $\widehat{\alpha}$:
+		\[
+			\widehat{\alpha} = -\ln\left(1 - \frac{X}{n}\right) = \ln\left(\frac{n}{n-X}\right).
+		\]
+		Esta es la ecuación que permite obtener el estimador de máxima verosimilitud de $\alpha$ en función de $X$ y $n$.
+
+		\textbf{Estimación numérica con $n=4$ y $X=1$:}
+		\[
+			\widehat{\alpha} = \ln\left(\frac{4}{4-1}\right) = \ln\left(\frac{4}{3}\right) = \ln(4) - \ln(3) \approx 0.287682.
+		\]
+		Por lo tanto, el valor estimado de $\alpha$ es $\ln(4/3) \approx 0.2877$.
+	\end{solution}
+
+	\question % fotos/10.jpg — ejercicio 7
+
+	Suponga que los clientes llegan a un supermercado de acuerdo a una
+	distribución Poisson con parámetro $\theta$ durante una hora.
+	Si se observa la llegada de clientes en $n$ horas, y sea $X$ la
+	variable aleatoria que denota el número de veces que no llegan clientes
+	en las $n$ horas.
+	Halle el estimador de máxima verosimilitud de $\theta$ en términos de $X$.
+
+	\begin{solution}
+		Sea $N$ el número de clientes que llegan en una hora determinada, con $N \sim \operatorname{Poisson}(\theta)$.
+		La probabilidad de que en una hora determinada \textbf{no} lleguen clientes ($N = 0$) es:
+		\[
+			p = \mathbb{P}\left(N = 0\right) = \frac{\mathrm{e}^{-\theta}\theta^{0}}{0!} = \mathrm{e}^{-\theta}.
+		\]
+		En un periodo de observación de $n$ horas independientes, el número de horas en que no llegan clientes, $X$, sigue una distribución binomial:
+		\[
+			X \sim \operatorname{Binomial}(n, p), \quad\text{donde } p = \mathrm{e}^{-\theta}.
+		\]
+		La función de verosimilitud de $X$ es:
+		\[
+			L(p) = \binom{n}{X} p^{X}(1-p)^{n-X}.
+		\]
+		El estimador de máxima verosimilitud de la proporción $p$ es la proporción muestral:
+		\[
+			\widehat{p} = \frac{X}{n}.
+		\]
+		Por el principio de invarianza de los estimadores de máxima verosimilitud, al ser $p = g(\theta) = \mathrm{e}^{-\theta}$ una función continua e inyectiva de $\theta$, se satisface:
+		\[
+			\widehat{p} = \mathrm{e}^{-\widehat{\theta}} \iff \frac{X}{n} = \mathrm{e}^{-\widehat{\theta}}.
+		\]
+		Aplicando el logaritmo natural y despejando $\widehat{\theta}$:
+		\[
+			\widehat{\theta} = -\ln\left(\frac{X}{n}\right) = \ln\left(\frac{n}{X}\right), \quad\text{para } X > 0.
+		\]
+		Por lo tanto, el estimador de máxima verosimilitud de $\theta$ en términos de $X$ es $\widehat{\theta} = -\ln(X/n)$.
+	\end{solution}
+
+	% \question % fotos/10.jpg — ejercicio 8
+
+	% Ciertos dulces vienen en $k$ colores igualmente frecuentes; suponga
+	% que no se conoce $k$.
+	% Secuencialmente se examinan 3 dulces y resultan rojo, verde, rojo.
+	% Sea $X$ = ``el segundo dulce es de diferente color que el primero
+	% pero el tercero es del mismo color que el primero''.
+	% Halle el E.M.V.\ de $k$.
+
+	% \question % fotos/10.jpg — ejercicio 9
+
+	% Ciertos dulces vienen en $c$ colores igualmente frecuentes; suponga
+	% que no se conoce $c$.
+	% Secuencialmente se examinan 4 dulces y resultan azul, blanco, azul
+	% y morado.
+	% Sea $X$ = ``el segundo dulce es de diferente color que el primero,
+	% el tercero es del mismo color que el primero y el cuarto es de
+	% diferente color que el primero''.
+	% Halle el E.M.V.\ de $c$.
+
+	% \question % fotos/11.jpg — ejercicio 10
+
+	% En un experimento genético, una muestra de $n$ individuos fue
+	% obtenida para incluir $a$, $b$, $c$ de 3 posibles genotipos GG, Gg,
+	% gg respectivamente.
+	% La frecuencia poblacional de un gen de tipo G es
+	% $\frac{\theta}{\theta+1}$, donde $\theta$ no se conoce y se asume
+	% que los individuos no están relacionados y que 2 genes en un
+	% individuo son independientes.
+	% Encuentre el E.M.V.\ de $\theta$.
+
+	% \question % fotos/11.jpg — ejercicio 11
+
+	% Si $X_{1},\dotsc,X_{n}$ son v.a.s.\ independientes
+	% $\operatorname{Poisson}(i\theta)$, $i=1,2,\dotsc,n$, halle el E.M.V.\ de
+	% $\theta$.
+
+	% \question % fotos/11.jpg — ejercicio 12
+
+	% Si $X_{1},\dotsc,X_{n}$ son v.a.s.\ independientes
+	% $\operatorname{Poisson}(i\theta)$, $i=1,2,\dotsc,n$, halle el estimador de
+	% momentos de $\theta$.
+
+	\question % fotos/11.jpg — ejercicio 13
+
+	Se tiene un grupo de $50$ departamentos en venta, algunos de los
+	cuales cuestan por lo menos $300$ mil dólares, y se conoce que el
+	número de departamentos que cuestan por lo menos $300$ mil dólares
+	puede ser $10$ o $40$.
+	Se toma al azar, sin considerar el orden de extracción, cuatro
+	departamentos y se define la variable aleatoria $X$ como el número
+	de departamentos que cuestan por lo menos $300$ mil dólares que hay en
+	la muestra.
+	Estime con el método de máxima verosimilitud al número de
+	departamentos que cuestan por lo menos $300$ mil dólares.
+
+	\begin{solution}
+		Sea $N = 50$ el tamaño total de la población de departamentos, y sea $K$ el número de departamentos de alto valor ($\ge 300$ mil dólares). El espacio paramétrico para $K$ es discreto y binario:
+		\[
+			\Theta = \{10, \; 40\}.
+		\]
+		Se extrae una muestra de tamaño $n = 4$ sin reemplazo. Por tanto, la variable aleatoria $X$ sigue una distribución hipergeométrica:
+		\[
+			X \sim \operatorname{Hipergeom}\left(N=50, K, n=4\right), \quad x \in \{0, 1, 2, 3, 4\}.
+		\]
+		La función de verosimilitud para un valor observado $x$ es:
+		\[
+			L(K; x) = \mathbb{P}\left(X = x \;\middle|\; K\right) = \frac{\binom{K}{x}\binom{50-K}{4-x}}{\binom{50}{4}}.
+		\]
+		El estimador de máxima verosimilitud $\widehat{K}_{\text{EMV}}$ es aquel valor de $K \in \{10, 40\}$ que maximiza $L(K; x)$. Comparamos las probabilidades para cada posible resultado $x \in \{0, 1, 2, 3, 4\}$ (notando que $\binom{50}{4} = 230300$):
+		\begin{itemize}
+			\item Si $x = 0$:
+			\[
+				L(10; 0) = \frac{\binom{10}{0}\binom{40}{4}}{230300} = \frac{91390}{230300} \approx 0.3968, \quad
+				L(40; 0) = \frac{\binom{40}{0}\binom{10}{4}}{230300} = \frac{210}{230300} \approx 0.0009.
+			\]
+			Como $L(10; 0) > L(40; 0)$, $\widehat{K} = 10$.
+			\item Si $x = 1$:
+			\[
+				L(10; 1) = \frac{\binom{10}{1}\binom{40}{3}}{230300} = \frac{98800}{230300} \approx 0.4290, \quad
+				L(40; 1) = \frac{\binom{40}{1}\binom{10}{3}}{230300} = \frac{4800}{230300} \approx 0.0208.
+			\]
+			Como $L(10; 1) > L(40; 1)$, $\widehat{K} = 10$.
+			\item Si $x = 2$:
+			\[
+				L(10; 2) = \frac{\binom{10}{2}\binom{40}{2}}{230300} = \frac{45 \cdot 780}{230300} = \frac{35100}{230300} \approx 0.1524,
+			\]
+			\[
+				L(40; 2) = \frac{\binom{40}{2}\binom{10}{2}}{230300} = \frac{780 \cdot 45}{230300} = \frac{35100}{230300} \approx 0.1524.
+			\]
+			Por simetría exacta, $L(10; 2) = L(40; 2)$, luego ambos valores son maximizadores globales (indiferencia).
+			\item Si $x = 3$:
+			\[
+				L(10; 3) = \frac{4800}{230300} \approx 0.0208, \quad
+				L(40; 3) = \frac{98800}{230300} \approx 0.4290 \implies \widehat{K} = 40.
+			\]
+			\item Si $x = 4$:
+			\[
+				L(10; 4) = \frac{210}{230300} \approx 0.0009, \quad
+				L(40; 4) = \frac{91390}{230300} \approx 0.3968 \implies \widehat{K} = 40.
+			\]
+		\end{itemize}
+		\textbf{Regla del Estimador de Máxima Verosimilitud:}
+		\[
+			\widehat{K}_{\text{EMV}} =
+			\begin{cases}
+				10, & \text{si } X \le 1, \\
+				10 \text{ ó } 40, & \text{si } X = 2, \\
+				40, & \text{si } X \ge 3.
+			\end{cases}
+		\]
+	\end{solution}
+
+	\question % fotos/11.jpg — ejercicio 14
+
+	En cuatro universidades el número de veces que el asesor de una
+	Tesis de Ingeniería revisa el avance de la Tesis hasta que se
+	sustenta tiene distribución $\operatorname{Poisson}\left(i\theta\right)$,
+	$i=1,2,3,4$.
+
+	\begin{parts}
+		\part
+
+		Si $X_{1},\dotsc,X_{4}$ son variables aleatorias independientes
+		con distribución $\operatorname{Poisson}\left(i\theta\right)$,
+		$i=1,2,3,4$, halle el estimador de máxima verosimilitud de $\theta$.
+
+		\begin{solution}
+			La función de masa de probabilidad para cada $X_{i}$ es:
+			\[
+				f(x_{i};\theta) = \frac{\mathrm{e}^{-i\theta}(i\theta)^{x_{i}}}{x_{i}!}, \quad x_{i} = 0, 1, 2, \dotsc, \quad i=1,2,3,4.
+			\]
+			La función de verosimilitud de la muestra conjunta independiente es:
+			\[
+				L(\theta) = \prod_{i=1}^{4} \frac{\mathrm{e}^{-i\theta}(i\theta)^{x_{i}}}{x_{i}!} = \frac{\mathrm{e}^{-\theta\sum_{i=1}^{4}i} \theta^{\sum_{i=1}^{4}x_{i}} \prod_{i=1}^{4}i^{x_{i}}}{\prod_{i=1}^{4}x_{i}!}.
+			\]
+			Notando que $\sum_{i=1}^{4} i = 1 + 2 + 3 + 4 = 10$, tomamos logaritmo natural:
+			\[
+				\ln L(\theta) = -10\theta + \left(\sum_{i=1}^{4} x_{i}\right)\ln\theta + \sum_{i=1}^{4} x_{i}\ln i - \sum_{i=1}^{4}\ln(x_{i}!).
+			\]
+			Derivando respecto a $\theta$ e igualando a cero:
+			\[
+				\frac{\partial \ln L(\theta)}{\partial \theta} = -10 + \frac{\sum_{i=1}^{4} x_{i}}{\theta} = 0 \iff \frac{\sum_{i=1}^{4} x_{i}}{\theta} = 10.
+			\]
+			Despejando $\theta$:
+			\[
+				\widehat{\theta}_{\text{EMV}} = \frac{\sum_{i=1}^{4} X_{i}}{10}.
+			\]
+			Como $\frac{\partial^{2}\ln L}{\partial \theta^{2}} = -\frac{\sum X_{i}}{\theta^{2}} < 0$, se confirma que maximiza la verosimilitud.
+		\end{solution}
+
+		\part
+
+		Si $X_{1},\dotsc,X_{4}$ son variables aleatorias independientes con
+		distribución $\operatorname{Poisson}\left(i\theta\right)$, $i=1,2,3,4$,
+		halle el estimador de momentos de $\theta$.
+
+		\begin{solution}
+			Calculamos la suma de las esperanzas poblacionales:
+			\[
+				\mathbb{E}\left[\sum_{i=1}^{4} X_{i}\right] = \sum_{i=1}^{4} \mathbb{E}[X_{i}] = \sum_{i=1}^{4} i\theta = \theta(1+2+3+4) = 10\theta.
+			\]
+			Igualando la suma poblacional a la suma observada de la muestra $\sum_{i=1}^{4} X_{i}$:
+			\[
+				10\theta = \sum_{i=1}^{4} X_{i} \implies \widehat{\theta}_{\text{MoM}} = \frac{\sum_{i=1}^{4} X_{i}}{10}.
+			\]
+			Por tanto, el estimador por el método de momentos coincide con el estimador de máxima verosimilitud: $\widehat{\theta}_{\text{MoM}} = \frac{\sum_{i=1}^{4} X_{i}}{10}$.
+		\end{solution}
+	\end{parts}
+
+	\question % fotos/12.jpg — ejercicio 16
+
+	Según los estudios de un Psicólogo, el porcentaje de estudiantes
+	montubios por universidad tiene densidad
+	\begin{math}
+		f\left(x\right)=
+		\frac{5\beta^{5}}{x^{6}}
+		I_{\left(\beta,\infty\right)}
+		\left(x\right)
+	\end{math}.
+
+	\begin{parts}
+		\part
+
+		Halle el estimador de momentos de $\beta$.
+
+		\begin{solution}
+			Calculamos la esperanza matemática de $X$:
+			\begin{align*}
+				\mathbb{E}[X] & = \int_{\beta}^{\infty} x \left(\frac{5\beta^{5}}{x^{6}}\right)\mathrm{d}x = 5\beta^{5} \int_{\beta}^{\infty} x^{-5}\mathrm{d}x = 5\beta^{5}\left[-\frac{x^{-4}}{4}\right]_{\beta}^{\infty} = 5\beta^{5}\left(\frac{1}{4\beta^{4}}\right) = \frac{5}{4}\beta.
+			\end{align*}
+			Igualando la esperanza poblacional a la media muestral $\overline{X}$:
+			\[
+				\frac{5}{4}\beta = \overline{X} \iff \widehat{\beta}_{\text{MoM}} = \frac{4}{5}\overline{X}.
+			\]
+		\end{solution}
+
+		\part
+
+		Obtenga el estimador máximo verosímil de $\beta$.
+
+		\begin{solution}
+			Para una muestra aleatoria $X_{1},\dotsc,X_{n}$, la verosimilitud conjunta es:
+			\[
+				L(\beta) = \prod_{i=1}^{n} \frac{5\beta^{5}}{x_{i}^{6}}\mathbb{I}_{(\beta, \infty)}(x_{i}) = 5^{n}\beta^{5n}\left(\prod_{i=1}^{n}x_{i}^{-6}\right)\mathbb{I}_{\{\beta < x_{(1)}\}},
+			\]
+			donde $x_{(1)} = \min(x_{1},\dotsc,x_{n})$.
+			Para todo $\beta < x_{(1)}$, la función $L(\beta)$ es estrictamente creciente con respecto a $\beta$ (ya que su derivada respecto a $\beta$ es proporcional a $5n\beta^{5n-1} > 0$).
+			Por consiguiente, el valor máximo admisible que no anula la función indicadora se alcanza en el extremo superior del soporte:
+			\[
+				\widehat{\beta}_{\text{EMV}} = X_{(1)} = \min\left(X_{1},\dotsc,X_{n}\right).
+			\]
+		\end{solution}
+
+		\part
+
+		Diga qué estimador hallado es mejor y por qué.
+
+		\begin{solution}
+			El estimador de máxima verosimilitud $\widehat{\beta}_{\text{EMV}} = X_{(1)}$ es \textbf{mejor} que el estimador de momentos $\widehat{\beta}_{\text{MoM}} = \frac{4}{5}\overline{X}$.
+
+			\textbf{Justificación:}
+			\begin{enumerate}
+				\item La distribución de $X$ posee un soporte acotado inferiormente que depende explícitamente del parámetro $\beta$ ($x > \beta$). En familias no regulares, las estadísticas de orden extremas (en este caso el mínimo $X_{(1)}$) contienen prácticamente toda la información relevante de localización del parámetro.
+				\item La varianza de $X_{(1)}$ decae con orden de convergencia $O(1/n^{2})$, mientras que la varianza de la media muestral $\overline{X}$ decae únicamente a tasa estándar $O(1/n)$. Por consiguiente, para muestras moderadas y grandes, el Error Cuadrático Medio de $\widehat{\beta}_{\text{EMV}}$ es significativamente menor que el de $\widehat{\beta}_{\text{MoM}}$, haciéndolo mucho más eficiente.
+			\end{enumerate}
+		\end{solution}
+	\end{parts}
+
+	\question
+
+	Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de $f\left(x\right)=\frac{8x^{7}}{\theta^{8}}I_{\left(0,\theta\right)}\left(x\right)$.
+	Estime con el método de momentos y con el de máxima verosimilitud y diga cuál de los dos es mejor.
+	Justifique.
+
+	\begin{solution}
+		\textbf{1. Método de Momentos:}
+		\[
+			\mathbb{E}[X] = \int_{0}^{\theta} x \left(\frac{8x^{7}}{\theta^{8}}\right)\mathrm{d}x = \frac{8}{\theta^{8}}\int_{0}^{\theta} x^{8}\mathrm{d}x = \frac{8}{\theta^{8}}\left[\frac{x^{9}}{9}\right]_{0}^{\theta} = \frac{8}{9}\theta.
+		\]
+		Igualando a la media muestral:
+		\[
+			\frac{8}{9}\theta = \overline{X} \implies \widehat{\theta}_{\text{MoM}} = \frac{9}{8}\overline{X}.
+		\]
+
+		\textbf{2. Método de Máxima Verosimilitud:}
+		\[
+			L(\theta) = \prod_{i=1}^{n} \frac{8x_{i}^{7}}{\theta^{8}}\mathbb{I}_{(0,\theta)}(x_{i}) = \frac{8^{n}}{\theta^{8n}}\left(\prod_{i=1}^{n}x_{i}^{7}\right)\mathbb{I}_{\{x_{(n)} < \theta\}}.
+		\]
+		Para $\theta > x_{(n)}$, la función $L(\theta)$ es proporcional a $\theta^{-8n}$, que es estrictamente decreciente en $\theta$. Por lo tanto, el máximo se alcanza en el límite inferior permitido por la función indicadora:
+		\[
+			\widehat{\theta}_{\text{EMV}} = X_{(n)} = \max\left(X_{1},\dotsc,X_{n}\right).
+		\]
+
+		\textbf{3. ¿Cuál es mejor?}
+		El estimador $\widehat{\theta}_{\text{EMV}} = X_{(n)}$ (o su versión insesgada $\frac{8n+1}{8n}X_{(n)}$) es \textbf{mejor} que $\widehat{\theta}_{\text{MoM}}$. Al ser una distribución con soporte dependiente de $\theta$, el máximo de la muestra es la estadística suficiente mínima para $\theta$ y su varianza disminuye como $O(1/n^{2})$, frente al decaimiento $O(1/n)$ de $\widehat{\theta}_{\text{MoM}}$, proporcionando un error cuadrático medio sustancialmente menor.
+	\end{solution}
+
+	\question
+
+	Sea $X_{1},\dotsc,X_{n}$ una muestra aleatoria de una distribución $\operatorname{Unif}\left(\theta_{1},\theta_{2}\right)$.
+	Primero con el método de momentos halle el estimador de $\theta=\left(\theta_{1},\theta_{2}\right)$, y luego
+	utilice el método de máxima verosimilitud para hacer la estimación.
+
+	\begin{solution}
+		\textbf{1. Estimación por el Método de Momentos:}
+		Para $X \sim \operatorname{Unif}(\theta_{1}, \theta_{2})$, la media y la varianza teóricas son:
+		\[
+			\mathbb{E}[X] = \frac{\theta_{1}+\theta_{2}}{2}, \quad \operatorname{Var}(X) = \frac{(\theta_{2}-\theta_{1})^{2}}{12}.
+		\]
+		Igualando a los momentos muestrales (media muestral $\overline{X}$ y varianza muestral $S_{n}^{2} = \frac{1}{n}\sum_{i=1}^{n}(X_{i}-\overline{X})^{2}$):
+		\[
+			\frac{\theta_{1}+\theta_{2}}{2} = \overline{X} \implies \theta_{1}+\theta_{2} = 2\overline{X},
+		\]
+		\[
+			\frac{(\theta_{2}-\theta_{1})^{2}}{12} = S_{n}^{2} \implies \theta_{2}-\theta_{1} = \sqrt{12 S_{n}^{2}} = 2\sqrt{3}S_{n}.
+		\]
+		Resolviendo el sistema lineal de dos ecuaciones:
+		\begin{align*}
+			\widehat{\theta}_{1,\text{MoM}} & = \overline{X} - \sqrt{3}S_{n}, \\
+			\widehat{\theta}_{2,\text{MoM}} & = \overline{X} + \sqrt{3}S_{n}.
+		\end{align*}
+
+		\textbf{2. Estimación por Máxima Verosimilitud:}
+		La verosimilitud conjunta es:
+		\[
+			L(\theta_{1}, \theta_{2}) = \prod_{i=1}^{n} \frac{1}{\theta_{2}-\theta_{1}}\mathbb{I}_{[\theta_{1}, \theta_{2}]}(x_{i}) = \frac{1}{(\theta_{2}-\theta_{1})^{n}}\mathbb{I}_{\{\theta_{1} \le x_{(1)}\}}\mathbb{I}_{\{x_{(n)} \le \theta_{2}\}}.
+		\]
+		Para maximizar $L(\theta_{1}, \theta_{2})$ se debe minimizar la distancia $\theta_{2}-\theta_{1}$ sujeto a las restricciones $\theta_{1} \le x_{(1)}$ y $\theta_{2} \ge x_{(n)}$. Los valores que hacen mínima dicha diferencia son:
+		\begin{align*}
+			\widehat{\theta}_{1,\text{EMV}} & = X_{(1)} = \min\left(X_{1},\dotsc,X_{n}\right), \\
+			\widehat{\theta}_{2,\text{EMV}} & = X_{(n)} = \max\left(X_{1},\dotsc,X_{n}\right).
+		\end{align*}
+	\end{solution}
+
+	\question
+
+	El peso de ciertos paquetes de mantequilla varía aleatoriamente entre dos valores $a$ y $b$.
+	El peso se ajusta a una distribución $\operatorname{Unif}\left(a,b\right)$.
+	Utilizando el método de momentos, halle los valores estimados de $a$ y $b$, con la siguiente muestra (expresada en gramos):
+	$200.4$, $200.5$, $200.9$, $200.8$, $200.1$.
+
+	\begin{solution}
+		Para la distribución uniforme continua $\operatorname{Unif}(a, b)$, el primer momento y el segundo momento central están dados por:
+		\[
+			\mu = \frac{a+b}{2}, \quad \sigma^{2} = \frac{(b-a)^{2}}{12}.
+		\]
+		Calculamos la media muestral $\overline{x}$ y la varianza muestral $m_{2} = \frac{1}{n}\sum_{i=1}^{n}(x_{i}-\overline{x})^{2}$ con $n=5$:
+		\[
+			\overline{x} = \frac{200.4 + 200.5 + 200.9 + 200.8 + 200.1}{5} = \frac{1002.7}{5} = 200.54\text{ g}.
+		\]
+		Calculando las desviaciones al cuadrado $(x_{i}-\overline{x})^{2}$:
+		\begin{align*}
+			(200.4 - 200.54)^{2} & = (-0.14)^{2} = 0.0196, \\
+			(200.5 - 200.54)^{2} & = (-0.04)^{2} = 0.0016, \\
+			(200.9 - 200.54)^{2} & = (0.36)^{2}  = 0.1296, \\
+			(200.8 - 200.54)^{2} & = (0.26)^{2}  = 0.0676, \\
+			(200.1 - 200.54)^{2} & = (-0.44)^{2} = 0.1936.
+		\end{align*}
+		Sumando los cuadrados:
+		\[
+			\sum_{i=1}^{5}(x_{i}-\overline{x})^{2} = 0.0196 + 0.0016 + 0.1296 + 0.0676 + 0.1936 = 0.4120.
+		\]
+		Por lo tanto, la varianza con divisor $n=5$ es:
+		\[
+			m_{2} = \frac{0.4120}{5} = 0.0824\text{ g}^{2}.
+		\]
+		El semiancho del intervalo está dado por:
+		\[
+			c = \sqrt{3 m_{2}} = \sqrt{3 \cdot 0.0824} = \sqrt{0.2472} \approx 0.497192\text{ g}.
+		\]
+		Por el método de momentos, los valores estimados de $a$ y $b$ son:
+		\begin{align*}
+			\widehat{a} & = \overline{x} - \sqrt{3m_{2}} = 200.54 - 0.4972 = 200.0428\text{ g}, \\
+			\widehat{b} & = \overline{x} + \sqrt{3m_{2}} = 200.54 + 0.4972 = 201.0372\text{ g}.
+		\end{align*}
+	\end{solution}
+
+	\question
+
+	Si $X$ es la variable aleatoria definida como el número de jugadores de fútbol peruano, de un total de $18$
+	que concentran para un partido, que no se cuida antes de los encuentros.
+	Se quiere estimar la proporción $p$ de jugadores de un equipo de fútbol peruano, de un total de $18$ que concentra,
+	que no se cuida antes de los partidos con la muestra: $16$, $17$, $15$, $14$, $18$.
+
+	\begin{solution}
+		Cada observación $X_{i}$ representa el número de jugadores que no se cuidan de un total de $m = 18$ concentrados, por lo que modelamos cada dato como una variable binomial independiente:
+		\[
+			X_{i} \sim \operatorname{Binomial}(m=18, p), \quad i=1,\dotsc,n, \quad\text{con } n = 5.
+		\]
+		La función de verosimilitud de la muestra observada es:
+		\[
+			L(p) = \prod_{i=1}^{n} \binom{18}{x_{i}} p^{x_{i}}(1-p)^{18-x_{i}} = \left[\prod_{i=1}^{n}\binom{18}{x_{i}}\right] p^{\sum_{i=1}^{n} x_{i}} (1-p)^{18n - \sum_{i=1}^{n} x_{i}}.
+		\]
+		Tomando el logaritmo natural y derivando respecto a $p$:
+		\[
+			\ln L(p) = \text{cte} + \left(\sum_{i=1}^{n} x_{i}\right)\ln p + \left(18n - \sum_{i=1}^{n} x_{i}\right)\ln(1-p),
+		\]
+		\[
+			\frac{\mathrm{d}\ln L(p)}{\mathrm{d}p} = \frac{\sum_{i=1}^{n} x_{i}}{p} - \frac{18n - \sum_{i=1}^{n} x_{i}}{1-p} = 0.
+		\]
+		Despejando $p$, obtenemos el estimador de máxima verosimilitud:
+		\[
+			\widehat{p} = \frac{\sum_{i=1}^{n} X_{i}}{18n} = \frac{\overline{X}}{18}.
+		\]
+
+		\textbf{Cálculo con la muestra dada:}
+		La muestra es: $16, 17, 15, 14, 18$, con tamaño $n = 5$.
+		Calculamos la suma total de jugadores que no se cuidan:
+		\[
+			\sum_{i=1}^{5} x_{i} = 16 + 17 + 15 + 14 + 18 = 80.
+		\]
+		El número total de oportunidades observadas es $18 \times 5 = 90$.
+		Sustituyendo en la fórmula del estimador:
+		\[
+			\widehat{p} = \frac{80}{90} = \frac{8}{9} \approx 0.8889 \quad (88.89\%).
+		\]
+		Por lo tanto, la proporción estimada de jugadores que no se cuidan antes de los partidos es $\widehat{p} = \frac{8}{9} \approx 0.8889$.
+	\end{solution}
+	% \question % fotos/12.jpg — ejercicio 21
+
+	% Suponga que la variable aleatoria definida como el número de asaltos
+	% a transeúntes por día en el distrito de San Martín de Porras tiene
+	% distribución $\operatorname{Poisson}(\lambda)$.
+	% Se sabe que el promedio de asaltos a transeúntes en ese distrito
+	% puede ser $2$ o $5$.
+	% Con una muestra unitaria de esa distribución, estime con el método
+	% de máxima verosimilitud a $\lambda$.
+
+	% \question % fotos/12.jpg — ejercicio 22
+
+	% Si $X$ es la variable aleatoria definida como el número de jugadores
+	% del fútbol peruano, de un total de 18 que concentran para un
+	% partido, que no se cuida antes de los encuentros, se quiere estimar
+	% la proporción $p$ de jugadores de un equipo del fútbol peruano, de
+	% un total de 18 que concentra, que no se cuida antes de los partidos
+	% con la muestra: $16$, $17$, $15$, $14$, $18$.
+
+\end{questions}
+
+\vfill
+\begin{flushright}\bfseries
+	Lima, 24 de septiembre de 2026
+\end{flushright}
+
+\end{document}
+agy --conversation=0249faec-993e-4b96-b13f-63b1f7d21632

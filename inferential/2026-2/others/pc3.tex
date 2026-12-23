@@ -1,0 +1,58 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'nav', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'nav', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+\begin{center}
+	\sffamily\bfseries\Large
+	Estadística Inferencial~CM 2H2 A\\
+	Práctica Calificada N$^{\circ}$3
+\end{center}
+
+\begin{center}
+	\fbox{\fbox{\parbox{5.5in}
+			{\centering
+				Responda las preguntas justificando detalladamente cada paso.
+				Se evaluará el rigor matemático, la claridad en el desarrollo
+				y la interpretación probabilística de los resultados.
+			}}}
+\end{center}
+\vspace{0.1in}
+\makebox[\textwidth]{Nombres y apellidos del alumno:\enspace\hrulefill}
+\vspace{0.2in}
+\providecommand{\name}{Fidel Jara Huanca / Joaquin Pérez}
+\makebox[\textwidth]{Nombres y apellidos del profesor:\enspace \name.\hfill}
+
+\begin{questions}
+	\input{pc3_q1}
+	\input{pc3_q2}
+	\input{pc3_q3}
+	% \cleardoublepage
+	\input{pc3_q4}
+\end{questions}
+\vfill
+\begin{flushright}\bfseries
+	Facultad de Ciencias\\[2mm]
+	Universidad Nacional de Ingeniería\\[2mm]
+	19 de noviembre de 2026
+\end{flushright}
+\end{document}
+codex resume 01a1eb9f-71ce-7e12-9143-fcfacfc8afcc
+https://pages.stat.wisc.edu/~shao/stat610/Casella_Berger_Statistical_Inference.pdf
+copilot --resume=ec52d9aa-e309-4c70-b765-fd4b268d006a

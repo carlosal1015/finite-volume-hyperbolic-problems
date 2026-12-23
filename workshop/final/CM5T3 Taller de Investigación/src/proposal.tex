@@ -1,0 +1,126 @@
+\chapter{Propuesta de Investigación Futura}\label{cha:propuesta}
+
+El presente trabajo ha sentado las bases para el análisis de sistemas
+hiperbólicos lineales mediante el uso de \texttt{CLAWPACK},
+utilizando como caso de estudio las ecuaciones de la acústica.
+Una extensión natural y de gran relevancia científica y de ingeniería
+es la aplicación de estas técnicas a sistemas no lineales,
+específicamente a las ecuaciones de la dinámica de gases.
+
+\section{Extensión a Flujo Compresible: Las Ecuaciones de Euler}
+
+A diferencia de las ondas acústicas, que son perturbaciones
+infinitesimales, el flujo de un gas compresible a altas velocidades
+es un fenómeno inherentemente no lineal.
+Las ondas pueden ``empinarse'' y formar discontinuidades (ondas de
+choque), y las interacciones entre ondas son mucho más complejas.
+Este fenómeno se modela mediante las \textbf{ecuaciones de Euler}, un
+sistema de leyes de conservación no lineales para la densidad
+($\rho$), el momento ($\rho u$) y la energía total ($E$).
+
+En una dimensión, el sistema de Euler se escribe como
+\begin{equation}
+	\diffp{q}{t}+
+	\diffp{f\left(q\right)}{x}=
+	0
+\end{equation}
+donde el vector de estados $q$ y el vector de flujo $f\left(q\right)$
+son
+\begin{equation}
+	q=
+	\begin{pmatrix}
+		\rho   \\
+		\rho u \\
+		E
+	\end{pmatrix},\quad
+	f\left(q\right)=
+	\begin{pmatrix}
+		\rho u       \\
+		\rho u^2 + p \\
+		u\left(E+p\right)
+	\end{pmatrix}
+\end{equation}
+El sistema se cierra con una ecuación de estado que relaciona la
+presión $p$ con las variables conservadas, típicamente la ley del gas
+ideal
+\begin{equation}
+	p=
+	\left(\gamma-1\right)
+	\left(E-\frac{1}{2}\rho u^{2}\right)
+\end{equation}
+donde $\gamma$ es el coeficiente de dilatación adiabática.
+
+\section{Objetivos Específicos}
+
+La investigación futura se centrará en los siguientes objetivos:
+
+\begin{description}
+	\item[Implementar un Solucionador de Riemann para las Ecuaciones de Euler]
+
+	      Desarrollar o adaptar un solucionador de Riemann exacto o
+	      aproximado (como el de Roe o HLL) para el sistema de Euler
+	      dentro del marco de \texttt{CLAWPACK}.
+
+	\item[Analizar el Problema del Tubo de Choque]
+
+	      Simular el problema clásico del tubo de choque (problema de
+	      Riemann para las ecuaciones de Euler) para validar la
+	      implementación.
+	      Este problema es fundamental ya que su solución contiene los
+	      tres tipos de ondas no lineales: ondas de choque,
+	      discontinuidades de contacto y ondas de rarefacción.
+
+	\item[Extender el Análisis a Simetría Radial]
+
+	      Adaptar la simulación del tubo de choque para estudiar
+	      explosiones o implosiones con simetría esférica, incorporando
+	      el término fuente geométrico correspondiente en la
+	      formulación 1D y comparando con una simulación 2D.
+
+	\item[Evaluar el Rendimiento de los Limitadores]
+
+	      Investigar el efecto de diferentes funciones limitadoras
+	      (minmod, superbee, MC) en la resolución de las
+	      discontinuidades y en la precisión de las zonas de flujo suave.
+\end{description}
+
+\section{Metodología y Cronograma}
+
+\begin{itemize}
+
+	\item
+
+	      Estudio teórico y de implementación.
+	      Revisión de la literatura sobre solucionadores de Riemann
+				para las ecuaciones de Euler.
+	      Adaptación e implementación de un solucionador en la
+				estructura de \texttt{CLAWPACK}.
+
+	\item
+
+	      Validación y simulación 1D.
+	      Realización de simulaciones del problema del tubo de choque
+				de Sod y otros casos de prueba.
+	      Análisis de convergencia y comparación con soluciones
+				exactas.
+
+	\item
+
+	      Simulación con simetría radial.
+	      Modificación del código para incluir términos fuente
+				geométricos para simetría esférica.
+	      Realización de simulaciones 1D y 2D y análisis comparativo.
+
+	\item
+
+	      Análisis de resultados y redacción.
+	      Consolidación de los resultados, generación de gráficos y
+				redacción de los capítulos correspondientes a las
+				conclusiones y el reporte final.
+\end{itemize}
+
+% Esta línea de investigación no solo profundizará en la aplicación
+% de métodos de volúmenes finitos, sino que también abrirá la puerta
+% al estudio de problemas de dinámica de gases de gran interés
+% práctico, como el diseño de toberas, el reingreso de vehículos
+% espaciales o la simulación de explosiones.

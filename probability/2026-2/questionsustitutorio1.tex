@@ -1,0 +1,78 @@
+\question
+
+El número de llamadas que recibe un centro de atención al cliente
+sigue una distribución de Poisson a razón promedio de $4$ llamadas
+cada $10$ minutos.
+
+\begin{parts}
+	\part[2]
+
+	Sea $X\sim\operatorname{Poisson}\left(\lambda\right)$ con $\lambda>0$.
+	Demuestre que $\forall k\geq 1$:
+	\begin{math}
+		\mathbb{P}
+		\left[X=k\right]=
+		\frac{\lambda}{k}
+		\mathbb{P}
+		\left[X=k-1\right]
+	\end{math},
+	y deduzca que $\forall m\in\mathbb{N}$ con $m>\lambda$:
+	\begin{math}
+		\mathbb{P}
+		\left[X\geq m\right]\leq
+		\mathbb{P}
+		\left[X=m\right]
+		\frac{m+1}{m+1-\lambda}
+	\end{math}.
+
+	\part[1]
+
+	En un periodo de $10$ minutos, calcule la probabilidad de recibir
+	exactamente $6$ llamadas.
+
+	\part[1]
+
+	En un periodo de $10$ minutos, calcule la probabilidad de recibir
+	como máximo $2$ llamadas.
+
+	\part[1]
+
+	En un periodo de $15$ minutos, calcule la probabilidad de recibir
+	al menos $1$ llamada.
+\end{parts}
+
+\begin{solutionordottedlines}
+	\begin{parts}
+		\part
+		Para $k \geq 1$:
+		\begin{equation*}
+			\frac{\mathbb{P}(X = k)}{\mathbb{P}(X = k - 1)} = \frac{e^{-\lambda}\lambda^k / k!}{e^{-\lambda}\lambda^{k-1}/(k-1)!} = \frac{\lambda}{k} \implies \mathbb{P}(X = k) = \frac{\lambda}{k}\mathbb{P}(X = k - 1).
+		\end{equation*}
+		Para $j \geq 0$ y $m > \lambda$:
+		\begin{equation*}
+			\mathbb{P}(X = m + j) = \mathbb{P}(X = m) \prod_{i=1}^j \frac{\lambda}{m + i} \leq \mathbb{P}(X = m) \left( \frac{\lambda}{m + 1} \right)^j.
+		\end{equation*}
+		Sumando sobre $j \geq 0$ (notando que $\frac{\lambda}{m+1} < 1$):
+		\begin{equation*}
+			\mathbb{P}(X \geq m) = \sum_{j=0}^{\infty} \mathbb{P}(X = m + j) \leq \mathbb{P}(X = m) \sum_{j=0}^{\infty} \left( \frac{\lambda}{m + 1} \right)^j = \mathbb{P}(X = m) \frac{m + 1}{m + 1 - \lambda}.
+		\end{equation*}
+
+		\part
+		Con $\lambda = 4$ llamadas en $10$ minutos:
+		\begin{equation*}
+			\mathbb{P}(X = 6) = \frac{e^{-4} 4^6}{6!} = \frac{4096}{720} e^{-4} = \frac{256}{45} e^{-4} \approx 0.1042.
+		\end{equation*}
+
+		\part
+		Con $\lambda = 4$ llamadas en $10$ minutos:
+		\begin{align*}
+			\mathbb{P}(X \leq 2) & = \sum_{k=0}^{2} \frac{e^{-4} 4^k}{k!} = e^{-4}\left(1 + 4 + \frac{16}{2}\right) = 13e^{-4} \approx 0.2381.
+		\end{align*}
+
+		\part
+		En $15$ minutos, el promedio proporcional es $\lambda' = 4 \times \frac{15}{10} = 6$. Sea $Y \sim \operatorname{Poisson}(6)$:
+		\begin{equation*}
+			\mathbb{P}(Y \geq 1) = 1 - \mathbb{P}(Y = 0) = 1 - e^{-6} \approx 1 - 0.00248 = 0.9975.
+		\end{equation*}
+	\end{parts}
+\end{solutionordottedlines}

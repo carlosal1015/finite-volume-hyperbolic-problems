@@ -1,0 +1,55 @@
+\question[5]
+
+Usando datos diarios reanalizados ERA5 para Lima y Arequipa en octubre
+de 2024, se obtienen las varianzas muestrales siguientes con
+$n_1=n_2=31$ observaciones:
+\[
+	s_1^2=\qty{0.191290}{\degreeCelsius\squared},
+	\qquad
+	s_2^2=\qty{0.966559}{\degreeCelsius\squared}.
+\]
+
+Justifique la distribución del estadístico y, suponiendo normalidad,
+pruebe
+$H_0\colon\sigma_1^2=\sigma_2^2$ contra
+$H_1\colon\sigma_1^2\neq\sigma_2^2$ al nivel $\alpha=0.02$.
+
+\textit{Sugerencia}: bajo $H_0$, use
+$F=\frac{S_1^2}{S_2^2}\sim F_{n_1-1,n_2-1}$.
+
+\noindent\textit{Fuente}: datos diarios reanalizados ERA5,
+Open-Meteo, Lima y Arequipa, del 1 al 31 de octubre de 2024,
+\url{https://open-meteo.com/en/docs/historical-weather-api}.
+% \((-12.0464,-77.0428)\) \((-16.409,-71.537)\)
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=.82\textwidth]{pc3_assets/pc3_q3_f.pdf}
+	\end{center}
+
+	Se contrasta
+	\[
+		H_0\colon\sigma_1^2=\sigma_2^2
+		\quad\text{frente a}\quad
+		H_1\colon\sigma_1^2\neq\sigma_2^2.
+	\]
+	Bajo normalidad,
+	\[
+		F=\frac{S_1^2}{S_2^2}\sim F_{30,30}.
+	\]
+	El estadístico observado es
+	\[
+		f_{\mathrm{obs}}
+		=\frac{0.191290}{0.966559}
+		=0.197909.
+	\]
+	Los límites bilaterales al \qty{2}{\percent} son
+	\[
+		F_{0.01}(30,30)=0.419117,
+		\qquad
+		F_{0.99}(30,30)=2.385967.
+	\]
+	Como $f_{\mathrm{obs}}<0.419117$, se rechaza $H_0$.
+	El valor $p$ bilateral aproximado es $2.78\times10^{-5}$,
+	por lo que hay evidencia de que la variabilidad diaria en Lima
+	es menor que en Arequipa durante el periodo estudiado.
+\end{solution}

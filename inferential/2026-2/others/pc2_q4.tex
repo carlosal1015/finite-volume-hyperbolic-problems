@@ -1,0 +1,64 @@
+\question
+
+Una forma natural de estimar el parámetro desconocido de la densidad conjunta (o función de verosimilitud) de una m.a.s. $X_{1},\dotsc,X_{n}$ de $X\sim f(x/\theta)$ es maximizando la misma, es decir, resolviendo
+\begin{equation*}
+	\max_{\theta} f(x_{1},\dotsc,x_{n}/\theta) = \prod_{i=1}^{n}f(x_{i}/\theta)
+\end{equation*}
+Despejando $\theta$ del problema de maximización anterior se obtiene el Estimador Máximo Verosímil (EMV) de $\theta$.
+
+\begin{parts}
+	\part[3]
+	Sea $X_{1},\dotsc,X_{n}$ una m.a.s. de $X$ con ley $f(x/\theta)$, tal que las dos primeras derivadas de $f(x/\theta)$ existen y que $f(x/\theta) > 0$. Sea $L = \ln f(x_{1},\dotsc,x_{n}/\theta)$, muestre que el problema anterior es equivalente a resolver:
+	\begin{equation*}
+		\max_{\theta} L
+	\end{equation*}
+
+	\part[2]
+	Aplique el resultado anterior para encontrar el EMV $\hat{\lambda}$ de $\lambda$ en el caso de una m.a.s. de una v.a. $X\sim\mathrm{Poisson}(\lambda)$.
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part Escribamos $f_{n}(\theta) \coloneqq f(x_{1},\dotsc,x_{n}/\theta) = \prod_{i=1}^{n}f(x_{i}/\theta) > 0$ y $L(\theta) = \ln f_{n}(\theta)$. Como $f(x/\theta) > 0$, $L$ está bien definida en todo el dominio de $\theta$.
+
+		El logaritmo natural es una función estrictamente creciente en $(0,+\infty)$: para cualesquiera $\theta_{1},\theta_{2}$,
+		\begin{equation*}
+			f_{n}(\theta_{1}) \leq f_{n}(\theta_{2})
+			\iff
+			\ln f_{n}(\theta_{1}) \leq \ln f_{n}(\theta_{2}).
+		\end{equation*}
+		En particular, un máximo global de $f_{n}$ es máximo global de $L$ y viceversa, de modo que ambos problemas comparten el mismo conjunto de soluciones:
+		\begin{equation*}
+			\arg\max_{\theta} f_{n}(\theta) = \arg\max_{\theta} L(\theta).
+		\end{equation*}
+		El mismo resultado se obtiene por cálculo diferencial en los puntos interiores del dominio (donde las derivadas existen): por la regla de la cadena,
+		\begin{equation*}
+			\frac{\partial L}{\partial \theta} = \frac{1}{f_{n}(\theta)}\frac{\partial f_{n}}{\partial \theta}
+			\qquad\text{y, como } f_{n}(\theta)>0,\qquad
+			\frac{\partial L}{\partial \theta} = 0 \iff \frac{\partial f_{n}}{\partial \theta} = 0,
+		\end{equation*}
+		es decir, los puntos críticos de ambos problemas coinciden. Adicionalmente, si $f_{n}(\theta)>0$ dos veces diferenciable, la condición de segundo orden también se preserva:
+		$\frac{\partial^{2} L}{\partial \theta^{2}} = \frac{f_{n}''}{f_{n}}-\left(\frac{f_{n}'}{f_{n}}\right)^{2}$, que en un punto crítico ($f_{n}'=0$) se reduce a $f_{n}''/f_{n}$, y $f_{n}>0$ conserva el signo. Por tanto, resolver $\max_{\theta}L$ es equivalente a resolver $\max_{\theta}f(x_{1},\dotsc,x_{n}/\theta)$. (Como $L(\theta) = \sum_{i=1}^{n}\ln f(x_{i}/\theta)$, el logaritmo transforma además un producto en una suma, lo que simplifica la derivación.)
+
+		\part Para $X\sim\mathrm{Poisson}(\lambda)$, $f(x/\lambda) = \dfrac{e^{-\lambda}\lambda^{x}}{x!}$, $x = 0,1,2,\dotsc$. La verosimilitud y su logaritmo son
+		\begin{align*}
+			L(\lambda) & = \prod_{i=1}^{n}\frac{e^{-\lambda}\lambda^{x_{i}}}{x_{i}!} = \frac{e^{-n\lambda}\lambda^{\sum_{i=1}^{n}x_{i}}}{\prod_{i=1}^{n}x_{i}!}, \\
+			\ell(\lambda) & = \ln L(\lambda) = -n\lambda+\left(\sum_{i=1}^{n}x_{i}\right)\ln\lambda-\sum_{i=1}^{n}\ln(x_{i}!).
+		\end{align*}
+		Derivando con respecto a $\lambda$ e igualando a cero:
+		\begin{equation*}
+			\ell'(\lambda) = -n+\frac{\sum_{i}x_{i}}{\lambda} = 0
+			\implies
+			\lambda = \frac{\sum_{i=1}^{n}x_{i}}{n} = \overline{x}.
+		\end{equation*}
+		Ya que $\ell''(\lambda) = -\frac{\sum_{i}x_{i}}{\lambda^{2}} < 0$ (salvo el caso degenerado $\sum_{i}x_{i}=0$, en que $\ell$ es constante en $\lambda$), el punto crítico es un máximo. Por tanto, el EMV de $\lambda$ es
+		\begin{equation*}
+			\hat{\lambda} = \overline{X} = \frac{1}{n}\sum_{i=1}^{n}X_{i},
+		\end{equation*}
+		que coincide con el estimador por momentos, como corresponde a la familia de Poisson en la que $\mathbb{E}(X) = \lambda$.
+	\end{parts}
+
+	\paragraph{Verificación en Python}
+	\inputminted[fontsize=\small,frame=single]{python}{pc2_q4.py}
+	\inputminted[fontsize=\small,frame=single]{text}{pc2_q4.txt}
+\end{solution}

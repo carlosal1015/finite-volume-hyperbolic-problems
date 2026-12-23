@@ -1,0 +1,142 @@
+\documentclass[
+	spanish,
+	addpoints,
+	intlimits,
+	% answers,
+	a4paper,
+	11pt
+]{exam}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[svgnames]{xcolor}
+\usepackage{libertine}
+\usepackage{geometry}
+\geometry{
+	left = 2cm,
+	right = 2cm,
+	top = 2cm,
+	bottom = 3cm
+}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{diffcoeff}
+\usepackage{amsthm}
+\usepackage[shortlabels]{enumitem}
+\usepackage[per-mode = symbol]{siunitx}
+\usepackage{nicematrix}
+\usepackage{systeme}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage{chemformula}
+\usetikzlibrary{
+    arrows.meta,
+    calc,
+    patterns,
+    shapes.geometric,
+    decorations.pathreplacing,
+    positioning,
+    backgrounds,
+    decorations.markings,
+    decorations.pathmorphing,
+    shadows.blur,
+		babel
+}
+\usepackage{hyperref}
+\theoremstyle{definition}
+\newtheorem{definition}{Definición}
+\pagestyle{headandfoot}
+
+\usepackage{minted}
+\setminted{breaklines=true,numbersep=3pt}
+\setmonofont{Fira Code}[Contextuals=Alternate,Scale=MatchLowercase] % JetBrains Mono, Fira Mono, Intel One Mono, IBM Plex Mono https://hackingcpp.com/dev/coding_fonts.html
+% \setmainfont{TeX Gyre Pagella}
+\renewcommand{\solutiontitle}{\noindent\textbf{Solución}\par\noindent}
+\renewcommand\listingscaption{Listado}
+\newcommand{\unmarkedfntext}[1]{%
+	\begingroup
+	\renewcommand\thefootnote{}\footnote{#1}%
+	\addtocounter{footnote}{-1}%
+	\endgroup
+}
+
+\difdef{c}{L}{op-symbol=\mathop{}\!\mathbin\bigtriangleup}
+
+\pointpoints{Punto}{Puntos}
+\bracketedpoints
+\newcolumntype{C}{>{$}c<{$}}
+\footer{}{Página \thepage\ de \numpages}{}
+\decimalpoint
+
+\let\oldforall\forall
+\renewcommand{\forall}{\oldforall \, }
+\let\oldexist\exists
+\renewcommand{\exists}{\oldexist \: }
+\newcommand\existu{\oldexist! \: }
+
+\usetikzlibrary{
+    arrows.meta,
+    calc,
+    patterns,
+    shapes.geometric,
+    decorations.pathreplacing,
+    positioning,
+    backgrounds,
+    decorations.markings,
+    decorations.pathmorphing,
+    shadows.blur
+}
+
+\tikzset{
+    % Bloques de diagramas de flujo
+    profblock/.style={
+        rectangle,
+        draw=uniblue!80,
+        fill=white,
+        thick,
+        rounded corners=4pt,
+        align=center,
+        inner sep=6pt,
+        font=\small,
+        blur shadow={shadow blur steps=5, shadow blur radius=1.5pt, shadow opacity=15}
+    },
+    profmain/.style={
+        profblock,
+        fill=uniblue,
+        text=white,
+        font=\small\bfseries
+    },
+    profsub/.style={
+        profblock,
+        fill=unigray,
+        draw=unidarkgray!50,
+        font=\footnotesize
+    },
+    profarr/.style={
+        -{Stealth[scale=1.2]},
+        thick,
+        color=uniblue!90
+    },
+    proffillbox/.style={
+        draw=unidarkgray!30,
+        fill=unigray!50,
+        rounded corners=8pt
+    },
+    % Cotas / Dimensiones
+    profdim/.style={
+        {Stealth[length=2mm]}-{Stealth[length=2mm]},
+        thick,
+        color=unidarkgray
+    }
+}
+
+\definecolor{uniblue}{RGB}{15, 34, 64}       % Azul institucional profundo
+\definecolor{uniteal}{RGB}{0, 128, 128}      % Teal elegante
+\definecolor{unicoral}{RGB}{220, 53, 69}     % Rojo/Coral de acento
+\definecolor{unigray}{RGB}{245, 247, 250}    % Fondo claro para nodos
+\definecolor{unidarkgray}{RGB}{70, 80, 95}  % Bordes y líneas auxiliares
+
+\newcommand{\eabs}{\varepsilon}
+\newcommand{\erel}{\delta}
+\newcommand{\cond}{\eta}

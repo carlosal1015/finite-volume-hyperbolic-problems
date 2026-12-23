@@ -1,0 +1,69 @@
+\question
+
+Sea $\left(\Omega,\mathcal{F},\mathbb{P}\right)$ un espacio de
+probabilidad y sean $A,B,C\in\mathcal{F}$ tres eventos.
+
+\begin{parts}
+	\part[4]
+
+	Demuestre la desigualdad de Bonferroni para tres eventos:
+	\begin{equation*}
+		\mathbb{P}\left(A\cap B\cap C\right)\geq
+		\mathbb{P}\left(A\right)+
+		\mathbb{P}\left(B\right)+
+		\mathbb{P}\left(C\right)-
+		2.
+	\end{equation*}
+
+	\part
+
+	Suponga que
+	\begin{math}
+		\mathbb{P}\left(A\right)=
+		\mathbb{P}\left(B\right)=
+		\mathbb{P}\left(C\right)=
+		0.8
+	\end{math}.
+
+	\begin{subparts}
+		\subpart[3]
+
+		Calcule la cota inferior garantizada por el resultado anterior
+		para $\mathbb{P}\left(A\cap B\cap C\right)$.
+
+		\subpart[3]
+
+		¿Es posible que la intersección $A\cap B\cap C$ sea el evento vacío?
+		Justifique su respuesta rigurosamente a partir de la cota obtenida.
+	\end{subparts}
+\end{parts}
+
+\begin{solution}
+	\begin{parts}
+		\part Por la ley del complemento y la ley de De Morgan:
+		\begin{equation*}
+			\mathbb{P}\left(A\cap B\cap C\right) = 1 - \mathbb{P}\left(\overline{A\cap B\cap C}\right) = 1 - \mathbb{P}\left(\overline{A}\cup\overline{B}\cup\overline{C}\right).
+		\end{equation*}
+		Por la desigualdad de Boole (subaditividad de la probabilidad):
+		\begin{equation*}
+			\mathbb{P}\left(\overline{A}\cup\overline{B}\cup\overline{C}\right) \leq \mathbb{P}\left(\overline{A}\right) + \mathbb{P}\left(\overline{B}\right) + \mathbb{P}\left(\overline{C}\right).
+		\end{equation*}
+		Sustituyendo $\mathbb{P}(\overline{E}) = 1 - \mathbb{P}(E)$:
+		\begin{align*}
+			\mathbb{P}\left(A\cap B\cap C\right) &\geq 1 - \left[\mathbb{P}\left(\overline{A}\right) + \mathbb{P}\left(\overline{B}\right) + \mathbb{P}\left(\overline{C}\right)\right] \\
+			&= 1 - \left[\left(1 - \mathbb{P}(A)\right) + \left(1 - \mathbb{P}(B)\right) + \left(1 - \mathbb{P}(C)\right)\right] \\
+			&= \mathbb{P}\left(A\right) + \mathbb{P}\left(B\right) + \mathbb{P}\left(C\right) - 2.
+		\end{align*}
+
+		\part
+		\begin{subparts}
+			\subpart Evaluando directamente en la cota demostrada:
+			\begin{equation*}
+				\mathbb{P}\left(A\cap B\cap C\right) \geq 0.8 + 0.8 + 0.8 - 2 = 2.4 - 2 = 0.4.
+			\end{equation*}
+			Por consiguiente, la cota inferior es $0.4$.
+
+			\subpart No es posible. Por los axiomas de Kolmogórov, la probabilidad del evento vacío es idénticamente nula: $\mathbb{P}(\emptyset) = 0$. Como hemos demostrado que $\mathbb{P}(A\cap B\cap C) \geq 0.4 > 0$, se deduce que necesariamente $A\cap B\cap C \neq \emptyset$.
+		\end{subparts}
+	\end{parts}
+\end{solution}

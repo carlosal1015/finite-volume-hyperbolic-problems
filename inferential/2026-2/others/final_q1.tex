@@ -1,0 +1,71 @@
+\question
+
+Para evaluar la eficacia de una vacuna antialérgica, se administró a un grupo de $100$ personas y se comparó con un grupo de control de $100$ personas no vacunadas. Se registraron $8$ casos de alergia en el grupo vacunado y $25$ en el de control. Al nivel de significación $\alpha = \qty{5}{\percent}$, ¿disminuye la vacuna significativamente la incidencia de alergia?
+
+\noindent\textit{Sugerencia:} Formule el contraste unilateral $H_0\colon p_1 \ge p_2$ frente a $H_1\colon p_1 < p_2$, estime la proporción combinada $\bar{p} = \frac{x_1 + x_2}{n_1 + n_2}$ y aplique la aproximación asintótica normal.
+
+\begin{solution}
+	\begin{center}
+		\includegraphics[width=0.82\textwidth]{final_assets/final_q1_vacuna.pdf}
+	\end{center}
+
+	Sean $p_{1}$ y $p_{2}$ las proporciones poblacionales de pacientes
+	que desarrollan alergia en el grupo vacunado y en el grupo testigo
+	(no vacunado), respectivamente.
+	La muestra registra $n_{1}=100$ con $x_{1}=8$ ($\hat{p}_{1}=0.08$)
+	y $n_{2}=100$ con $x_{2}=25$ ($\hat{p}_{2}=0.25$).
+
+	Para evaluar si la vacuna disminuye significativamente la
+	incidencia de la alergia, se plantea el contraste unilateral a la
+	izquierda:
+	\begin{equation*}
+		H_{0}\colon p_{1}\geq p_{2}
+		\text{ frente a }
+		H_{1}\colon p_{1}<p_{2}.
+	\end{equation*}
+	Bajo la hipótesis nula en la frontera $p_{1}=p_{2}=p$, el estimador
+	de máxima verosimilitud de la proporción combinada es
+	\begin{equation*}
+		\bar{p}=
+		\frac{x_{1}+x_{2}}{n_{1}+n_{2}}=
+		\frac{8+25}{100+100}=
+		\frac{33}{200}=0.165,\quad
+		1-\bar{p}=
+		0.835.
+	\end{equation*}
+	El error estándar común del contraste resulta:
+	\begin{align*}
+		\operatorname{EE}(\hat{p}_1 - \hat{p}_2) & = \sqrt{\bar{p}(1 - \bar{p})\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}                         \\
+		                                         & = \sqrt{0.165 \times 0.835 \times \left(\frac{1}{100} + \frac{1}{100}\right)} \approx 0.052493.
+	\end{align*}
+	El estadístico de prueba estandarizado $Z$ es
+	\begin{equation*}
+		Z_{\text{obs}}=
+		\frac{\hat{p}_{1}-\hat{p}_{2}}{\operatorname{EE}\left(\hat{p}_{1}-\hat{p}_{2}\right)}=
+		\frac{0.08 - 0.25}{0.052493}=
+		\frac{-0.17}{0.052493}=
+		-3.2386.
+	\end{equation*}
+	Para un nivel de significación $\alpha=0.05$, la región crítica
+	unilateral izquierda viene determinada por el cuantil
+	$z_{\alpha}=-z_{0.95}=-1.6449$.
+	Dado que
+	\begin{equation*}
+		Z_{\text{obs}}=
+		-3.2386<
+		-1.6449\quad
+		\left(
+		p\text{-valor}=
+		\Phi\left(-3.2386\right)=
+		0.00060
+		\right),
+	\end{equation*}
+	se rechaza formalmente la hipótesis nula $H_0$ al \qty{5}{\percent}
+	de significación.
+	Se concluye con evidencia estadística contundente que la vacuna es
+	eficaz para disminuir la probabilidad de sufrir alergia en los
+	pacientes tratados.
+
+	\inputminted[fontsize=\footnotesize,frame=single]{python}{final_assets/final_q1.py}
+	\inputminted[fontsize=\footnotesize,frame=single]{text}{final_assets/final_q1.txt}
+\end{solution}

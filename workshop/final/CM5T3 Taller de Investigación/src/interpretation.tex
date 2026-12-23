@@ -1,0 +1,84 @@
+\begin{frame}{Interpretación de Parámetros}
+	\begin{table}
+		\centering
+		\begin{tabular}{ccc}
+			\hline
+			\textbf{Parámetro} & \textbf{Dominio}   & \textbf{Significado Biológico}                \\
+			\hline
+			$\lambda$          & $\left[0,1\right]$ & \begin{tabular}{@{}c@{}}
+				                                          Peso relativo: \\
+				                                          atracción bulbar vs. interacción célula-célula
+			                                          \end{tabular} \\
+			\hline
+			$p$                & $\mathbb{R}^{+}$   & \begin{tabular}{@{}c@{}}
+				                                          Razón de sensibilidades: \\
+				                                          neuroblastos vs. glía al bulbo
+			                                          \end{tabular}                 \\
+			\hline
+			$B\left(x\right)$  & Función            & \begin{tabular}{@{}c@{}}
+				                                          Gradiente quimiotáctico \\
+				                                          del bulbo olfatorio
+			                                          \end{tabular}                       \\
+			\hline
+		\end{tabular}
+	\end{table}
+
+	\begin{block}{Casos Límite Interpretables}
+		\begin{description}
+			\item[$\lambda=1$]
+
+			      Neuroblastos siguen solo al bulbo
+			      ($c_{n}=pB^{\prime}\left(x\right)$).
+
+			\item[$\lambda=0$]
+
+			      Neuroblastos siguen solo diferencia de densidades
+			      ($c_{n}=v-u$).
+
+			\item[$0<\lambda<1$]
+
+			      Comportamiento mixto.
+		\end{description}
+	\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Formas de $B$: Atractor del Bulbo}
+
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Opciones biológicamente plausibles:}
+				\begin{description}
+					\item[Gaussiana]
+
+					      $e^{-a{\left(x-1\right)}^2}$.
+
+					\item[Exponencial]
+
+					      $e^{-k\left(1-x\right)}$.
+
+					\item[Sigmoide]
+
+					      $\frac{1}{1+e^{\alpha\left(x-x_{0}\right)}}$.
+
+					\item[PDD]
+
+					      $\frac{\cosh\left(qx\right)}{\cosh\left(q\right)}$.
+				\end{description}
+			\end{block}
+		\end{column}
+
+		\begin{column}{0.5\textwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=\textwidth]{Bx_comparison.png}
+				\caption{Comparación de formas funcionales para $B\left(x\right)$.}
+			\end{figure}
+		\end{column}
+	\end{columns}
+
+	\begin{alertblock}{Nota}
+		La elección de $B$ debe basarse en datos experimentales de
+		gradientes de factores quimiotácticos (BDNF, SDF-1, etc.).
+	\end{alertblock}
+\end{frame}

@@ -1,0 +1,497 @@
+\begin{frame}
+	\frametitle{Justificación de la Simplificación $f\left(v,u\right)=v-u$}
+
+	\begin{block}{Argumento biológico}
+		Los neuroblastos detectan la \textbf{densidad relativa local} de
+		glías vs. neuroblastos, no necesariamente el gradiente espacial
+		exacto.
+	\end{block}
+
+	\begin{exampleblock}{Desarrollo matemático}
+		Consideremos una expansión de Taylor de la respuesta real:
+		\begin{equation*}
+			f\left(v,u\right)=
+			\alpha_{0}+
+			\alpha_{1}\left(v-u\right)+
+			\alpha_{2}
+			\diffp{v}{x}+
+			\alpha_{3}
+			\diffp{u}{x}+
+			\cdots.
+		\end{equation*}
+
+		\begin{description}
+			\item[$\alpha_{0}=0$]
+
+			      (sin sesgo en ausencia de diferencia).
+
+			\item[$\alpha_{1}\neq 0$]
+
+			      (respuesta a densidad local).
+
+			\item[$\alpha_{2},\alpha_{3}$ pequeños]
+
+			      (respuesta espacial débil).
+		\end{description}
+
+		Reteniendo solo el término dominante:
+		\begin{equation*}
+			f\left(v,u\right)\approx
+			\alpha\left(v-u\right)
+		\end{equation*}
+	\end{exampleblock}
+
+	\begin{block}{Ventaja computacional}
+		Mantiene el sistema como EDP de \textbf{primer orden}
+		(hiperbólico), adecuado para métodos de volúmenes finitos.
+	\end{block}
+\end{frame}
+
+\begin{frame}{Modelo Final en Variables Dimensionales}
+	\begin{block}{Sistema completo de ecuaciones}
+		\begin{align*}
+			\diffp{v}{t}+
+			\diffp*{\left[c_{g}\left(x\right)v\right]}{x}     & =
+			0, \quad x\in\left[0,L\right], t>0.                   \\
+			\diffp{u}{t}+
+			\diffp*{\left[c_{n}\left(x,v,u\right)u\right]}{x} & =
+			0.
+		\end{align*}
+	\end{block}
+
+	\begin{block}{Velocidades}
+		\begin{align*}
+			c_{g}\left(x\right)     & =
+			\chi_{g}
+			B^{\prime}\left(x\right).   \\
+			c_{n}\left(x,v,u\right) & =
+			\chi_{n1}
+			B^{\prime}\left(x\right) +
+			\chi_{n2}\left(v-u\right).
+		\end{align*}
+	\end{block}
+
+\end{frame}
+
+\begin{frame}{Reescalado del modelo}
+	\begin{block}{Parámetros adimensionales}
+		Definamos:
+		\begin{align*}
+			\lambda       & =
+			\frac{\chi_{n1}}{\chi_{n1}+
+			\chi_{n2}}.                 \\
+			p             & =
+			\frac{\chi_{g}}{\chi_{n1}}. \\
+			\tilde{c}_{g} & =
+			\frac{c_{g}}{\chi_{g}}.
+		\end{align*}
+		Entonces
+		\begin{equation*}
+			c_{n}=
+			\left(
+			\chi_{n1}+\chi_{n2}
+			\right)
+			\left[
+				\lambda p\tilde{c}_{g}+
+				\left(1-\lambda\right)
+				\left(v-u\right)
+				\right]
+		\end{equation*}
+	\end{block}
+\end{frame}
+
+\begin{frame}{Escalas Características}
+	\begin{block}{Variables dimensionales}
+		\begin{description}
+			\item[Longitud]
+
+			      $L$ (longitud de la RMS) $\approx\SI{5}{\milli\meter}$ en
+			      ratón.
+
+			\item[Tiempo]
+
+			      $T$ (tiempo de migración) $\approx\SI{7}{\day}$.
+
+			\item[Densidad]
+
+			      $\rho_{0}$ (densidad máxima de empaquetamiento).
+
+			\item[Señal]
+
+			      $B_{0}$ (concentración máxima en bulbo).
+		\end{description}
+	\end{block}
+
+	\begin{exampleblock}{Variables adimensionales}
+		\begin{align*}
+			x^{\ast} & =
+			\frac{x}{L}.      \\
+			t^{\ast} & =
+			\frac{t}{T}.      \\
+			v^{\ast} & =
+			\frac{v}{\rho_0}. \\
+			u^{\ast} & =
+			\frac{u}{\rho_0}. \\
+			B^{\ast} & =
+			\frac{B}{B_0}
+		\end{align*}
+	\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}{Parámetros adimensionales del sistema}
+	\begin{alertblock}{Parámetros clave}
+		\begin{align*}
+			\Pi_{1}                               & =
+			\frac{T\chi_g B_0}{L^2}               &
+			\text{(Número de migración)}              \\
+			\Pi_{2}                               & =
+			\rho_0 T\chi_{n2}                     &
+			\text{(Número de interacción)}            \\
+			\lambda                               & =
+			\frac{\chi_{n1}}{\chi_{n1}+\chi_{n2}} &
+			\text{(Parámetro de acoplamiento)}        \\
+			p                                     & =
+			\frac{\chi_g}{\chi_{n1}}              &
+			\text{(Razón de sensibilidades)}
+		\end{align*}
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Proceso de Adimensionalización}
+
+	\begin{block}{Ecuación para glías ($v$)}
+		Sustituyendo variables adimensionales:
+		\begin{equation*}
+			\frac{\rho_{0}}{T}
+			\diffp{v^{\ast}}{t^{\ast}}+
+			\frac{\rho_{0}\chi_{g}B_{0}}{L^{2}}
+			\diffp*{\left[\diffp{B^{\ast}}{x^{\ast}}v^{\ast}\right]}{x^{\ast}}=
+			0.
+		\end{equation*}
+		Multiplicando por
+		$\frac{L^{2}}{\rho_{0}\chi_{g}B_{0}}$:
+		\begin{equation*}
+			\frac{L^{2}}{T\chi_{g}B_[0]}
+			\diffp{v^{\ast}}{t^{\ast}}+
+			\diffp*{\left[\diffp{B^{\ast}}{x^{\ast}}v^{\ast}\right]}{x^{\ast}}=
+			0.
+		\end{equation*}
+		Definiendo $\Pi_{1}=\frac{T\chi_{g}B_{0}}{L^{2}}$:
+		\begin{equation*}
+			\frac{1}{\Pi_{1}}
+			\diffp{v^{\ast}}{t^{\ast}}+
+			\diffp*{\left[\diffp{B^{\ast}}{x^{\ast}}v^{\ast}\right]}{x^{\ast}}=
+			0.
+		\end{equation*}
+	\end{block}
+
+	\begin{block}{Escala de tiempo natural}
+		Definamos el tiempo adimensional
+		$\tau=\Pi_{1}t^{\ast}=\frac{\chi_{g}B_{0}}{L^{2}}t$:
+		\begin{equation*}
+			\boxed{
+				\diffp{v^{\ast}}{\tau}+
+				\diffp*{\left[\diffp{B^{\ast}}{x^{\ast}}v^{\ast}\right]}{x^{\ast}}=
+				0.
+			}
+		\end{equation*}
+	\end{block}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Adimensionalización de la Ecuación para Neuroblastos}
+
+	\begin{block}{Ecuación dimensional}
+		\begin{equation*}
+			\diffp{u}{t}+
+			\diffp*{\left[\left(\chi_{n1}B^{\prime}\left(x\right)+\chi_{n2}\left(v-u\right)\right)u\right]}{x}=
+			0.
+		\end{equation*}
+	\end{block}
+
+	\begin{block}{Sustitución adimensional}
+		\begin{align*}
+			\frac{\rho_0}{T}
+			\diffp{u^{\ast}}{t^{\ast}}+
+			\frac{\rho_0}{L}
+			\diffp*{\left[
+					\left(
+					\chi_{n1}
+					\frac{B_{0}}{L}
+					\frac{dB^{\ast}}{dx^{\ast}}+
+					\chi_{n2}
+					\rho_{0}
+					\left(v^{\ast}-u^{\ast}\right)
+					\right)
+					u^{\ast}
+					\right]}{x^{\ast}}=
+			0.
+		\end{align*}
+	\end{block}
+
+	\begin{block}{Reescalado y simplificación}
+		Multiplicando por $\frac{L^2}{\rho_{0}\chi_{g}B_{0}}$ y usando
+		$\tau=\Pi_{1}t^{\ast}$:
+		\begin{equation*}
+			\diffp{u^{\ast}}{\tau}+
+			\diffp*{\left[
+					\left(
+					\lambda p\diffp{B^{\ast}}{x^{\ast}}+
+					\Pi_{2}\left(1-\lambda\right)
+					\left(v^{\ast}-u^{\ast}\right)
+					\right)
+					u^{\ast}
+					\right]}{x^{\ast}}=
+			0.
+		\end{equation*}
+		Donde $\Pi_{2}=\rho_{0}T\chi_{n2}$.
+	\end{block}
+
+	\begin{alertblock}{Nota}
+		Podemos absorber $\Pi_{2}$ en una redefinición de
+		$\left(1-\lambda\right)$ si $\Pi_{2}$ es constante.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Sistema Adimensional Final}
+
+	\begin{block}{Forma compacta (omitiendo asteriscos)}
+		\begin{align*}
+			\diffp{v}{\tau}+
+			\diffp*{\left[B^{\prime}\left(x\right)v\right]}{x} & =
+			0.                                                     \\
+			\diffp{u}{\tau}+
+			\diffp*{\left[
+					\left(
+					\lambda p B^{\prime}\left(x\right)+
+					\left(1-\lambda\right)
+					\left(v-u\right)
+					\right)u
+			\right]}{x}                                        & =
+			0.
+		\end{align*}
+	\end{block}
+
+	\begin{block}{Dominio adimensional}
+		\begin{equation*}
+			x\in\left[0,1\right],\quad
+			\tau\geq 0.
+		\end{equation*}
+	\end{block}
+
+	\begin{block}{Interpretación de parámetros adimensionales}
+
+		\begin{description}
+			\item[$0\leq\lambda\leq1$]
+
+			      Balance atracción bulbo vs. interacción.
+
+			\item[$p>0$]
+
+			      Razón de sensibilidades al bulbo.
+
+			\item[$B(x)$]
+
+			      Perfil del bulbo (gaussiana, exponencial, etc.).
+		\end{description}
+	\end{block}
+
+	\begin{alertblock}{Consistencia dimensional}
+		Todos los términos dentro del flujo tienen dimensiones de
+		velocidad adimensional.
+	\end{alertblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Condiciones Iniciales}
+
+	\begin{block}{Distribución inicial típica}
+		Células concentradas cerca del origen ($x=0$):
+		\begin{align*}
+			v\left(x,0\right) & =
+			v_{0}\left(x\right) =
+			A_{v}e^{-\sigma_{v}{\left(x - x_{v0}\right)}^{2}}. \\
+			u\left(x,0\right) & =
+			u_{0}\left(x\right) =
+			A_{u}e^{-\sigma_{u}{\left(x - x_{u0}\right)}^{2}}.
+		\end{align*}
+	\end{block}
+
+	\begin{columns}
+		\begin{column}{0.6\textwidth}
+			\begin{description}
+				\item[$A_{v},A_{u}$]
+
+				      Amplitudes (densidades máximas).
+
+				\item[$\sigma_{v},\sigma_{u}$]
+
+				      Anchuras inversas.
+
+				\item[$x_{v0}, x_{u0}$]
+
+				      Centros iniciales ($\approx 0.2-0.3$).
+			\end{description}
+		\end{column}
+
+		\begin{column}{0.4\textwidth}
+			\begin{figure}[ht!]
+				\centering
+				\begin{tikzpicture}[x=0.82cm,y=0.72cm,>=stealth]
+					\draw[->,gray!80] (0,0)--(4.5,0) node[right] {$x$};
+					\draw[->,gray!80] (0,0)--(0,3) node[above,align=center] {densidad};
+					\draw[blue!70!black,thick,smooth] plot coordinates {(0.2,0.05)(0.6,0.35)(1.0,1.55)(1.4,2.45)(1.8,1.55)(2.2,0.35)(2.6,0.05)};
+					\draw[red!75!black,thick,smooth] plot coordinates {(0.7,0.04)(1.1,0.25)(1.5,1.0)(1.9,1.65)(2.3,1.0)(2.7,0.25)(3.1,0.04)};
+					\draw[densely dashed,blue!70!black] (1.4,0)--(1.4,2.45);
+					\draw[densely dashed,red!75!black] (1.9,0)--(1.9,1.65);
+					\node[blue!70!black,anchor=south west] at (0.4,2.45) {$v_{0}\left(x\right)$};
+					\node[red!75!black,anchor=south west] at (2.1,1.55) {$u_{0}\left(x\right)$};
+					\node[below] at (1.4,-0.08) {$x_{v,0}$};
+					\node[below] at (1.9,-0.42) {$x_{u,0}$};
+				\end{tikzpicture}
+			\end{figure}
+		\end{column}
+	\end{columns}
+
+	\begin{exampleblock}{Condición de normalización}
+		\begin{align*}
+			M_{v} & =
+			\int_{0}^{1}
+			v_{0}\left(x\right)\dl x. \\
+			M_{u} & =
+			\int_{0}^{1}
+			u_{0}\left(x\right)\dl x.
+		\end{align*}
+		donde $M_{v}$, $M_{u}$ son las masas totales iniciales.
+	\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Condiciones de Frontera}
+
+	\begin{block}{Dominio unidimensional: $x\in\left[0,1\right]$}
+		\begin{figure}
+			\centering
+			\begin{tikzpicture}[scale=1.0]
+				\draw[thick] (0,0) -- (5,0);
+				\draw[thick] (0,0.3) -- (5,0.3);
+				\draw[<->] (0,-0.5) -- (5,-0.5) node[midway,below] {1 (adimensional)};
+				\node at (0,0.15) {$x=0$};
+				\node at (5,0.15) {$x=1$};
+				\node[align=center] at (0,-1) {Subventricular\\Zone (SVZ)};
+				\node[align=center] at (5,-1) {Bulbo\\Olfatorio (OB)};
+				% Flechas de flujo
+				\foreach \x in {0.5,1.5,2.5,3.5,4.5} {
+						\draw[->, blue] (\x,0.15) -- (\x+0.3,0.15);
+					}
+				% Condiciones de frontera
+				\draw[red, thick] (0,-0.1) -- (0,0.4);
+				\node[red, align=center] at (0,0.8) {Pared\\$J(0)=0$};
+				\draw[red, thick] (5,-0.1) -- (5,0.4);
+				\node[red, align=center] at (5,0.8) {Pared\\$J(1)=0$};
+			\end{tikzpicture}
+		\end{figure}
+	\end{block}
+
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Condición de no flujo (pared)}
+				\begin{equation*}
+					J\left(0,\tau\right)=
+					J\left(1,\tau\right)=
+					0\Rightarrow
+					v\left(0,\tau\right)
+					c_{g}\left(0\right)=
+					0\Rightarrow
+					u\left(0,\tau\right)
+					c_{n}\left(0\right)=
+					0.
+				\end{equation*}
+			\end{block}
+		\end{column}
+
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Interpretación biológica}
+				\begin{itemize}
+					\item
+
+					      En $x=0$: Origen, células no retroceden.
+
+					\item
+
+					      En $x=1$: Destino, células se acumulan.
+
+					\item
+
+					      $\Rightarrow$ Acumulación en $x=1$.
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Propiedades Matemáticas del Sistema}
+
+	\begin{block}{Conservación de masa}
+		Integrando sobre $\left[0,1\right]$ con condiciones de no flujo:
+		\begin{equation*}
+			\begin{aligned}
+				\diffp*{\left[\int_{0}^{1}v\left(x,\tau\right)\dl x\right]}{\tau} & =
+				0.                                                                    \\
+				\diffp*{\left[\int_{0}^{1}u\left(x,\tau\right)\dl x\right]}{\tau} & =
+				0.
+			\end{aligned}\Rightarrow
+			\begin{aligned}
+				\forall\tau:
+				\int_{0}^{1}
+				v\left(x,\tau\right)\dl x & =
+				M_{v}                         \\
+				\forall\tau:
+				\int_{0}^{1}
+				u\left(x,\tau\right)\dl x & =
+				M_{u}
+			\end{aligned}
+		\end{equation*}
+	\end{block}
+
+	\begin{block}{Forma cuasilineal}
+		\begin{equation*}
+			\diffp*{\begin{pmatrix}
+					v \\
+					u
+				\end{pmatrix}}{\tau}+
+			\begin{pmatrix}
+				c_{g}\left(x\right)     & 0                                               \\
+				\left(1-\lambda\right)u & c_{n}\left(x,v,u\right)-\left(1-\lambda\right)u
+			\end{pmatrix}
+			\diffp{}{x}
+			\begin{pmatrix}
+				v \\
+				u
+			\end{pmatrix}=
+			0
+		\end{equation*}
+	\end{block}
+
+	\begin{block}{Valores propios (velocidades características)}
+		\begin{align*}
+			\lambda_{1} & =
+			c_{g}\left(x\right). \\
+			\lambda_{2} & =
+			c_{n}\left(x,v,u\right)-
+			\left(1-\lambda\right)u
+		\end{align*}
+
+		\textbf{Condición de hiperbolicidad:}
+		$\lambda_{1}\neq\lambda_{2}$.
+	\end{block}
+
+	\begin{alertblock}{Puntos fijos}
+		Cuando $c_{g}\left(x\right)=0$ y $c_{n}\left(x,v,u\right)=0$
+		(en $x=1$ para gaussiana).
+	\end{alertblock}
+\end{frame}

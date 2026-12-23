@@ -1,0 +1,364 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'nav',
+% arara: --> 'out', 'pdf', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: biber
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'bbl', 'bcf', 'blg', 'log', 'nav',
+% arara: --> 'out', 'run.xml', 'snm', 'toc', 'vrb']
+% arara: --> }
+\input{preambleclases}
+
+\title{Estadística Inferencial~CM 2H2 A}
+\subtitle{Distribuciones muestrales de la media, proporción y varianza\\[.5\baselineskip]\small\url{https://fidel-jara.github.io/CM2H2.github.io}}
+\author{Prof.~Fidel Jara Huanca}
+\institute{Facultad de Ciencias, Universidad Nacional de Ingeniería}
+\date{Lunes, 7 de septiembre de 2026}
+
+\begin{document}
+
+\begin{frame}
+	\titlepage
+\end{frame}
+
+\begin{frame}[label=toc]\transblindsvertical
+	\frametitle{\contentsname}
+
+	\begin{columns}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={1-2}]
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\tableofcontents[hideallsubsections,sections={3-4}]
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Distribuciones muestrales para dos Muestras}
+
+% Teorema 8.4 — §8.3.2 del texto (page_23–24)
+\begin{frame}{Diferencia de Medias con $\sigma_{1}^{2},\sigma_{2}^{2}$ Conocidas}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{theorem}[Varianzas Conocidas]
+				Sean $\overline{X}_{1}$ y $\overline{X}_{2}$ las medias de
+				dos muestras aleatorias \textbf{independientes} de tamaños
+				$n_{1}$ y $n_{2}$, extraídas de poblaciones normales con
+				medias $\mu_{1}$, $\mu_{2}$ y varianzas conocidas
+				$\sigma_{1}^{2}$, $\sigma_{2}^{2}$.
+				Entonces, la variable aleatoria
+				$\overline{X}_{1}-\overline{X}_{2}$
+				tiene:
+				\begin{align*}
+					\mathbb{E}
+					\left[
+						\overline{X}_{1}-
+						\overline{X}_{2}
+					\right]                                        & =
+					\mu_{1}-\mu_{2}.                                   \\
+					\operatorname{Var}
+					\left(\overline{X}_{1}-\overline{X}_{2}\right) & =
+					\frac{\sigma_{1}^{2}}{n_{1}}+
+					\frac{\sigma_{2}^{2}}{n_{2}}.
+				\end{align*}
+			\end{theorem}
+
+			\begin{proof}
+				Por linealidad de la esperanza,
+				\begin{align*}
+					\mathbb{E}
+					\left[\overline{X}_{1}-\overline{X}_{2}\right] & =
+					\mathbb{E}
+					\left[\overline{X}_1\right]-
+					\mathbb{E}
+					\left[\overline{X}_{2}\right].                     \\
+					                                               & =
+					\mu_{1}-\mu_{2}.
+				\end{align*}
+				Como las muestras son independientes:
+				\begin{align*}
+					\operatorname{Var}
+					\left[
+						\overline{X}_{1}-
+						\overline{X}_{2}
+					\right] & =
+					\operatorname{Var}
+					\left[\overline{X}_{1}\right]+
+					\operatorname{Var}
+					\left[\overline{X}_{2}\right]=
+					\frac{\sigma_{1}^{2}}{n_{1}}+
+					\frac{\sigma_{2}^{2}}{n_{2}}.
+				\end{align*}
+			\end{proof}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Estandarización Normal}
+				Para $n_{1},n_{2}\geq 30$ (o cuando las poblaciones son normales,
+				para cualquier $n_{1},n_{2}\geq 2$):
+				\begin{equation*}
+					Z=
+					\frac{
+						\left(\overline{X}_{1}-\overline{X}_{2}\right)-
+						\left(\mu_{1}-\mu_{2}\right)
+					}{
+						\sqrt{\dfrac{\sigma_{1}^{2}}{n_{1}}+\dfrac{\sigma_{2}^{2}}{n_{2}}}
+					}\sim
+					\mathcal{N}\left(0,1\right).
+				\end{equation*}
+			\end{block}
+			\begin{block}{Justificación (TCL)}
+				Por el \textbf{Teorema Central del Límite}, para
+				$n_1,n_2\geq 30$, $\overline{X}_1-\overline{X}_2$
+				es aproximadamente normal sin importar la distribución
+				de las poblaciones.
+				Si ambas poblaciones son normales, la distribución es
+				\emph{exacta} para cualquier $n_i\geq 2$.
+			\end{block}
+			\begin{alertblock}{Nota}
+				La aproximación es muy buena sin importar si las poblaciones
+				son discretas o continuas, y sin importar su forma.
+			\end{alertblock}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% Ejemplo propio — §8.3.2 del texto
+\begin{frame}{Ejemplo — Llenado de Botellas en dos Plantas}
+	\begin{example}
+		Una empresa embotelladora opera en Lima y Arequipa.
+		El volumen de llenado en ambas plantas tiene media
+		$\mu_{1}=\mu_{2}=500$\,mL y varianzas iguales
+		$\sigma_{1}^{2}=\sigma_{2}^{2}=25$\,mL$^2$.
+		Se toman muestras del mismo tamaño $n$ en cada planta.
+		Hallar $n$ tal que
+		\begin{math}
+			\mathbb{P}
+			\left[
+				\left|
+				\overline{X}_{1}-
+				\overline{X}_{2}
+				\right|<3
+				\right]=
+			0.99
+		\end{math}.
+	\end{example}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\textbf{Distribución de $\overline{X}_1 - \overline{X}_2$:}
+			\begin{align*}
+				\text{Media}    & = \mu_1 - \mu_2 = 0.          \\
+				\text{Varianza} & = \frac{25}{n} + \frac{25}{n}
+				= \frac{50}{n}.
+			\end{align*}
+			\[
+				Z=
+				\frac{\overline{X}_{1}-\overline{X}_2}{\sqrt{\frac{50}{n}}}
+				\sim\mathcal{N}\left(0,1\right).
+			\]
+
+			\textbf{Cálculo de $n$:}
+			\begin{align*}
+				0.99 & =
+				\mathbb{P}
+				\left[
+					\left|\overline{X}_{1}-\overline{X}_{2}\right|<3
+				\right]  \\
+				     & =
+				\mathbb{P}
+				\left[
+					-\frac{3\sqrt{n}}{\sqrt{50}}<
+					Z<
+					\frac{3\sqrt{n}}{\sqrt{50}}
+					\right].
+			\end{align*}
+			De donde:
+			\begin{align*}
+				\frac{3\sqrt{n}}{\sqrt{50}} & = 2.576
+				\Rightarrow\sqrt{n}=
+				\frac{2.576\sqrt{50}}{3}.
+				\sqrt{n}                    & \approx 6.068
+				\Rightarrow n\approx 36.82\approx 37.
+			\end{align*}
+		\end{column}
+		\begin{column}{0.48\paperwidth}
+			\begin{figure}
+				\centering
+				\includegraphics[width=0.45\paperwidth]{diferencia_medias_botellas.pdf}
+				\caption{Distribución de la diferencia de medias para $n=37$ e intervalo de tolerancia al $99\%$.}
+			\end{figure}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% §8.3.3 del texto — Varianzas desconocidas (page_25–26)
+\begin{frame}{Diferencia de Medias — $\sigma_1^2, \sigma_2^2$ Desconocidas}
+	\begin{columns}[T]
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Varianzas Iguales ($\sigma_1^2 = \sigma_2^2 = \sigma^2$)}
+				La variable aleatoria $\overline{X}_{1}-\overline{X}_{2}$ tiene distribución normal
+				\begin{equation*}
+					\mathcal{N}\left(\mu_{1}-\mu_{2},\frac{\sigma^2_{1}}{n_1}+\frac{\sigma^2_{2}}{n_2}\right)
+				\end{equation*}
+				y la variable aleatoria estándar
+				\begin{equation*}
+					Z=\frac{\overline{X}_{1}-\overline{X}_{2}-\left(\mu_{1}-\mu_{2}\right)}{\sqrt{\frac{\sigma^2_{1}}{n_1}+\frac{\sigma^2_{2}}{n_2}}}
+				\end{equation*}
+				tiene distribución normal $\mathcal{N}\left(0,1\right)$.
+				La varianza común $\widehat{S}^{2}_{C}$ se estima mediante la varianza
+				\textit{pooled}:
+				\[
+					\widehat{S}^{2}_{C}=
+					\frac{(n_1-1)\widehat{S}_1^2 + (n_2-1)\widehat{S}_2^2}{n_1 + n_2 - 2}
+				\]
+				y la variable aleatoria:
+				\[
+					T = \frac{(\overline{X}_1 - \overline{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\dfrac{\widehat{S}^{2}_{C}}{n_1} + \dfrac{\widehat{S}^{2}_{C}}{n_2}}} \sim t_{n_1 + n_2 - 2}.
+				\]
+			\end{block}
+		\end{column}
+		\hfill
+		\begin{column}{0.48\paperwidth}
+			\begin{block}{Varianzas Distintas ($\sigma_1^2 \neq \sigma_2^2$)}
+				Aproximación de Welch: la variable aleatoria
+				\[
+					T=
+					\frac{(\overline{X}_1 - \overline{X}_2) - (\mu_1 - \mu_2)}{
+						\sqrt{\dfrac{\widehat{S}^{2}_{1}}{n_1} + \dfrac{\widehat{S}^{2}_{2}}{n_2}}
+					}
+					\sim t_g,
+				\]
+				con grados de libertad (redondeados al entero más cercano):
+				\[
+					g=
+					\frac{
+						\left(\dfrac{\widehat{S}^{2}_{1}}{n_1} + \dfrac{\widehat{S}^{2}_{2}}{n_2}\right)^{2}}{
+						\dfrac{\left[\frac{\widehat{S}^{2}_{1}}{n_1}\right]^2}{n_1-1}+
+						\dfrac{\left[\frac{\widehat{S}^{2}_{2}}{n_2}\right]^2}{n_2-1}
+					}.
+				\]
+			\end{block}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+% §8.3.4–8.3.5 del texto (page_26–28)
+\begin{frame}{Diferencia de Proporciones y Razón de Varianzas}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\begin{theorem}[Distribución de $\overline{P}_1 - \overline{P}_2$]
+				Sean $X_1,\dots,X_{n_1}$ e $Y_1,\dots,Y_{n_2}$ muestras
+				aleatorias independientes de poblaciones Bernoulli
+				$B(n_1,p_1)$ y $B(n_,p_2)$.
+				Sean las proporciones de éxito
+				\begin{align*}
+					\overline{P}_{1}=\frac{X}{n_{1}}.
+					\overline{P}_{2}=\frac{Y}{n_{2}}.
+				\end{align*}
+				Entonces, la variable aleatoria diferencia de proporciones muestrales $\overline{P}_{1}-\overline{P}_{2}$
+				tiene una distribución de probabilidad cuyas propiedades son:
+				\begin{align*}
+					\mathbb{E}(\overline{P}_1 - \overline{P}_2) & = p_1 - p_2                                       \\
+					\sigma_{\overline{P}_1 - \overline{P}_2}^2  & = \frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}
+				\end{align*}
+				Para $n_1, n_2$ suficientemente grandes:
+				\[
+					Z = \frac{(\overline{P}_1 - \overline{P}_2)-(p_1-p_2)}{\sigma_{\overline{P}_1-\overline{P}_2}} \sim \mathcal{N}\left(0,1\right).
+				\]
+			\end{theorem}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\begin{proof}
+				Como $X \sim B(n_1, p_1)$ e $Y \sim B(n_2, p_2)$ son independientes:
+				\[
+					\mathbb{E}(\overline{P}_1) = p_1, \quad \operatorname{Var}(\overline{P}_1) = \frac{p_1(1-p_1)}{n_1}
+				\]
+				Por linealidad e independencia:
+				\begin{align*}
+					\mathbb{E}(\overline{P}_1 - \overline{P}_2) & = \mathbb{E}(\overline{P}_1) - \mathbb{E}(\overline{P}_2) = p_1 - p_2                                                       \\
+					\sigma_{\overline{P}_1 - \overline{P}_2}^2  & = \operatorname{Var}(\overline{P}_1) + \operatorname{Var}(\overline{P}_2) = \frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}
+				\end{align*}
+				Por el TCL, la diferencia estandarizada converge a $\mathcal{N}(0,1)$. \qed
+			\end{proof}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\begin{theorem}[Distribución $F$]
+		Si $\widehat{S}_1^2$ y $\widehat{S}_2^2$ son varianzas muestrales de dos muestras
+		aleatorias independientes de tamaños $n_1$ y $n_2$
+		extraídas de poblaciones $N(\mu_1,\sigma_1^2)$ y
+		$N(\mu_2,\sigma_2^2)$, entonces:
+		\[
+			F = \frac{\widehat{S}_1^2 / \sigma_1^2}{\widehat{S}_2^2 / \sigma_2^2} \sim F_{n_1-1,\, n_2-1}.
+		\]
+	\end{theorem}
+
+	\begin{figure}
+		\centering
+		\includegraphics[width=0.85\textwidth]{dist_plot.pdf}
+		\caption{Distribuciones $\chi^2$, $t$ y $F$.}
+	\end{figure}
+\end{frame}
+
+\section{Ejercicios Resueltos}
+
+% % Ejemplo 8.11 — page_27–28
+\begin{frame}{Diferencia de Proporciones}
+	\begin{example}
+		Dos jugadores $A$ y $B$ lanzan una moneda justa $35$ veces cada
+		uno.
+		El jugador $B$ gana si su proporción de caras supera a la de $A$
+		en al menos $0.2$ (equivalentemente, si saca al menos $7$ caras más
+		que $A$).
+		Hallar $\mathbb{P}\!\left[B\text{ gane}\right]$.
+	\end{example}
+	\begin{columns}[T]
+		\begin{column}{0.48\textwidth}
+			\textbf{Parámetros:}
+			$p_{A}=p_{B}=0.5$, $n_{A}=n_{B}=35$.
+			\begin{align*}
+				\mathbb{E}
+				\left[\overline{P}_{B}-\overline{P}_{A}\right] & =
+				0                                                  \\
+				\sigma_{\overline{P}_B - \overline{P}_A}       & =
+				\sqrt{\frac{0.25}{35}+\frac{0.25}{35}} \approx 0.1195
+			\end{align*}
+		\end{column}
+		\begin{column}{0.48\textwidth}
+			\textbf{Cálculo:}
+			\begin{equation*}
+				Z=
+				\frac{0.2-0}{0.1195}\approx
+				1.67.
+			\end{equation*}
+			\begin{align*}
+				\mathbb{P}
+				\left[
+					\overline{P}_{B}-
+					\overline{P}_{A}\geq 0.2
+				\right] & = \mathbb{P}\left[Z\geq 1.67\right] \\
+				        & = 1 - 0.9525 = 0.0475.
+			\end{align*}
+		\end{column}
+	\end{columns}
+\end{frame}
+
+\end{document}

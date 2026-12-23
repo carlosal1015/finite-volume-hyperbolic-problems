@@ -1,0 +1,83 @@
+\begin{frame}
+	\frametitle{Principio de conservación de masa}
+
+	\begin{columns}
+		\begin{column}{0.75\textwidth}
+			Sea $\rho\left(\symbf{x},t\right)$ la densidad celular en un
+			volumen $V$, $\symbf{J}$ el flujo celular, $\symbf{S}$ el
+			término fuente y $\symbf{n}$ el vector unitario normal exterior
+			a $\partial V$.
+			\begin{align*}
+				\diffp{\rho}{t}+
+				\nabla\cdot\symbf{J}                                 & =
+				S\left(\rho\right).                                      \\
+				\diff*{\int_{V}\rho\left(\symbf{x},t\right)\dl V}{t} & =
+				-\oint_{\partial V}
+				\symbf{J}\cdot\symbf{n}\dl S+
+				\int_{V}\symbf{S}\dl V.                                  \\
+				\symbf{J}                                            & =
+				\symbf{J}_{\text{diff}}+
+				\symbf{J}_{\text{taxis}}.                                \\
+				\symbf{J}                                            & =
+				-D\nabla\rho+
+				\rho\symbf{v}_{\text{dir}}.
+			\end{align*}
+		\end{column}
+		\begin{column}{0.25\textwidth}
+			\begin{tikzpicture}[scale=1.0]
+				\draw[thick] (0,0) circle (1.5cm);
+				\draw[->, thick] (0,0) -- (1.06,1.06) node[midway,above] {$\symbf{n}$};
+				\draw[->, red, thick] (1.5,0.5) -- (2.5,1) node[right] {$\symbf{J}$};
+				\node at (0,0) {$V$};
+				\node at (1.8,-0.5) {$\partial V$};
+			\end{tikzpicture}
+		\end{column}
+	\end{columns}
+
+	\begin{columns}
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Difusión aleatoria (Ley de Fick)}
+				\begin{itemize}
+					\item
+
+					      $D$: Coeficiente de difusión.
+
+					\item
+
+					      Movimiento browniano.
+
+					\item
+
+					      Entropía: alta a baja densidad.
+				\end{itemize}
+			\end{block}
+		\end{column}
+
+		\begin{column}{0.5\textwidth}
+			\begin{block}{Movimiento dirigido (Taxis)}
+				\begin{itemize}
+					\item
+
+					      $\symbf{v}_{\text{dir}}$: Velocidad dirigida.
+
+					\item
+
+					      Respuesta a señales.
+
+					\item
+
+					      Quimiotaxis, haptotaxis, etc.
+				\end{itemize}
+			\end{block}
+		\end{column}
+	\end{columns}
+
+	\begin{exampleblock}{Velocidad dirigida para quimiotaxis}
+		\begin{equation*}
+			\symbf{v}_{\text{dir}}=
+			\chi\nabla C
+		\end{equation*}
+		donde $C$ es concentración de quimioatrayente y $\chi$ es
+		sensibilidad.
+	\end{exampleblock}
+\end{frame}

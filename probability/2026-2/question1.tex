@@ -1,0 +1,228 @@
+\question
+
+En una encuesta realizada a $100$ estudiantes universitarios sobre el
+aprendizaje de tres idiomas: inglés, francés y alemán, se obtuvieron
+los siguientes datos:
+
+\begin{multicols}{2}
+	\begin{itemize}
+		\item
+
+		      $45$ estudian inglés.
+
+		\item
+
+		      $40$ estudian francés.
+
+		\item
+
+		      $35$ estudian alemán.
+
+		\item
+
+		      $15$ estudian inglés y francés.
+
+		\item
+
+		      $12$ estudian francés y alemán.
+
+		\item
+
+		      $10$ estudian inglés y alemán.
+
+		\item
+
+		      $5$ estudian los tres idiomas.
+	\end{itemize}
+\end{multicols}
+
+Determinar:
+
+\begin{parts}
+	\part[1]
+
+	¿Cuántos estudiantes no estudian ninguno de los tres idiomas?
+
+	\part[1]
+
+	¿Cuántos estudian únicamente un idioma?
+
+	\part[1]
+
+	¿Cuántos estudian exactamente dos idiomas?
+\end{parts}
+
+\begin{solutionordottedlines}
+	Sea $\Omega$ el conjunto de estudiantes universitarios encuestados,
+	donde $\left|\Omega\right|=100$.
+	\begin{parts}
+		\part
+
+		Defina los conjuntos:
+		\vspace*{-.5\baselineskip}\setlength\belowdisplayshortskip{0pt}
+		\begin{align*}
+			I       & \coloneqq
+			\left\{
+			e\in\Omega\mid e\text{ estudia inglés}
+			\right\}.           \\
+			F       & \coloneqq
+			\left\{
+			e\in\Omega\mid e\text{ estudia francés}
+			\right\}.           \\
+			A       & \coloneqq
+			\left\{
+			e\in\Omega\mid e\text{ estudia alemán}
+			\right\}.
+			\shortintertext{Por el \emph{principio de inclusión-exclusión}}
+			\left|
+			I\cup F\cup A
+			\right| & =
+			\left|
+			I
+			\right|+
+			\left|
+			F
+			\right|+
+			\left|
+			A
+			\right|-
+			\left|
+			I\cap F
+			\right|-
+			\left|
+			I\cap A
+			\right|-
+			\left|
+			F\cap A
+			\right|+
+			\left|
+			I\cap F\cap A
+			\right|.            \\
+			        & =
+			45+
+			40+
+			35-
+			15-
+			10-
+			12+
+			5=
+			88.
+			\shortintertext{
+				\begin{math}
+					\therefore
+					\left|
+					\Omega\setminus
+					\left(I\cup F\cup A\right)
+					\right|=
+					\left|\Omega\right|-
+					\left|\left(I\cup F\cup A\right)\right|=
+					100-
+					88=
+					12
+				\end{math}
+				estudiantes universitarios no estudian ninguno de los tres
+				idiomas.
+			}
+		\end{align*}
+
+		\part
+
+		\phantom{m}
+		\vspace*{-2\baselineskip}\setlength\belowdisplayshortskip{0pt}
+		\begin{align*}
+			\left|I\setminus\left(F\cup A\right)\right| & =
+			\left|I\right|-
+			\left|\left(F\cup A\right)\right|=
+			\left|I\right|-
+			\left|F\right|-
+			\left|A\right|+
+			\left|F\cap A\right|=
+			45-15-10+5=25.                                  \\
+			\left|F\setminus\left(I\cup A\right)\right| & =
+			\left|F\right|-
+			\left|\left(I\cup A\right)\right|=
+			\left|F\right|-
+			\left|I\right|-
+			\left|A\right|+
+			\left|I\cap A\right|=
+			40-15-12+5=18.                                  \\
+			\left|A\setminus\left(I\cup F\right)\right| & =
+			\left|A\right|-
+			\left|\left(I\cup F\right)\right|=
+			\left|A\right|-
+			\left|I\right|-
+			\left|F\right|+
+			\left|I\cap F\right|=
+			35-10-12+5=18.
+			\shortintertext{
+				\begin{math}
+					\therefore
+					\left|I\setminus\left(F\cup A\right)\right|+
+					\left|F\setminus\left(I\cup A\right)\right|+
+					\left|A\setminus\left(I\cup F\right)\right|=
+					25+18+18=
+					61
+				\end{math}
+				estudiantes universitarios estudian únicamente un idiomas.
+			}
+		\end{align*}
+
+		\part
+
+		\phantom{m}
+		\vspace*{-2\baselineskip}\setlength\belowdisplayshortskip{0pt}
+		\begin{align*}
+			\left|\left(I\cap F\right)\setminus A\right| & =
+			\left|\left(I\cap F\right)\right|-
+			\left|\left(I\cap F\cap A\right)\right|=
+			15-5=10.                                         \\
+			\left|\left(F\cap A\right)\setminus I\right| & =
+			\left|\left(F\cap A\right)\right|-
+			\left|\left(I\cap F\cap A\right)\right|=
+			12-5=7.                                          \\
+			\left|\left(I\cap A\right)\setminus F\right| & =
+			\left|\left(I\cap A\right)\right|-
+			\left|\left(I\cap F\cap A\right)\right|=
+			10-5=5.
+			\shortintertext{
+				\begin{math}
+					\therefore
+					\left|\left(I\cap F\right)\setminus A\right|+
+					\left|\left(F\cap A\right)\setminus I\right|+
+					\left|\left(I\cap A\right)\setminus F\right|=
+					10+
+					7+
+					5=
+					22
+				\end{math}
+				estudiantes universitarios estudian exactamente dos idiomas.
+			}
+		\end{align*}
+	\end{parts}
+
+	\begin{center}
+		\begin{tikzpicture}[scale=1, every node/.style={font=\footnotesize}]
+			\draw[rounded corners=2pt] (-2.6,-1.7) rectangle (4.8,3.4);
+			\node[anchor=north east] at (4.8,3.4) {\footnotesize $\left|\Omega\right|=100$};
+			\def\r{1.45}
+			\coordinate (I) at (0,0);
+			\coordinate (F) at (2.2,0);
+			\coordinate (A) at (1.1,1.75);
+			\draw[thick] (I) circle (\r) (F) circle (\r) (A) circle (\r);
+			\node at (-1.05,1.35) {$I$};
+			\node at (3.25,1.35) {$F$};
+			\node at (2.1,3.15) {$A$};
+			% intersecciones
+			\node at (1.1,0.55) {$5$};
+			\node at (1.1,-0.35) {$10$};
+			\node at (0.38,0.95) {$5$};
+			\node at (1.82,0.95) {$7$};
+			% solo un idioma
+			\node at (-0.25,0) {$25$};
+			\node at (2.4,0) {$18$};
+			\node at (1.1,1.85) {$18$};
+			% ninguno
+			\node at (4.1,-1.15) {$12$};
+		\end{tikzpicture}
+	\end{center}
+\end{solutionordottedlines}

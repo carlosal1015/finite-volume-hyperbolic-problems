@@ -1,0 +1,430 @@
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out', 'pdf']
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: yes,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: lualatex: {
+% arara: --> shell: yes,
+% arara: --> draft: no,
+% arara: --> interaction: batchmode
+% arara: --> }
+% arara: clean: {
+% arara: --> extensions:
+% arara: --> ['aux', 'log', 'out']
+% arara: --> }
+\input{preamble}
+
+\begin{document}
+\begin{center}
+	\sffamily\bfseries\Large
+	Métodos Numéricos~PM 311\\
+	Tarea N$^{\circ}$2
+\end{center}
+
+\begin{center}
+	\fbox{\fbox{\parbox{5.5in}
+			{\centering
+				Responda las preguntas en los espacios provistos en las hojas
+				de preguntas.
+				Los argumentos, el rigor matemático y la claridad de las
+				respuestas se considerarán en la puntuación final.
+			}}}
+\end{center}
+\vspace{0.1in}
+\makebox[\textwidth]{Nombres y apellidos del alumno:\enspace\hrulefill}
+\providecommand{\name}{Fidel Jara Huanca}
+\makebox[\textwidth]{Nombres y apellidos del profesor:\enspace \name.\hfill}
+
+\begin{questions}
+	\question
+
+	La ecuación $x^{2}-3x-1+2\exp\left(-x\right)=0$ tiene una solución
+	en el intervalo $\left[3,4\right]$.
+
+	\begin{figure}[ht!]
+		\centering
+		\includegraphics[width=0.45\paperwidth]{figuras_proyectos/pregunta1_grafica.pdf}
+		\caption{
+			Gráfica de $f\left(x\right)=x^{2}-3x-1+2\exp\left(-x\right)$ en el intervalo $[3,4]$. La estrella marca la raíz única $x^{*}\approx 3.2818$ donde $f(x)=0$.}
+	\end{figure}
+
+	\begin{parts}
+		\part[3]
+
+		Proponer dos algoritmos diferentes de aproximación sucesiva que
+		permitan calcular dicha solución.
+
+		\part[1]
+
+		Empleando uno de los algoritmos propuestos determine la solución
+		con dos decimales exactos.
+	\end{parts}
+
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,33);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\begin{solution}
+		\begin{parts}
+			\part
+
+			Definimos la función no lineal asociada al problema:
+			\begin{equation*}
+				f\left(x\right)=x^{2}-3x-1+2\exp\left(-x\right)=0.
+			\end{equation*}
+			Evaluando en los extremos del intervalo $\left[3,4\right]$:
+			\begin{align*}
+				f\left(3\right) & = 3^{2}-3\left(3\right)-1+2\exp\left(-3\right)=-1+2\exp\left(-3\right)\approx -0.900426 < 0, \\
+				f\left(4\right) & = 4^{2}-3\left(4\right)-1+2\exp\left(-4\right)=3+2\exp\left(-4\right)\approx 3.036631 > 0.
+			\end{align*}
+			Puesto que $f$ es continua en $\left[3,4\right]$ y $f\left(3\right)f\left(4\right)<0$, por el \textbf{Teorema de Bolzano} existe al menos una raíz $r\in\left(3,4\right)$. Además, su derivada es:
+			\begin{equation*}
+				f'\left(x\right)=2x-3-2\exp\left(-x\right).
+			\end{equation*}
+			Para todo $x\in\left[3,4\right]$, $2x-3\geq 3$ y $2\exp\left(-x\right)\leq 2\exp\left(-3\right)\approx 0.0996$, de donde $f'\left(x\right)\geq 3 - 0.0996 = 2.9004 > 0$. Al ser estrictamente creciente, la raíz $r\in\left(3,4\right)$ es única.
+
+			Proponemos a continuación dos esquemas de aproximación sucesiva (iteración funcional $x_{k+1}=g\left(x_{k}\right)$):
+
+			\textbf{Algoritmo 1: Iteración de Punto Fijo mediante despeje contractivo}
+
+			Despejando el término cuadrático de la ecuación:
+			\begin{equation*}
+				x^{2} = 3x+1-2\exp\left(-x\right)\implies x=g_{1}\left(x\right)\coloneqq\sqrt{3x+1-2\exp\left(-x\right)}.
+			\end{equation*}
+			Para verificar las condiciones del \textbf{Teorema del Punto Fijo de Banach}:
+			\begin{enumerate}[(i)]
+				\item \textbf{Auto-mapeo ($g_{1}\left(\left[3,4\right]\right)\subset\left[3,4\right]$):}
+				      \begin{align*}
+					      g_{1}\left(3\right) & = \sqrt{10-2\exp\left(-3\right)}\approx \sqrt{9.9004}\approx 3.1465\in\left[3,4\right],  \\
+					      g_{1}\left(4\right) & = \sqrt{13-2\exp\left(-4\right)}\approx \sqrt{12.9634}\approx 3.6005\in\left[3,4\right].
+				      \end{align*}
+				      Al ser $g_{1}$ monótona creciente en $\left[3,4\right]$, $g_{1}\left(\left[3,4\right]\right)=\left[g_{1}\left(3\right), g_{1}\left(4\right)\right]\subset\left[3,4\right]$.
+				\item \textbf{Contracción ($\left|g'_{1}\left(x\right)\right|\leq k < 1$):}
+				      \begin{equation*}
+					      g'_{1}\left(x\right)=\frac{3+2\exp\left(-x\right)}{2\sqrt{3x+1-2\exp\left(-x\right)}}=\frac{3+2\exp\left(-x\right)}{2g_{1}\left(x\right)}.
+				      \end{equation*}
+				      En el intervalo $\left[3,4\right]$, el numerador es decreciente y acotado por $3+2\exp\left(-3\right)\approx 3.0996$, mientras que el denominador es acotado inferiormente por $2g_{1}\left(3\right)\approx 2\left(3.1465\right)=6.2930$. Por consiguiente:
+				      \begin{equation*}
+					      \forall x\in\left[3,4\right]:\quad 0 < g'_{1}\left(x\right)\leq \frac{3.0996}{6.2930}\approx 0.4925 < 1.
+				      \end{equation*}
+				      Por tanto, $g_{1}$ es una contracción estricta con constante de Lipschitz $k\approx 0.493 < 1$. La sucesión recursiva generada por:
+				      \begin{equation*}
+					      x_{k+1}=\sqrt{3x_{k}+1-2\exp\left(-x_{k}\right)}
+				      \end{equation*}
+				      converge linealmente hacia la única solución para cualquier $x_{0}\in\left[3,4\right]$.
+			\end{enumerate}
+
+			\textbf{Algoritmo 2: Iteración de Newton-Raphson (Punto Fijo con convergencia cuadrática)}
+
+			Planteamos la aproximación sucesiva generada por el operador de Newton:
+			\begin{equation*}
+				x_{k+1}=g_{\mathrm{NR}}\left(x_{k}\right)\coloneqq x_{k}-\frac{f\left(x_{k}\right)}{f'\left(x_{k}\right)}=x_{k}-\frac{x_{k}^{2}-3x_{k}-1+2\exp\left(-x_{k}\right)}{2x_{k}-3-2\exp\left(-x_{k}\right)}.
+			\end{equation*}
+			La derivada del operador de punto fijo de Newton en un entorno de la raíz simple $r$ satisface:
+			\begin{equation*}
+				g'_{\mathrm{NR}}\left(x\right)=\frac{f\left(x\right)f''\left(x\right)}{{\left(f'\left(x\right)\right)}^{2}}\implies g'_{\mathrm{NR}}\left(r\right)=0.
+			\end{equation*}
+			Dado que $f''\left(x\right)=2+2\exp\left(-x\right)>0$ y $f'\left(x\right)>2.9>0$ en todo $\left[3,4\right]$, $f$ es estrictamente convexa y no presenta puntos de inflexión ni derivadas nulas en $\left[3,4\right]$. Por el teorema de convergencia global de Newton-Raphson (condición de Fourier), tomando cualquier $x_{0}\in\left[3,4\right]$ tal que $f\left(x_{0}\right)f''\left(x_{0}\right)>0$ (por ejemplo, $x_{0}=3.5$ o $x_{0}=4$), la sucesión converge de forma cuadrática y monótona a la solución.
+
+			\part
+
+			Empleamos el \textbf{Algoritmo 1} con punto inicial $x_{0}=3.5\in\left[3,4\right]$.
+			Buscamos una cota de error absoluto inferior a $0.005$ para asegurar dos cifras decimales exactas ($x^{*}\approx 3.28$):
+
+			\begin{center}
+				\begin{NiceTabular}{cCCCC}[code-before=\rowcolor{uniblue!10}{1}]
+					\hline
+					k & x_{k}    & x_{k+1}=g_{1}(x_{k}) & |x_{k+1}-x_{k}|      & f(x_{k+1})           \\
+					\hline
+					0 & 3.500000 & 3.382249             & 1.1775\times 10^{-1} & 3.6080\times 10^{-1} \\
+					1 & 3.382249 & 3.328484             & 5.3765\times 10^{-2} & 1.6505\times 10^{-1} \\
+					2 & 3.328484 & 3.303597             & 2.4886\times 10^{-2} & 7.6465\times 10^{-2} \\
+					3 & 3.303597 & 3.292004             & 1.1593\times 10^{-2} & 3.5637\times 10^{-2} \\
+					4 & 3.292004 & 3.286587             & 5.4171\times 10^{-3} & 1.6655\times 10^{-2} \\
+					5 & 3.286587 & 3.284052             & 2.5348\times 10^{-3} & 7.7942\times 10^{-3} \\
+					\hline
+				\end{NiceTabular}
+			\end{center}
+
+			Utilizando la cota de error a posteriori para aplicaciones contractivas con $k\approx 0.493$:
+			\begin{equation*}
+				\left|x^{*}-x_{5}\right|\leq \frac{k}{1-k}\left|x_{5}-x_{4}\right|\leq \frac{0.493}{1-0.493}\left(2.5348\times 10^{-3}\right)\approx 2.46\times 10^{-3} < 0.005.
+			\end{equation*}
+			En consecuencia, la solución con dos decimales exactos es:
+			\begin{equation*}
+				\mathbf{x = 3.28}.
+			\end{equation*}
+			\textit{(A modo de verificación, el Algoritmo 2 con Newton-Raphson proporciona en solo 2 iteraciones el valor exacto $r=3.28181937$).}
+
+			\inputminted[
+				frame=lines,
+				framesep=2mm,
+				fontsize=\scriptsize,
+				linenos
+			]{python}{scripts/tarea2_pregunta1.py}
+		\end{parts}
+	\end{solution}
+
+	\question
+
+	Dada la ecuación $\tan\left(2x\right)=x+1$.
+
+	\begin{parts}
+		\part Halle la quinta raíz positiva usando el método de punto fijo con $6$ cifras decimales exactas.
+		\part Halle la octava raíz positiva usando el método de Newton con $7$ dígitos exactos.
+		\part Compare los resultados.
+	\end{parts}
+
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,43);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\begin{solution}
+		\begin{parts}
+			\part
+
+			Las asíntotas verticales de la función $\tan\left(2x\right)$ se ubican en $2x=\frac{\pi}{2}+m\pi \iff x_{m}=\frac{\pi}{4}+m\frac{\pi}{2}$ para $m=0, 1, 2, \dots$.
+			Por consiguiente, las ramas de continuidad para $x>0$ corresponden a los intervalos:
+			\begin{align*}
+				I_{1} & = \left(0, \frac{\pi}{4}\right),                                                                                                                                                                                \\
+				I_{k} & = \left(\left(k-1\right)\frac{\pi}{2}-\frac{\pi}{4}, \left(k-1\right)\frac{\pi}{2}+\frac{\pi}{4}\right) = \left(\frac{\left(2k-3\right)\pi}{4}, \frac{\left(2k-1\right)\pi}{4}\right)\quad\text{para } k\geq 2.
+			\end{align*}
+			En cada intervalo $I_{k}$, $\tan\left(2x\right)$ es estrictamente creciente y mapea biyectivamente sobre $\mathbb{R}$ (o $\mathbb{R}^{+}$ para $k=1$), mientras que $y=x+1$ es una recta de pendiente $1$. En consecuencia, existe exactamente una raíz positiva en cada rama $I_{k}$.
+
+			Para la \textbf{quinta raíz positiva ($k=5$)}, el intervalo es:
+			\begin{equation*}
+				I_{5}=\left(\frac{7\pi}{4}, \frac{9\pi}{4}\right)\approx\left(5.497787, 7.068583\right).
+			\end{equation*}
+			Despejando mediante la función inversa arco tangente en la quinta rama:
+			\begin{equation*}
+				2x = 4\pi + \arctan\left(x+1\right)\implies x=g_{5}\left(x\right)\coloneqq \frac{1}{2}\left[4\pi + \arctan\left(x+1\right)\right] = 2\pi + \frac{1}{2}\arctan\left(x+1\right).
+			\end{equation*}
+			Analizamos la derivada del operador de punto fijo:
+			\begin{equation*}
+				g'_{5}\left(x\right)=\frac{1}{2\left(1+{\left(x+1\right)}^{2}\right)}.
+			\end{equation*}
+			Dado que $x\in I_{5}$, se tiene $x>5.49\implies x+1>6.49$, por lo que:
+			\begin{equation*}
+				\left|g'_{5}\left(x\right)\right|\leq \frac{1}{2\left(1+6.49^{2}\right)}\approx \frac{1}{86.24}\approx 0.0116 \ll 1.
+			\end{equation*}
+			Al ser una contracción extremadamente fuerte, el método de punto fijo convergerá casi instantáneamente.
+			Iniciando en $x_{0}=7.0$:
+
+			\begin{center}
+				\begin{NiceTabular}{cCCCC}[code-before=\rowcolor{uniblue!10}{1}]
+					\hline
+					k & x_{k}      & x_{k+1}=g_{5}(x_{k}) & |x_{k+1}-x_{k}|      & f(x_{k+1})            \\
+					\hline
+					0 & 7.00000000 & 7.00640597           & 6.4060\times 10^{-3} & -6.4060\times 10^{-3} \\
+					1 & 7.00640597 & 7.00645521           & 4.9238\times 10^{-5} & -4.9238\times 10^{-5} \\
+					2 & 7.00645521 & 7.00645559           & 3.7815\times 10^{-7} & -3.7815\times 10^{-7} \\
+					\hline
+				\end{NiceTabular}
+			\end{center}
+			Con cota de error menor a $10^{-6}$, la quinta raíz con $6$ cifras decimales exactas es:
+			\begin{equation*}
+				\mathbf{x_{5} = 7.006456}.
+			\end{equation*}
+
+			\part
+
+			Para la \textbf{octava raíz positiva ($k=8$)}, el intervalo correspondiente es:
+			\begin{equation*}
+				I_{8}=\left(\frac{13\pi}{4}, \frac{15\pi}{4}\right)\approx\left(10.210176, 11.780972\right).
+			\end{equation*}
+			Definimos $f\left(x\right)=\tan\left(2x\right)-x-1$, cuya derivada es:
+			\begin{equation*}
+				f'\left(x\right)=2\sec^{2}\left(2x\right)-1.
+			\end{equation*}
+			La iteración de Newton-Raphson es:
+			\begin{equation*}
+				x_{k+1}=x_{k}-\frac{\tan\left(2x_{k}\right)-x_{k}-1}{2\sec^{2}\left(2x_{k}\right)-1}.
+			\end{equation*}
+			Como $x_{8}\approx 11.74$ está próxima a la asíntota superior $15\pi/4\approx 11.781$, una elección de semilla adecuada en la vecindad de atracción es $x_{0}=11.74$.
+			El proceso iterativo genera:
+
+			\begin{center}
+				\begin{NiceTabular}{cCCCC}[code-before=\rowcolor{uniblue!10}{1}]
+					\hline
+					k & x_{k}        & x_{k+1}      & |x_{k+1}-x_{k}|       & f(x_{k+1})            \\
+					\hline
+					0 & 11.740000000 & 11.741895755 & 1.8958\times 10^{-3}  & 2.7392\times 10^{-2}  \\
+					1 & 11.741895755 & 11.741812014 & 8.3741\times 10^{-5}  & 5.8636\times 10^{-5}  \\
+					2 & 11.741812014 & 11.741811834 & 1.8002\times 10^{-7}  & 2.6971\times 10^{-10} \\
+					3 & 11.741811834 & 11.741811834 & 8.2778\times 10^{-13} & 9.5923\times 10^{-14} \\
+					\hline
+				\end{NiceTabular}
+			\end{center}
+			Se alcanzan $7$ dígitos decimales exactos en la iteración $k=2$. El resultado final es:
+			\begin{equation*}
+				\mathbf{x_{8} = 11.7418118}.
+			\end{equation*}
+
+			\part
+
+			\textbf{Comparación y análisis de los métodos:}
+			\begin{enumerate}[(1)]
+				\item \textbf{Tasa de convergencia y estabilidad:}
+				      \begin{itemize}
+					      \item El método de \textbf{punto fijo} formulado a través de la función inversa $\arctan\left(x+1\right)$ exhibe una convergencia lineal superlativa, pues su constante de Lipschitz $k_{n}\approx \frac{1}{2(x+1)^{2}}$ disminuye cuadráticamente con el número de raíz $n$. Para la quinta raíz ($x\approx 7.0$), $|g'|\approx 0.0077$, lo que reduce el error en más de dos órdenes de magnitud por iteración de manera incondicionalmente estable en todo el intervalo $I_{5}$.
+					      \item El método de \textbf{Newton-Raphson} posee convergencia de orden cuadrático local ($p=2$), duplicando las cifras significativas exactas en cada iteración en las cercanías de la solución. Sin embargo, debido a las asíntotas periódicas de $\tan(2x)$, la función $f(x)$ presenta derivadas extremadamente grandes cerca de los polos, lo que puede provocar divergencia o saltos entre ramas si la semilla $x_{0}$ se toma lejana a la raíz.
+				      \end{itemize}
+				\item \textbf{Costo computacional:}
+				      El punto fijo con arco tangente requiere evaluar una sola función trascendente por paso ($\arctan$), mientras que Newton requiere calcular $\tan(2x)$ y $\sec^2(2x)$, duplicando el costo por iteración. En problemas con funciones periódicas acotadas por inversión, la reformulación contractiva de punto fijo resulta superior en robustez y eficiencia.
+			\end{enumerate}
+
+			\inputminted[
+				frame=lines,
+				framesep=2mm,
+				fontsize=\scriptsize,
+				linenos
+			]{python}{scripts/tarea2_pregunta2.py}
+		\end{parts}
+	\end{solution}
+
+	\question
+
+	Las frecuencias naturales de vibración de una varilla uniforme sujetada por un extremo y libre por el otro son
+	soluciones de $\cos\left(\beta L\right)\cosh\left(\beta L\right)+1=0$, donde $\beta^{4}=\frac{\rho\omega^2}{EI}$,
+	$L=1$ (longitud de la varilla en metros), $\omega$ la frecuencia en $\si{\per\second}$, $EI$ es la rigidez a flexión,
+	con $\rho$ la densidad lineal del material de la varilla.
+	Encuentre $\beta$. Como $\cosh\left(\beta\right)=\frac{1}{2}\left[\exp\left(\beta\right)+\exp\left(-\beta\right)\right]$,
+	la ecuación a solucionar es:
+	\begin{equation*}
+		\cos\left(\beta\right)\left[\exp\left(\beta\right)+\exp\left(-\beta\right)\right]+2=0.
+	\end{equation*}
+
+	% \begin{figure}[ht!]
+	% 	\centering
+	% 	\begin{tikzpicture}[xscale=0.5,yscale=0.5]
+	% 		\draw[help lines] (0,0) grid (32,36);
+	% 	\end{tikzpicture}
+	% \end{figure}
+
+	\begin{solution}
+		\textbf{1. Formulación del problema físico-matemático:}
+
+		La ecuación diferencial que rige las vibraciones transversales libres de una viga de Euler-Bernoulli uniforme es:
+		\begin{equation*}
+			EI\diff[4]{w}{x}-\rho\omega^{2}w=0\iff \diff[4]{w}{x}-\beta^{4}w=0,\qquad\text{con }\beta=\left(\frac{\rho\omega^{2}}{EI}\right)^{1/4}.
+		\end{equation*}
+		Para una viga en voladizo (\textit{cantilever beam}) empotrada en $x=0$ ($w(0)=0$, $w'(0)=0$) y con extremo libre en $x=L$ ($w''(L)=0$, $w'''(L)=0$), la condición de existencia de soluciones no triviales para los modos de vibración conduce a la ecuación característica trascendental:
+		\begin{equation*}
+			\cos\left(\beta L\right)\cosh\left(\beta L\right)+1=0.
+		\end{equation*}
+		Sustituyendo $L=\qty{1}{\metre}$ e introduciendo la definición hiperbólica $\cosh\left(\beta\right)=\frac{\exp\left(\beta\right)+\exp\left(-\beta\right)}{2}$:
+		\begin{equation*}
+			\cos\left(\beta\right)\cdot\frac{\exp\left(\beta\right)+\exp\left(-\beta\right)}{2}+1=0\iff \cos\left(\beta\right)\left[\exp\left(\beta\right)+\exp\left(-\beta\right)\right]+2=0.
+		\end{equation*}
+
+		\begin{center}
+			\begin{tikzpicture}[scale=1.0]
+				% Empotramiento
+				\fill[pattern=north east lines, draw=none] (-0.3, -0.6) rectangle (0, 0.6);
+				\draw[thick] (0, -0.6) -- (0, 0.6);
+				% Viga
+				\draw[fill=uniblue!15, thick] (0, -0.15) rectangle (5, 0.15);
+				% Cotas
+				\draw[profdim] (0, -0.45) -- (5, -0.45) node[midway, below, font=\small\bfseries] {$L = \qty{1}{\metre}$};
+				% Etiquetas
+				\node[anchor=south] at (2.5, 0.2) {\small Rigidez $EI$, Densidad $\rho$};
+				\node[anchor=west] at (5.2, 0) {\small Extremo libre};
+				\node[anchor=east] at (-0.35, 0) {\small Empotramiento};
+			\end{tikzpicture}
+		\end{center}
+
+		\textbf{2. Análisis asintótico de las raíces:}
+
+		Para valores crecientes de $\beta$ ($\beta > 1$), $\exp(-\beta)\to 0$ y $\cosh(\beta)\approx \frac{1}{2}\exp(\beta)\gg 1$. Por lo tanto:
+		\begin{equation*}
+			\cos\left(\beta\right)=-\frac{1}{\cosh\left(\beta\right)}\approx -2\exp\left(-\beta\right)\approx 0.
+		\end{equation*}
+		Esto revela que las raíces $\beta_{n}$ convergen rápidamente hacia los ceros de $\cos(\beta)$ en los cuadrantes donde $\cos(\beta)<0$:
+		\begin{equation*}
+			\beta_{n}\approx \frac{\left(2n-1\right)\pi}{2}\qquad\text{para } n\geq 1.
+		\end{equation*}
+		Las estimaciones iniciales para los primeros modos propios son:
+		\begin{itemize}
+			\item Modo 1 ($n=1$): $\beta_{1}^{(0)}\approx \frac{\pi}{2}\approx 1.5708$ (refinado: $\beta_{1}^{(0)}=1.8$).
+			\item Modo 2 ($n=2$): $\beta_{2}^{(0)}\approx \frac{3\pi}{2}\approx 4.7124$ (refinado: $\beta_{2}^{(0)}=4.7$).
+			\item Modo 3 ($n=3$): $\beta_{3}^{(0)}\approx \frac{5\pi}{2}\approx 7.8540$.
+			\item Modo 4 ($n=4$): $\beta_{4}^{(0)}\approx \frac{7\pi}{2}\approx 10.9956$.
+		\end{itemize}
+
+		\textbf{3. Resolución numérica mediante Newton-Raphson:}
+
+		Definimos la función analítica y su derivada:
+		\begin{align*}
+			\mathcal{F}\left(\beta\right)  & = \cos\left(\beta\right)\cosh\left(\beta\right)+1,                                              \\
+			\mathcal{F}'\left(\beta\right) & = -\sin\left(\beta\right)\cosh\left(\beta\right)+\cos\left(\beta\right)\sinh\left(\beta\right).
+		\end{align*}
+		El algoritmo iterativo de Newton-Raphson es:
+		\begin{equation*}
+			\beta_{k+1}=\beta_{k}-\frac{\cos\left(\beta_{k}\right)\cosh\left(\beta_{k}\right)+1}{-\sin\left(\beta_{k}\right)\cosh\left(\beta_{k}\right)+\cos\left(\beta_{k}\right)\sinh\left(\beta_{k}\right)}.
+		\end{equation*}
+
+		A continuación, se presentan las iteraciones correspondientes a los cuatro primeros modos de vibración:
+
+		\begin{center}
+			\begin{NiceTabular}{cCCCC}[code-before=\rowcolor{uniblue!10}{1}]
+				\hline
+				\text{Modo } n & \beta_{0}  & \beta_{\text{convergido}} & |\mathcal{F}(\beta)| & \omega_{n}/\sqrt{EI/\rho} \\
+				\hline
+				1              & 1.80000000 & 1.87510407                & 2.22\times 10^{-16}  & 3.5160                    \\
+				2              & 4.70000000 & 4.69409113                & 2.36\times 10^{-14}  & 22.0345                   \\
+				3              & 7.80000000 & 7.85475744                & 8.70\times 10^{-14}  & 61.6972                   \\
+				4              & 11.0000000 & 10.99554073               & 7.34\times 10^{-12}  & 120.9019                  \\
+				\hline
+			\end{NiceTabular}
+		\end{center}
+
+		Detalle iterativo para el modo fundamental ($\beta_{1}$):
+		\begin{itemize}
+			\item $k=0:\; \beta_{0}=1.800000000 \implies \beta_{1}=1.879567405\quad (|\Delta\beta|=7.96\times 10^{-2})$
+			\item $k=1:\; \beta_{1}=1.879567405 \implies \beta_{2}=1.875118629\quad (|\Delta\beta|=4.45\times 10^{-3})$
+			\item $k=2:\; \beta_{2}=1.875118629 \implies \beta_{3}=1.875104069\quad (|\Delta\beta|=1.46\times 10^{-5})$
+			\item $k=3:\; \beta_{3}=1.875104069 \implies \beta_{4}=1.875104069\quad (|\Delta\beta|=1.56\times 10^{-10})$
+		\end{itemize}
+
+		\textbf{Conclusión física e ingenieril:}
+		El parámetro fundamental de vibración es:
+		\begin{equation*}
+			\mathbf{\beta_{1} = 1.87510407\,\si{\per\metre}},
+		\end{equation*}
+		lo que determina la frecuencia angular fundamental de la varilla:
+		\begin{equation*}
+			\omega_{1}=\beta_{1}^{2}\sqrt{\frac{EI}{\rho}}=3.516015\sqrt{\frac{EI}{\rho}}\;\si{\radian\per\second},
+		\end{equation*}
+		con los armónicos superiores dados por $\beta_{2}=4.69409113\,\si{\per\metre}$, $\beta_{3}=7.85475744\,\si{\per\metre}$ y $\beta_{4}=10.99554073\,\si{\per\metre}$.
+
+		\inputminted[
+			frame=lines,
+			framesep=2mm,
+			fontsize=\scriptsize,
+			linenos
+		]{python}{scripts/tarea2_pregunta3.py}
+	\end{solution}
+\end{questions}
+
+\vfill
+\begin{flushright}\bfseries
+	Facultad de Ingeniería de Petróleo y Petroquímica\\[2mm]
+	Universidad Nacional de Ingeniería\\[2mm]
+	15 de septiembre de 2026
+\end{flushright}
+\end{document}

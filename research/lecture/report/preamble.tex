@@ -28,6 +28,7 @@
 \usepackage[ddmmyyyy,hhmmss]{datetime}
 \usepackage{subcaption}
 \usepackage{tikz}
+\usetikzlibrary{decorations.markings}
 \usepackage[
 	colorlinks=true,
 	urlcolor=DarkBlue,
@@ -58,6 +59,10 @@
 \providecommand{\nametwo}{José Alcalde}
 \providecommand{\namethree}{Carlos Aznarán}
 
+\newcommand{\subsubsubsection}[1]{\paragraph{#1}\mbox{}\\}
+\newcommand{\subsubsubsubsection}[1]{\subparagraph{#1}\mbox{}\\}
+\setcounter{secnumdepth}{5}
+\setcounter{tocdepth}{5}
 % \setcitestyle{authoryear,open={(},close={)},sorting=nyt}
 
 % \clearpage
